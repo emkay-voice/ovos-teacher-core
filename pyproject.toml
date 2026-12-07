@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-teacher-core"
+version = "0.0.1a1"
+description = "A shared library for OpenVoiceOS teacher skills: problem engines, lessons (I show you, we do one together, you practise), adaptive levels, learner profiles and shared dialogs. A new teacher is engines plus content."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "voice", "assistant", "education", "teacher", "learning", "kids", "emkay"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Topic :: Education",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "PyYAML",
+]
+
+[project.optional-dependencies]
+skill = ["ovos-workshop>=0.0.15,<10.0.0"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-teacher-core"
+Issues = "https://github.com/emkay-voice/ovos-teacher-core/issues"
+Emkay = "https://github.com/emkay-voice/emkay"
+
+[tool.setuptools.packages.find]
+include = ["ovos_teacher_core*"]
+
+[tool.setuptools.package-data]
+ovos_teacher_core = ["locale/**/*", "*.json"]
