@@ -14,15 +14,35 @@
    "query": "ovos.teacher.capitals.learners",
    "key": "name",
    "title": "{name}",
-   "text": "{grade}",
+   "text": "{grade} · {totals}",
    "meta": "teacher.learner.meta",
    "empty": "teacher.learners.empty",
    "heading": "teacher.learners",
-   "refresh": 30
+   "refresh": 30,
+   "actions": [
+    {
+     "label": "teacher.report",
+     "download": "ovos.teacher.capitals.report",
+     "file": {
+      "data": "pdf",
+      "name": "{file}.pdf",
+      "type": "application/pdf"
+     }
+    }
+   ]
   },
   {
    "type": "actions",
    "actions": [
+    {
+     "label": "teacher.report_all",
+     "download": "ovos.teacher.capitals.report",
+     "file": {
+      "data": "pdf",
+      "name": "{file}.pdf",
+      "type": "application/pdf"
+     }
+    },
     {
      "label": "teacher.demo",
      "send": "ovos.teacher.capitals.demo"

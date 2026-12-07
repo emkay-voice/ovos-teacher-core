@@ -35,6 +35,7 @@ except ImportError:                                  # older ovos-workshop
 
 from . import board as _board
 from . import curriculum
+from . import report
 from .engine import Engine, NUMBER
 from .grades import GRADE_IDS, grade_for_age, grade_from_school_year, in_band
 from .lesson import Demo, Homework, Lesson, Quiz, Teacher
@@ -153,6 +154,7 @@ class TeacherSkill(ConversationalSkill):
         self.add_event(bus + "learners", self.handle_panel_learners)
         self.add_event(bus + "stop", lambda _: self.stop())
         self.add_event(bus + "demo", self.handle_demo)
+        self.add_event(bus + "report", self.handle_panel_report)
 
     def _lang_dirs(self, root):
         return [d for d in (lang_dir(root, lang) for lang in self.native_langs) if d]
@@ -513,25 +515,47 @@ class TeacherSkill(ConversationalSkill):
         eid, problem = found
         self.run(Homework(self._teacher(), eid, problem))
 
+    def _summary(self, learner) -> dict:
+        return report.summary(learner, self.teacher_id, self.engines, self.curriculum)
+
     def handle_progress(self, message):
+        # "hvordan går det med min matematik": a few sentences, and the
+        # overview on the screen – every topic with its steps and share right
         learner = self._learner(ask=False)
         if not learner:
             self._say("progress_nobody")
             return
         r = self._teacher().renderer
-        lines = []
-        for eid, st in learner.get("teachers", {}).get(self.teacher_id, {}).items():
-            if eid in self.engines and st.get("level"):
-                e = self.engines[eid]
-                lines.append(r.line("progress_topic", {
-                    "topic": r.line(f"topic_{eid}"), "level": e.level_index(st["level"]) + 1,
-                    "levels": len(e.levels)}))
-        if not lines:
+        s = self._summary(learner)
+        if not s["topics"]:
             self._say("progress_none", {"name": learner["name"]})
             return
-        self.speak(r.line("progress_intro", {"name": learner["name"]}), wait=True)
-        for line in lines:
+        self._show_svg(report.svg(s, r))
+        for line in report.spoken(s, r):
             self.speak(line, wait=True)
+
+    def _show_svg(self, svg: str):
+        if self.gui is None or not self.settings.get("show_board", True):
+            return
+        import base64
+        self.gui["title"] = ""
+        self.gui["caption"] = ""
+        self.gui["fill"] = "PreserveAspectFit"
+        self.gui["background_color"] = _board.BACKGROUND
+        self.gui["image"] = "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
+        self.gui.show_page("SYSTEM_ImageFrame", override_idle=True)
+
+    def handle_panel_report(self, message):
+        # the control panel's download: one learner (the row's name), or all
+        import base64
+        r = self._teacher().renderer
+        name = (message.data or {}).get("name")
+        names = [name] if name else self.progress.names()
+        learners = [ln for ln in (self.progress.learner(n) for n in names) if ln]
+        subject = r.line("subject") if r.has("subject") else ""
+        data = report.pdf([self._summary(ln) for ln in learners], r, subject)
+        file = "-".join(x for x in (subject, learners[0]["name"] if name and learners else "") if x) or "report"
+        self.bus.emit(message.response({"pdf": base64.b64encode(data).decode("ascii"), "file": file}))
 
     def handle_switch_learner(self, message):
         name = self._name_in(message.data.get("name") or "")
@@ -563,8 +587,11 @@ class TeacherSkill(ConversationalSkill):
                 if eid in self.engines and st.get("level"):
                     e = self.engines[eid]
                     topics.append(f'{r.line(f"topic_{eid}")} {e.level_index(st["level"]) + 1}/{len(e.levels)}')
+            s = self._summary(ln)
             rows.append({"name": ln["name"], "grade": r.line(f'grade_{ln["grade"]}'),
-                         "topics": ", ".join(topics)})
+                         "topics": ", ".join(topics),
+                         "totals": r.pair("report_board_totals", {"mastered": s["mastered"],
+                                                                   "pct": s["pct"] or 0})[1]})
         self.bus.emit(message.response({"items": rows}))
 
     def stop(self):

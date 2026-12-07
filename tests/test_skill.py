@@ -207,3 +207,26 @@ def test_without_listening_modes_the_microphone_is_opened_again(skill, monkeypat
     skill._session = object()
     assert skill.wait_for_answer() is None and opened == [1]
     skill._session = None
+
+
+def test_progress_is_summed_up_said_shown_and_downloaded_as_a_pdf(skill, monkeypatch):
+    import base64
+    set_lang(skill, monkeypatch, "en-US")
+    skill.progress.add("emil", "g5")
+    answers(skill, monkeypatch, ["Oslo"] * 30)
+    skill.handle_lesson(Message("x", {"utterance": "teach me capitals", "topic": "capitals"}))
+    shown = []
+    monkeypatch.setattr(skill, "_show_svg", lambda svg: shown.append(svg))
+    skill.said = []
+    skill.handle_progress(Message("x", {}))
+    assert shown and "<svg" in shown[0] and "Emil" in shown[0]
+    assert skill.said and "Emil" in skill.said[0] and "problems" in skill.said[0]
+    got = []
+    skill.bus.on("ovos.teacher.capitals.report.response", lambda m: got.append(m.data))
+    skill.handle_panel_report(Message("ovos.teacher.capitals.report", {"name": "Emil"}))
+    pdf = base64.b64decode(got[0]["pdf"])
+    assert pdf.startswith(b"%PDF-1.4") and pdf.rstrip().endswith(b"%%EOF") and "Emil" in got[0]["file"]
+    got.clear()
+    skill.progress.add("ida", "g2")
+    skill.handle_panel_report(Message("ovos.teacher.capitals.report", {}))      # everyone
+    assert base64.b64decode(got[0]["pdf"]).count(b"/Type /Page ") == 2

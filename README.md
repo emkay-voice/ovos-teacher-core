@@ -61,6 +61,7 @@ reading go well together.
 | [lesson.py](ovos_teacher_core/lesson.py) | The lesson, quick practice, review, homework help, the quiz and the demo – text in, text out |
 | [adaptive.py](ovos_teacher_core/adaptive.py) | Placement, up and down the levels, mastery, review after 1, 3, 7 and 21 days, mistake patterns |
 | [progress.py](ovos_teacher_core/progress.py) | Learners on the device, shared by all teachers ("it's Sofie's turn") |
+| [report.py](ovos_teacher_core/report.py) | What a learner has been through: said in a few sentences, shown on the screen, and as a PDF for the parents |
 | [board.py](ovos_teacher_core/board.py) | The board: everything said is written on the screen as it is said – the problem at the top, the working under it |
 | [speech.py](ovos_teacher_core/speech.py) | Dialogs and vocab in OpenVoiceOS' own format; the teacher decides how values are said and answers heard |
 | [skill.py](ovos_teacher_core/skill.py) | `TeacherSkill`, the OpenVoiceOS skill a teacher builds on |
@@ -80,6 +81,14 @@ Learners and their progress are kept in one JSON file on the device
 (`~/.local/share/ovos-teacher-core/learners.json`), shared by every teacher, so
 a child is the same child in maths and in spelling. Nothing is sent anywhere.
 The format is plain, so My Emkay can sync it between a family's devices later.
+
+"How am I doing in maths?" gets a few sentences – steps mastered, what the
+child is good at, what to practise and go over again, the grade's goals
+reached – and the overview on the screen. In the control panel each learner
+can be downloaded as a PDF (or all of them in one): every topic with its step,
+problems, share right and when it was last practised, and the curriculum
+goals of the grade reached, on the way or not yet. The PDF is written by
+teacher-core itself, so nothing needs installing, and it is made on the device.
 
 ## Languages
 
