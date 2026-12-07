@@ -28,6 +28,10 @@ help** (the learner says a problem, Emkay explains it) and a **quiz** where
 several children take turns, each at their own level. "Hint", "say it again",
 "I don't know" and "stop" work everywhere.
 
+While the teacher talks, what it says is written on the screen – the problem
+big at the top, the working under it, the line being said lit up. Hearing and
+reading go well together.
+
 ## What is in it
 
 | Part | What |
@@ -38,6 +42,7 @@ several children take turns, each at their own level. "Hint", "say it again",
 | [lesson.py](ovos_teacher_core/lesson.py) | The lesson, quick practice, review, homework help and the quiz – text in, text out |
 | [adaptive.py](ovos_teacher_core/adaptive.py) | Placement, up and down the levels, mastery, review after 1, 3, 7 and 21 days, mistake patterns |
 | [progress.py](ovos_teacher_core/progress.py) | Learners on the device, shared by all teachers ("it's Sofie's turn") |
+| [board.py](ovos_teacher_core/board.py) | The board: everything said is written on the screen as it is said – the problem at the top, the working under it |
 | [speech.py](ovos_teacher_core/speech.py) | Dialogs and vocab in OpenVoiceOS' own format; the teacher decides how values are said and answers heard |
 | [skill.py](ovos_teacher_core/skill.py) | `TeacherSkill`, the OpenVoiceOS skill a teacher builds on |
 | [controlpanel.py](ovos_teacher_core/controlpanel.py) | The shared control-panel page (learners, stop, settings), put together with the teacher's own |

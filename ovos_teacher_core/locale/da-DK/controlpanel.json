@@ -7,5 +7,7 @@
  "teacher.explain": "Forklaring",
  "teacher.explain.hint": "Om et trin, eleven allerede kender, starter med én, I tager sammen.",
  "teacher.explain.normal": "Én sammen først",
- "teacher.explain.short": "Direkte til øvelserne"
+ "teacher.explain.short": "Direkte til øvelserne",
+ "teacher.show_board": "Skriv på skærmen",
+ "teacher.show_board.hint": "Mens læreren taler, står opgaven og udregningen på skærmen – man hører og læser godt sammen."
 }

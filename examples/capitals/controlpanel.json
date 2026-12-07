@@ -61,6 +61,13 @@
        "label": "teacher.explain.short"
       }
      ]
+    },
+    {
+     "name": "show_board",
+     "label": "teacher.show_board",
+     "hint": "teacher.show_board.hint",
+     "type": "checkbox",
+     "default": true
     }
    ]
   }

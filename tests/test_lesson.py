@@ -125,3 +125,18 @@ def test_quiz_takes_turns_and_names_a_winner(tmp_path):
     assert quiz.score["Sofie"] == 4
     assert quiz.score["Emil"] == 0
     assert any("Sofie" in line and ("vinder" in line or "vinderen" in line) for line in turn.lines)
+
+
+def test_every_line_has_its_board(tmp_path):
+    t = make_teacher(tmp_path, count=2)
+    learner = t.progress.add("sofie", "g3")
+    lesson = Lesson(t, learner, "capitals")
+    turn = lesson.start()
+    while True:
+        assert len(turn.boards) == len(turn.lines)
+        if lesson.done:
+            break
+        problem_board = turn.boards[-1]
+        assert problem_board["title"] == lesson.last_problem.display
+        turn = lesson.respond(DANISH[lesson.last_problem.answer])
+    assert turn.boards[0]["lines"]                # the end is written too

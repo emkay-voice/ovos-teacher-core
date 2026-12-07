@@ -74,3 +74,14 @@ def test_panel_lists_learners(skill, monkeypatch):
     skill.bus.on("ovos.teacher.capitals.learners.response", lambda m: got.append(m.data))
     skill.handle_panel_learners(Message("ovos.teacher.capitals.learners"))
     assert got and got[0]["items"][0]["grade"] == "grade 5"
+
+
+def test_the_board_is_shown_while_it_is_said(skill, monkeypatch):
+    set_lang(skill, monkeypatch, "en-US")
+    skill.progress.add("emil", "g5")
+    shown = []
+    monkeypatch.setattr(skill, "show_board", lambda board: shown.append(board))
+    answers(skill, monkeypatch, ["Paris"] * 30)
+    skill.handle_lesson(Message("x", {"utterance": "teach me capitals", "topic": "capitals"}))
+    assert shown and all(b is None or "lines" in b for b in shown)
+    assert len(shown) == len(skill.said)          # one board for every line said or asked

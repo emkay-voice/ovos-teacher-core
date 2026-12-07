@@ -8,6 +8,8 @@
  "teacher.explain.hint": "Whether a level the learner already knows starts with one done together.",
  "teacher.explain.normal": "One together first",
  "teacher.explain.short": "Straight to practice",
+ "teacher.show_board": "Write on the screen",
+ "teacher.show_board.hint": "While the teacher talks, the problem and the working are written on the screen – hearing and reading go well together.",
  "capitals.title": "Capitals",
  "capitals.intro": "Learn the capitals of Europe. Say \"teach me capitals\"."
 }

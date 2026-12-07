@@ -115,7 +115,8 @@ def dialogs_used(engine: Engine, seeds: int = 30):
 
 def check_dialogs(engines: Iterable[Engine], locale_root: str, langs: List[str], seeds: int = 30) -> List[str]:
     """Every dialog the engines' problems need exists in every language, and
-    asks only for fields the problems give. ``mistake_<m>`` dialogs are
+    asks only for fields the problems give – its written form
+    (``write_<key>``) too. ``mistake_<m>`` dialogs are
     optional (the lesson gives a hint instead), but if one exists it is
     checked too."""
     out = []
@@ -137,9 +138,11 @@ def check_dialogs(engines: Iterable[Engine], locale_root: str, langs: List[str],
                 if not path:
                     out.append(f"{lang}: {key}.dialog is missing ({e.id})")
                     continue
-                extra = _dialog_fields(path) - {f.lower() for f in offered}
-                if extra:
-                    out.append(f"{lang}: {key}.dialog asks for {sorted(extra)} that {e.id} doesn't give")
+                for name in (key, "write_" + key):     # and its written form, if it has one
+                    path = find_file(d, f"{name}.dialog")
+                    extra = (_dialog_fields(path) - {f.lower() for f in offered}) if path else set()
+                    if extra:
+                        out.append(f"{lang}: {name}.dialog asks for {sorted(extra)} that {e.id} doesn't give")
             for m in sorted(mistakes):
                 path = find_file(d, f"mistake_{m}.dialog")
                 if path:

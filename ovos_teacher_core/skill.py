@@ -26,6 +26,7 @@ from typing import List, Optional
 from ovos_number_parser import extract_number
 from ovos_workshop.skills.ovos import OVOSSkill
 
+from . import board as _board
 from . import curriculum
 from .engine import Engine, NUMBER
 from .grades import GRADE_IDS, grade_for_age, grade_from_school_year, in_band
@@ -80,14 +81,30 @@ class TeacherSkill(OVOSSkill):
         """(engine_id, Problem) for a problem the learner says, or None."""
         return None
 
-    def show(self, display: Optional[str], problem=None):
-        """Show the problem on the screen. A teacher may draw it instead."""
-        if display and self.gui is not None:
-            self.gui.show_text(display, override_idle=True)
+    def write_value(self, value, field: str, lang: str) -> Optional[str]:
+        """How a value is written on the board. None: as teacher-core writes it."""
+        return None
+
+    def show_board(self, board: Optional[dict]):
+        """Show the board – the problem and the working – while a line is said.
+        A teacher may draw it its own way."""
+        if not board or self.gui is None or not self.settings.get("show_board", True):
+            return
+        import base64
+        picture = base64.b64encode(_board.svg(board).encode("utf-8")).decode("ascii")
+        self.gui["image"] = "data:image/svg+xml;base64," + picture
+        self.gui["title"] = ""
+        self.gui["caption"] = ""
+        self.gui["fill"] = "PreserveAspectFit"
+        self.gui["background_color"] = _board.BACKGROUND
+        if not self._board_shown:
+            self.gui.show_page("SYSTEM_ImageFrame", override_idle=True)
+            self._board_shown = True
 
     # ---- setup -------------------------------------------------------------
     def __init__(self, *args, **kwargs):
         self._session = None
+        self._board_shown = False
         super().__init__(*args, **kwargs)
 
     def initialize(self):
@@ -122,7 +139,7 @@ class TeacherSkill(OVOSSkill):
         roots = [join(self.res_dir, "locale")]
         return Teacher(
             id=self.teacher_id, engines=self.engines,
-            renderer=Renderer(lang, roots, self.say_value),
+            renderer=Renderer(lang, roots, self.say_value, write_value=self.write_value),
             reader=AnswerReader(lang, self.parse_answer, roots),
             progress=self.progress,
             practice_count=int(self.settings.get("practice_count", self.practice_count)),
@@ -222,28 +239,32 @@ class TeacherSkill(OVOSSkill):
 
     # ---- running a lesson ------------------------------------------------------
     def run(self, session):
-        """Speak a session's turns and listen, until it is done."""
+        """Speak a session's turns and listen, until it is done. While each
+        line is said, the board shows it written."""
         self._session = session
+        self._board_shown = False
         try:
             turn = session.start()
             while True:
-                self.show(turn.display)
                 lines = turn.lines
-                if not turn.expect or turn.done:
-                    for line in lines:
-                        self.speak(line, wait=True)
-                    break
-                for line in lines[:-1]:
+                boards = turn.boards or [None] * len(lines)
+                last = len(lines) - 1 if turn.expect and not turn.done else len(lines)
+                for line, board in zip(lines[:last], boards[:last]):
+                    self.show_board(board)
                     self.speak(line, wait=True)
-                heard = self.get_response(lines[-1], num_retries=0)
+                if last == len(lines):
+                    break
+                self.show_board(boards[last])
+                heard = self.get_response(lines[last], num_retries=0)
                 if self._session is not session:      # stopped while listening
                     break
                 turn = session.respond(heard)
         finally:
             if self._session is session:
                 self._session = None
-            if self.gui is not None:
+            if self.gui is not None and self._board_shown:
                 self.gui.release()
+            self._board_shown = False
 
     def handle_lesson(self, message):
         learner = self._learner()

@@ -15,6 +15,12 @@ teacher-core's, so a teacher can override any shared dialog. How a value is
 said – a number, a fraction, a word to spell – is the teacher's business:
 it passes ``say_value(value, field, lang)``; without one, values are said as
 they are written. A field written ``{Name}`` gets a capital first letter.
+
+Everything said is also written, for the screen: hearing and reading go
+well together. The written form uses the same sentence with values written
+the teacher's way (``write_value``: 47 rather than "syvogfyrre"), unless the
+teacher has a ``write_<key>.dialog`` – a written form of its own, such as
+"{a} + {b} = {sum}".
 """
 import os
 import random
@@ -73,10 +79,12 @@ def expand_options(text: str, rng: random.Random) -> str:
 
 class Renderer:
     def __init__(self, lang: str, locale_roots: List[str] = (),
-                 say_value: Optional[Callable] = None, rng: Optional[random.Random] = None):
+                 say_value: Optional[Callable] = None, rng: Optional[random.Random] = None,
+                 write_value: Optional[Callable] = None):
         self.lang = lang
         self.rng = rng or random.Random()
         self.say_value = say_value
+        self.write_value = write_value
         roots = [*locale_roots, CORE_LOCALE]
         self.dirs = [d for d in (lang_dir(r, lang) or lang_dir(r, FALLBACK_LANG) for r in roots) if d]
         self._cache = {}
@@ -97,6 +105,10 @@ class Renderer:
 
     def line(self, key: str, data: Optional[dict] = None) -> str:
         """One way of saying ``key``, filled in – not the same as last time."""
+        return self.pair(key, data)[0]
+
+    def pair(self, key: str, data: Optional[dict] = None):
+        """(said, written): one way of saying ``key``, and the same for the screen."""
         options = self.variants(key)
         if not options:
             raise KeyError(f"{self.lang}: no dialog {key!r}")
@@ -104,19 +116,23 @@ class Renderer:
             options = [o for o in options if o != self._last[key]]
         text = self.rng.choice(options)
         self._last[key] = text
-        return self.fill(expand_options(text, self.rng), data or {})
+        text = expand_options(text, self.rng)
+        data = data or {}
+        own = self.variants("write_" + key)
+        written = self.fill(own[0] if own else text, data, written=True)
+        return self.fill(text, data), written
 
-    def fill(self, text: str, data: dict) -> str:
+    def fill(self, text: str, data: dict, written: bool = False) -> str:
         out = []
         for literal, name, _spec, _conv in string.Formatter().parse(text):
             out.append(literal)
             if name is None:
                 continue
             value = data.get(name, data.get(name.lower(), ""))
-            spoken = self.say(value, name.lower())
+            shown = self.write(value, name.lower()) if written else self.say(value, name.lower())
             if name[:1].isupper():
-                spoken = spoken[:1].upper() + spoken[1:]
-            out.append(spoken)
+                shown = shown[:1].upper() + shown[1:]
+            out.append(shown)
         return "".join(out)
 
     def join(self, items: List[str]) -> str:
@@ -133,6 +149,23 @@ class Renderer:
                 return said
         if isinstance(value, float) and value.is_integer():
             value = int(value)
+        return str(value)
+
+
+    def write(self, value, field: str = "") -> str:
+        if self.write_value:
+            shown = self.write_value(value, field, self.lang)
+            if shown is not None:
+                return shown
+        if isinstance(value, float) and value.is_integer():
+            value = int(value)
+        if isinstance(value, list):
+            sep = ", " if value and all(isinstance(v, int) for v in value) else " "
+            return sep.join(str(v) for v in value)
+        if self.say_value and isinstance(value, str) and not value.isdigit():
+            said = self.say_value(value, field, self.lang)   # ids become words: "norway" -> "Norge"
+            if said is not None:
+                return said
         return str(value)
 
 

@@ -14,7 +14,9 @@ and can be used from any front end::
         turn = lesson.respond(heard)   # the learner's words, or None if silent
 
 ``Turn.lines`` are said in order; when ``expect`` is true the last line is a
-question. "Hint", "say it again", "I don't know" and "stop" work everywhere.
+question. ``Turn.boards`` holds, for each line, the board to show while it is
+said (see :mod:`ovos_teacher_core.board`): the problem and the working so far,
+written. "Hint", "say it again", "I don't know" and "stop" work everywhere.
 
 The dialogs a lesson uses are shared (teacher-core's ``locale/``) except the
 subject's own, which every teacher has: ``topic_<engine>``,
@@ -27,6 +29,7 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional
 
 from . import adaptive
+from .board import Board
 from .engine import Engine, Problem, Verdict
 
 
@@ -36,6 +39,7 @@ class Turn:
     expect: bool
     display: Optional[str] = None
     done: bool = False
+    boards: List[dict] = None      # one per line: what the screen shows while it is said
 
 
 @dataclass
@@ -69,7 +73,9 @@ class Session:
         self.last_problem: Optional[Problem] = None
         self._recent = []
         self.done = False
+        self.board = Board()
         self._out = []
+        self._boards = []
         self._gen = None
 
     # ---- public --------------------------------------------------------
@@ -83,7 +89,7 @@ class Session:
 
     def respond(self, heard: Optional[str]) -> Turn:
         if self.done:
-            return Turn([], False, self.display, True)
+            return Turn([], False, self.display, True, [])
         try:
             self._gen.send(heard)
             return self._turn(True)
@@ -105,11 +111,19 @@ class Session:
         self.done = True
 
     def say(self, key, data=None):
-        self._out.append(self.r.line(key, data))
+        self._emit(self.r.pair(key, data))
+
+    def _emit(self, line):
+        """Say a line, and write it on the board. ``line`` is (said, written)."""
+        said, written = line if isinstance(line, tuple) else (line, line)
+        self.board.write(written)
+        self._out.append(said)
+        self._boards.append(self.board.snapshot())
 
     def _turn(self, expect):
         lines, self._out = self._out, []
-        return Turn(lines, expect and not self.done, self.display, self.done)
+        boards, self._boards = self._boards, []
+        return Turn(lines, expect and not self.done, self.display, self.done, boards)
 
     def _wrapped(self):
         try:
@@ -125,7 +139,7 @@ class Session:
         """Say ``line`` and wait: ("answer", value) or ("command", name)."""
         silent = 0
         while True:
-            self._out.append(line)
+            self._emit(line)
             heard = yield
             if heard is None or not heard.strip():
                 silent += 1
@@ -151,10 +165,11 @@ class Session:
                 break
         self._recent = (self._recent + [p.data])[-3:]
         self.display, self.last_problem = p.display, p
+        self.board.clear(p.display)
         return p
 
-    def question(self, p: Problem) -> str:
-        return self.r.line("q_" + p.question, p.data)
+    def question(self, p: Problem):
+        return self.r.pair("q_" + p.question, p.data)
 
     def steps(self, p: Problem):
         for s in p.steps:
@@ -179,18 +194,18 @@ class Session:
             if s.ask is None:
                 self.say("step_" + s.key, s.data)
                 continue
-            kind, value = yield from self.ask(self.r.line("ask_" + s.ask_key, s.data))
+            kind, value = yield from self.ask(self.r.pair("ask_" + s.ask_key, s.data))
             if kind == "answer" and _same(value, s.ask):
                 self.say("praise_short")
             else:
                 self.say("together_help")
             self.say("step_" + s.key, s.data)
-        line, hinted = self.r.line("together_final", p.data), False
+        line, hinted = self.r.pair("together_final", p.data), False
         while True:
             kind, value = yield from self.ask(line, p)
             if kind == "command" and value == "hint" and p.hints and not hinted:
                 self.say(p.hints[0].key, p.hints[0].data)
-                line, hinted = self.r.line("ask_again"), True
+                line, hinted = self.r.pair("ask_again"), True
                 continue
             break
         if kind == "answer" and engine.check(p, value).right:
@@ -211,7 +226,7 @@ class Session:
                 if hints < len(p.hints):
                     self.say(p.hints[hints].key, p.hints[hints].data)
                     hints += 1
-                    line = self.r.line("ask_again")
+                    line = self.r.pair("ask_again")
                 else:
                     self.say("no_more_hints")
                 continue
@@ -241,7 +256,7 @@ class Session:
                 elif hints < len(p.hints):
                     self.say(p.hints[hints].key, p.hints[hints].data)
                     hints += 1
-                line = self.r.line("try_again")
+                line = self.r.pair("try_again")
                 continue
             self.say("explain_intro")
             self.steps(p)
@@ -289,6 +304,7 @@ class Lesson(Session):
 
     def _run(self):
         name = self.learner["name"]
+        self.board.clear(self._topic())
         key = {"lesson": "lesson_intro", "quick": "quick_intro", "review": "lesson_review"}[self.mode]
         self.say(key, {"topic": self._topic(), "name": name, "count": self.count})
         if "show" in self.phases:
@@ -370,13 +386,14 @@ class Homework(Session):
         self.engine = teacher.engines[engine_id]
         self.p = problem
         self.display, self.last_problem = problem.display, problem
+        self.board.clear(problem.display)
 
     def _run(self):
         self.say("homework_intro")
         self.say("q_" + self.p.question, self.p.data)
         self.steps(self.p)
         self.answer(self.p)
-        kind, value = yield from self.ask(self.r.line("homework_offer"))
+        kind, value = yield from self.ask(self.r.pair("homework_offer"))
         if kind == "command" and value == "yes":
             yield from self.together(self.engine, self.problem(self.engine, self.p.level or self.engine.levels[0].id))
         self.say("bye", {})

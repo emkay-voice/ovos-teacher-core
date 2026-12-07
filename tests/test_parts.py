@@ -184,3 +184,33 @@ def test_example_control_panel_is_up_to_date():
         assert json.load(f) == page, "run: python -m ovos_teacher_core.controlpanel examples/capitals"
     assert {"teacher.learners", "capitals.title"} <= set(texts["da-DK"])
     assert not any("{bus}" in json.dumps(b) for b in page["blocks"])
+
+
+# ---- the board ------------------------------------------------------------------
+
+def test_board_keeps_the_working():
+    from ovos_teacher_core.board import KEEP, Board, svg
+    b = Board("37 + 31 = ?")
+    b.write("37 + 31 = ?")            # the title is not written twice
+    b.write("30 + 30 = 60")
+    b.write("30 + 30 = 60")           # nor the same line twice in a row
+    b.write("7 + 1 = ?")
+    snap = b.snapshot()
+    assert snap == {"title": "37 + 31 = ?", "lines": ["30 + 30 = 60", "7 + 1 = ?"], "asking": True}
+    for i in range(10):
+        b.write(f"line {i}")
+    assert len(b.snapshot()["lines"]) == KEEP
+    picture = svg({"title": "a < b & c", "lines": ["x"], "asking": False})
+    assert picture.startswith("<svg") and "a &lt; b &amp; c" in picture
+
+
+def test_written_form_uses_its_own_dialog_or_the_same_sentence(tmp_path):
+    loc = tmp_path / "da-DK"
+    loc.mkdir()
+    (loc / "step_add.dialog").write_text("{a} plus {b} er {s}.\n")
+    (loc / "write_step_add.dialog").write_text("{a} + {b} = {s}\n")
+    (loc / "step_say.dialog").write_text("Så er det {s}.\n")
+    words = {4: "fire", 3: "tre", 7: "syv"}
+    r = Renderer("da-DK", [str(tmp_path)], say_value=lambda v, f, l: words.get(v))
+    assert r.pair("step_add", {"a": 4, "b": 3, "s": 7}) == ("fire plus tre er syv.", "4 + 3 = 7")
+    assert r.pair("step_say", {"s": 7}) == ("Så er det syv.", "Så er det 7.")

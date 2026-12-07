@@ -83,6 +83,12 @@ In `locale/<lang>/` (for example `en-US`, `da-DK`):
 | `answer_<question>.dialog` | optional: how to say the answer ("x is 5") |
 | `controlpanel.json` | the texts of your part of the control-panel page |
 
+Everything said is also written on the screen while it is said – the board
+(the problem at the top, the working under it). By default a line is written
+as it is said, with values written by your `write_value`. Give a dialog a
+written form of its own with `write_<key>.dialog` – `write_step_teen_ones.dialog`
+can be just `{big_ones} + {small} = {ones}`.
+
 Your dialogs come first, so you can override any shared one (`right`, `nearly`
 …). Start with one or two languages; when the idea works, translate the rest –
 the files are plain OpenVoiceOS files, so OVOS Localize handles them.
@@ -109,8 +115,10 @@ class CapitalsTeacherSkill(TeacherSkill):
   default understands numbers (digits and words) and otherwise passes the words on.
 - `homework_problem(utterance)` – return `(engine_id, Problem)` to help with a
   problem the learner brings.
-- `show(display, problem)` – draw the problem on the screen; by default its
-  short written form is shown.
+- `write_value(value, field, lang)` – how a value is written on the board
+  (`47`, `−6`, `3x + 4 = 19`). Return `None` to write it as it is.
+- `show_board(board)` – draw the board your own way; by default teacher-core
+  draws it in Emkay's colours on OpenVoiceOS' image page.
 
 ## 6. The control-panel page
 
