@@ -72,7 +72,7 @@ class TeacherSkill(ConversationalSkill):
     teacher_id: str = ""
     practice_count: int = 6
     answer_seconds: int = 60        # time to think before the question is asked again (three times, then a pause)
-    listen_every: int = 6           # the microphone is opened again this often while waiting
+    listen_every: int = 6           # while waiting: active again this often (within hybrid's 10 s)
     demo_pause: float = 2.0         # seconds between the examples in a demo
     #: words that cover more than one engine, and the engines they cover:
     #: {"plus": ["addition_facts", "column_addition"]}. The words are in the
@@ -305,6 +305,7 @@ class TeacherSkill(ConversationalSkill):
         self._session = session
         self._board_shown = False
         self._drain()
+        self._listens_on = self._listen_on()
         try:
             turn = session.start()
             while True:
@@ -342,17 +343,60 @@ class TeacherSkill(ConversationalSkill):
         finally:
             if self._session is session:
                 self._session = None
+            self._listen_as_before()
             if self.gui is not None and self._board_shown:
                 self.gui.release()
             self._board_shown = False
 
+    # ---- listening during a lesson -------------------------------------
+    #
+    # Children think at their own pace, and after a question the listener
+    # only listens for a few seconds. OVOS' own answer is the listener's
+    # hybrid mode (ovos-dinkum-listener, and Emkay's listener the same): after
+    # a question it listens on without the wake word for 10 s, and a skill
+    # becoming active (activate(): a skill in a conversation) starts the 10 s
+    # again. So for the lesson the teacher asks for hybrid listening
+    # (recognizer_loop:state.set), stays active while it waits, and puts the
+    # mode back afterwards. A listener without the modes (no answer to
+    # recognizer_loop:state.get) gets mycroft.mic.listen now and then instead.
+
+    def _listen_on(self) -> bool:
+        """Hybrid listening for the lesson, if the listener has it. True when
+        it listens on without the wake word."""
+        self._mode_before = None
+        try:
+            reply = self.bus.wait_for_response(Message("recognizer_loop:state.get"),
+                                               "recognizer_loop:state", timeout=1)
+        except Exception:
+            reply = None
+        mode = (reply.data or {}).get("mode") if reply is not None else None
+        if mode is None:
+            return False
+        if mode in ("hybrid", "continuous"):
+            return True                       # it already listens on
+        if mode == "sleeping":
+            return False
+        self.bus.emit(Message("recognizer_loop:state.set", {"mode": "hybrid"}))
+        self._mode_before = mode
+        return True
+
+    def _listen_as_before(self):
+        """Put the listening mode back as it was before the lesson."""
+        before, self._mode_before = getattr(self, "_mode_before", None), None
+        if before:
+            try:
+                self.bus.emit(Message("recognizer_loop:state.set", {"mode": before}))
+            except Exception:
+                pass
+
     def wait_for_answer(self) -> Optional[str]:
         """The next thing said in the lesson, or None after a long silence.
 
-        Children think at their own pace. The microphone only listens for a
-        few seconds after a question, so while we wait it is opened again
-        every ``listen_every`` seconds – quietly, without asking again – until
-        ``answer_seconds`` have gone by."""
+        Children think at their own pace: the teacher waits ``answer_seconds``.
+        Every ``listen_every`` seconds (within the hybrid mode's 10) it makes
+        itself active again, which keeps the listener listening without the
+        wake word – or, where the listener has no hybrid mode, opens the
+        microphone again."""
         total = float(self.settings.get("answer_seconds", self.answer_seconds))
         every = max(3.0, float(self.settings.get("listen_every", self.listen_every)))
         waited = 0.0
@@ -363,20 +407,18 @@ class TeacherSkill(ConversationalSkill):
             except queue.Empty:
                 waited += chunk
             if waited < total and self._session is not None:
-                self._listen_again()
+                if getattr(self, "_listens_on", False):
+                    self._keep_active()           # hybrid: the 10 s start again
+                else:
+                    self._listen_again()
         return None
 
     def _listen_again(self):
-        """Open the microphone again, without a word, so a late answer is heard.
-
-        "quiet" and "wait" are for listeners that know them (Emkay): no
-        listening sound, nothing said when nobody spoke, and waiting a little
-        less than until the next time – so there is hardly a gap. A device's
-        listener ignores them and listens as after any question."""
-        every = max(3.0, float(self.settings.get("listen_every", self.listen_every)))
+        """Open the microphone again, without a word, so a late answer is heard
+        (for a listener without the hybrid mode)."""
         try:
             self._keep_active()
-            self.bus.emit(Message("mycroft.mic.listen", {"quiet": True, "wait": max(2.0, every - 1)}))
+            self.bus.emit(Message("mycroft.mic.listen"))
         except Exception:
             pass
 

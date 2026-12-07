@@ -184,11 +184,26 @@ def test_silence_is_met_kindly_before_a_pause(tmp_path):
     assert "god tid" in text or "Tænk dig bare godt om" in text
 
 
-def test_listening_again_is_quiet(skill, monkeypatch):
+def test_a_lesson_asks_for_hybrid_listening_and_puts_it_back(skill, monkeypatch):
+    """OVOS' own way to hear a late answer without the wake word: the
+    listener's hybrid mode (ovos-dinkum-listener), kept open by staying active."""
+    from ovos_bus_client.message import Message
     sent = []
-    monkeypatch.setattr(skill.bus, "emit", lambda m: sent.append(m))
-    monkeypatch.setattr(skill, "activate", lambda *a, **k: None)
-    skill.settings["listen_every"] = 6
-    skill._listen_again()
-    listen = [m for m in sent if m.msg_type == "mycroft.mic.listen"][0]
-    assert listen.data == {"quiet": True, "wait": 5.0}
+    skill.bus.on("recognizer_loop:state.get",
+                 lambda m: skill.bus.emit(m.reply("recognizer_loop:state", {"mode": "wakeword"})))
+    skill.bus.on("recognizer_loop:state.set", lambda m: sent.append(m.data["mode"]))
+    assert skill._listen_on() is True and sent == ["hybrid"]
+    skill._listen_as_before()
+    assert sent == ["hybrid", "wakeword"]
+
+
+def test_without_listening_modes_the_microphone_is_opened_again(skill, monkeypatch):
+    opened = []
+    monkeypatch.setattr(skill, "_listen_again", lambda: opened.append(1))
+    assert skill._listen_on() is False                       # nobody answers recognizer_loop:state.get
+    skill._listens_on = False
+    skill.settings["answer_seconds"] = 3.5
+    skill.settings["listen_every"] = 3
+    skill._session = object()
+    assert skill.wait_for_answer() is None and opened == [1]
+    skill._session = None

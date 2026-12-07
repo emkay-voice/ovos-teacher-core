@@ -29,9 +29,13 @@ several children take turns, each at their own level. "Hint", "say it again",
 "I don't know" and "stop" work everywhere.
 
 The teacher is patient. Children think at their own pace, so after a question
-it waits a full minute (a setting, up to five), opening the microphone again
-quietly every few seconds so a late answer is still heard (on Emkay without
-the listening sound, and listening until the next time). A long silence
+it waits a full minute (a setting, up to five). During a lesson it asks the
+listener for OVOS' hybrid listening (`recognizer_loop:state.set`, as
+ovos-dinkum-listener has it): after a question the listener listens on
+without the wake word, and the teacher keeps that open by staying active
+while it waits – so a late answer is heard, with no listening sound and no
+wake word. Afterwards the mode is put back. A listener without the modes
+gets the microphone opened again now and then instead. A long silence
 gets a kind word ("take your time") and the question again, then a gentle
 "are you still there?" – only after that does the lesson pause.
 
