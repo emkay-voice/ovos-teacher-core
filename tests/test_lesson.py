@@ -217,3 +217,13 @@ def test_a_demo_stops(tmp_path):
     demo.start()
     demo.stop()
     assert demo.done
+
+
+def test_a_word_is_explained_and_an_example_shown(tmp_path):
+    from ovos_teacher_core.lesson import Concept
+    t = make_teacher(tmp_path)
+    c = Concept(t, "capital", "capitals", "nordic")
+    replies = iter(["ja", "nej"])                     # an example, yes; one more together, no
+    said = play(c, lambda s: next(replies, "nej"))
+    assert said[0].startswith("En hovedstad")
+    assert any("Hovedstaden i" in line for line in said)

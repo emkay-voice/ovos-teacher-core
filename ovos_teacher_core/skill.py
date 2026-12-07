@@ -38,11 +38,11 @@ from . import curriculum
 from . import report
 from .engine import Engine, NUMBER
 from .grades import GRADE_IDS, grade_for_age, grade_from_school_year, in_band
-from .lesson import Demo, Homework, Lesson, Quiz, Teacher
+from .lesson import Concept, Demo, Homework, Lesson, Quiz, Teacher
 from .progress import Progress
 from .speech import CORE_LOCALE, AnswerReader, Renderer, find_file, lang_dir
 
-TEACHER_INTENTS = ("lesson", "explain", "quick", "quiz", "homework", "progress", "demo")
+TEACHER_INTENTS = ("lesson", "explain", "quick", "quiz", "homework", "homework_help", "concept", "progress", "demo")
 CORE_INTENTS = ("switch_learner",)
 
 
@@ -96,6 +96,12 @@ class TeacherSkill(PatientListening, ConversationalSkill):
 
     def homework_problem(self, utterance: str):
         """(engine_id, Problem) for a problem the learner says, or None."""
+        return None
+
+    def concept(self, utterance: str):
+        """(concept, engine_id or None) for a word the learner asks about –
+        "what is a denominator" – or None. The teacher has ``concept_<name>``
+        dialogs that explain it."""
         return None
 
     def write_value(self, value, field: str, lang: str) -> Optional[str]:
@@ -443,12 +449,56 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         self.run(Quiz(self._teacher(), learners, eid))
 
     def handle_homework(self, message):
-        found = self.homework_problem(message.data.get("problem") or message.data.get("utterance", ""))
-        if not found:
-            self._say("homework_unknown")
-            return
-        eid, problem = found
-        self.run(Homework(self._teacher(), eid, problem))
+        # the whole sentence first ("er 91 et primtal" needs its words), then the problem part
+        said = [message.data.get("utterance"), message.data.get("problem")]
+        if not self._help([x for x in said if x]):
+            self._guided_homework(first=False)
+
+    def handle_homework_help(self, message):
+        # "jeg skal have hjælp til mine lektier": ask what the problem is
+        self._guided_homework(first=True)
+
+    def handle_concept(self, message):
+        said = [message.data.get("utterance"), message.data.get("concept")]
+        if not self._help([x for x in said if x]):
+            self._guided_homework(first=False)
+
+    def _help(self, said: List[str]) -> bool:
+        """Help with what was said: a problem worked through, or a word
+        explained. False if it was neither."""
+        for text in said:
+            found = self.homework_problem(text)
+            if found:
+                eid, problem = found
+                self.run(Homework(self._teacher(), eid, problem))
+                return True
+        for text in said:
+            found = self.concept(text)
+            if found:
+                concept, eid = found
+                learner = self._learner(ask=False)
+                level = None
+                if eid and learner and eid in self.engines:
+                    st = self.progress.state(learner, self.teacher_id, eid)
+                    level = st.get("level")
+                    if not level:
+                        from . import adaptive
+                        level = adaptive.start_level(self.engines[eid], learner["grade"])
+                self.run(Concept(self._teacher(), concept, eid, level))
+                return True
+        return False
+
+    def _guided_homework(self, first: bool):
+        """Ask for the problem – as it stands in the book – twice if need be."""
+        r = self._teacher().renderer
+        keys = ["homework_ask", "homework_again"] if first else ["homework_again"]
+        for key in keys:
+            said = self.get_response(r.line(key))
+            if not said:
+                return
+            if self._help([said]):
+                return
+        self._say("homework_unknown")
 
     def _summary(self, learner) -> dict:
         return report.summary(learner, self.teacher_id, self.engines, self.curriculum)

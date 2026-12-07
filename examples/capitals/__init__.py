@@ -33,3 +33,9 @@ class CapitalsTeacherSkill(TeacherSkill):
             if self.voc_match(utterance, f"city_{capital}", lang=lang):
                 return capital
         return utterance.strip() or None
+
+    def concept(self, utterance):
+        # "what is a capital?": explained, with an example from the engine
+        if self.voc_match(utterance or "", "concept_capital", lang=self.lang):
+            return "capital", "capitals"
+        return None

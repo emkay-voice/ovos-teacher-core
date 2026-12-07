@@ -418,13 +418,51 @@ class Homework(Session):
         self.board.clear(self.title(problem), problem.drawing)
 
     def _run(self):
-        self.say("homework_intro")
-        self.say("q_" + self.p.question, self.p.data)
-        self.steps(self.p)
-        self.answer(self.p)
+        # homework is the learner's own: best when they find the answer
+        # themselves, with the steps as small questions – or shown, if they'd rather
+        kind, value = (None, None)
+        if any(s.ask is not None for s in self.p.steps) and self.r.has("homework_together"):
+            kind, value = yield from self.ask(self.r.pair("homework_together", self.p.data))
+        if kind == "command" and value == "yes":
+            yield from self.together(self.engine, self.p)
+        else:
+            self.say("homework_intro")
+            self.say("q_" + self.p.question, self.p.data)
+            self.steps(self.p)
+            self.answer(self.p)
         kind, value = yield from self.ask(self.r.pair("homework_offer"))
         if kind == "command" and value == "yes":
             yield from self.together(self.engine, self.problem(self.engine, self.p.level or self.engine.levels[0].id))
+        self.say("bye", {})
+
+
+class Concept(Session):
+    """What a word means – "what is a denominator?" – said and written, then
+    an example worked through if the learner wants one."""
+
+    def __init__(self, teacher: Teacher, concept: str, engine_id: Optional[str] = None,
+                 level: Optional[str] = None, seed: Optional[int] = None):
+        super().__init__(teacher, seed)
+        self.concept, self.level = concept, level
+        self.engine = teacher.engines.get(engine_id) if engine_id else None
+        self.board.clear(self.r.pair("concept_title_" + concept)[1] if self.r.has("concept_title_" + concept)
+                         else "", None)
+
+    def _run(self):
+        self.say("concept_" + self.concept)
+        if self.engine is None:
+            self.say("bye", {})
+            return
+        kind, value = yield from self.ask(self.r.pair("concept_offer"))
+        if kind == "command" and value == "yes":
+            p = self.problem(self.engine, self.level or self.engine.levels[0].id)
+            self.say("concept_example")
+            self.say("q_" + p.question, p.data)
+            self.steps(p)
+            self.answer(p)
+            kind, value = yield from self.ask(self.r.pair("homework_offer"))
+            if kind == "command" and value == "yes":
+                yield from self.together(self.engine, self.problem(self.engine, self.level or self.engine.levels[0].id))
         self.say("bye", {})
 
 

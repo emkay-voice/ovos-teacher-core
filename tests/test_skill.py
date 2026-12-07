@@ -229,3 +229,27 @@ def test_progress_is_summed_up_said_shown_and_downloaded_as_a_pdf(skill, monkeyp
     skill.progress.add("ida", "g2")
     skill.handle_panel_report(Message("ovos.teacher.capitals.report", {}))      # everyone
     assert base64.b64decode(got[0]["pdf"]).count(b"/Type /Page ") == 2
+
+
+def test_homework_help_asks_for_the_problem_and_explains_a_word(skill, monkeypatch):
+    from ovos_teacher_core.lesson import Concept, Homework
+    set_lang(skill, monkeypatch, "en-US")
+    skill.progress.add("emil", "g5")
+    ran = []
+    monkeypatch.setattr(skill, "run", lambda session: ran.append(session))
+    p = skill.engines["capitals"].generate("nordic", 3)
+    monkeypatch.setattr(skill, "homework_problem", lambda text: ("capitals", p) if "norway" in text.lower() else None)
+    monkeypatch.setattr(skill, "concept", lambda text: ("capital", "capitals") if "capital" in text.lower() else None)
+    # "help me with my homework": asked what the problem is – once more if it isn't understood
+    answers(skill, monkeypatch, ["something else", "the capital of Norway"])
+    skill.handle_homework_help(Message("x", {"utterance": "help me with my homework"}))
+    assert isinstance(ran[-1], Homework) and ran[-1].p is p
+    assert sum(1 for line in skill.said if line) >= 2
+    # a word: explained, with the level the learner is at for its example
+    skill.handle_concept(Message("x", {"utterance": "what is a capital", "concept": "capital"}))
+    assert isinstance(ran[-1], Concept) and ran[-1].concept == "capital" and ran[-1].level
+    # nothing understood, twice: said kindly
+    answers(skill, monkeypatch, ["hmm", "dunno"])
+    skill.said = []
+    skill.handle_homework_help(Message("x", {"utterance": "help me with my homework"}))
+    assert len(ran) == 2 and skill.said[-1]

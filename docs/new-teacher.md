@@ -75,7 +75,7 @@ In `locale/<lang>/` (for example `en-US`, `da-DK`):
 
 | File | What |
 |---|---|
-| `lesson.intent` | "teach me {topic}", "teach me capitals" … – also `explain.intent` ("explain {topic} to me again"), `quick.intent`, `quiz.intent`, `homework.intent`, `progress.intent` if you want them |
+| `lesson.intent` | "teach me {topic}", "teach me capitals" … – also `explain.intent` ("explain {topic} to me again"), `quick.intent`, `quiz.intent`, `homework.intent`, `homework_help.intent` ("help me with my homework" – the teacher asks what the problem is), `concept.intent` ("what does {concept} mean"), `progress.intent` if you want them |
 | `demo.intent` | "show me all the capitals examples", "show me examples of {topic}" – the demo. Always name your subject: "show me all the examples" alone would be heard by every teacher, and by any other skill with a demo |
 | `intro_<engine>.dialog` | optional: what this is and how it is done, said before the first example |
 | `group_<name>.voc`, `which_<name>.dialog` | optional: a word that covers several engines ("plus": in your head or in columns) and the question that asks which – with `topic_groups` in the skill |
@@ -117,7 +117,13 @@ class CapitalsTeacherSkill(TeacherSkill):
 - `parse_answer` turns what was heard into an answer the engine can check. The
   default understands numbers (digits and words) and otherwise passes the words on.
 - `homework_problem(utterance)` – return `(engine_id, Problem)` to help with a
-  problem the learner brings.
+  problem the learner brings. The learner is first asked whether to work it out
+  together – the steps as small questions, so they find the answer themselves –
+  or be shown how.
+- `concept(utterance)` – return `(concept, engine_id)` for a word the learner
+  asks about ("what is a capital?"). teacher-core says `concept_<concept>.dialog`
+  and offers an example from the engine at the learner's level. Homework help
+  tries a problem first, then a word, and asks again if it is neither.
 - `write_value(value, field, lang)` – how a value is written on the board
   (`47`, `−6`, `3x + 4 = 19`). Return `None` to write it as it is.
 - `draw_board(board)` – draw the board your own way, as an SVG picture. The
