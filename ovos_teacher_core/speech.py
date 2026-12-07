@@ -203,6 +203,8 @@ class AnswerReader:
         hint" holds the number word "et", but it asks for a hint.
         """
         cmd = self.command(utterance)
+        if cmd in ("yes", "no") and problem is not None and cmd in (getattr(problem, "choices", None) or []):
+            return "answer", cmd                      # "is 91 a prime?" – "no" is the answer, not a command
         if cmd and not re.search(r"\d", utterance or ""):
             return "command", cmd
         value = self.parse_answer(utterance, problem, self.lang) if self.parse_answer else utterance

@@ -216,3 +216,13 @@ def test_written_form_uses_its_own_dialog_or_the_same_sentence(tmp_path):
     r = Renderer("da-DK", [str(tmp_path)], say_value=lambda v, f, l: words.get(v))
     assert r.pair("step_add", {"a": 4, "b": 3, "s": 7}) == ("fire plus tre er syv.", "4 + 3 = 7")
     assert r.pair("step_say", {"s": 7}) == ("Så er det syv.", "Så er det 7.")
+
+
+def test_yes_and_no_answer_a_yes_no_question():
+    from ovos_teacher_core.engine import CHOICE, Problem
+    from ovos_teacher_core.speech import AnswerReader
+    reader = AnswerReader("da-DK", None, [])
+    p = Problem(question="prime", data={}, answer="no", kind=CHOICE, choices=["yes", "no"])
+    assert reader.read("nej", p) == ("answer", "no")
+    assert reader.read("ja", p) == ("answer", "yes")
+    assert reader.read("ja") == ("command", "yes")
