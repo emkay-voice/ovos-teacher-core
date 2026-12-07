@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-teacher-core"
-version = "0.0.1a1"
+version = "0.1.0a1"
 description = "A shared library for OpenVoiceOS teacher skills: problem engines, lessons (I show you, we do one together, you practise), adaptive levels, learner profiles and shared dialogs. A new teacher is engines plus content."
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -33,6 +33,7 @@ test = ["pytest"]
 Homepage = "https://github.com/emkay-voice/ovos-teacher-core"
 Issues = "https://github.com/emkay-voice/ovos-teacher-core/issues"
 Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-teacher-core/main/icon.png"
 
 [tool.setuptools.packages.find]
 include = ["ovos_teacher_core*"]

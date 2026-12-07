@@ -1,4 +1,7 @@
-# ovos-teacher-core
+# <img src='icon.png' card_color='#1E2735' width='50' height='50' style='vertical-align:bottom'/> ovos-teacher-core
+
+> **Concept** – an idea being tried out: built, but not yet used day to day.
+> It may change a lot, or be dropped. Not in the Emkay store yet.
 
 A shared library for [OpenVoiceOS](https://openvoiceos.org) teacher skills.
 It holds everything a teacher needs that is not the school subject itself:
@@ -29,12 +32,24 @@ also runs in Emkay Light.
 
 **Status:** being built. Planned work is tracked in the issues.
 
+## Languages
+
+The shared dialogs (praise, correction, hints, switching learner) come in
+every Emkay language – English and Danish first, the rest machine translated.
+A teacher's own texts live in the teacher.
+
 ## Data and licences
 
 The code is Apache-2.0. Data under other licences (for example CC BY or
 CC BY-SA, such as Tatoeba sentences, Universal Dependencies treebanks or
 Open Trivia DB questions) is never put into this code. It lives in separate
 data files or packages, each with its own licence and credits.
+
+## Category
+**Education**
+
+## Tags
+#education #teacher #learning #kids
 
 ## License
 
