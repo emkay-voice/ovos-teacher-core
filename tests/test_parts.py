@@ -196,7 +196,8 @@ def test_board_keeps_the_working():
     b.write("30 + 30 = 60")           # nor the same line twice in a row
     b.write("7 + 1 = ?")
     snap = b.snapshot()
-    assert snap == {"title": "37 + 31 = ?", "lines": ["30 + 30 = 60", "7 + 1 = ?"], "asking": True}
+    assert snap == {"title": "37 + 31 = ?", "lines": ["30 + 30 = 60", "7 + 1 = ?"], "asking": True,
+                    "drawing": None, "step": -1, "ask_step": None, "solving": False}
     for i in range(10):
         b.write(f"line {i}")
     assert len(b.snapshot()["lines"]) == KEEP

@@ -85,13 +85,17 @@ class TeacherSkill(OVOSSkill):
         """How a value is written on the board. None: as teacher-core writes it."""
         return None
 
+    def draw_board(self, board: dict) -> str:
+        """The board as an SVG picture. A teacher may draw it its own way –
+        the maths teacher sets sums out in columns, as they are written."""
+        return _board.svg(board)
+
     def show_board(self, board: Optional[dict]):
-        """Show the board – the problem and the working – while a line is said.
-        A teacher may draw it its own way."""
+        """Show the board – the problem and the working – while a line is said."""
         if not board or self.gui is None or not self.settings.get("show_board", True):
             return
         import base64
-        picture = base64.b64encode(_board.svg(board).encode("utf-8")).decode("ascii")
+        picture = base64.b64encode(self.draw_board(board).encode("utf-8")).decode("ascii")
         self.gui["image"] = "data:image/svg+xml;base64," + picture
         self.gui["title"] = ""
         self.gui["caption"] = ""

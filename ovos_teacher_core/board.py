@@ -9,9 +9,17 @@ A board is plain data, so every front end can draw it its own way::
 
     {"title": "37 + 31 = ?",                # the problem (or the topic)
      "lines": ["30 + 30 = 60", "7 + 1 = 8"],  # the working so far, newest last
-     "asking": True}                          # the newest line is a question
+     "asking": True,                          # the newest line is a question
+     "drawing": {...},                        # the problem's own drawing data, if any
+     "step": 1,                               # the last worked step said (-1: none yet)
+     "ask_step": None,                        # the step asked about now, together
+     "solving": False}                        # the learner is working it out alone
 
-:func:`svg` draws it in Emkay's colours, for OpenVoiceOS' image page.
+``drawing``, ``step``, ``ask_step`` and ``solving`` let a teacher draw the
+working the way it is written by hand – a sum set out in columns, filled in
+step by step with the carry above – rather than as lines of text.
+
+:func:`svg` draws the plain board in Emkay's colours, for OpenVoiceOS' image page.
 """
 from html import escape
 from textwrap import wrap
@@ -31,11 +39,11 @@ AMBER = "#ffb347"
 
 class Board:
     def __init__(self, title: Optional[str] = None):
-        self.title = title
-        self.lines: List[str] = []
+        self.clear(title)
 
-    def clear(self, title: Optional[str] = None):
-        self.title, self.lines = title, []
+    def clear(self, title: Optional[str] = None, drawing: Optional[dict] = None):
+        self.title, self.lines, self.drawing = title, [], drawing
+        self.step, self.ask_step, self.solving = -1, None, False
 
     def write(self, text: str):
         """Add a line – unless it is the title, or the line just written."""
@@ -46,7 +54,9 @@ class Board:
 
     def snapshot(self) -> dict:
         last = self.lines[-1] if self.lines else ""
-        return {"title": self.title, "lines": list(self.lines), "asking": last.endswith("?")}
+        return {"title": self.title, "lines": list(self.lines), "asking": last.endswith("?"),
+                "drawing": self.drawing, "step": self.step, "ask_step": self.ask_step,
+                "solving": self.solving}
 
 
 def svg(board: dict, width: int = 960, height: int = 600) -> str:

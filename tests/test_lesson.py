@@ -140,3 +140,18 @@ def test_every_line_has_its_board(tmp_path):
         assert problem_board["title"] == lesson.last_problem.display
         turn = lesson.respond(DANISH[lesson.last_problem.answer])
     assert turn.boards[0]["lines"]                # the end is written too
+
+
+def test_the_board_follows_the_working(tmp_path):
+    """While worked steps are said the board knows which step it is at, so a
+    teacher can draw the working as it is written by hand."""
+    t = make_teacher(tmp_path, count=1)
+    learner = t.progress.add("sofie", "g3")
+    lesson = Lesson(t, learner, "capitals")
+    turn = lesson.start()
+    shown = list(zip(turn.lines, turn.boards))
+    question = next(b for line, b in shown if "?" in line)
+    assert question["step"] == -1 and not question["solving"]      # first just the problem
+    worked = next(b for line, b in shown if line.startswith("Hovedstaden i"))
+    assert worked["step"] == 0
+    assert turn.boards[-1]["step"] in (-1, 1) or turn.boards[-1]["solving"]

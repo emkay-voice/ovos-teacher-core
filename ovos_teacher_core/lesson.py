@@ -165,17 +165,23 @@ class Session:
                 break
         self._recent = (self._recent + [p.data])[-3:]
         self.display, self.last_problem = p.display, p
-        self.board.clear(p.display)
+        self.board.clear(p.display, p.drawing)
         return p
 
     def question(self, p: Problem):
         return self.r.pair("q_" + p.question, p.data)
 
+    def step(self, i: int, s):
+        """Say worked step ``i``; the board knows how far the working has come."""
+        self.board.step, self.board.ask_step = i, None
+        self.say("step_" + s.key, s.data)
+
     def steps(self, p: Problem):
-        for s in p.steps:
-            self.say("step_" + s.key, s.data)
+        for i, s in enumerate(p.steps):
+            self.step(i, s)
 
     def answer(self, p: Problem):
+        self.board.step, self.board.ask_step = len(p.steps), None
         key = "answer_" + p.question
         self.say(key if self.r.has(key) else "answer_is", {**p.data, "answer": p.answer})
 
@@ -190,16 +196,17 @@ class Session:
         # the steps after the last small question usually say the answer:
         # they wait until the learner has given it
         last_ask = max(i for i, s in enumerate(p.steps) if s.ask is not None)
-        for s in p.steps[:last_ask + 1]:
+        for i, s in enumerate(p.steps[:last_ask + 1]):
             if s.ask is None:
-                self.say("step_" + s.key, s.data)
+                self.step(i, s)
                 continue
+            self.board.ask_step = i
             kind, value = yield from self.ask(self.r.pair("ask_" + s.ask_key, s.data))
             if kind == "answer" and _same(value, s.ask):
                 self.say("praise_short")
             else:
                 self.say("together_help")
-            self.say("step_" + s.key, s.data)
+            self.step(i, s)
         line, hinted = self.r.pair("together_final", p.data), False
         while True:
             kind, value = yield from self.ask(line, p)
@@ -209,16 +216,18 @@ class Session:
                 continue
             break
         if kind == "answer" and engine.check(p, value).right:
+            self.board.step = len(p.steps)
             self.say("right", {"answer": p.answer})
         else:
-            for s in p.steps[last_ask + 1:]:
-                self.say("step_" + s.key, s.data)
+            for i in range(last_ask + 1, len(p.steps)):
+                self.step(i, p.steps[i])
             self.answer(p)
 
     def solve(self, engine: Engine, p: Problem, streak: int = 0):
         """One problem on your own. Returns (result, mistake)."""
         q = self.question(p)
         line, hints, tries, mistake = q, 0, 0, None
+        self.board.solving = True
         while True:
             kind, value = yield from self.ask(line, p)
             line = q
@@ -240,6 +249,7 @@ class Session:
                 continue
             check = engine.check(p, value)
             if check.right:
+                self.board.step = len(p.steps)
                 if hints or tries:
                     self.say("right_after_help", {"answer": p.answer})
                     return adaptive.RIGHT_WITH_HELP, mistake
@@ -386,7 +396,7 @@ class Homework(Session):
         self.engine = teacher.engines[engine_id]
         self.p = problem
         self.display, self.last_problem = problem.display, problem
-        self.board.clear(problem.display)
+        self.board.clear(problem.display, problem.drawing)
 
     def _run(self):
         self.say("homework_intro")
