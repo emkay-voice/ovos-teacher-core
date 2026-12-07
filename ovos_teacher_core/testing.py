@@ -1,0 +1,178 @@
+"""Test helpers, so every teacher tests its engines the same way.
+
+In a teacher's tests::
+
+    from ovos_teacher_core.testing import check_engine, check_dialogs, check_curriculum
+
+    @pytest.mark.parametrize("engine", ENGINES, ids=lambda e: e.id)
+    def test_engine(engine):
+        assert check_engine(engine) == []
+
+    def test_dialogs():
+        assert check_dialogs(ENGINES, LOCALE, ["en-US", "da-DK"]) == []
+
+    def test_curriculum():
+        assert check_curriculum(CURRICULUM, ENGINES) == []
+
+Each helper returns readable lines describing what is wrong; an empty list
+means all is well.
+"""
+import json
+import string
+from os import listdir
+from os.path import isdir, join
+from typing import Iterable, List
+
+from . import curriculum as _curriculum
+from .engine import Engine, Problem, Verdict
+from .speech import find_file, lang_dir
+
+
+def check_engine(engine: Engine, seeds: int = 200) -> List[str]:
+    """Generate every level over many seeds and check the contract holds:
+    the same seed gives the same problem, the answer passes its own check,
+    typical wrong answers really are wrong and come back as their mistake,
+    "nearly" answers are nearly, and a problem survives a trip through JSON."""
+    out = []
+    if not engine.id:
+        out.append(f"{type(engine).__name__}: no id")
+    if not engine.levels:
+        return out + [f"{engine.id}: no levels"]
+    for lvl in engine.levels:
+        for seed in range(seeds):
+            where = f"{engine.id}/{lvl.id} seed {seed}"
+            try:
+                p = engine.generate(lvl.id, seed)
+            except Exception as err:  # noqa: BLE001 – report, don't stop
+                out.append(f"{where}: generate failed: {err!r}")
+                break
+            if p.to_dict() != engine.generate(lvl.id, seed).to_dict():
+                out.append(f"{where}: the same seed gave another problem")
+            if (p.engine, p.level, p.seed) != (engine.id, lvl.id, seed):
+                out.append(f"{where}: engine/level/seed not filled in")
+            if not engine.check(p, p.answer).right:
+                out.append(f"{where}: the answer {p.answer!r} is not right by its own check")
+            for a in p.accepted:
+                if not engine.check(p, a).right:
+                    out.append(f"{where}: the accepted answer {a!r} is not right")
+            for wrong, mistake in p.mistakes.items():
+                c = engine.check(p, wrong)
+                if c.right:
+                    out.append(f"{where}: the mistake {mistake} ({wrong!r}) is checked as right")
+                elif c.mistake != mistake:
+                    out.append(f"{where}: {wrong!r} should show {mistake}, shows {c.mistake}")
+            for near in p.nearly:
+                if engine.check(p, near).verdict != Verdict.NEARLY:
+                    out.append(f"{where}: {near!r} should be nearly")
+            for s in p.steps:
+                if s.ask is not None and not s.ask_key:
+                    out.append(f"{where}: step {s.key} asks without an ask_key")
+            try:
+                back = Problem.from_dict(json.loads(json.dumps(p.to_dict())))
+                if not engine.check(back, p.answer).right:
+                    out.append(f"{where}: lost its answer through JSON")
+            except (TypeError, ValueError) as err:
+                out.append(f"{where}: does not survive JSON: {err}")
+            if len(out) > 20:
+                return out + ["… stopping here"]
+    return out
+
+
+def _fields(text: str) -> set:
+    return {name.lower() for _, name, _, _ in string.Formatter().parse(text) if name}
+
+
+def _dialog_fields(path: str) -> set:
+    with open(path, encoding="utf-8") as f:
+        lines = [ln.strip() for ln in f if ln.strip() and not ln.startswith("#")]
+    fields = set()
+    for ln in lines:
+        fields |= _fields(ln)
+    return fields
+
+
+def dialogs_used(engine: Engine, seeds: int = 30):
+    """{dialog key: fields the data offers} for everything a lesson may say
+    about this engine's problems."""
+    used = {f"topic_{engine.id}": set()}
+
+    def add(key, data):
+        used.setdefault(key, set(data))
+        used[key] &= set(data)  # the fields every use of it offers
+
+    for lvl in engine.levels:
+        for seed in range(seeds):
+            p = engine.generate(lvl.id, seed)
+            add("q_" + p.question, p.data)
+            for s in p.steps:
+                add("step_" + s.key, s.data)
+                if s.ask_key:
+                    add("ask_" + s.ask_key, s.data)
+            for h in p.hints:
+                add(h.key, h.data)
+    return used
+
+
+def check_dialogs(engines: Iterable[Engine], locale_root: str, langs: List[str], seeds: int = 30) -> List[str]:
+    """Every dialog the engines' problems need exists in every language, and
+    asks only for fields the problems give. ``mistake_<m>`` dialogs are
+    optional (the lesson gives a hint instead), but if one exists it is
+    checked too."""
+    out = []
+    for e in engines:
+        used = dialogs_used(e, seeds)
+        mistakes = set()
+        for lvl in e.levels:
+            for seed in range(seeds):
+                mistakes |= set(e.generate(lvl.id, seed).mistakes.values())
+        for lang in langs:
+            d = lang_dir(locale_root, lang)
+            if not d:
+                out.append(f"{lang}: no locale folder")
+                continue
+            if not find_file(d, f"topic_{e.id}.voc"):
+                out.append(f"{lang}: topic_{e.id}.voc is missing")
+            for key, offered in sorted(used.items()):
+                path = find_file(d, f"{key}.dialog")
+                if not path:
+                    out.append(f"{lang}: {key}.dialog is missing ({e.id})")
+                    continue
+                extra = _dialog_fields(path) - {f.lower() for f in offered}
+                if extra:
+                    out.append(f"{lang}: {key}.dialog asks for {sorted(extra)} that {e.id} doesn't give")
+            for m in sorted(mistakes):
+                path = find_file(d, f"mistake_{m}.dialog")
+                if path:
+                    extra = _dialog_fields(path) - {"given", "answer"} - set().union(
+                        *(set(e.generate(lvl.id, 0).data) for lvl in e.levels))
+                    if extra:
+                        out.append(f"{lang}: mistake_{m}.dialog asks for {sorted(extra)}")
+    return out
+
+
+def check_locale(locale_root: str, langs: List[str]) -> List[str]:
+    """Every language has the same files as the first, with the same fields."""
+    out = []
+    base = lang_dir(locale_root, langs[0])
+    if not base:
+        return [f"{langs[0]}: no locale folder"]
+    names = sorted(n for n in listdir(base) if not isdir(join(base, n)))
+    for lang in langs[1:]:
+        d = lang_dir(locale_root, lang)
+        if not d:
+            out.append(f"{lang}: no locale folder")
+            continue
+        for n in names:
+            other = join(d, n)
+            try:
+                if n.endswith((".dialog", ".intent")) and _dialog_fields(join(base, n)) != _dialog_fields(other):
+                    out.append(f"{lang}: {n} has other fields than {langs[0]}")
+            except FileNotFoundError:
+                out.append(f"{lang}: {n} is missing")
+    return out
+
+
+def check_curriculum(folder: str, engines: List[Engine]) -> List[str]:
+    """The levels and map in a teacher's curriculum folder fit its engines."""
+    cur = _curriculum.load(folder, engines)
+    return _curriculum.problems(cur, engines)
