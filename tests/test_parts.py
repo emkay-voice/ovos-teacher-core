@@ -197,7 +197,8 @@ def test_board_keeps_the_working():
     b.write("7 + 1 = ?")
     snap = b.snapshot()
     assert snap == {"title": "37 + 31 = ?", "lines": ["30 + 30 = 60", "7 + 1 = ?"], "asking": True,
-                    "drawing": None, "step": -1, "ask_step": None, "solving": False}
+                    "current": "7 + 1 = ?", "drawing": None, "step": -1, "ask_step": None, "solving": False}
+    assert b.snapshot(current="37 + 31 = ?")["current"] == "37 + 31 = ?"   # said, though not written twice
     for i in range(10):
         b.write(f"line {i}")
     assert len(b.snapshot()["lines"]) == KEEP

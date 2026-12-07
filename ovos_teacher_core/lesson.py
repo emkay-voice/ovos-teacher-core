@@ -118,7 +118,7 @@ class Session:
         said, written = line if isinstance(line, tuple) else (line, line)
         self.board.write(written)
         self._out.append(said)
-        self._boards.append(self.board.snapshot())
+        self._boards.append(self.board.snapshot(current=written))
 
     def _turn(self, expect):
         lines, self._out = self._out, []

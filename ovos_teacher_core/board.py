@@ -10,6 +10,7 @@ A board is plain data, so every front end can draw it its own way::
     {"title": "37 + 31 = ?",                # the problem (or the topic)
      "lines": ["30 + 30 = 60", "7 + 1 = 8"],  # the working so far, newest last
      "asking": True,                          # the newest line is a question
+     "current": "7 + 1 = ?",                  # the line being said now, written
      "drawing": {...},                        # the problem's own drawing data, if any
      "step": 1,                               # the last worked step said (-1: none yet)
      "ask_step": None,                        # the step asked about now, together
@@ -52,9 +53,11 @@ class Board:
             return
         self.lines = (self.lines + [text])[-KEEP:]
 
-    def snapshot(self) -> dict:
-        last = self.lines[-1] if self.lines else ""
-        return {"title": self.title, "lines": list(self.lines), "asking": last.endswith("?"),
+    def snapshot(self, current: Optional[str] = None) -> dict:
+        """The board while ``current`` is said (written as on the board)."""
+        last = current if current is not None else (self.lines[-1] if self.lines else "")
+        return {"title": self.title, "lines": list(self.lines), "asking": last.strip().endswith("?"),
+                "current": last,
                 "drawing": self.drawing, "step": self.step, "ask_step": self.ask_step,
                 "solving": self.solving}
 

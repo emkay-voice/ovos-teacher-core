@@ -155,3 +155,16 @@ def test_the_board_follows_the_working(tmp_path):
     worked = next(b for line, b in shown if line.startswith("Hovedstaden i"))
     assert worked["step"] == 0
     assert turn.boards[-1]["step"] in (-1, 1) or turn.boards[-1]["solving"]
+
+
+def test_the_board_names_the_line_being_said(tmp_path):
+    t = make_teacher(tmp_path, count=2)
+    learner = t.progress.add("sofie", "g3")
+    lesson = Lesson(t, learner, "capitals")
+    turn = lesson.start()
+    while True:
+        for said, board in zip(turn.lines, turn.boards):
+            assert board["current"], said      # every line has its written form
+        if lesson.done:
+            break
+        turn = lesson.respond(DANISH[lesson.last_problem.answer])
