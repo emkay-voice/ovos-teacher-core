@@ -1,0 +1,59 @@
+{
+ "blocks": [
+  {
+   "type": "list",
+   "query": "{bus}learners",
+   "key": "name",
+   "title": "{name}",
+   "text": "{grade}",
+   "meta": "teacher.learner.meta",
+   "empty": "teacher.learners.empty",
+   "heading": "teacher.learners",
+   "refresh": 30
+  },
+  {
+   "type": "actions",
+   "actions": [
+    {
+     "label": "common.stop",
+     "send": "{bus}stop"
+    }
+   ]
+  },
+  {
+   "type": "form",
+   "save": {
+    "settings": true
+   },
+   "fields": [
+    {
+     "name": "practice_count",
+     "label": "teacher.practice_count",
+     "hint": "teacher.practice_count.hint",
+     "type": "number",
+     "default": 6,
+     "min": 3,
+     "max": 20,
+     "step": 1
+    },
+    {
+     "name": "explain",
+     "label": "teacher.explain",
+     "hint": "teacher.explain.hint",
+     "type": "select",
+     "default": "normal",
+     "options": [
+      {
+       "value": "normal",
+       "label": "teacher.explain.normal"
+      },
+      {
+       "value": "short",
+       "label": "teacher.explain.short"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

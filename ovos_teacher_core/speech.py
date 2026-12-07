@@ -1,0 +1,180 @@
+"""Turning engine data into sentences, and sentences into answers.
+
+Texts are plain OpenVoiceOS resource files, so they translate like any
+other skill's – in OVOS Localize too:
+
+* ``locale/<lang>/<key>.dialog`` – one way of saying it per line,
+  ``{fields}`` filled from data, ``(a|b)`` picks one of the options;
+* ``locale/<lang>/<name>.voc`` – words and phrases, one per line.
+
+Files may also sit in ``dialog/`` and ``vocab/`` folders under the language,
+as some OpenVoiceOS skills keep them.
+
+A :class:`Renderer` looks in the teacher's own locale first and then in
+teacher-core's, so a teacher can override any shared dialog. How a value is
+said – a number, a fraction, a word to spell – is the teacher's business:
+it passes ``say_value(value, field, lang)``; without one, values are said as
+they are written. A field written ``{Name}`` gets a capital first letter.
+"""
+import os
+import random
+import re
+import string
+from os.path import dirname, isdir, isfile, join
+from typing import Callable, List, Optional
+
+CORE_LOCALE = join(dirname(__file__), "locale")
+FALLBACK_LANG = "en-us"
+COMMANDS = ("stop", "hint", "repeat", "dont_know", "yes", "no", "next")
+
+
+def lang_dir(root: str, lang: str) -> Optional[str]:
+    """The folder for a language under a locale root: exact match (any case),
+    else the same language in another country, else None."""
+    if not isdir(root):
+        return None
+    names = os.listdir(root)
+    lang = (lang or FALLBACK_LANG).lower()
+    for n in names:
+        if n.lower() == lang:
+            return join(root, n)
+    short = lang.split("-")[0]
+    for n in sorted(names):
+        if n.lower().split("-")[0] == short:
+            return join(root, n)
+    return None
+
+
+def find_file(lang_folder: str, name: str) -> Optional[str]:
+    """A resource file in a language folder, flat or in its type's folder."""
+    sub = {"dialog": "dialog", "voc": "vocab", "intent": "intent", "entity": "intent"}
+    for path in (join(lang_folder, name), join(lang_folder, sub.get(name.rsplit(".", 1)[-1], ""), name)):
+        if isfile(path):
+            return path
+    return None
+
+
+def _read_lines(path):
+    with open(path, encoding="utf-8") as f:
+        return [ln.strip() for ln in f if ln.strip() and not ln.strip().startswith("#")]
+
+
+_ALT = re.compile(r"\(([^()]*\|[^()]*)\)")
+
+
+def expand_options(text: str, rng: random.Random) -> str:
+    """Pick one option in every ``(a|b|c)``, as OpenVoiceOS dialogs do."""
+    while True:
+        m = _ALT.search(text)
+        if not m:
+            return re.sub(r"\s{2,}", " ", text).strip()
+        text = text[:m.start()] + rng.choice(m.group(1).split("|")).strip() + text[m.end():]
+
+
+class Renderer:
+    def __init__(self, lang: str, locale_roots: List[str] = (),
+                 say_value: Optional[Callable] = None, rng: Optional[random.Random] = None):
+        self.lang = lang
+        self.rng = rng or random.Random()
+        self.say_value = say_value
+        roots = [*locale_roots, CORE_LOCALE]
+        self.dirs = [d for d in (lang_dir(r, lang) or lang_dir(r, FALLBACK_LANG) for r in roots) if d]
+        self._cache = {}
+        self._last = {}
+
+    def variants(self, key: str) -> List[str]:
+        if key not in self._cache:
+            self._cache[key] = []
+            for d in self.dirs:
+                path = find_file(d, f"{key}.dialog")
+                if path:
+                    self._cache[key] = _read_lines(path)
+                    break
+        return self._cache[key]
+
+    def has(self, key: str) -> bool:
+        return bool(self.variants(key))
+
+    def line(self, key: str, data: Optional[dict] = None) -> str:
+        """One way of saying ``key``, filled in – not the same as last time."""
+        options = self.variants(key)
+        if not options:
+            raise KeyError(f"{self.lang}: no dialog {key!r}")
+        if len(options) > 1 and self._last.get(key) in options:
+            options = [o for o in options if o != self._last[key]]
+        text = self.rng.choice(options)
+        self._last[key] = text
+        return self.fill(expand_options(text, self.rng), data or {})
+
+    def fill(self, text: str, data: dict) -> str:
+        out = []
+        for literal, name, _spec, _conv in string.Formatter().parse(text):
+            out.append(literal)
+            if name is None:
+                continue
+            value = data.get(name, data.get(name.lower(), ""))
+            spoken = self.say(value, name.lower())
+            if name[:1].isupper():
+                spoken = spoken[:1].upper() + spoken[1:]
+            out.append(spoken)
+        return "".join(out)
+
+    def join(self, items: List[str]) -> str:
+        """"Sofie, Emil and Ida" in the language (dialog ``word_and``)."""
+        items = [str(i) for i in items]
+        if len(items) < 2:
+            return "".join(items)
+        return f'{", ".join(items[:-1])} {self.line("word_and")} {items[-1]}'
+
+    def say(self, value, field: str = "") -> str:
+        if self.say_value:
+            said = self.say_value(value, field, self.lang)
+            if said is not None:
+                return said
+        if isinstance(value, float) and value.is_integer():
+            value = int(value)
+        return str(value)
+
+
+class AnswerReader:
+    """Commands from teacher-core's vocab, and answers from the teacher's own
+    ``parse_answer(utterance, problem, lang)`` (None when it hears none)."""
+
+    def __init__(self, lang: str, parse_answer: Optional[Callable] = None,
+                 locale_roots: List[str] = ()):
+        self.lang = lang
+        self.parse_answer = parse_answer
+        dirs = [d for d in (lang_dir(r, lang) or lang_dir(r, FALLBACK_LANG)
+                            for r in [*locale_roots, CORE_LOCALE]) if d]
+        self.vocab = {}
+        for name in COMMANDS:
+            for d in dirs:
+                path = find_file(d, f"{name}.voc")
+                if path:
+                    self.vocab[name] = [ln.lower() for ln in _read_lines(path)]
+                    break
+
+    def command(self, utterance: str) -> Optional[str]:
+        text = " " + re.sub(r"[^\w\s]", " ", (utterance or "").lower()) + " "
+        text = re.sub(r"\s+", " ", text)
+        for name in COMMANDS:
+            for phrase in self.vocab.get(name, []):
+                if f" {phrase} " in text:
+                    return name
+        return None
+
+    def read(self, utterance: str, problem=None):
+        """("answer", value) | ("command", name) | ("nothing", None).
+
+        A command wins unless the utterance holds digits: Danish "giv mig et
+        hint" holds the number word "et", but it asks for a hint.
+        """
+        cmd = self.command(utterance)
+        if cmd and not re.search(r"\d", utterance or ""):
+            return "command", cmd
+        value = self.parse_answer(utterance, problem, self.lang) if self.parse_answer else utterance
+        if value is not None and value != "":
+            return "answer", value
+        if cmd:
+            return "command", cmd
+        return "nothing", None
