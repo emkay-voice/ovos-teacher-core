@@ -172,7 +172,10 @@ class Session:
             yield from self.solve(engine, p)
             return
         self.say("q_" + p.question, p.data)
-        for s in p.steps:
+        # the steps after the last small question usually say the answer:
+        # they wait until the learner has given it
+        last_ask = max(i for i, s in enumerate(p.steps) if s.ask is not None)
+        for s in p.steps[:last_ask + 1]:
             if s.ask is None:
                 self.say("step_" + s.key, s.data)
                 continue
@@ -193,6 +196,8 @@ class Session:
         if kind == "answer" and engine.check(p, value).right:
             self.say("right", {"answer": p.answer})
         else:
+            for s in p.steps[last_ask + 1:]:
+                self.say("step_" + s.key, s.data)
             self.answer(p)
 
     def solve(self, engine: Engine, p: Problem, streak: int = 0):
