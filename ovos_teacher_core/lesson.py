@@ -1,0 +1,423 @@
+"""Lessons: the way Emkay teaches, the same in every teacher.
+
+* :class:`Lesson` – I show you, we do one together, you practise. Also quick
+  practice ("give me ten") and review, which are practice only.
+* :class:`Homework` – explains a problem the learner brings, step by step,
+  then offers to do one like it together.
+* :class:`Quiz` – several learners take turns, each at their own level.
+
+Everything is text in, text out, so lessons are tested without OpenVoiceOS
+and can be used from any front end::
+
+    turn = lesson.start()              # Turn(lines=[...], expect=True)
+    while not lesson.done:
+        turn = lesson.respond(heard)   # the learner's words, or None if silent
+
+``Turn.lines`` are said in order; when ``expect`` is true the last line is a
+question. "Hint", "say it again", "I don't know" and "stop" work everywhere.
+
+The dialogs a lesson uses are shared (teacher-core's ``locale/``) except the
+subject's own, which every teacher has: ``topic_<engine>``,
+``q_<question>``, ``step_<key>``, ``ask_<ask_key>``, its hint keys,
+``mistake_<mistake>`` and, if it likes, ``answer_<question>`` and
+``pattern_<mistake>``.
+"""
+import random
+from dataclasses import dataclass
+from typing import Dict, List, Optional
+
+from . import adaptive
+from .engine import Engine, Problem, Verdict
+
+
+@dataclass
+class Turn:
+    lines: List[str]
+    expect: bool
+    display: Optional[str] = None
+    done: bool = False
+
+
+@dataclass
+class Teacher:
+    """What a lesson needs from the teacher skill."""
+    id: str                       # the teacher's name in the learners file: "math"
+    engines: Dict[str, Engine]
+    renderer: "object"            # speech.Renderer
+    reader: "object"              # speech.AnswerReader
+    progress: "object"            # progress.Progress
+    practice_count: int = 6
+    explain: str = "normal"       # "short": skip "I show you" when the level is known
+
+
+class _Stop(Exception):
+    pass
+
+
+class _Pause(Exception):
+    pass
+
+
+class Session:
+    """The plumbing every kind of lesson shares."""
+
+    def __init__(self, teacher: Teacher, seed: Optional[int] = None):
+        self.t = teacher
+        self.r = teacher.renderer
+        self.rng = random.Random(seed)
+        self.display = None
+        self.last_problem: Optional[Problem] = None
+        self._recent = []
+        self.done = False
+        self._out = []
+        self._gen = None
+
+    # ---- public --------------------------------------------------------
+    def start(self) -> Turn:
+        self._gen = self._wrapped()
+        try:
+            next(self._gen)
+            return self._turn(True)
+        except StopIteration:
+            return self._turn(False)
+
+    def respond(self, heard: Optional[str]) -> Turn:
+        if self.done:
+            return Turn([], False, self.display, True)
+        try:
+            self._gen.send(heard)
+            return self._turn(True)
+        except StopIteration:
+            return self._turn(False)
+
+    def stop(self) -> Turn:
+        if not self.done:
+            if self._gen:
+                self._gen.close()
+            self._finish(stopped=True)
+        return self._turn(False)
+
+    # ---- for subclasses ------------------------------------------------
+    def _run(self):
+        yield from ()
+
+    def _finish(self, stopped=False):
+        self.done = True
+
+    def say(self, key, data=None):
+        self._out.append(self.r.line(key, data))
+
+    def _turn(self, expect):
+        lines, self._out = self._out, []
+        return Turn(lines, expect and not self.done, self.display, self.done)
+
+    def _wrapped(self):
+        try:
+            yield from self._run()
+            self._finish()
+        except _Stop:
+            self._finish(stopped=True)
+        except _Pause:
+            self.say("lesson_paused")
+            self._finish(stopped=True)
+
+    def ask(self, line, problem=None):
+        """Say ``line`` and wait: ("answer", value) or ("command", name)."""
+        silent = 0
+        while True:
+            self._out.append(line)
+            heard = yield
+            if heard is None or not heard.strip():
+                silent += 1
+                if silent >= 2:
+                    raise _Pause()
+                self.say("didnt_hear")
+                continue
+            kind, value = self.t.reader.read(heard, problem)
+            if kind == "command" and value == "stop":
+                raise _Stop()
+            if kind == "command" and value == "repeat":
+                continue
+            if kind == "nothing":
+                self.say("didnt_understand")
+                continue
+            return kind, value
+
+    def problem(self, engine: Engine, level: str) -> Problem:
+        """A new problem – not one of the last few again, if it can be helped."""
+        for _ in range(12):
+            p = engine.generate(level, self.rng.randrange(2 ** 31))
+            if p.data not in self._recent:
+                break
+        self._recent = (self._recent + [p.data])[-3:]
+        self.display, self.last_problem = p.display, p
+        return p
+
+    def question(self, p: Problem) -> str:
+        return self.r.line("q_" + p.question, p.data)
+
+    def steps(self, p: Problem):
+        for s in p.steps:
+            self.say("step_" + s.key, s.data)
+
+    def answer(self, p: Problem):
+        key = "answer_" + p.question
+        self.say(key if self.r.has(key) else "answer_is", {**p.data, "answer": p.answer})
+
+    def together(self, engine: Engine, p: Problem):
+        """We do one together: the steps become small questions. A problem
+        whose steps ask nothing is asked straight away, with help at hand."""
+        self.say("together_intro")
+        if not any(s.ask is not None for s in p.steps):
+            yield from self.solve(engine, p)
+            return
+        self.say("q_" + p.question, p.data)
+        for s in p.steps:
+            if s.ask is None:
+                self.say("step_" + s.key, s.data)
+                continue
+            kind, value = yield from self.ask(self.r.line("ask_" + s.ask_key, s.data))
+            if kind == "answer" and _same(value, s.ask):
+                self.say("praise_short")
+            else:
+                self.say("together_help")
+            self.say("step_" + s.key, s.data)
+        line, hinted = self.r.line("together_final", p.data), False
+        while True:
+            kind, value = yield from self.ask(line, p)
+            if kind == "command" and value == "hint" and p.hints and not hinted:
+                self.say(p.hints[0].key, p.hints[0].data)
+                line, hinted = self.r.line("ask_again"), True
+                continue
+            break
+        if kind == "answer" and engine.check(p, value).right:
+            self.say("right", {"answer": p.answer})
+        else:
+            self.answer(p)
+
+    def solve(self, engine: Engine, p: Problem, streak: int = 0):
+        """One problem on your own. Returns (result, mistake)."""
+        q = self.question(p)
+        line, hints, tries, mistake = q, 0, 0, None
+        while True:
+            kind, value = yield from self.ask(line, p)
+            line = q
+            if kind == "command" and value == "hint":
+                if hints < len(p.hints):
+                    self.say(p.hints[hints].key, p.hints[hints].data)
+                    hints += 1
+                    line = self.r.line("ask_again")
+                else:
+                    self.say("no_more_hints")
+                continue
+            if kind == "command" and value == "dont_know":
+                self.say("explain_intro")
+                self.steps(p)
+                self.answer(p)
+                return adaptive.WRONG, mistake
+            if kind != "answer":
+                self.say("didnt_understand")
+                continue
+            check = engine.check(p, value)
+            if check.right:
+                if hints or tries:
+                    self.say("right_after_help", {"answer": p.answer})
+                    return adaptive.RIGHT_WITH_HELP, mistake
+                self.say("right_streak" if streak >= 2 else "right",
+                         {"answer": p.answer, "streak": streak + 1})
+                return adaptive.RIGHT, None
+            tries += 1
+            mistake = check.mistake or mistake
+            if tries == 1:
+                data = {**p.data, "given": value, "answer": p.answer}
+                self.say("nearly" if check.verdict == Verdict.NEARLY else "not_quite")
+                if check.mistake and self.r.has("mistake_" + check.mistake):
+                    self.say("mistake_" + check.mistake, data)
+                elif hints < len(p.hints):
+                    self.say(p.hints[hints].key, p.hints[hints].data)
+                    hints += 1
+                line = self.r.line("try_again")
+                continue
+            self.say("explain_intro")
+            self.steps(p)
+            self.answer(p)
+            return adaptive.WRONG, mistake
+
+
+def _same(a, b):
+    try:
+        return float(a) == float(b)
+    except (TypeError, ValueError):
+        return str(a).strip().casefold() == str(b).strip().casefold()
+
+
+class Lesson(Session):
+    """I show you, we do one together, you practise – or practice only.
+
+    ``mode`` is "lesson", "quick" (practice only, ``count`` problems) or
+    "review" (practice only, on a mastered level that is due).
+    """
+
+    def __init__(self, teacher: Teacher, learner: dict, engine_id: str, level: Optional[str] = None,
+                 mode: str = "lesson", count: Optional[int] = None, seed: Optional[int] = None):
+        super().__init__(teacher, seed)
+        self.learner = learner
+        self.engine = teacher.engines[engine_id]
+        st = teacher.progress.state(learner, teacher.id, engine_id)
+        self.placing = teacher.progress.tried(learner, teacher.id, engine_id) == 0
+        self.level = level or st.get("level") or adaptive.start_level(self.engine, learner["grade"])
+        self.mode = mode
+        self.count = count or (4 if mode == "review" else teacher.practice_count)
+        known = st["levels"].get(self.level, {}).get("tried", 0) > 0
+        if mode != "lesson":
+            self.phases = ["practise"]
+        elif known:
+            self.phases = ["practise"] if teacher.explain == "short" else ["together", "practise"]
+        else:
+            self.phases = ["show", "together", "practise"]
+        self.results: List[str] = []
+        self.right = self.total = self.levels_up = 0
+        self.streak = 0
+
+    def _topic(self):
+        return self.r.line("topic_" + self.engine.id)
+
+    def _run(self):
+        name = self.learner["name"]
+        key = {"lesson": "lesson_intro", "quick": "quick_intro", "review": "lesson_review"}[self.mode]
+        self.say(key, {"topic": self._topic(), "name": name, "count": self.count})
+        if "show" in self.phases:
+            p = self.problem(self.engine, self.level)
+            self.say("show_intro")
+            self.say("q_" + p.question, p.data)
+            self.steps(p)
+            self.answer(p)
+        if "together" in self.phases:
+            yield from self.together(self.engine, self.problem(self.engine, self.level))
+        if self.mode == "lesson":
+            self.say("practice_intro", {"count": self.count})
+        for i in range(self.count):
+            if i:
+                self.say("next_problem", {"n": i + 1, "count": self.count})
+            p = self.problem(self.engine, self.level)
+            result, mistake = yield from self.solve(self.engine, p, self.streak)
+            self._record(result, mistake)
+
+    def _record(self, result, mistake):
+        t, ln, eid = self.t, self.learner, self.engine.id
+        self.total += 1
+        self.right += adaptive.is_right(result)
+        self.streak = self.streak + 1 if result == adaptive.RIGHT else 0
+        self.results.append(result)
+        t.progress.record(ln, t.id, eid, self.level, result, mistake)
+        if self.mode == "review":
+            return
+        step = adaptive.move(self.results, self.placing)
+        idx = self.engine.level_index(self.level)
+        data = {"topic": self._topic(), "name": ln["name"]}
+        if step == "up":
+            old = self.level
+            if idx + 1 < len(self.engine.levels):
+                self.level = self.engine.levels[idx + 1].id
+                self.levels_up += 1
+                self.say("level_up", data)
+            else:
+                self.say("top_level", data)
+            t.progress.set_level(ln, t.id, eid, self.level, mastered=old)
+            self.results = []
+        elif step == "down" and idx > 0:
+            self.level = self.engine.levels[idx - 1].id
+            self.placing = False
+            t.progress.set_level(ln, t.id, eid, self.level)
+            self.say("level_down", data)
+            self.results = []
+
+    def _finish(self, stopped=False):
+        if self.done:
+            return
+        self.done = True
+        t, ln, eid = self.t, self.learner, self.engine.id
+        st = t.progress.state(ln, t.id, eid)
+        st["level"] = st.get("level") or self.level
+        if self.mode == "review" and self.total:
+            t.progress.reviewed(ln, t.id, eid, self.level, passed=self.right >= self.total - 1)
+        pattern = adaptive.mistake_pattern(st)
+        t.progress.save()
+        if stopped and not self.total:
+            self.say("bye", {"name": ln["name"]})
+            return
+        if self.total:
+            self.say("summary", {"right": self.right, "total": self.total, "name": ln["name"]})
+        if self.levels_up:
+            self.say("summary_level_up", {"name": ln["name"]})
+        if pattern and self.r.has("pattern_" + pattern):
+            self.say("pattern_" + pattern, {"topic": self._topic()})
+            t.progress.talked_about(ln, t.id, eid, pattern)
+            t.progress.save()
+        self.say("bye", {"name": ln["name"]})
+
+
+class Homework(Session):
+    """Explain a problem the learner brought, then offer one like it together."""
+
+    def __init__(self, teacher: Teacher, engine_id: str, problem: Problem, seed: Optional[int] = None):
+        super().__init__(teacher, seed)
+        self.engine = teacher.engines[engine_id]
+        self.p = problem
+        self.display, self.last_problem = problem.display, problem
+
+    def _run(self):
+        self.say("homework_intro")
+        self.say("q_" + self.p.question, self.p.data)
+        self.steps(self.p)
+        self.answer(self.p)
+        kind, value = yield from self.ask(self.r.line("homework_offer"))
+        if kind == "command" and value == "yes":
+            yield from self.together(self.engine, self.problem(self.engine, self.p.level or self.engine.levels[0].id))
+        self.say("bye", {})
+
+
+class Quiz(Session):
+    """Several learners take turns, each at their own level of one engine."""
+
+    def __init__(self, teacher: Teacher, learners: List[dict], engine_id: str,
+                 rounds: int = 3, seed: Optional[int] = None):
+        super().__init__(teacher, seed)
+        self.learners = learners
+        self.engine = teacher.engines[engine_id]
+        self.rounds = rounds
+        self.score = {l["name"]: 0 for l in learners}
+
+    def _level(self, learner):
+        st = self.t.progress.state(learner, self.t.id, self.engine.id)
+        return st.get("level") or adaptive.start_level(self.engine, learner["grade"])
+
+    def _run(self):
+        names = [l["name"] for l in self.learners]
+        self.say("quiz_intro", {"names": self.r.join(names),
+                                "rounds": self.rounds, "topic": self.r.line("topic_" + self.engine.id)})
+        for _ in range(self.rounds):
+            for learner in self.learners:
+                self.say("quiz_turn", {"name": learner["name"]})
+                p = self.problem(self.engine, self._level(learner))
+                result, mistake = yield from self.solve(self.engine, p)
+                self.t.progress.record(learner, self.t.id, self.engine.id, p.level, result, mistake)
+                if result == adaptive.RIGHT:
+                    self.score[learner["name"]] += 2
+                elif result == adaptive.RIGHT_WITH_HELP:
+                    self.score[learner["name"]] += 1
+
+    def _finish(self, stopped=False):
+        if self.done:
+            return
+        self.done = True
+        self.t.progress.save()
+        for name, points in self.score.items():
+            self.say("quiz_score", {"name": name, "points": points})
+        best = max(self.score.values()) if self.score else 0
+        winners = [n for n, s in self.score.items() if s == best]
+        if len(winners) == 1 and best:
+            self.say("quiz_winner", {"name": winners[0]})
+        else:
+            self.say("quiz_tie")
+        self.say("bye", {})

@@ -1,0 +1,347 @@
+"""TeacherSkill: the OpenVoiceOS skill every teacher is built on.
+
+A teacher subclasses it and gives its engines, its curriculum folder and how
+its values are said and its answers heard::
+
+    class MathTeacherSkill(TeacherSkill):
+        teacher_id = "math"
+
+        def make_engines(self):
+            return [AdditionFacts(), TimesTables()]
+
+        def say_value(self, value, field, lang): ...       # 47 -> "syvogfyrre"
+        def parse_answer(self, utterance, problem, lang): ...
+
+The teacher's own ``locale/<lang>/`` holds its intents – ``lesson.intent``
+(with an optional ``{topic}``), and if it likes ``quick.intent``,
+``quiz.intent``, ``homework.intent`` and ``progress.intent`` – a
+``topic_<engine>.voc`` and ``topic_<engine>.dialog`` per engine, and the
+subject's dialogs. Switching learner ("it's Sofie's turn") and the shared
+dialogs come from teacher-core's own ``locale/``.
+"""
+import re
+from os.path import join
+from typing import List, Optional
+
+from ovos_number_parser import extract_number
+from ovos_workshop.skills.ovos import OVOSSkill
+
+from . import curriculum
+from .engine import Engine, NUMBER
+from .grades import GRADE_IDS, grade_for_age, grade_from_school_year, in_band
+from .lesson import Homework, Lesson, Quiz, Teacher
+from .progress import Progress
+from .speech import CORE_LOCALE, AnswerReader, Renderer, find_file, lang_dir
+
+TEACHER_INTENTS = ("lesson", "quick", "quiz", "homework", "progress")
+CORE_INTENTS = ("switch_learner",)
+
+
+def default_parse(utterance: str, problem, lang: str):
+    """Numbers for number problems (digits or words), the words otherwise."""
+    if problem is None or problem.kind == NUMBER:
+        text = (utterance or "").lower().replace("−", "-")
+        m = re.search(r"-?\d+(?:[.,]\d+)?", text)
+        if m:
+            value = float(m.group().replace(",", "."))
+            if value > 0 and re.search(r"\bminus\s*$", text[:m.start()]):
+                value = -value
+            return int(value) if value.is_integer() else value
+        try:
+            value = extract_number(text, lang=lang)
+        except Exception:
+            value = False
+        if value is False or value is None:
+            return None
+        return int(value) if float(value).is_integer() else value
+    return (utterance or "").strip() or None
+
+
+class TeacherSkill(OVOSSkill):
+    teacher_id: str = ""
+    practice_count: int = 6
+
+    # ---- what a teacher gives ----------------------------------------------
+    def make_engines(self) -> List[Engine]:
+        raise NotImplementedError
+
+    @property
+    def curriculum_dir(self) -> str:
+        return join(self.root_dir, "curriculum")
+
+    def say_value(self, value, field: str, lang: str) -> Optional[str]:
+        """How a value is said. None: as it is written."""
+        return None
+
+    def parse_answer(self, utterance: str, problem, lang: str):
+        return default_parse(utterance, problem, lang)
+
+    def homework_problem(self, utterance: str):
+        """(engine_id, Problem) for a problem the learner says, or None."""
+        return None
+
+    def show(self, display: Optional[str], problem=None):
+        """Show the problem on the screen. A teacher may draw it instead."""
+        if display and self.gui is not None:
+            self.gui.show_text(display, override_idle=True)
+
+    # ---- setup -------------------------------------------------------------
+    def __init__(self, *args, **kwargs):
+        self._session = None
+        super().__init__(*args, **kwargs)
+
+    def initialize(self):
+        self.engines = {e.id: e for e in self.make_engines()}
+        self.curriculum = curriculum.load(self.curriculum_dir, list(self.engines.values()))
+        self.progress = Progress(self.settings.get("learners_file") or None)
+        for name in TEACHER_INTENTS:
+            handler = getattr(self, f"handle_{name}")
+            if any(find_file(d, f"{name}.intent") for d in self._lang_dirs(join(self.res_dir, "locale"))):
+                self.register_intent_file(f"{name}.intent", handler)
+        for name in CORE_INTENTS:
+            self._register_core_intent(name, getattr(self, f"handle_{name}"))
+        bus = f"ovos.teacher.{self.teacher_id}."
+        self.add_event(bus + "learners", self.handle_panel_learners)
+        self.add_event(bus + "stop", lambda _: self.stop())
+
+    def _lang_dirs(self, root):
+        return [d for d in (lang_dir(root, lang) for lang in self.native_langs) if d]
+
+    def _register_core_intent(self, name, handler):
+        """An intent from teacher-core's own locale, under this skill's name."""
+        intent = f"{self.skill_id}:{name}.intent"
+        for lang in self.native_langs:
+            d = lang_dir(CORE_LOCALE, lang)
+            path = find_file(d, f"{name}.intent") if d else None
+            if path:
+                self.intent_service.register_padatious_intent(intent, path, lang)
+        self.add_event(intent, handler, is_intent=True)
+
+    def _teacher(self, lang=None) -> Teacher:
+        lang = lang or self.lang
+        roots = [join(self.res_dir, "locale")]
+        return Teacher(
+            id=self.teacher_id, engines=self.engines,
+            renderer=Renderer(lang, roots, self.say_value),
+            reader=AnswerReader(lang, self.parse_answer, roots),
+            progress=self.progress,
+            practice_count=int(self.settings.get("practice_count", self.practice_count)),
+            explain=self.settings.get("explain", "normal"))
+
+    def _say(self, key, data=None):
+        self.speak(self._teacher().renderer.line(key, data), wait=True)
+
+    # ---- learners ------------------------------------------------------------
+    def _learner(self, ask: bool = True) -> Optional[dict]:
+        learner = self.progress.learner()
+        if learner or not ask:
+            return learner
+        r = self._teacher().renderer
+        name = self.get_response(r.line("ask_name"))
+        if not name:
+            return None
+        name = self._name_in(name)
+        learner = self.progress.switch(name)
+        if learner:
+            self._say("hello_again", {"name": learner["name"]})
+            return learner
+        grade = self._ask_grade(name)
+        if not grade:
+            return None
+        learner = self.progress.add(name, grade)
+        self.progress.save()
+        self._say("welcome_learner", {"name": learner["name"]})
+        return learner
+
+    def _name_in(self, said: str) -> str:
+        """"Jeg hedder Sofie" -> "Sofie": the last word, as names are said last."""
+        words = re.findall(r"[^\W\d_]+", said)
+        return words[-1] if words else said.strip()
+
+    def _ask_grade(self, name) -> Optional[str]:
+        r = self._teacher().renderer
+        for _ in range(2):
+            said = self.get_response(r.line("ask_grade", {"name": name}))
+            grade = self.grade_in(said or "")
+            if grade:
+                return grade
+        return None
+
+    def grade_in(self, said: str) -> Optional[str]:
+        """The grade in "3. klasse", "jeg er fem år", "børnehave"."""
+        if not said:
+            return None
+        if self.voc_match_core(said, "grade_preschool"):
+            return "p4"
+        if self.voc_match_core(said, "grade_k"):
+            return "k"
+        n = default_parse(said, None, self.lang)
+        if n is None:
+            return None
+        n = int(n)
+        if self.voc_match_core(said, "age"):
+            return grade_for_age(n)
+        return grade_from_school_year(n)
+
+    def voc_match_core(self, utterance: str, name: str) -> bool:
+        d = lang_dir(CORE_LOCALE, self.lang)
+        path = find_file(d, f"{name}.voc") if d else None
+        if not path:
+            return False
+        with open(path, encoding="utf-8") as f:
+            phrases = [ln.strip().lower() for ln in f if ln.strip() and not ln.startswith("#")]
+        text = f" {utterance.lower()} "
+        return any(f" {p} " in text or (p.endswith(".") and p in text) for p in phrases)
+
+    # ---- choosing what to teach ----------------------------------------------
+    def topic_in(self, utterance: str) -> Optional[str]:
+        """The engine a learner asks for, from the teacher's topic_<id>.voc.
+        The longest matching phrase wins ("column addition" over "addition")."""
+        best, best_len = None, 0
+        for eid in self.engines:
+            for phrase in self.voc_list(f"topic_{eid}") or []:
+                if re.search(rf"\b{re.escape(phrase.lower())}\b", utterance.lower()) and len(phrase) > best_len:
+                    best, best_len = eid, len(phrase)
+        return best
+
+    def choose(self, learner: dict):
+        """(engine_id, level, mode) when the learner asks for no topic:
+        a review that is due first, else the topic in their grade they have
+        practised least."""
+        due = [d for d in self.progress.due(learner, self.teacher_id) if d[0] in self.engines]
+        if due:
+            return due[0][0], due[0][1], "review"
+        grade = learner["grade"]
+        mapped = [ref.split("/")[0] for ref in self.curriculum.levels_for(grade)]
+        candidates = [e for e in mapped if e in self.engines] or \
+            [e.id for e in self.engines.values() if in_band(grade, e.grade_from, e.grade_to)] or \
+            sorted(self.engines, key=lambda eid: abs(GRADE_IDS.index(self.engines[eid].grade_from)
+                                                     - GRADE_IDS.index(grade)))[:1]
+        eid = min(candidates, key=lambda e: self.progress.tried(learner, self.teacher_id, e))
+        return eid, None, "lesson"
+
+    # ---- running a lesson ------------------------------------------------------
+    def run(self, session):
+        """Speak a session's turns and listen, until it is done."""
+        self._session = session
+        try:
+            turn = session.start()
+            while True:
+                self.show(turn.display)
+                lines = turn.lines
+                if not turn.expect or turn.done:
+                    for line in lines:
+                        self.speak(line, wait=True)
+                    break
+                for line in lines[:-1]:
+                    self.speak(line, wait=True)
+                heard = self.get_response(lines[-1], num_retries=0)
+                if self._session is not session:      # stopped while listening
+                    break
+                turn = session.respond(heard)
+        finally:
+            if self._session is session:
+                self._session = None
+            if self.gui is not None:
+                self.gui.release()
+
+    def handle_lesson(self, message):
+        learner = self._learner()
+        if not learner:
+            return
+        topic = message.data.get("topic") or ""
+        eid = self.topic_in(topic) or self.topic_in(message.data.get("utterance", ""))
+        if topic and not eid:
+            self._say("topic_unknown", {"topics": self._topics()})
+            return
+        level, mode = None, "lesson"
+        if not eid:
+            eid, level, mode = self.choose(learner)
+        self.run(Lesson(self._teacher(), learner, eid, level=level, mode=mode))
+
+    def handle_quick(self, message):
+        learner = self._learner()
+        if not learner:
+            return
+        utt = message.data.get("utterance", "")
+        eid = self.topic_in(message.data.get("topic") or utt) or self.choose(learner)[0]
+        count = default_parse(message.data.get("count") or "", None, self.lang) or self.practice_count
+        self.run(Lesson(self._teacher(), learner, eid, mode="quick", count=max(1, min(int(count), 30))))
+
+    def handle_quiz(self, message):
+        learners = [self.progress.learner(n) for n in self.progress.names()]
+        if len(learners) < 2:
+            self._say("quiz_needs_two")
+            return
+        utt = message.data.get("utterance", "")
+        eid = self.topic_in(message.data.get("topic") or utt) or self.choose(learners[0])[0]
+        self.run(Quiz(self._teacher(), learners, eid))
+
+    def handle_homework(self, message):
+        found = self.homework_problem(message.data.get("problem") or message.data.get("utterance", ""))
+        if not found:
+            self._say("homework_unknown")
+            return
+        eid, problem = found
+        self.run(Homework(self._teacher(), eid, problem))
+
+    def handle_progress(self, message):
+        learner = self._learner(ask=False)
+        if not learner:
+            self._say("progress_nobody")
+            return
+        r = self._teacher().renderer
+        lines = []
+        for eid, st in learner.get("teachers", {}).get(self.teacher_id, {}).items():
+            if eid in self.engines and st.get("level"):
+                e = self.engines[eid]
+                lines.append(r.line("progress_topic", {
+                    "topic": r.line(f"topic_{eid}"), "level": e.level_index(st["level"]) + 1,
+                    "levels": len(e.levels)}))
+        if not lines:
+            self._say("progress_none", {"name": learner["name"]})
+            return
+        self.speak(r.line("progress_intro", {"name": learner["name"]}), wait=True)
+        for line in lines:
+            self.speak(line, wait=True)
+
+    def handle_switch_learner(self, message):
+        name = self._name_in(message.data.get("name") or "")
+        if not name:
+            return
+        learner = self.progress.switch(name)
+        if learner:
+            self.progress.save()
+            self._say("hello_again", {"name": learner["name"]})
+            return
+        grade = self._ask_grade(name)
+        if grade:
+            learner = self.progress.add(name, grade)
+            self.progress.save()
+            self._say("welcome_learner", {"name": learner["name"]})
+
+    def _topics(self) -> str:
+        r = self._teacher().renderer
+        return r.join([r.line(f"topic_{eid}") for eid in self.engines])
+
+    # ---- the control panel -------------------------------------------------------
+    def handle_panel_learners(self, message):
+        r = self._teacher().renderer
+        rows = []
+        for name in self.progress.names():
+            ln = self.progress.learner(name)
+            topics = []
+            for eid, st in ln.get("teachers", {}).get(self.teacher_id, {}).items():
+                if eid in self.engines and st.get("level"):
+                    e = self.engines[eid]
+                    topics.append(f'{r.line(f"topic_{eid}")} {e.level_index(st["level"]) + 1}/{len(e.levels)}')
+            rows.append({"name": ln["name"], "grade": r.line(f'grade_{ln["grade"]}'),
+                         "topics": ", ".join(topics)})
+        self.bus.emit(message.response({"items": rows}))
+
+    def stop(self):
+        session, self._session = self._session, None
+        if session is not None:
+            session.stop()
+            return True
+        return False
