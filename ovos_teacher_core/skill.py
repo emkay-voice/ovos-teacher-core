@@ -24,7 +24,12 @@ from os.path import join
 from typing import List, Optional
 
 from ovos_number_parser import extract_number
-from ovos_workshop.skills.ovos import OVOSSkill
+import queue
+
+try:
+    from ovos_workshop.skills.converse import ConversationalSkill
+except ImportError:                                  # older ovos-workshop
+    from ovos_workshop.skills.ovos import OVOSSkill as ConversationalSkill
 
 from . import board as _board
 from . import curriculum
@@ -58,9 +63,13 @@ def default_parse(utterance: str, problem, lang: str):
     return (utterance or "").strip() or None
 
 
-class TeacherSkill(OVOSSkill):
+class TeacherSkill(ConversationalSkill):
+    """While a lesson runs, the teacher hears everything said (converse):
+    an answer given late ("Hey Emkay – twelve"), early, or with the wake word
+    goes to the lesson, not to another skill."""
     teacher_id: str = ""
     practice_count: int = 6
+    answer_seconds: int = 30        # silence this long asks again, twice pauses
     #: words that cover more than one engine, and the engines they cover:
     #: {"plus": ["addition_facts", "column_addition"]}. The words are in the
     #: teacher's group_<name>.voc; which_<name>.dialog asks which is meant.
@@ -115,8 +124,10 @@ class TeacherSkill(OVOSSkill):
 
     # ---- setup -------------------------------------------------------------
     def __init__(self, *args, **kwargs):
+        # before OVOSSkill's own setup: OVOS may ask can_converse early
         self._session = None
         self._board_shown = False
+        self._heard = queue.Queue()
         super().__init__(*args, **kwargs)
 
     def initialize(self):
@@ -284,22 +295,25 @@ class TeacherSkill(OVOSSkill):
     # ---- running a lesson ------------------------------------------------------
     def run(self, session):
         """Speak a session's turns and listen, until it is done. While each
-        line is said, the board shows it written."""
+        line is said, the board shows it written. Answers come through
+        converse, so whatever is said during the lesson reaches it."""
         self._session = session
         self._board_shown = False
+        self._drain()
         try:
             turn = session.start()
             while True:
                 lines = turn.lines
                 boards = turn.boards or [None] * len(lines)
-                last = len(lines) - 1 if turn.expect and not turn.done else len(lines)
-                for line, board in zip(lines[:last], boards[:last]):
+                asking = turn.expect and not turn.done
+                for k, (line, board) in enumerate(zip(lines, boards)):
                     self.show_board(board)
-                    self.speak(line, wait=True)
-                if last == len(lines):
+                    last = k == len(lines) - 1
+                    self.speak(line, expect_response=asking and last, wait=True)
+                if not asking:
                     break
-                self.show_board(boards[last])
-                heard = self.get_response(lines[last], num_retries=0)
+                self._keep_active()
+                heard = self.wait_for_answer()
                 if self._session is not session:      # stopped while listening
                     break
                 turn = session.respond(heard)
@@ -309,6 +323,38 @@ class TeacherSkill(OVOSSkill):
             if self.gui is not None and self._board_shown:
                 self.gui.release()
             self._board_shown = False
+
+    def wait_for_answer(self) -> Optional[str]:
+        """The next thing said in the lesson, or None after a silence."""
+        seconds = int(self.settings.get("answer_seconds", self.answer_seconds))
+        try:
+            return self._heard.get(timeout=seconds)
+        except queue.Empty:
+            return None
+
+    def _drain(self):
+        while not self._heard.empty():
+            self._heard.get_nowait()
+
+    def _keep_active(self):
+        """Everything said goes to the teacher first while a lesson runs."""
+        try:
+            self.activate()
+        except Exception:
+            pass
+
+    def can_converse(self, message=None) -> bool:
+        return self._session is not None and bool((message.data.get("utterances") or [""])[0]
+                                                  if message is not None else False)
+
+    def converse(self, message=None) -> bool:
+        if self._session is None or message is None:
+            return False
+        utterances = message.data.get("utterances") or []
+        if not utterances:
+            return False
+        self._heard.put(utterances[0])
+        return True
 
     def handle_lesson(self, message):
         self._lesson(message, "lesson")
@@ -421,5 +467,6 @@ class TeacherSkill(OVOSSkill):
         session, self._session = self._session, None
         if session is not None:
             session.stop()
+            self._heard.put(None)          # wake the lesson that waits for an answer
             return True
         return False

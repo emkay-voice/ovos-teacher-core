@@ -22,12 +22,15 @@ def set_lang(skill, monkeypatch, lang):
 
 
 def answers(skill, monkeypatch, replies):
+    """What the learner says: to questions asked with get_response (name,
+    grade) and, during a lesson, what reaches it through converse."""
     replies = iter(replies)
 
     def get_response(dialog=None, *a, **k):
         skill.said.append(dialog)
         return next(replies, None)
     monkeypatch.setattr(skill, "get_response", get_response)
+    monkeypatch.setattr(skill, "wait_for_answer", lambda: next(replies, None))
 
 
 def test_a_new_learner_is_asked_name_and_grade(skill, monkeypatch):
@@ -117,3 +120,34 @@ def test_a_group_word_picks_by_grade_or_asks(skill, monkeypatch):
     monkeypatch.setattr(skill, "get_response", lambda dialog=None, *a, **k: asked.append(dialog) or "rivers please")
     monkeypatch.setattr(skill, "_teacher", lambda lang=None: type("T", (), {"renderer": type("R", (), {"line": lambda self, k, d=None: k})()})())
     assert skill.engine_for("teach me europe", older) == "rivers" and asked == ["which_europe"]
+
+
+def test_what_is_said_in_a_lesson_reaches_it_through_converse(skill, monkeypatch):
+    """Late, early or with the wake word: during a lesson the teacher hears it."""
+    import threading
+    set_lang(skill, monkeypatch, "da-DK")
+    skill.progress.add("emil", "g5")
+    skill.settings["answer_seconds"] = 5
+    monkeypatch.setattr(skill, "activate", lambda *a, **k: None)
+    asked = threading.Event()
+    spoken = []
+
+    def speak(text, expect_response=False, wait=False, **k):
+        spoken.append((text, expect_response))
+        if expect_response:
+            asked.set()
+    monkeypatch.setattr(skill, "speak", speak)
+    msg = lambda text: Message("converse", {"utterances": [text]})
+    assert not skill.can_converse(msg("Oslo"))               # no lesson: not ours
+
+    def learner():
+        for _ in range(12):
+            if not asked.wait(5):
+                return
+            asked.clear()
+            assert skill.can_converse(msg("Paris"))
+            skill.converse(msg("stop"))
+    threading.Thread(target=learner, daemon=True).start()
+    skill.handle_lesson(Message("x", {"utterance": "lær mig hovedstæder", "topic": "hovedstæder"}))
+    assert skill._session is None and any(e for _, e in spoken)
+    assert not skill.can_converse(msg("Oslo"))
