@@ -95,15 +95,19 @@ class TeacherSkill(OVOSSkill):
         if not board or self.gui is None or not self.settings.get("show_board", True):
             return
         import base64
-        picture = base64.b64encode(self.draw_board(board).encode("utf-8")).decode("ascii")
-        self.gui["image"] = "data:image/svg+xml;base64," + picture
-        self.gui["title"] = ""
-        self.gui["caption"] = ""
-        self.gui["fill"] = "PreserveAspectFit"
-        self.gui["background_color"] = _board.BACKGROUND
+        picture = "data:image/svg+xml;base64," + \
+            base64.b64encode(self.draw_board(board).encode("utf-8")).decode("ascii")
         if not self._board_shown:
+            # the page first, then the picture: a value set before the page
+            # is shown can be lost, and the first line would go by blank
+            self.gui["title"] = ""
+            self.gui["caption"] = ""
+            self.gui["fill"] = "PreserveAspectFit"
+            self.gui["background_color"] = _board.BACKGROUND
+            self.gui["image"] = picture
             self.gui.show_page("SYSTEM_ImageFrame", override_idle=True)
             self._board_shown = True
+        self.gui["image"] = picture
 
     # ---- setup -------------------------------------------------------------
     def __init__(self, *args, **kwargs):
@@ -112,6 +116,11 @@ class TeacherSkill(OVOSSkill):
         super().__init__(*args, **kwargs)
 
     def initialize(self):
+        try:
+            from importlib.metadata import version
+            self.log.info(f"{self.skill_id}: ovos-teacher-core {version('ovos-teacher-core')}")
+        except Exception:
+            pass
         self.engines = {e.id: e for e in self.make_engines()}
         self.curriculum = curriculum.load(self.curriculum_dir, list(self.engines.values()))
         self.progress = Progress(self.settings.get("learners_file") or None)
