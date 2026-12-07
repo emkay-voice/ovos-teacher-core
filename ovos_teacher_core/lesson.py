@@ -143,10 +143,13 @@ class Session:
             self._emit(line)
             heard = yield
             if heard is None or not heard.strip():
+                # some children think for a long time – that is fine. First a
+                # kind word and the question again, then a gentle check, and
+                # only then a pause.
                 silent += 1
-                if silent >= 2:
+                if silent >= 3:
                     raise _Pause()
-                self.say("didnt_hear")
+                self.say("take_your_time" if silent == 1 else "still_there")
                 continue
             kind, value = self.t.reader.read(heard, problem)
             if kind == "command" and value == "stop":

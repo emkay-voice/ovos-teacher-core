@@ -28,6 +28,12 @@ help** (the learner says a problem, Emkay explains it) and a **quiz** where
 several children take turns, each at their own level. "Hint", "say it again",
 "I don't know" and "stop" work everywhere.
 
+The teacher is patient. Children think at their own pace, so after a question
+it waits a full minute (a setting, up to five), opening the microphone again
+quietly every ten seconds so a late answer is still heard. A long silence
+gets a kind word ("take your time") and the question again, then a gentle
+"are you still there?" – only after that does the lesson pause.
+
 To see that it all looks and sounds right – or to film it – there is a
 **demo**: "show me all the maths examples" goes through every topic with one
 worked example, "show me examples of percentages" goes through one topic at

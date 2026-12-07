@@ -67,6 +67,16 @@
      ]
     },
     {
+     "name": "answer_seconds",
+     "label": "teacher.answer_seconds",
+     "hint": "teacher.answer_seconds.hint",
+     "type": "number",
+     "default": 60,
+     "min": 20,
+     "max": 300,
+     "step": 10
+    },
+    {
      "name": "show_board",
      "label": "teacher.show_board",
      "hint": "teacher.show_board.hint",

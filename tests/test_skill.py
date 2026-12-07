@@ -151,3 +151,34 @@ def test_what_is_said_in_a_lesson_reaches_it_through_converse(skill, monkeypatch
     skill.handle_lesson(Message("x", {"utterance": "lær mig hovedstæder", "topic": "hovedstæder"}))
     assert skill._session is None and any(e for _, e in spoken)
     assert not skill.can_converse(msg("Oslo"))
+
+
+def test_a_slow_answer_is_waited_for_with_the_microphone_opened_again(skill, monkeypatch):
+    """Children think at their own pace: while waiting, the microphone is
+    opened again now and then, quietly, and a late answer still counts."""
+    import threading
+    opened = []
+    monkeypatch.setattr(skill, "_listen_again", lambda: opened.append(1))
+    skill.settings["answer_seconds"] = 20
+    skill.settings["listen_every"] = 3
+    skill._session = object()
+    threading.Timer(7, lambda: skill._heard.put("Oslo")).start()
+    assert skill.wait_for_answer() == "Oslo"
+    assert len(opened) == 2                                   # after 3 and 6 seconds
+    skill._session = None
+
+
+def test_silence_is_met_kindly_before_a_pause(tmp_path):
+    from helpers import make_teacher
+    from ovos_teacher_core.lesson import Lesson
+    t = make_teacher(tmp_path)
+    lesson = Lesson(t, t.progress.add("sofie", "g3"), next(iter(t.engines)))
+    turn = lesson.start()
+    said = []
+    for _ in range(40):
+        said += turn.lines
+        if lesson.done or turn.expect and "Er du der stadig" in " ".join(turn.lines):
+            break
+        turn = lesson.respond(None if turn.expect else None)
+    text = " ".join(said)
+    assert "god tid" in text or "Tænk dig bare godt om" in text

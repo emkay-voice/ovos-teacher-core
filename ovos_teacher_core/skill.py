@@ -26,6 +26,8 @@ from typing import List, Optional
 from ovos_number_parser import extract_number
 import queue
 
+from ovos_bus_client.message import Message
+
 try:
     from ovos_workshop.skills.converse import ConversationalSkill
 except ImportError:                                  # older ovos-workshop
@@ -69,7 +71,8 @@ class TeacherSkill(ConversationalSkill):
     goes to the lesson, not to another skill."""
     teacher_id: str = ""
     practice_count: int = 6
-    answer_seconds: int = 30        # silence this long asks again, twice pauses
+    answer_seconds: int = 60        # time to think before the question is asked again (three times, then a pause)
+    listen_every: int = 10          # the microphone is opened again this often while waiting
     demo_pause: float = 2.0         # seconds between the examples in a demo
     #: words that cover more than one engine, and the engines they cover:
     #: {"plus": ["addition_facts", "column_addition"]}. The words are in the
@@ -344,12 +347,32 @@ class TeacherSkill(ConversationalSkill):
             self._board_shown = False
 
     def wait_for_answer(self) -> Optional[str]:
-        """The next thing said in the lesson, or None after a silence."""
-        seconds = int(self.settings.get("answer_seconds", self.answer_seconds))
+        """The next thing said in the lesson, or None after a long silence.
+
+        Children think at their own pace. The microphone only listens for a
+        few seconds after a question, so while we wait it is opened again
+        every ``listen_every`` seconds – quietly, without asking again – until
+        ``answer_seconds`` have gone by."""
+        total = float(self.settings.get("answer_seconds", self.answer_seconds))
+        every = max(3.0, float(self.settings.get("listen_every", self.listen_every)))
+        waited = 0.0
+        while waited < total:
+            chunk = min(every, total - waited)
+            try:
+                return self._heard.get(timeout=chunk)
+            except queue.Empty:
+                waited += chunk
+            if waited < total and self._session is not None:
+                self._listen_again()
+        return None
+
+    def _listen_again(self):
+        """Open the microphone again, without a word, so a late answer is heard."""
         try:
-            return self._heard.get(timeout=seconds)
-        except queue.Empty:
-            return None
+            self._keep_active()
+            self.bus.emit(Message("mycroft.mic.listen"))
+        except Exception:
+            pass
 
     def _drain(self):
         while not self._heard.empty():
