@@ -35,7 +35,9 @@ ovos-dinkum-listener has it): after a question the listener listens on
 without the wake word, and the teacher keeps that open by staying active
 while it waits – so a late answer is heard, with no listening sound and no
 wake word. Afterwards the mode is put back. A listener without the modes
-gets the microphone opened again now and then instead. A long silence
+gets the microphone opened again now and then instead. The listening comes
+from [ovos-patient-listening](https://github.com/emkay-voice/ovos-patient-listening),
+which the board games and quizzes use too. A long silence
 gets a kind word ("take your time") and the question again, then a gentle
 "are you still there?" – only after that does the lesson pause.
 
