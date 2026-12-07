@@ -165,8 +165,15 @@ class Session:
                 break
         self._recent = (self._recent + [p.data])[-3:]
         self.display, self.last_problem = p.display, p
-        self.board.clear(p.display, p.drawing)
+        self.board.clear(self.title(p), p.drawing)
         return p
+
+    def title(self, p: Problem) -> str:
+        """The problem at the top of the board, written the way this language
+        writes it (``write_q_<question>``: "2/3 af 36 = ?", "56 : 8 = ?",
+        "14.35 → 15.10") – else the engine's own ``display``."""
+        own = self.r.variants("write_q_" + p.question)
+        return self.r.fill(own[0], p.data, written=True) if own else p.display
 
     def question(self, p: Problem):
         return self.r.pair("q_" + p.question, p.data)
@@ -404,7 +411,7 @@ class Homework(Session):
         self.engine = teacher.engines[engine_id]
         self.p = problem
         self.display, self.last_problem = problem.display, problem
-        self.board.clear(problem.display, problem.drawing)
+        self.board.clear(self.title(problem), problem.drawing)
 
     def _run(self):
         self.say("homework_intro")
