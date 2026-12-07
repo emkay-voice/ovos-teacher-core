@@ -30,7 +30,8 @@ several children take turns, each at their own level. "Hint", "say it again",
 
 The teacher is patient. Children think at their own pace, so after a question
 it waits a full minute (a setting, up to five), opening the microphone again
-quietly every ten seconds so a late answer is still heard. A long silence
+quietly every few seconds so a late answer is still heard (on Emkay without
+the listening sound, and listening until the next time). A long silence
 gets a kind word ("take your time") and the question again, then a gentle
 "are you still there?" – only after that does the lesson pause.
 

@@ -72,7 +72,7 @@ class TeacherSkill(ConversationalSkill):
     teacher_id: str = ""
     practice_count: int = 6
     answer_seconds: int = 60        # time to think before the question is asked again (three times, then a pause)
-    listen_every: int = 10          # the microphone is opened again this often while waiting
+    listen_every: int = 6           # the microphone is opened again this often while waiting
     demo_pause: float = 2.0         # seconds between the examples in a demo
     #: words that cover more than one engine, and the engines they cover:
     #: {"plus": ["addition_facts", "column_addition"]}. The words are in the
@@ -367,10 +367,16 @@ class TeacherSkill(ConversationalSkill):
         return None
 
     def _listen_again(self):
-        """Open the microphone again, without a word, so a late answer is heard."""
+        """Open the microphone again, without a word, so a late answer is heard.
+
+        "quiet" and "wait" are for listeners that know them (Emkay): no
+        listening sound, nothing said when nobody spoke, and waiting a little
+        less than until the next time – so there is hardly a gap. A device's
+        listener ignores them and listens as after any question."""
+        every = max(3.0, float(self.settings.get("listen_every", self.listen_every)))
         try:
             self._keep_active()
-            self.bus.emit(Message("mycroft.mic.listen"))
+            self.bus.emit(Message("mycroft.mic.listen", {"quiet": True, "wait": max(2.0, every - 1)}))
         except Exception:
             pass
 

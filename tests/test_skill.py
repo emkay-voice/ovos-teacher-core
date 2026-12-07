@@ -182,3 +182,13 @@ def test_silence_is_met_kindly_before_a_pause(tmp_path):
         turn = lesson.respond(None if turn.expect else None)
     text = " ".join(said)
     assert "god tid" in text or "Tænk dig bare godt om" in text
+
+
+def test_listening_again_is_quiet(skill, monkeypatch):
+    sent = []
+    monkeypatch.setattr(skill.bus, "emit", lambda m: sent.append(m))
+    monkeypatch.setattr(skill, "activate", lambda *a, **k: None)
+    skill.settings["listen_every"] = 6
+    skill._listen_again()
+    listen = [m for m in sent if m.msg_type == "mycroft.mic.listen"][0]
+    assert listen.data == {"quiet": True, "wait": 5.0}
