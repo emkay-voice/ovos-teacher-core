@@ -1,0 +1,6 @@
+- id: nordic
+  grade: g3
+  params: {countries: [denmark, norway, sweden, finland, iceland]}
+- id: europe
+  grade: g5
+  params: {countries: [denmark, norway, sweden, finland, iceland, germany, france, spain, italy, poland, netherlands, united_kingdom]}

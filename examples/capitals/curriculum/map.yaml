@@ -1,0 +1,9 @@
+g3:
+  - goal: nordic_capitals
+    practise: [capitals/nordic]
+g5:
+  - goal: european_capitals
+    practise: [capitals/europe]
+  - goal: find_on_a_map
+    kind: practical
+    activity: activity_map

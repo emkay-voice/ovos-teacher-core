@@ -1,0 +1,13 @@
+{
+ "teacher.learners": "Elever",
+ "teacher.learner.meta": "{topics}",
+ "teacher.learners.empty": "Ingen elever endnu. Sig \"det er Sofies tur\" – med barnets eget navn – for at tilføje en.",
+ "teacher.practice_count": "Opgaver pr. lektion",
+ "teacher.practice_count.hint": "Hvor mange eleven laver selv efter eksemplet og den, I tager sammen.",
+ "teacher.explain": "Forklaring",
+ "teacher.explain.hint": "Om et trin, eleven allerede kender, starter med én, I tager sammen.",
+ "teacher.explain.normal": "Én sammen først",
+ "teacher.explain.short": "Direkte til øvelserne",
+ "capitals.title": "Hovedstæder",
+ "capitals.intro": "Lær Europas hovedstæder. Sig »lær mig hovedstæder«."
+}

@@ -1,0 +1,11 @@
+{
+ "controlpanel": 1,
+ "id": "capitals-teacher",
+ "title": "capitals.title",
+ "group": "everyday",
+ "bus": "ovos.teacher.capitals.",
+ "blocks": [
+  {"type": "text", "text": "capitals.intro"},
+  {"type": "teacher-core"}
+ ]
+}

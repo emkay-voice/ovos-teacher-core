@@ -1,0 +1,76 @@
+"""TeacherSkill on a fake bus, with the capitals example as the teacher."""
+import pytest
+from ovos_utils.fakebus import FakeBus
+
+from examples.capitals import CapitalsTeacherSkill
+from ovos_bus_client.message import Message
+
+
+@pytest.fixture
+def skill(tmp_path, monkeypatch):
+    s = CapitalsTeacherSkill(bus=FakeBus(), skill_id="capitals-example.test")
+    s.settings["learners_file"] = str(tmp_path / "learners.json")
+    s.initialize()
+    s.said = []
+    monkeypatch.setattr(s, "speak", lambda text, *a, **k: s.said.append(text))
+    s.gui = None
+    return s
+
+
+def set_lang(skill, monkeypatch, lang):
+    monkeypatch.setattr(type(skill), "lang", property(lambda self: lang))
+
+
+def answers(skill, monkeypatch, replies):
+    replies = iter(replies)
+
+    def get_response(dialog=None, *a, **k):
+        skill.said.append(dialog)
+        return next(replies, None)
+    monkeypatch.setattr(skill, "get_response", get_response)
+
+
+def test_a_new_learner_is_asked_name_and_grade(skill, monkeypatch):
+    set_lang(skill, monkeypatch, "en-US")
+    answers(skill, monkeypatch, ["my name is Sofie", "I'm in grade 3"] + ["Oslo"] * 20)
+    skill.handle_lesson(Message("x", {"utterance": "teach me capitals", "topic": "capitals"}))
+    learner = skill.progress.learner()
+    assert learner["name"] == "Sofie" and learner["grade"] == "g3"
+    assert any("capital of" in (line or "") for line in skill.said)
+    assert skill.progress.tried(learner, "capitals", "capitals") > 0
+
+
+def test_grade_from_what_is_said(skill, monkeypatch):
+    set_lang(skill, monkeypatch, "da-DK")
+    assert skill.grade_in("jeg går i 4. klasse") == "g4"
+    assert skill.grade_in("børnehaveklasse") == "k"
+    assert skill.grade_in("jeg går i børnehave") == "p4"
+    assert skill.grade_in("jeg er fem år") == "k"
+    assert skill.grade_in("ved ikke") is None
+
+
+def test_switching_learner(skill, monkeypatch):
+    set_lang(skill, monkeypatch, "en-US")
+    skill.progress.add("emil", "g5")
+    skill.progress.add("ida", "g2")
+    skill.handle_switch_learner(Message("x", {"name": "emil"}))
+    assert skill.progress.learner()["name"] == "Emil"
+    answers(skill, monkeypatch, ["grade 1"])
+    skill.handle_switch_learner(Message("x", {"name": "noah"}))
+    assert skill.progress.learner()["grade"] == "g1"
+
+
+def test_an_unknown_topic_is_said(skill, monkeypatch):
+    set_lang(skill, monkeypatch, "en-US")
+    skill.progress.add("emil", "g5")
+    skill.handle_lesson(Message("x", {"utterance": "teach me knitting", "topic": "knitting"}))
+    assert "capitals" in skill.said[-1]
+
+
+def test_panel_lists_learners(skill, monkeypatch):
+    set_lang(skill, monkeypatch, "en-US")
+    skill.progress.add("emil", "g5")
+    got = []
+    skill.bus.on("ovos.teacher.capitals.learners.response", lambda m: got.append(m.data))
+    skill.handle_panel_learners(Message("ovos.teacher.capitals.learners"))
+    assert got and got[0]["items"][0]["grade"] == "grade 5"

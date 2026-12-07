@@ -26,8 +26,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-skill = ["ovos-workshop>=0.0.15,<10.0.0"]
-test = ["pytest"]
+# TeacherSkill, the OpenVoiceOS skill a teacher builds on
+skill = ["ovos-workshop>=0.0.15,<10.0.0", "ovos-number-parser"]
+test = ["pytest", "ovos-workshop>=0.0.15,<10.0.0", "ovos-number-parser"]
 
 [project.urls]
 Homepage = "https://github.com/emkay-voice/ovos-teacher-core"

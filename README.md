@@ -4,46 +4,73 @@
 > It may change a lot, or be dropped. Not in the Emkay store yet.
 
 A shared library for [OpenVoiceOS](https://openvoiceos.org) teacher skills.
-It holds everything a teacher needs that is not the school subject itself:
+It holds everything a teacher needs that is not the school subject itself, so a
+new teacher is **engines plus content**. Made for
+[Emkay](https://github.com/emkay-voice/emkay), works on any OpenVoiceOS. It is
+light, pure Python, so it also runs in Emkay Light.
 
-- **engines** – a small contract for anything that makes problems: levels as
-  named presets, a deterministic `generate(level, seed)`, worked steps,
-  hints, typical mistakes, and checking an answer (right / wrong / nearly);
-- **lessons** – *I show you, we do one together, you practise*, plus quick
-  practice, homework help and a quiz for several children taking turns;
-- **adaptive levels** – placement, moving up and down, mastery and review
-  after 1, 3, 7 and 21 days, spotting patterns in mistakes;
-- **learners** – local profiles and switching learner ("it's Sofie now");
-- **curriculum** – one shared international grade ladder by age, from
-  pre-school to grade 10, and curriculum maps in YAML;
-- **shared dialogs** for praise, correction and hints (en, da, sv, no) and a
-  shared control-panel page;
-- **test helpers** that check engines over many seeds and check curriculum maps.
-
-Nothing in it knows a school subject or a language. A new teacher is
-**engines plus content**. The first teacher built on it is the
+The first teacher built on it is the
 [maths teacher](https://github.com/emkay-voice/ovos-skill-math-teacher).
-Teachers for Danish, English and other languages, geography and science
-quizzes will follow.
+Teachers for Danish, English and other languages, geography and a science quiz
+are meant to follow.
 
-It is made for [Emkay](https://github.com/emkay-voice/emkay), OpenVoiceOS in
-the browser, and works on any OpenVoiceOS. It is light, pure Python, so it
-also runs in Emkay Light.
+## How Emkay teaches
 
-**Status:** being built. Planned work is tracked in the issues.
+Every teacher teaches the same way:
+
+- **I show you** – Emkay solves one out loud, step by step.
+- **We do one together** – Emkay asks the small questions on the way.
+- **You practise** – a handful on your own, with hints, praise, and an
+  explanation of the mistake when it goes wrong.
+
+Besides the lesson there is **quick practice** ("give me ten"), **homework
+help** (the learner says a problem, Emkay explains it) and a **quiz** where
+several children take turns, each at their own level. "Hint", "say it again",
+"I don't know" and "stop" work everywhere.
+
+## What is in it
+
+| Part | What |
+|---|---|
+| [engine.py](ovos_teacher_core/engine.py) | The engine contract: an engine makes one kind of problem – with its knobs, its levels, worked steps, hints and typical mistakes – and checks an answer: right, wrong or nearly |
+| [grades.py](ovos_teacher_core/grades.py) | One grade ladder for every country, by age: pre-school (3) to grade 10 (16) |
+| [curriculum.py](ovos_teacher_core/curriculum.py) | Levels and curriculum maps in YAML: grade → goals → levels, with practical and oral goals marked |
+| [lesson.py](ovos_teacher_core/lesson.py) | The lesson, quick practice, review, homework help and the quiz – text in, text out |
+| [adaptive.py](ovos_teacher_core/adaptive.py) | Placement, up and down the levels, mastery, review after 1, 3, 7 and 21 days, mistake patterns |
+| [progress.py](ovos_teacher_core/progress.py) | Learners on the device, shared by all teachers ("it's Sofie's turn") |
+| [speech.py](ovos_teacher_core/speech.py) | Dialogs and vocab in OpenVoiceOS' own format; the teacher decides how values are said and answers heard |
+| [skill.py](ovos_teacher_core/skill.py) | `TeacherSkill`, the OpenVoiceOS skill a teacher builds on |
+| [controlpanel.py](ovos_teacher_core/controlpanel.py) | The shared control-panel page (learners, stop, settings), put together with the teacher's own |
+| [testing.py](ovos_teacher_core/testing.py) | Test helpers: engines over many seeds, dialogs in every language, curriculum maps |
+| [data.py](ovos_teacher_core/data.py) | Finding data packages that have their own licence |
+
+## Make a teacher
+
+[docs/new-teacher.md](docs/new-teacher.md) walks through it, with
+[examples/capitals](examples/capitals) – a whole, small teacher of European
+capitals – to copy.
+
+## Learners and privacy
+
+Learners and their progress are kept in one JSON file on the device
+(`~/.local/share/ovos-teacher-core/learners.json`), shared by every teacher, so
+a child is the same child in maths and in spelling. Nothing is sent anywhere.
+The format is plain, so My Emkay can sync it between a family's devices later.
 
 ## Languages
 
-The shared dialogs (praise, correction, hints, switching learner) come in
-every Emkay language – English and Danish first, the rest machine translated.
-A teacher's own texts live in the teacher.
+The shared dialogs (praise, correction, hints, switching learner) are plain
+OpenVoiceOS `.dialog`, `.voc` and `.intent` files in
+[locale/](ovos_teacher_core/locale), so they translate like any other skill's.
+English and Danish come first; the other Emkay languages follow, machine
+translated. A teacher's own texts live in the teacher.
 
 ## Data and licences
 
-The code is Apache-2.0. Data under other licences (for example CC BY or
-CC BY-SA, such as Tatoeba sentences, Universal Dependencies treebanks or
-Open Trivia DB questions) is never put into this code. It lives in separate
-data files or packages, each with its own licence and credits.
+The code is Apache-2.0. Data under other licences (CC BY or CC BY-SA – Tatoeba
+sentences, Universal Dependencies treebanks, Open Trivia DB questions) never
+goes into it: it lives in separate data packages with their own licence and
+credits. See [docs/DATA.md](docs/DATA.md).
 
 ## Category
 **Education**
