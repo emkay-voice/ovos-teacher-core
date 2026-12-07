@@ -10,6 +10,9 @@
  "teacher.explain.short": "Direkte til øvelserne",
  "teacher.show_board": "Skriv på skærmen",
  "teacher.show_board.hint": "Mens læreren taler, står opgaven og udregningen på skærmen – man hører og læser godt sammen.",
+ "teacher.demo": "Vis alle emner",
+ "teacher.demo_pause": "Pause i gennemgangen (sekunder)",
+ "teacher.demo_pause.hint": "»Vis mig alle eksempler« gennemgår alle emner med ét eksempel hver – »vis mig eksempler på procent« ét emne på alle niveauer. Det her er pausen mellem eksemplerne; sig »stop« for at slutte.",
  "capitals.title": "Hovedstæder",
  "capitals.intro": "Lær Europas hovedstæder. Sig »lær mig hovedstæder«."
 }

@@ -76,6 +76,7 @@ In `locale/<lang>/` (for example `en-US`, `da-DK`):
 | File | What |
 |---|---|
 | `lesson.intent` | "teach me {topic}", "teach me capitals" … – also `explain.intent` ("explain {topic} to me again"), `quick.intent`, `quiz.intent`, `homework.intent`, `progress.intent` if you want them |
+| `demo.intent` | "show me all the capitals examples", "show me examples of {topic}" – the demo. Always name your subject: "show me all the examples" alone would be heard by every teacher, and by any other skill with a demo |
 | `intro_<engine>.dialog` | optional: what this is and how it is done, said before the first example |
 | `group_<name>.voc`, `which_<name>.dialog` | optional: a word that covers several engines ("plus": in your head or in columns) and the question that asks which – with `topic_groups` in the skill |
 | `topic_<engine>.voc` / `.dialog` | the words for the topic, and its name |

@@ -29,9 +29,11 @@ several children take turns, each at their own level. "Hint", "say it again",
 "I don't know" and "stop" work everywhere.
 
 To see that it all looks and sounds right – or to film it – there is a
-**demo**: "show me all the examples" goes through every topic with one worked
-example, "show me examples of …" goes through one topic at every level, from
-the easiest to the hardest. Nobody is asked anything and nothing is saved;
+**demo**: "show me all the maths examples" goes through every topic with one
+worked example, "show me examples of percentages" goes through one topic at
+every level, from the easiest to the hardest. The sentences are the
+teacher's own (`demo.intent`) and name its subject, so several teachers – or
+other skills with a demo – don't answer each other's. Nobody is asked anything and nothing is saved;
 "stop" ends it. It can also be started from the control panel.
 
 While the teacher talks, what it says is written on the screen – the problem

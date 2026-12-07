@@ -39,8 +39,8 @@ from .lesson import Demo, Homework, Lesson, Quiz, Teacher
 from .progress import Progress
 from .speech import CORE_LOCALE, AnswerReader, Renderer, find_file, lang_dir
 
-TEACHER_INTENTS = ("lesson", "explain", "quick", "quiz", "homework", "progress")
-CORE_INTENTS = ("switch_learner", "demo")
+TEACHER_INTENTS = ("lesson", "explain", "quick", "quiz", "homework", "progress", "demo")
+CORE_INTENTS = ("switch_learner",)
 
 
 def default_parse(utterance: str, problem, lang: str):
@@ -403,7 +403,7 @@ class TeacherSkill(ConversationalSkill):
         self.run(Lesson(self._teacher(), learner, eid, level=level, mode=mode))
 
     def handle_demo(self, message):
-        """ "Show me all the examples": every topic with one worked example.
+        """ "Show me all the maths examples": every topic with one worked example.
         "Show me examples of percentages": that topic at every level. Nobody
         is asked anything and no progress is saved – for testing, and for
         showing the teacher off."""
@@ -411,6 +411,9 @@ class TeacherSkill(ConversationalSkill):
         topic = message.data.get("topic") or ""
         learner = self._learner(ask=False) or {"name": "", "grade": "g3"}
         eid = (self.engine_for(topic, learner) if topic else None) or self.engine_for(utterance, learner)
+        if topic and not eid:
+            self._say("topic_unknown", {"topics": self._topics()})
+            return
         self.run(Demo(self._teacher(), [eid] if eid else None))
 
     def handle_quick(self, message):
