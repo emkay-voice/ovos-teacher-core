@@ -153,18 +153,18 @@ def test_what_is_said_in_a_lesson_reaches_it_through_converse(skill, monkeypatch
     assert not skill.can_converse(msg("Oslo"))
 
 
-def test_a_slow_answer_is_waited_for_with_the_microphone_opened_again(skill, monkeypatch):
-    """Children think at their own pace: while waiting, the microphone is
-    opened again now and then, quietly, and a late answer still counts."""
+def test_a_slow_answer_is_waited_for_listening_on(skill, monkeypatch):
+    """Children think at their own pace: while waiting, the teacher keeps the
+    listener listening (ovos-patient-listening), and a late answer still counts."""
     import threading
-    opened = []
-    monkeypatch.setattr(skill, "_listen_again", lambda: opened.append(1))
+    kept = []
+    monkeypatch.setattr(skill, "keep_listening", lambda: kept.append(1))
     skill.settings["answer_seconds"] = 20
     skill.settings["listen_every"] = 3
     skill._session = object()
     threading.Timer(7, lambda: skill._heard.put("Oslo")).start()
     assert skill.wait_for_answer() == "Oslo"
-    assert len(opened) == 2                                   # after 3 and 6 seconds
+    assert len(kept) == 2                                     # after 3 and 6 seconds
     skill._session = None
 
 
@@ -187,26 +187,25 @@ def test_silence_is_met_kindly_before_a_pause(tmp_path):
 def test_a_lesson_asks_for_hybrid_listening_and_puts_it_back(skill, monkeypatch):
     """OVOS' own way to hear a late answer without the wake word: the
     listener's hybrid mode (ovos-dinkum-listener), kept open by staying active."""
-    from ovos_bus_client.message import Message
     sent = []
     skill.bus.on("recognizer_loop:state.get",
                  lambda m: skill.bus.emit(m.reply("recognizer_loop:state", {"mode": "wakeword"})))
     skill.bus.on("recognizer_loop:state.set", lambda m: sent.append(m.data["mode"]))
-    assert skill._listen_on() is True and sent == ["hybrid"]
-    skill._listen_as_before()
+    assert skill.listen_on() is True and sent == ["hybrid"]
+    skill.listen_as_before()
     assert sent == ["hybrid", "wakeword"]
 
 
-def test_without_listening_modes_the_microphone_is_opened_again(skill, monkeypatch):
+def test_without_listening_modes_the_microphone_is_opened_again(skill):
     opened = []
-    monkeypatch.setattr(skill, "_listen_again", lambda: opened.append(1))
-    assert skill._listen_on() is False                       # nobody answers recognizer_loop:state.get
-    skill._listens_on = False
+    skill.bus.on("mycroft.mic.listen", lambda m: opened.append(1))
+    assert skill.listen_on() is False                        # nobody answers recognizer_loop:state.get
     skill.settings["answer_seconds"] = 3.5
     skill.settings["listen_every"] = 3
     skill._session = object()
     assert skill.wait_for_answer() is None and opened == [1]
     skill._session = None
+    skill.listen_as_before()
 
 
 def test_progress_is_summed_up_said_shown_and_downloaded_as_a_pdf(skill, monkeypatch):
