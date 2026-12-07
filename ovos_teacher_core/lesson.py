@@ -284,8 +284,11 @@ def _same(a, b):
 class Lesson(Session):
     """I show you, we do one together, you practise – or practice only.
 
-    ``mode`` is "lesson", "quick" (practice only, ``count`` problems) or
-    "review" (practice only, on a mastered level that is due).
+    ``mode`` is "lesson", "explain" (shown and done together again, whatever
+    the learner's level – "explain it to me again"), "quick" (practice only,
+    ``count`` problems) or "review" (practice only, on a mastered level that
+    is due). A lesson that shows an example starts with the teacher's
+    ``intro_<engine>`` dialog, if it has one: what this is and how it is done.
     """
 
     def __init__(self, teacher: Teacher, learner: dict, engine_id: str, level: Optional[str] = None,
@@ -297,9 +300,11 @@ class Lesson(Session):
         self.placing = teacher.progress.tried(learner, teacher.id, engine_id) == 0
         self.level = level or st.get("level") or adaptive.start_level(self.engine, learner["grade"])
         self.mode = mode
-        self.count = count or (4 if mode == "review" else teacher.practice_count)
+        self.count = count or {"review": 4, "explain": 3}.get(mode, teacher.practice_count)
         known = st["levels"].get(self.level, {}).get("tried", 0) > 0
-        if mode != "lesson":
+        if mode == "explain":
+            self.phases = ["show", "together", "practise"]
+        elif mode != "lesson":
             self.phases = ["practise"]
         elif known:
             self.phases = ["practise"] if teacher.explain == "short" else ["together", "practise"]
@@ -315,9 +320,12 @@ class Lesson(Session):
     def _run(self):
         name = self.learner["name"]
         self.board.clear(self._topic())
-        key = {"lesson": "lesson_intro", "quick": "quick_intro", "review": "lesson_review"}[self.mode]
+        key = {"lesson": "lesson_intro", "explain": "explain_again", "quick": "quick_intro",
+               "review": "lesson_review"}[self.mode]
         self.say(key, {"topic": self._topic(), "name": name, "count": self.count})
         if "show" in self.phases:
+            if self.r.has("intro_" + self.engine.id):
+                self.say("intro_" + self.engine.id)
             p = self.problem(self.engine, self.level)
             self.say("show_intro")
             self.say("q_" + p.question, p.data)
@@ -325,7 +333,7 @@ class Lesson(Session):
             self.answer(p)
         if "together" in self.phases:
             yield from self.together(self.engine, self.problem(self.engine, self.level))
-        if self.mode == "lesson":
+        if self.mode in ("lesson", "explain"):
             self.say("practice_intro", {"count": self.count})
         for i in range(self.count):
             if i:

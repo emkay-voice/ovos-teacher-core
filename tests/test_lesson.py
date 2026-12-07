@@ -168,3 +168,14 @@ def test_the_board_names_the_line_being_said(tmp_path):
         if lesson.done:
             break
         turn = lesson.respond(DANISH[lesson.last_problem.answer])
+
+
+def test_explain_again_shows_it_whatever_the_level(tmp_path):
+    t = make_teacher(tmp_path, count=2)
+    learner = t.progress.add("emil", "g5")
+    t.progress.record(learner, "capitals", "capitals", "europe", adaptive.RIGHT)
+    assert Lesson(t, learner, "capitals").phases == ["together", "practise"]     # known: no example
+    lesson = Lesson(t, learner, "capitals", mode="explain")
+    assert lesson.phases == ["show", "together", "practise"] and lesson.count == 3
+    said = play(lesson, lambda s: DANISH[s.last_problem.answer])
+    assert "igen" in said[0]

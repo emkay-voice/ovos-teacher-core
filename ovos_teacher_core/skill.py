@@ -34,7 +34,7 @@ from .lesson import Homework, Lesson, Quiz, Teacher
 from .progress import Progress
 from .speech import CORE_LOCALE, AnswerReader, Renderer, find_file, lang_dir
 
-TEACHER_INTENTS = ("lesson", "quick", "quiz", "homework", "progress")
+TEACHER_INTENTS = ("lesson", "explain", "quick", "quiz", "homework", "progress")
 CORE_INTENTS = ("switch_learner",)
 
 
@@ -61,6 +61,10 @@ def default_parse(utterance: str, problem, lang: str):
 class TeacherSkill(OVOSSkill):
     teacher_id: str = ""
     practice_count: int = 6
+    #: words that cover more than one engine, and the engines they cover:
+    #: {"plus": ["addition_facts", "column_addition"]}. The words are in the
+    #: teacher's group_<name>.voc; which_<name>.dialog asks which is meant.
+    topic_groups: dict = {}
 
     # ---- what a teacher gives ----------------------------------------------
     def make_engines(self) -> List[Engine]:
@@ -234,6 +238,33 @@ class TeacherSkill(OVOSSkill):
                     best, best_len = eid, len(phrase)
         return best
 
+    def group_in(self, utterance: str) -> Optional[str]:
+        """A topic group named in the utterance ("plus" covers adding in your
+        head and in columns)."""
+        for group in self.topic_groups:
+            for phrase in self.voc_list(f"group_{group}") or []:
+                if re.search(rf"\b{re.escape(phrase.lower())}\b", utterance.lower()):
+                    return group
+        return None
+
+    def engine_for(self, utterance: str, learner: dict) -> Optional[str]:
+        """The engine meant: named outright, or picked from a group – by the
+        learner's grade when only one fits, else by asking which."""
+        eid = self.topic_in(utterance)
+        if eid:
+            return eid
+        group = self.group_in(utterance)
+        if not group:
+            return None
+        members = [e for e in self.topic_groups[group] if e in self.engines]
+        fits = [e for e in members if in_band(learner["grade"], self.engines[e].grade_from,
+                                              self.engines[e].grade_to)] or members[:1]
+        if len(fits) == 1:
+            return fits[0]
+        said = self.get_response(self._teacher().renderer.line(f"which_{group}"))
+        picked = self.topic_in(said or "")
+        return picked if picked in fits else fits[0]
+
     def choose(self, learner: dict):
         """(engine_id, level, mode) when the learner asks for no topic:
         a review that is due first, else the topic in their grade they have
@@ -280,17 +311,30 @@ class TeacherSkill(OVOSSkill):
             self._board_shown = False
 
     def handle_lesson(self, message):
+        self._lesson(message, "lesson")
+
+    def handle_explain(self, message):
+        """ "Explain column addition to me again": shown and done together,
+        whatever the learner's level; "from the start" begins at the first level."""
+        self._lesson(message, "explain")
+
+    def _lesson(self, message, mode):
         learner = self._learner()
         if not learner:
             return
         topic = message.data.get("topic") or ""
-        eid = self.topic_in(topic) or self.topic_in(message.data.get("utterance", ""))
+        utterance = message.data.get("utterance", "")
+        eid = self.engine_for(topic, learner) if topic else None
+        eid = eid or self.engine_for(utterance, learner)
         if topic and not eid:
             self._say("topic_unknown", {"topics": self._topics()})
             return
-        level, mode = None, "lesson"
+        level = None
         if not eid:
-            eid, level, mode = self.choose(learner)
+            eid, level, chosen = self.choose(learner)
+            mode = chosen if mode == "lesson" else mode
+        if mode == "explain" and self.voc_match_core(utterance, "from_start"):
+            level = self.engines[eid].levels[0].id
         self.run(Lesson(self._teacher(), learner, eid, level=level, mode=mode))
 
     def handle_quick(self, message):
@@ -298,7 +342,7 @@ class TeacherSkill(OVOSSkill):
         if not learner:
             return
         utt = message.data.get("utterance", "")
-        eid = self.topic_in(message.data.get("topic") or utt) or self.choose(learner)[0]
+        eid = self.engine_for(message.data.get("topic") or utt, learner) or self.choose(learner)[0]
         count = default_parse(message.data.get("count") or "", None, self.lang) or self.practice_count
         self.run(Lesson(self._teacher(), learner, eid, mode="quick", count=max(1, min(int(count), 30))))
 

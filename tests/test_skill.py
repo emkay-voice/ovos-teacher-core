@@ -85,3 +85,35 @@ def test_the_board_is_shown_while_it_is_said(skill, monkeypatch):
     skill.handle_lesson(Message("x", {"utterance": "teach me capitals", "topic": "capitals"}))
     assert shown and all(b is None or "lines" in b for b in shown)
     assert len(shown) == len(skill.said)          # one board for every line said or asked
+
+
+def test_explain_from_the_start(skill, monkeypatch):
+    set_lang(skill, monkeypatch, "da-DK")
+    skill.progress.add("emil", "g5")
+    runs = []
+    monkeypatch.setattr(skill, "run", lambda session: runs.append(session))
+    skill.handle_explain(Message("x", {"utterance": "forklar mig hovedstæder fra start", "topic": "hovedstæder"}))
+    assert runs[0].mode == "explain" and runs[0].level == "nordic"
+    skill.handle_explain(Message("x", {"utterance": "forklar mig hovedstæder igen", "topic": "hovedstæder"}))
+    assert runs[1].level == "europe"
+
+
+def test_a_group_word_picks_by_grade_or_asks(skill, monkeypatch):
+    set_lang(skill, monkeypatch, "en-US")
+    from examples.capitals.engine import Capitals
+
+    class Rivers(Capitals):
+        id = "rivers"
+        grade_from, grade_to = "g5", "g9"
+    skill.engines["rivers"] = Rivers()
+    skill.engines["rivers"].levels = skill.engines["capitals"].levels
+    skill.topic_groups = {"europe": ["capitals", "rivers"]}
+    monkeypatch.setattr(skill, "voc_list", lambda name, *a, **k: {
+        "group_europe": ["europe"], "topic_capitals": ["capitals"], "topic_rivers": ["rivers"]}.get(name, []))
+    young = skill.progress.add("ida", "g3")
+    assert skill.engine_for("teach me europe", young) == "capitals"      # only one fits her grade
+    older = skill.progress.add("emil", "g5")
+    asked = []
+    monkeypatch.setattr(skill, "get_response", lambda dialog=None, *a, **k: asked.append(dialog) or "rivers please")
+    monkeypatch.setattr(skill, "_teacher", lambda lang=None: type("T", (), {"renderer": type("R", (), {"line": lambda self, k, d=None: k})()})())
+    assert skill.engine_for("teach me europe", older) == "rivers" and asked == ["which_europe"]

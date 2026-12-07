@@ -75,7 +75,9 @@ In `locale/<lang>/` (for example `en-US`, `da-DK`):
 
 | File | What |
 |---|---|
-| `lesson.intent` | "teach me {topic}", "teach me capitals" … – also `quick.intent`, `quiz.intent`, `homework.intent`, `progress.intent` if you want them |
+| `lesson.intent` | "teach me {topic}", "teach me capitals" … – also `explain.intent` ("explain {topic} to me again"), `quick.intent`, `quiz.intent`, `homework.intent`, `progress.intent` if you want them |
+| `intro_<engine>.dialog` | optional: what this is and how it is done, said before the first example |
+| `group_<name>.voc`, `which_<name>.dialog` | optional: a word that covers several engines ("plus": in your head or in columns) and the question that asks which – with `topic_groups` in the skill |
 | `topic_<engine>.voc` / `.dialog` | the words for the topic, and its name |
 | `q_<question>.dialog` | the question, with `{fields}` from the problem's data |
 | `step_<key>.dialog`, `ask_<ask_key>.dialog` | the worked steps, and their small questions |
