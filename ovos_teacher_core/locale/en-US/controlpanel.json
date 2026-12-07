@@ -9,5 +9,8 @@
  "teacher.explain.normal": "One together first",
  "teacher.explain.short": "Straight to practice",
  "teacher.show_board": "Write on the screen",
- "teacher.show_board.hint": "While the teacher talks, the problem and the working are written on the screen – hearing and reading go well together."
+ "teacher.show_board.hint": "While the teacher talks, the problem and the working are written on the screen – hearing and reading go well together.",
+ "teacher.demo": "Show every topic",
+ "teacher.demo_pause": "Pause in the demo (seconds)",
+ "teacher.demo_pause.hint": "\"Show me all the examples\" goes through every topic with one worked example – \"show me examples of percentages\" one topic at every level. This is the pause between examples; say \"stop\" to end it."
 }

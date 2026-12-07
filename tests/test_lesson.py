@@ -179,3 +179,41 @@ def test_explain_again_shows_it_whatever_the_level(tmp_path):
     assert lesson.phases == ["show", "together", "practise"] and lesson.count == 3
     said = play(lesson, lambda s: DANISH[s.last_problem.answer])
     assert "igen" in said[0]
+
+
+def test_a_demo_shows_examples_and_asks_nothing(tmp_path):
+    from ovos_teacher_core.lesson import Demo
+    t = make_teacher(tmp_path)
+    demo = Demo(t)
+    turns, turn = [], demo.start()
+    for _ in range(50):
+        turns.append(turn)
+        if demo.done:
+            break
+        turn = demo.respond(None)
+    assert demo.done and not any(tn.expect for tn in turns)
+    said = " ".join(line for tn in turns for line in tn.lines)
+    assert "Emne 1 af 1" in said and "gennemgangen" in said
+    assert t.progress.names() == []                      # nothing saved for anyone
+
+
+def test_a_demo_of_one_topic_goes_through_every_level(tmp_path):
+    from ovos_teacher_core.lesson import Demo
+    t = make_teacher(tmp_path)
+    engine = next(iter(t.engines.values()))
+    demo = Demo(t, [engine.id])
+    turn, said = demo.start(), []
+    while True:
+        said += turn.lines
+        if demo.done:
+            break
+        turn = demo.respond(None)
+    assert sum("Niveau" in line for line in said) == len(engine.levels)
+
+
+def test_a_demo_stops(tmp_path):
+    from ovos_teacher_core.lesson import Demo
+    demo = Demo(make_teacher(tmp_path))
+    demo.start()
+    demo.stop()
+    assert demo.done

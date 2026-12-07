@@ -1,0 +1,8 @@
+vis (mig|) alle eksempler(ne|)
+vis (mig|) alle emner(ne|)
+(kør|start|vis) (en|) demo
+demotilstand
+(gennemgå|kør) alle emner(ne|)
+vis (mig|) (nogle|) eksempler på {topic}
+vis (mig|) alle niveauer i {topic}
+(kør|start|vis) (en|) demo (af|med) {topic}

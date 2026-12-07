@@ -35,12 +35,12 @@ from . import board as _board
 from . import curriculum
 from .engine import Engine, NUMBER
 from .grades import GRADE_IDS, grade_for_age, grade_from_school_year, in_band
-from .lesson import Homework, Lesson, Quiz, Teacher
+from .lesson import Demo, Homework, Lesson, Quiz, Teacher
 from .progress import Progress
 from .speech import CORE_LOCALE, AnswerReader, Renderer, find_file, lang_dir
 
 TEACHER_INTENTS = ("lesson", "explain", "quick", "quiz", "homework", "progress")
-CORE_INTENTS = ("switch_learner",)
+CORE_INTENTS = ("switch_learner", "demo")
 
 
 def default_parse(utterance: str, problem, lang: str):
@@ -70,6 +70,7 @@ class TeacherSkill(ConversationalSkill):
     teacher_id: str = ""
     practice_count: int = 6
     answer_seconds: int = 30        # silence this long asks again, twice pauses
+    demo_pause: float = 2.0         # seconds between the examples in a demo
     #: words that cover more than one engine, and the engines they cover:
     #: {"plus": ["addition_facts", "column_addition"]}. The words are in the
     #: teacher's group_<name>.voc; which_<name>.dialog asks which is meant.
@@ -148,6 +149,7 @@ class TeacherSkill(ConversationalSkill):
         bus = f"ovos.teacher.{self.teacher_id}."
         self.add_event(bus + "learners", self.handle_panel_learners)
         self.add_event(bus + "stop", lambda _: self.stop())
+        self.add_event(bus + "demo", self.handle_demo)
 
     def _lang_dirs(self, root):
         return [d for d in (lang_dir(root, lang) for lang in self.native_langs) if d]
@@ -307,9 +309,26 @@ class TeacherSkill(ConversationalSkill):
                 boards = turn.boards or [None] * len(lines)
                 asking = turn.expect and not turn.done
                 for k, (line, board) in enumerate(zip(lines, boards)):
+                    if self._session is not session:  # stopped while talking
+                        return
                     self.show_board(board)
                     last = k == len(lines) - 1
                     self.speak(line, expect_response=asking and last, wait=True)
+                if not asking and not turn.done and self._session is session:
+                    # a pause with nobody asked (a demo between examples): wait a
+                    # little, unless "stop" comes, then go on
+                    self._keep_active()
+                    try:
+                        heard = self._heard.get(timeout=float(self.settings.get("demo_pause", self.demo_pause)))
+                        if heard is None or self.voc_match_core(heard, "stop"):
+                            session.stop()
+                            break
+                    except queue.Empty:
+                        pass                        # anything else said just skips the pause
+                    if self._session is not session:
+                        break
+                    turn = session.respond(None)
+                    continue
                 if not asking:
                     break
                 self._keep_active()
@@ -382,6 +401,17 @@ class TeacherSkill(ConversationalSkill):
         if mode == "explain" and self.voc_match_core(utterance, "from_start"):
             level = self.engines[eid].levels[0].id
         self.run(Lesson(self._teacher(), learner, eid, level=level, mode=mode))
+
+    def handle_demo(self, message):
+        """ "Show me all the examples": every topic with one worked example.
+        "Show me examples of percentages": that topic at every level. Nobody
+        is asked anything and no progress is saved – for testing, and for
+        showing the teacher off."""
+        utterance = message.data.get("utterance", "")
+        topic = message.data.get("topic") or ""
+        learner = self._learner(ask=False) or {"name": "", "grade": "g3"}
+        eid = (self.engine_for(topic, learner) if topic else None) or self.engine_for(utterance, learner)
+        self.run(Demo(self._teacher(), [eid] if eid else None))
 
     def handle_quick(self, message):
         learner = self._learner()

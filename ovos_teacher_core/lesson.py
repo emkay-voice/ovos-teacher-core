@@ -30,7 +30,7 @@ from typing import Dict, List, Optional
 
 from . import adaptive
 from .board import Board
-from .engine import Engine, Problem, Verdict
+from .engine import Level, Engine, Problem, Verdict
 
 
 @dataclass
@@ -77,6 +77,7 @@ class Session:
         self._out = []
         self._boards = []
         self._gen = None
+        self.listening = True          # False: the next turn is a pause, nobody is asked anything
 
     # ---- public --------------------------------------------------------
     def start(self) -> Turn:
@@ -123,7 +124,7 @@ class Session:
     def _turn(self, expect):
         lines, self._out = self._out, []
         boards, self._boards = self._boards, []
-        return Turn(lines, expect and not self.done, self.display, self.done, boards)
+        return Turn(lines, expect and self.listening and not self.done, self.display, self.done, boards)
 
     def _wrapped(self):
         try:
@@ -468,3 +469,59 @@ class Quiz(Session):
         else:
             self.say("quiz_tie")
         self.say("bye", {})
+
+
+class Demo(Session):
+    """Every topic shown with one worked example – or one topic at every
+    level, from the easiest to the hardest. Nobody is asked anything: it is
+    for seeing that it all looks and sounds right, and for showing it off.
+
+    Each example is its own turn, so the skill can pause between them, and
+    "stop" ends it. Nothing is written to any learner's progress.
+    """
+
+    def __init__(self, teacher: Teacher, engine_ids: Optional[List[str]] = None, seed: Optional[int] = None):
+        super().__init__(teacher, seed)
+        self.engine_ids = list(engine_ids or teacher.engines)
+        self.single = engine_ids is not None and len(self.engine_ids) == 1
+        self.listening = False
+
+    def _topic(self, eid):
+        return self.r.line("topic_" + eid) if self.r.has("topic_" + eid) else eid
+
+    def _example(self, engine: Engine, level: Level):
+        p = self.problem(engine, level.id)
+        self.say("q_" + p.question, p.data)
+        self.steps(p)
+        self.answer(p)
+
+    def _grade(self, level: Level) -> str:
+        key = "grade_" + level.grade
+        return self.r.line(key) if self.r.has(key) else level.grade
+
+    def _run(self):
+        if self.single:
+            engine = self.t.engines[self.engine_ids[0]]
+            self.board.clear(self._topic(engine.id))
+            self.say("demo_one_topic", {"topic": self._topic(engine.id), "count": len(engine.levels)})
+            if self.r.has("intro_" + engine.id):
+                self.say("intro_" + engine.id)
+            for n, level in enumerate(engine.levels, 1):
+                yield
+                self.board.clear(self._topic(engine.id))
+                self.say("demo_level", {"n": n, "total": len(engine.levels), "grade": self._grade(level)})
+                self._example(engine, level)
+        else:
+            self.board.clear("Demo")
+            self.say("demo_intro", {"count": len(self.engine_ids)})
+            for n, eid in enumerate(self.engine_ids, 1):
+                yield
+                engine = self.t.engines[eid]
+                level = engine.levels[len(engine.levels) // 2]     # one from the middle of the topic
+                self.board.clear(self._topic(eid))
+                self.say("demo_topic", {"n": n, "total": len(self.engine_ids), "topic": self._topic(eid),
+                                        "grade": self._grade(level)})
+                self._example(engine, level)
+        yield
+        self.board.clear("Demo")
+        self.say("demo_done")
