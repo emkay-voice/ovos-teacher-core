@@ -138,7 +138,7 @@ class Session:
 
     def ask(self, line, problem=None):
         """Say ``line`` and wait: ("answer", value) or ("command", name)."""
-        silent = 0
+        silent = misheard = 0
         while True:
             self._emit(line)
             heard = yield
@@ -157,6 +157,11 @@ class Session:
             if kind == "command" and value == "repeat":
                 continue
             if kind == "nothing":
+                # not understood – twice we ask again; the third time we go on
+                # (with help), so a child is never stuck in a loop of "what?"
+                misheard += 1
+                if misheard >= 3:
+                    return "nothing", None
                 self.say("didnt_understand")
                 continue
             return kind, value
@@ -250,7 +255,7 @@ class Session:
                 else:
                     self.say("no_more_hints")
                 continue
-            if kind == "command" and value == "dont_know":
+            if kind == "nothing" or kind == "command" and value == "dont_know":
                 self.say("explain_intro")
                 self.steps(p)
                 self.answer(p)

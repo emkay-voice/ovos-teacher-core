@@ -227,3 +227,12 @@ def test_a_word_is_explained_and_an_example_shown(tmp_path):
     said = play(c, lambda s: next(replies, "nej"))
     assert said[0].startswith("En hovedstad")
     assert any("Hovedstaden i" in line for line in said)
+
+
+def test_a_child_is_never_stuck_on_what_is_not_understood(tmp_path):
+    t = make_teacher(tmp_path)
+    learner = t.progress.add("sofie", "g3")
+    t.reader.parse_answer = lambda *a: None             # never an answer the teacher understands
+    lesson = Lesson(t, learner, "capitals")
+    said = play(lesson, lambda s: "blabla")
+    assert lesson.done and said
