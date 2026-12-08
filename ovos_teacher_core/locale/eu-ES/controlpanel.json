@@ -1,0 +1,22 @@
+{
+ "teacher.learners": "Ikasleak",
+ "teacher.learner.meta": "{topics}",
+ "teacher.learners.empty": "Oraindik ez dago ikaslerik. Esan «Sofiaren txanda da», haurraren izenarekin, bat gehitzeko.",
+ "teacher.practice_count": "Ariketak eskola bakoitzeko",
+ "teacher.practice_count.hint": "Zenbat ariketa egiten dituen ikasleak bakarrik, adibidearen eta elkarrekin egindakoaren ondoren.",
+ "teacher.explain": "Azalpena",
+ "teacher.explain.hint": "Ikasleak dagoeneko dakien maila bat elkarrekin egindako ariketa batekin hasten den ala ez.",
+ "teacher.explain.normal": "Lehenengo bat elkarrekin",
+ "teacher.explain.short": "Zuzenean praktikara",
+ "teacher.show_board": "Pantailan idatzi",
+ "teacher.show_board.hint": "Irakasleak hitz egiten duen bitartean, ariketa eta prozesua pantailan idazten dira: entzutea eta irakurtzea ondo doaz elkarrekin.",
+ "teacher.demo": "Gai guztiak erakutsi",
+ "teacher.demo_pause": "Erakustaldiko etenaldia (segundoak)",
+ "teacher.demo_pause.hint": "«Erakutsi adibide guztiak» gai bakoitza adibide ebatzi batekin pasatzen du; «erakutsi ehunekoen adibideak», gai bat maila guztietan. Hau da adibideen arteko etenaldia; esan «gelditu» amaitzeko.",
+ "teacher.answer_seconds": "Pentsatzeko denbora (segundoak)",
+ "teacher.answer_seconds.hint": "Irakasleak zenbat denbora itxaroten duen isilik erantzun baten zain, noizean behin berriro entzunez, berriro galdetu aurretik. Haur batzuei asko pentsatzea gustatzen zaie.",
+ "teacher.report": "Deskargatu PDF gisa",
+ "teacher.report_all": "Ikasle guztiak PDF gisa",
+ "teacher.answer_questions": "Galderei erantzun",
+ "teacher.answer_questions.hint": "Laguntzaileari egiten zaizkion gaiari buruzko galderei erantzun («zer da izendatzailea?», «zenbat da 47 bider 23?») Wikipediaren edo kalkulagailuaren aurretik, eta nola egiten den erakustea eskaini."
+}

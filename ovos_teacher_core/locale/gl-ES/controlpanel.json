@@ -1,0 +1,22 @@
+{
+ "teacher.learners": "Alumnos",
+ "teacher.learner.meta": "{topics}",
+ "teacher.learners.empty": "Aínda non hai alumnos. Di «tócalle a Sofía», co nome do neno, para engadir un.",
+ "teacher.practice_count": "Exercicios por clase",
+ "teacher.practice_count.hint": "Cantos exercicios fai o alumno só despois do exemplo e do que se fai xuntos.",
+ "teacher.explain": "Explicación",
+ "teacher.explain.hint": "Se un nivel que o alumno xa coñece comeza cun feito xuntos.",
+ "teacher.explain.normal": "Primeiro un xuntos",
+ "teacher.explain.short": "Directo a practicar",
+ "teacher.show_board": "Escribir na pantalla",
+ "teacher.show_board.hint": "Mentres o mestre fala, o exercicio e o desenvolvemento escríbense na pantalla: oír e ler van ben xuntos.",
+ "teacher.demo": "Amosar todos os temas",
+ "teacher.demo_pause": "Pausa na demostración (segundos)",
+ "teacher.demo_pause.hint": "«Ensíname todos os exemplos» percorre cada tema cun exemplo resolto; «ensíname exemplos de porcentaxes», un tema en cada nivel. Esta é a pausa entre exemplos; di «para» para rematar.",
+ "teacher.answer_seconds": "Tempo para pensar (segundos)",
+ "teacher.answer_seconds.hint": "Canto agarda o mestre en silencio unha resposta, volvendo escoitar de cando en vez, antes de preguntar outra vez. A algúns nenos gústalles pensar moito.",
+ "teacher.report": "Descargar en PDF",
+ "teacher.report_all": "Todos os alumnos en PDF",
+ "teacher.answer_questions": "Responder preguntas",
+ "teacher.answer_questions.hint": "Responder ás preguntas sobre a materia que se lle fan ao asistente («que é un denominador?», «canto é 47 por 23?») antes ca Wikipedia ou a calculadora, e ofrecer ensinar como se fai."
+}

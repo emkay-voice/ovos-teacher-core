@@ -1,0 +1,22 @@
+{
+ "teacher.learners": "Allievi",
+ "teacher.learner.meta": "{topics}",
+ "teacher.learners.empty": "Ancora nessun allievo. Di' «tocca a Sofia», con il nome del bambino, per aggiungerne uno.",
+ "teacher.practice_count": "Esercizi per lezione",
+ "teacher.practice_count.hint": "Quanti esercizi fa l'allievo da solo dopo l'esempio e quello fatto insieme.",
+ "teacher.explain": "Spiegazione",
+ "teacher.explain.hint": "Se un livello che l'allievo conosce già comincia con un esercizio fatto insieme.",
+ "teacher.explain.normal": "Prima uno insieme",
+ "teacher.explain.short": "Subito all'esercizio",
+ "teacher.show_board": "Scrivi sullo schermo",
+ "teacher.show_board.hint": "Mentre l'insegnante parla, l'esercizio e i passaggi sono scritti sullo schermo: ascoltare e leggere vanno bene insieme.",
+ "teacher.demo": "Mostra tutti gli argomenti",
+ "teacher.demo_pause": "Pausa nella dimostrazione (secondi)",
+ "teacher.demo_pause.hint": "«Fammi vedere tutti gli esempi» passa ogni argomento con un esempio svolto; «fammi vedere esempi di percentuali» un argomento a ogni livello. Questa è la pausa tra gli esempi; di' «stop» per finire.",
+ "teacher.answer_seconds": "Tempo per pensare (secondi)",
+ "teacher.answer_seconds.hint": "Quanto aspetta in silenzio l'insegnante una risposta, riascoltando ogni tanto, prima di chiedere di nuovo. Ad alcuni bambini piace pensarci a lungo.",
+ "teacher.report": "Scarica in PDF",
+ "teacher.report_all": "Tutti gli allievi in PDF",
+ "teacher.answer_questions": "Rispondi alle domande",
+ "teacher.answer_questions.hint": "Rispondi alle domande sulla materia fatte all'assistente («che cos'è un denominatore?», «quanto fa 47 per 23?») prima di Wikipedia o della calcolatrice, e offri di mostrare come si fa."
+}

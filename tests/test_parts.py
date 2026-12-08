@@ -157,8 +157,18 @@ def test_example_engine_passes_the_checks():
     assert check_locale(join(EXAMPLE, "locale"), ["en-US", "da-DK"]) == []
 
 
+EMKAY_LANGS = ["en-US", "da-DK", "ca-ES", "de-DE", "es-ES", "eu-ES", "fr-FR", "gl-ES", "it-IT", "nb-NO", "nl-NL",
+               "pt-BR", "pt-PT", "sv-SE"]
+
+
 def test_core_locale_is_whole():
-    assert check_locale(CORE_LOCALE, ["en-US", "da-DK"]) == []
+    """The shared words are there in every Emkay language, with the same fields."""
+    assert check_locale(CORE_LOCALE, EMKAY_LANGS) == []
+    import json
+    keys = set(json.load(open(join(CORE_LOCALE, "en-US", "controlpanel.json"), encoding="utf-8")))
+    for lang in EMKAY_LANGS:
+        page = json.load(open(join(CORE_LOCALE, lang, "controlpanel.json"), encoding="utf-8"))
+        assert set(page) == keys, lang
 
 
 def test_a_broken_engine_is_caught():

@@ -1,0 +1,22 @@
+{
+ "teacher.learners": "Elever",
+ "teacher.learner.meta": "{topics}",
+ "teacher.learners.empty": "Ingen elever ennå. Si «det er Sofies tur» – med barnets eget navn – for å legge til en.",
+ "teacher.practice_count": "Oppgaver per time",
+ "teacher.practice_count.hint": "Hvor mange oppgaver eleven gjør selv etter eksempelet og den som gjøres sammen.",
+ "teacher.explain": "Forklaring",
+ "teacher.explain.hint": "Om et nivå eleven allerede kan, starter med en oppgave sammen.",
+ "teacher.explain.normal": "En sammen først",
+ "teacher.explain.short": "Rett til øving",
+ "teacher.show_board": "Skriv på skjermen",
+ "teacher.show_board.hint": "Mens læreren snakker, står oppgaven og utregningen på skjermen – å høre og lese passer godt sammen.",
+ "teacher.demo": "Vis alle emner",
+ "teacher.demo_pause": "Pause i visningen (sekunder)",
+ "teacher.demo_pause.hint": "«Vis meg alle eksemplene» går gjennom hvert emne med ett utregnet eksempel – «vis meg eksempler på prosent» ett emne på hvert nivå. Dette er pausen mellom eksemplene; si «stopp» for å avslutte.",
+ "teacher.answer_seconds": "Tenketid (sekunder)",
+ "teacher.answer_seconds.hint": "Hvor lenge læreren venter stille på et svar – og lytter igjen nå og da – før den spør igjen. Noen barn liker å tenke lenge.",
+ "teacher.report": "Last ned som PDF",
+ "teacher.report_all": "Alle elever som PDF",
+ "teacher.answer_questions": "Svar på spørsmål",
+ "teacher.answer_questions.hint": "Svar på spørsmål om faget som stilles til assistenten – «hva er en nevner?», «hva er 47 ganger 23?» – før Wikipedia eller kalkulatoren, og tilby å vise hvordan."
+}

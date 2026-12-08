@@ -1,0 +1,22 @@
+{
+ "teacher.learners": "Alumnes",
+ "teacher.learner.meta": "{topics}",
+ "teacher.learners.empty": "Encara no hi ha alumnes. Digues «li toca a la Sofia», amb el nom de l'infant, per afegir-ne un.",
+ "teacher.practice_count": "Exercicis per classe",
+ "teacher.practice_count.hint": "Quants exercicis fa l'alumne tot sol després de l'exemple i del que es fa junts.",
+ "teacher.explain": "Explicació",
+ "teacher.explain.hint": "Si un nivell que l'alumne ja coneix comença amb un de fet junts.",
+ "teacher.explain.normal": "Primer un junts",
+ "teacher.explain.short": "Directament a practicar",
+ "teacher.show_board": "Escriure a la pantalla",
+ "teacher.show_board.hint": "Mentre el mestre parla, l'exercici i el procediment s'escriuen a la pantalla: escoltar i llegir van bé junts.",
+ "teacher.demo": "Mostrar tots els temes",
+ "teacher.demo_pause": "Pausa a la demostració (segons)",
+ "teacher.demo_pause.hint": "«Ensenya'm tots els exemples» recorre cada tema amb un exemple resolt; «ensenya'm exemples de percentatges», un tema a cada nivell. Aquesta és la pausa entre exemples; digues «para» per acabar.",
+ "teacher.answer_seconds": "Temps per pensar (segons)",
+ "teacher.answer_seconds.hint": "Quant temps espera el mestre en silenci una resposta, tornant a escoltar de tant en tant, abans de tornar a preguntar. A alguns infants els agrada pensar-hi molt.",
+ "teacher.report": "Baixa en PDF",
+ "teacher.report_all": "Tots els alumnes en PDF",
+ "teacher.answer_questions": "Respondre preguntes",
+ "teacher.answer_questions.hint": "Respondre les preguntes sobre la matèria que es fan a l'assistent («què és un denominador?», «quant fa 47 per 23?») abans que la Viquipèdia o la calculadora, i oferir-se a ensenyar com es fa."
+}

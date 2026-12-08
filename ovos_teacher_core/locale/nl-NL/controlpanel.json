@@ -1,0 +1,22 @@
+{
+ "teacher.learners": "Leerlingen",
+ "teacher.learner.meta": "{topics}",
+ "teacher.learners.empty": "Nog geen leerlingen. Zeg „Sofie is aan de beurt” – met de naam van het kind – om er een toe te voegen.",
+ "teacher.practice_count": "Opgaven per les",
+ "teacher.practice_count.hint": "Hoeveel opgaven de leerling zelf maakt na het voorbeeld en de opgave die samen wordt gedaan.",
+ "teacher.explain": "Uitleg",
+ "teacher.explain.hint": "Of een niveau dat de leerling al kent begint met een opgave samen.",
+ "teacher.explain.normal": "Eerst een samen",
+ "teacher.explain.short": "Meteen oefenen",
+ "teacher.show_board": "Op het scherm schrijven",
+ "teacher.show_board.hint": "Terwijl de leraar praat, staan de opgave en de uitwerking op het scherm – horen en lezen gaan goed samen.",
+ "teacher.demo": "Alle onderwerpen tonen",
+ "teacher.demo_pause": "Pauze in de demo (seconden)",
+ "teacher.demo_pause.hint": "„Laat alle voorbeelden zien” gaat elk onderwerp langs met één uitgewerkt voorbeeld – „laat voorbeelden van procenten zien” één onderwerp op elk niveau. Dit is de pauze tussen de voorbeelden; zeg „stop” om te stoppen.",
+ "teacher.answer_seconds": "Bedenktijd (seconden)",
+ "teacher.answer_seconds.hint": "Hoe lang de leraar rustig wacht op een antwoord – en af en toe weer luistert – voordat hij het nog eens vraagt. Sommige kinderen denken graag lang na.",
+ "teacher.report": "Downloaden als pdf",
+ "teacher.report_all": "Alle leerlingen als pdf",
+ "teacher.answer_questions": "Vragen beantwoorden",
+ "teacher.answer_questions.hint": "Vragen over het vak die aan de assistent worden gesteld – „wat is een noemer?”, „wat is 47 keer 23?” – beantwoorden vóór Wikipedia of de rekenmachine, en aanbieden te laten zien hoe het moet."
+}

@@ -103,8 +103,12 @@ teacher-core itself, so nothing needs installing, and it is made on the device.
 The shared dialogs (praise, correction, hints, switching learner) are plain
 OpenVoiceOS `.dialog`, `.voc` and `.intent` files in
 [locale/](ovos_teacher_core/locale), so they translate like any other skill's.
-English and Danish come first; the other Emkay languages follow, machine
-translated. A teacher's own texts live in the teacher.
+They are in every Emkay language: English and Danish written by hand, and
+Catalan, Basque, Galician, German, Spanish, French, Italian, Dutch, Norwegian,
+Portuguese (Portugal and Brazil) and Swedish **machine translated** – only
+loosely read through, so corrections from native speakers are very welcome.
+The shared control-panel page is in all of them too. A teacher's own texts
+live in the teacher, and come first.
 
 ## Data and licences
 

@@ -1,0 +1,22 @@
+{
+ "teacher.learners": "Elever",
+ "teacher.learner.meta": "{topics}",
+ "teacher.learners.empty": "Inga elever än. Säg ”det är Sofies tur” – med barnets eget namn – för att lägga till en.",
+ "teacher.practice_count": "Uppgifter per lektion",
+ "teacher.practice_count.hint": "Hur många uppgifter eleven gör själv efter exemplet och den som görs tillsammans.",
+ "teacher.explain": "Förklaring",
+ "teacher.explain.hint": "Om en nivå som eleven redan kan börjar med en uppgift tillsammans.",
+ "teacher.explain.normal": "En tillsammans först",
+ "teacher.explain.short": "Direkt till övning",
+ "teacher.show_board": "Skriv på skärmen",
+ "teacher.show_board.hint": "Medan läraren pratar står uppgiften och uträkningen på skärmen – att höra och läsa passar bra ihop.",
+ "teacher.demo": "Visa alla områden",
+ "teacher.demo_pause": "Paus i visningen (sekunder)",
+ "teacher.demo_pause.hint": "”Visa mig alla exempel” går igenom varje område med ett uträknat exempel – ”visa exempel på procent” ett område på varje nivå. Det här är pausen mellan exemplen; säg ”stopp” för att sluta.",
+ "teacher.answer_seconds": "Betänketid (sekunder)",
+ "teacher.answer_seconds.hint": "Hur länge läraren väntar tyst på ett svar – och lyssnar igen då och då – innan den frågar igen. Vissa barn vill tänka länge.",
+ "teacher.report": "Ladda ner som PDF",
+ "teacher.report_all": "Alla elever som PDF",
+ "teacher.answer_questions": "Svara på frågor",
+ "teacher.answer_questions.hint": "Svara på frågor om ämnet som ställs till assistenten – ”vad är en nämnare?”, ”vad är 47 gånger 23?” – före Wikipedia eller miniräknaren, och erbjud att visa hur."
+}

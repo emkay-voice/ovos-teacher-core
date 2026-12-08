@@ -1,0 +1,22 @@
+{
+ "teacher.learners": "Élèves",
+ "teacher.learner.meta": "{topics}",
+ "teacher.learners.empty": "Pas encore d'élèves. Dites « c'est au tour de Sofie » – avec le prénom de l'enfant – pour en ajouter un.",
+ "teacher.practice_count": "Exercices par leçon",
+ "teacher.practice_count.hint": "Combien d'exercices l'élève fait seul après l'exemple et celui fait ensemble.",
+ "teacher.explain": "Explications",
+ "teacher.explain.hint": "Si un niveau que l'élève connaît déjà commence par un exercice fait ensemble.",
+ "teacher.explain.normal": "D'abord un ensemble",
+ "teacher.explain.short": "Directement à l'entraînement",
+ "teacher.show_board": "Écrire à l'écran",
+ "teacher.show_board.hint": "Pendant que le professeur parle, l'exercice et le calcul s'écrivent à l'écran – entendre et lire vont bien ensemble.",
+ "teacher.demo": "Montrer tous les thèmes",
+ "teacher.demo_pause": "Pause dans la démonstration (secondes)",
+ "teacher.demo_pause.hint": "« Montre-moi tous les exemples » parcourt chaque thème avec un exemple résolu – « montre-moi des exemples de pourcentages » un thème à chaque niveau. C'est la pause entre les exemples ; dites « stop » pour arrêter.",
+ "teacher.answer_seconds": "Temps de réflexion (secondes)",
+ "teacher.answer_seconds.hint": "Combien de temps le professeur attend une réponse en silence – en réécoutant de temps en temps – avant de reposer la question. Certains enfants aiment réfléchir longtemps.",
+ "teacher.report": "Télécharger en PDF",
+ "teacher.report_all": "Tous les élèves en PDF",
+ "teacher.answer_questions": "Répondre aux questions",
+ "teacher.answer_questions.hint": "Répondre aux questions sur la matière posées à l'assistant – « c'est quoi un dénominateur ? », « combien font 47 fois 23 ? » – avant Wikipédia ou la calculatrice, et proposer de montrer comment faire."
+}

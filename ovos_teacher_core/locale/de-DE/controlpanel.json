@@ -1,0 +1,22 @@
+{
+ "teacher.learners": "Lernende",
+ "teacher.learner.meta": "{topics}",
+ "teacher.learners.empty": "Noch keine Lernenden. Sag „Sofie ist dran“ – mit dem Namen des Kindes –, um eins hinzuzufügen.",
+ "teacher.practice_count": "Aufgaben pro Stunde",
+ "teacher.practice_count.hint": "Wie viele Aufgaben das Kind nach dem Beispiel und der gemeinsamen Aufgabe allein löst.",
+ "teacher.explain": "Erklären",
+ "teacher.explain.hint": "Ob eine Stufe, die das Kind schon kann, mit einer gemeinsamen Aufgabe beginnt.",
+ "teacher.explain.normal": "Erst eine zusammen",
+ "teacher.explain.short": "Direkt zum Üben",
+ "teacher.show_board": "Auf den Bildschirm schreiben",
+ "teacher.show_board.hint": "Während der Lehrer spricht, stehen Aufgabe und Rechenweg auf dem Bildschirm – Hören und Lesen passen gut zusammen.",
+ "teacher.demo": "Alle Themen zeigen",
+ "teacher.demo_pause": "Pause in der Vorführung (Sekunden)",
+ "teacher.demo_pause.hint": "„Zeig mir alle Beispiele“ geht jedes Thema mit einem vorgerechneten Beispiel durch – „zeig mir Beispiele für Prozent“ ein Thema auf jeder Stufe. Das ist die Pause zwischen den Beispielen; sag „stopp“, um aufzuhören.",
+ "teacher.answer_seconds": "Bedenkzeit (Sekunden)",
+ "teacher.answer_seconds.hint": "Wie lange der Lehrer still auf eine Antwort wartet – und ab und zu wieder zuhört –, bevor er noch einmal fragt. Manche Kinder denken gern lange nach.",
+ "teacher.report": "Als PDF herunterladen",
+ "teacher.report_all": "Alle Lernenden als PDF",
+ "teacher.answer_questions": "Fragen beantworten",
+ "teacher.answer_questions.hint": "Fragen zum Fach, die dem Assistenten gestellt werden – „was ist ein Nenner?“, „was ist 47 mal 23?“ – vor Wikipedia oder dem Rechner beantworten und anbieten, den Rechenweg zu zeigen."
+}
