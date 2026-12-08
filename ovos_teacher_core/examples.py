@@ -1,6 +1,6 @@
 """Write the examples in a teacher's ``skill.json`` from what actually works.
 
-    python -m ovos_teacher_core.examples <skill folder> [--topics a,b,c] [--dry-run] [--count 7]
+    python -m ovos_teacher_core.examples <skill folder> [--topics a,b,c] [--kinds lesson,explain,school] [--dry-run] [--count 7]
 
 With the teacher pipeline (pipeline.py) the ways of asking are teacher-core's
 own, in every language, so the examples a store shows are made from those and
@@ -74,9 +74,23 @@ def subject_of(folder: str, lang: str) -> Optional[str]:
     language writes nouns so (the ``subject`` dialog says how)."""
     subject = _first(folder, "subject")
     said = dialog_lines(folder, "subject")
-    if subject and said and said[0].lower() == subject.lower() and lang.split("-")[0] in NOUNS_CAPITALISED:
-        return said[0]
+    if subject and said and lang.split("-")[0] in NOUNS_CAPITALISED:
+        at = said[0].lower().find(subject.lower())
+        if at >= 0:                  # "Urheberrecht und Lizenzen" -> "Urheberrecht"
+            return said[0][at:at + len(subject)]
+        words = subject.split()      # "den körper" -> "den Körper": the noun is last
+        return " ".join(words[:-1] + [words[-1][:1].upper() + words[-1][1:]])
     return subject
+
+
+def _mid_sentence(name: str, lang: str) -> str:
+    """A topic's title inside a sentence: "Grænser og samtykke" -> "grænser og
+    samtykke"; "ADHD", "Creative Commons" and German nouns stay."""
+    if (len(name) > 1 and name[0].isupper() and name[1].islower()
+            and lang.split("-")[0] not in NOUNS_CAPITALISED and " " in name
+            and not name.split()[1][:1].isupper()):
+        return name[0].lower() + name[1:]
+    return name
 
 
 def _capital(sentence: str) -> str:
@@ -87,7 +101,7 @@ def _capital(sentence: str) -> str:
 
 
 def examples_for(folder: str, lang: str, count: int = 7, keep: List[str] = (),
-                 engines: List[str] = ()) -> List[str]:
+                 engines: List[str] = (), kinds: List[str] = ()) -> List[str]:
     """The examples for one language folder of a teacher."""
     d = lang_dir(CORE_LOCALE, lang)
     path = join(d, "pipeline.json") if d else None
@@ -97,9 +111,12 @@ def examples_for(folder: str, lang: str, count: int = 7, keep: List[str] = (),
         table = json.load(f)
     phrases = Phrases(table)
     subject = subject_of(folder, lang)
-    topics = topics_of(folder, engines)
+    topics = [_mid_sentence(t, lang) for t in topics_of(folder, engines)]
     out, k = [], 0
     for template in table.get("examples", []):
+        said = phrases.sentence(template.replace("{topic}", "zzz"))
+        if kinds and said and said[0] not in kinds:
+            continue                # a teacher that talks has no "exercises"
         if "{topic}" in template:
             # the subject in the first one, then a different topic in each
             if subject and not any(subject in e for e in out):
@@ -121,7 +138,8 @@ def examples_for(folder: str, lang: str, count: int = 7, keep: List[str] = (),
     return out
 
 
-def write(skill: str, count: int = 7, dry_run: bool = False, engines: List[str] = ()) -> dict:
+def write(skill: str, count: int = 7, dry_run: bool = False, engines: List[str] = (),
+          kinds: List[str] = ()) -> dict:
     root = join(skill, "locale")
     done = {}
     for lang in sorted(os.listdir(root)):
@@ -131,7 +149,7 @@ def write(skill: str, count: int = 7, dry_run: bool = False, engines: List[str] 
             continue
         with open(path, encoding="utf-8") as f:
             meta = json.load(f)
-        meta["examples"] = examples_for(folder, lang, count, meta.get("examples") or [], engines)
+        meta["examples"] = examples_for(folder, lang, count, meta.get("examples") or [], engines, kinds)
         done[lang] = meta["examples"]
         if not dry_run:
             with open(path, "w", encoding="utf-8") as f:
@@ -145,10 +163,13 @@ def main(argv=None):
     ap.add_argument("skill", help="the teacher skill's folder")
     ap.add_argument("--count", type=int, default=7, help="examples made from the shared phrases (default 7)")
     ap.add_argument("--topics", default="", help="engines to show, in order: fractions,times_tables")
+    ap.add_argument("--kinds", default="", help="only these ways of asking: lesson,explain,school "
+                                                "(a teacher that talks has no exercises)")
     ap.add_argument("--dry-run", action="store_true", help="show them, write nothing")
     args = ap.parse_args(argv)
     engines = [e.strip() for e in args.topics.split(",") if e.strip()]
-    for lang, examples in write(args.skill, args.count, args.dry_run, engines).items():
+    kinds = [k.strip() for k in args.kinds.split(",") if k.strip()]
+    for lang, examples in write(args.skill, args.count, args.dry_run, engines, kinds).items():
         print(f"{lang}:")
         for e in examples:
             print(f"  {e}")
