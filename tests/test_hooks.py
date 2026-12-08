@@ -177,3 +177,32 @@ def test_the_renderer_reads_value_files(tmp_path):
     assert r.value("countries", "dk") == "au Danemark"
     assert r.value("countries", "us") == "the United States"          # en-US for what French lacks
     assert r.value("countries", "zz", "?") == "?"
+
+
+def test_a_choice_like_no_god_is_an_answer_not_the_command_no():
+    p = Problem("believe", {}, "none", kind=CHOICE, choices=["one", "many", "none"])
+    heard = {"one god": "one", "many gods": "many", "no god": "none", "no gods": "none"}
+    reader = AnswerReader("en-US", lambda u, pr, l: heard.get(u.lower().strip()))
+    assert reader.read("no god", p) == ("answer", "none")
+    assert reader.read("no gods", p) == ("answer", "none")
+    assert reader.read("no", p) == ("command", "no")              # "no" alone is still no
+    assert reader.read("stop", p) == ("command", "stop")
+    assert reader.read("one god", p) == ("answer", "one")
+    plain = AnswerReader("en-US", lambda u, pr, l: None)
+    assert plain.read("no god", p) == ("command", "no")           # nothing heard: the command
+
+
+def test_check_dialogs_knows_hint_not_it_comes_from_core(tmp_path):
+    from ovos_teacher_core.testing import check_dialogs
+    root = tmp_path / "locale"
+    for lang in ("en-US", "da-DK"):
+        d = root / lang
+        os.makedirs(d)
+        for name, text in {"q_which.dialog": "Which?", "step_common.dialog": "Common.",
+                           "step_different.dialog": "Different.", "topic_festivals.voc": "festivals",
+                           "answer_is.dialog": "It is {answer}."}.items():
+            (d / name).write_text(text + "\n")
+    (root / "da-DK" / "hint_not_it.dialog").write_text("Det er ikke {not_it}.\n")   # own, with not_it
+    problems = [x for x in check_dialogs([Festivals()], str(root), ["en-US", "da-DK"], seeds=3)
+                if "hint_not_it" in x]
+    assert problems == []

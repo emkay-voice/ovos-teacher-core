@@ -305,6 +305,16 @@ class AnswerReader:
             return "yes"
         return None
 
+    def _part_of_answer(self, utterance: str, cmd: str, choices) -> bool:
+        """Could the command's phrase be just a part of an answer? Only for
+        yes/no (and any command but stop and a break on a choice problem), and
+        only when more was said than the command's own phrase."""
+        if cmd in ("stop", "pause"):
+            return False
+        if cmd not in ("yes", "no") and not choices:
+            return False
+        return self.said(utterance, cmd) < len(_words(utterance))
+
     def read(self, utterance: str, problem=None):
         """("answer", value) | ("command", name) | ("nothing", None).
 
@@ -319,6 +329,11 @@ class AnswerReader:
         cmd = self.command(utterance)
         if cmd in ("yes", "no") and problem is not None and cmd in (getattr(problem, "choices", None) or []):
             return "answer", cmd                      # "is 91 a prime?" – "no" is the answer, not a command
+        if cmd and problem is not None and self.parse_answer and self._part_of_answer(utterance, cmd, choices):
+            # "no god", "no idea": the command's word is only part of an answer
+            value = self.parse_answer(utterance, problem, self.lang)
+            if value is not None and value != "":
+                return "answer", value
         if cmd and not re.search(r"\d", utterance or ""):
             return "command", cmd
         value = self.parse_answer(utterance, problem, self.lang) if self.parse_answer else utterance

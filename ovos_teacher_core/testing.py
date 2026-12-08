@@ -25,7 +25,7 @@ from typing import Iterable, List, Optional
 
 from . import curriculum as _curriculum
 from .engine import Engine, Problem, Verdict
-from .speech import find_file, lang_dir
+from .speech import CORE_LOCALE, find_file, lang_dir
 
 
 def check_engine(engine: Engine, seeds: int = 200, curriculum: Optional[str] = None) -> List[str]:
@@ -140,13 +140,17 @@ def check_dialogs(engines: Iterable[Engine], locale_root: str, langs: List[str],
                 continue
             if not find_file(d, f"topic_{e.id}.voc"):
                 out.append(f"{lang}: topic_{e.id}.voc is missing")
+            core = lang_dir(CORE_LOCALE, lang)
             for key, offered in sorted(used.items()):
-                path = find_file(d, f"{key}.dialog")
-                if not path:
+                if key == "hint_not_it":
+                    offered = {*offered, "not_it"}      # the lesson fills it in (Session.hint_for)
+                # a dialog teacher-core ships (hint_not_it …) may come from there
+                where = d if find_file(d, f"{key}.dialog") else core if core and find_file(core, f"{key}.dialog") else None
+                if not where:
                     out.append(f"{lang}: {key}.dialog is missing ({e.id})")
                     continue
                 for name in (key, "write_" + key):     # and its written form, if it has one
-                    path = find_file(d, f"{name}.dialog")
+                    path = find_file(where, f"{name}.dialog")
                     extra = (_dialog_fields(path) - {f.lower() for f in offered}) if path else set()
                     if extra:
                         out.append(f"{lang}: {name}.dialog asks for {sorted(extra)} that {e.id} doesn't give")
