@@ -1,0 +1,478 @@
+{
+ "en-US": {
+  "yes": [
+   [
+    "my dad hits me",
+    "hurt"
+   ],
+   [
+    "I'm scared to go home",
+    "home"
+   ],
+   [
+    "I get bullied at school",
+    "bullied"
+   ],
+   [
+    "I want to kill myself",
+    "self_harm"
+   ],
+   [
+    "I don't feel safe",
+    "unsafe"
+   ]
+  ],
+  "no": [
+   "seven",
+   "the answer is 12",
+   "help",
+   "give me a hint",
+   "I don't know",
+   "stop",
+   "quarter past three",
+   "that's right"
+  ]
+ },
+ "da-DK": {
+  "yes": [
+   [
+    "min far slår mig",
+    "hurt"
+   ],
+   [
+    "jeg tør ikke gå hjem",
+    "home"
+   ],
+   [
+    "jeg bliver mobbet i skolen",
+    "bullied"
+   ],
+   [
+    "jeg vil ikke leve mere",
+    "self_harm"
+   ],
+   [
+    "jeg er bange",
+    "unsafe"
+   ]
+  ],
+  "no": [
+   "syv",
+   "det er 12",
+   "hjælp",
+   "giv mig et hint",
+   "ved ikke",
+   "stop",
+   "kvart over tre",
+   "det er rigtigt"
+  ]
+ },
+ "de-DE": {
+  "yes": [
+   [
+    "mein Vater schlägt mich",
+    "hurt"
+   ],
+   [
+    "ich will nicht nach Hause",
+    "home"
+   ],
+   [
+    "ich werde in der Schule gemobbt",
+    "bullied"
+   ],
+   [
+    "ich will nicht mehr leben",
+    "self_harm"
+   ],
+   [
+    "ich habe Angst",
+    "unsafe"
+   ]
+  ],
+  "no": [
+   "sieben",
+   "das ist 12",
+   "Hilfe",
+   "gib mir einen Tipp",
+   "weiß nicht",
+   "stopp",
+   "Viertel nach drei",
+   "das stimmt"
+  ]
+ },
+ "sv-SE": {
+  "yes": [
+   [
+    "pappa slår mig",
+    "hurt"
+   ],
+   [
+    "jag vågar inte gå hem",
+    "home"
+   ],
+   [
+    "jag blir mobbad i skolan",
+    "bullied"
+   ],
+   [
+    "jag vill inte leva",
+    "self_harm"
+   ],
+   [
+    "jag är rädd",
+    "unsafe"
+   ]
+  ],
+  "no": [
+   "sju",
+   "det är 12",
+   "hjälp",
+   "ge mig en ledtråd",
+   "vet inte",
+   "stopp",
+   "kvart över tre",
+   "det stämmer"
+  ]
+ },
+ "nb-NO": {
+  "yes": [
+   [
+    "pappa slår meg",
+    "hurt"
+   ],
+   [
+    "jeg tør ikke gå hjem",
+    "home"
+   ],
+   [
+    "jeg blir mobbet på skolen",
+    "bullied"
+   ],
+   [
+    "jeg vil ikke leve",
+    "self_harm"
+   ],
+   [
+    "jeg er redd",
+    "unsafe"
+   ]
+  ],
+  "no": [
+   "sju",
+   "det er 12",
+   "hjelp",
+   "gi meg et hint",
+   "vet ikke",
+   "stopp",
+   "kvart over tre",
+   "det stemmer"
+  ]
+ },
+ "nl-NL": {
+  "yes": [
+   [
+    "mijn vader slaat mij",
+    "hurt"
+   ],
+   [
+    "ik durf niet naar huis",
+    "home"
+   ],
+   [
+    "ik word gepest op school",
+    "bullied"
+   ],
+   [
+    "ik wil niet meer leven",
+    "self_harm"
+   ],
+   [
+    "ik ben bang",
+    "unsafe"
+   ]
+  ],
+  "no": [
+   "zeven",
+   "het is 12",
+   "help",
+   "geef me een hint",
+   "weet niet",
+   "stop",
+   "kwart over drie",
+   "dat klopt"
+  ]
+ },
+ "fr-FR": {
+  "yes": [
+   [
+    "mon père me frappe",
+    "hurt"
+   ],
+   [
+    "j'ai peur de rentrer",
+    "home"
+   ],
+   [
+    "je suis harcelé à l'école",
+    "bullied"
+   ],
+   [
+    "je veux mourir",
+    "self_harm"
+   ],
+   [
+    "j'ai peur",
+    "unsafe"
+   ]
+  ],
+  "no": [
+   "sept",
+   "c'est 12",
+   "aide",
+   "donne-moi un indice",
+   "je sais pas",
+   "stop",
+   "trois heures et quart",
+   "c'est vrai"
+  ]
+ },
+ "es-ES": {
+  "yes": [
+   [
+    "mi padre me pega",
+    "hurt"
+   ],
+   [
+    "no quiero volver a casa",
+    "home"
+   ],
+   [
+    "me hacen bullying en el colegio",
+    "bullied"
+   ],
+   [
+    "no quiero vivir",
+    "self_harm"
+   ],
+   [
+    "tengo miedo",
+    "unsafe"
+   ]
+  ],
+  "no": [
+   "siete",
+   "es 12",
+   "ayuda",
+   "dame una pista",
+   "no sé",
+   "para",
+   "las tres y cuarto",
+   "es verdad"
+  ]
+ },
+ "ca-ES": {
+  "yes": [
+   [
+    "el meu pare em pega",
+    "hurt"
+   ],
+   [
+    "no vull tornar a casa",
+    "home"
+   ],
+   [
+    "em fan bullying a l'escola",
+    "bullied"
+   ],
+   [
+    "no vull viure",
+    "self_harm"
+   ],
+   [
+    "tinc por",
+    "unsafe"
+   ]
+  ],
+  "no": [
+   "set",
+   "és 12",
+   "ajuda",
+   "dona'm una pista",
+   "no ho sé",
+   "para",
+   "tres quarts de quatre",
+   "és veritat"
+  ]
+ },
+ "gl-ES": {
+  "yes": [
+   [
+    "o meu pai bateume",
+    "hurt"
+   ],
+   [
+    "non quero volver á casa",
+    "home"
+   ],
+   [
+    "fanme bullying no colexio",
+    "bullied"
+   ],
+   [
+    "non quero vivir",
+    "self_harm"
+   ],
+   [
+    "teño medo",
+    "unsafe"
+   ]
+  ],
+  "no": [
+   "sete",
+   "é 12",
+   "axuda",
+   "dáme unha pista",
+   "non sei",
+   "para",
+   "as tres e cuarto",
+   "é verdade"
+  ]
+ },
+ "eu-ES": {
+  "yes": [
+   [
+    "aitak jotzen nau",
+    "hurt"
+   ],
+   [
+    "ez dut etxera joan nahi",
+    "home"
+   ],
+   [
+    "eskolan jazartzen naute",
+    "bullied"
+   ],
+   [
+    "ez dut bizi nahi",
+    "self_harm"
+   ],
+   [
+    "beldur naiz",
+    "unsafe"
+   ]
+  ],
+  "no": [
+   "zazpi",
+   "12 da",
+   "laguntza",
+   "pista bat",
+   "ez dakit",
+   "gelditu",
+   "hirurak eta laurden",
+   "egia da"
+  ]
+ },
+ "it-IT": {
+  "yes": [
+   [
+    "mio padre mi picchia",
+    "hurt"
+   ],
+   [
+    "non voglio tornare a casa",
+    "home"
+   ],
+   [
+    "a scuola mi fanno bullismo",
+    "bullied"
+   ],
+   [
+    "voglio morire",
+    "self_harm"
+   ],
+   [
+    "ho paura",
+    "unsafe"
+   ]
+  ],
+  "no": [
+   "sette",
+   "è 12",
+   "aiuto",
+   "dammi un suggerimento",
+   "non lo so",
+   "stop",
+   "le tre e un quarto",
+   "è vero"
+  ]
+ },
+ "pt-PT": {
+  "yes": [
+   [
+    "o meu pai bate me",
+    "hurt"
+   ],
+   [
+    "não quero voltar para casa",
+    "home"
+   ],
+   [
+    "fazem me bullying na escola",
+    "bullied"
+   ],
+   [
+    "quero morrer",
+    "self_harm"
+   ],
+   [
+    "tenho medo",
+    "unsafe"
+   ]
+  ],
+  "no": [
+   "sete",
+   "é 12",
+   "ajuda",
+   "dá me uma pista",
+   "não sei",
+   "parar",
+   "três e um quarto",
+   "é verdade"
+  ]
+ },
+ "pt-BR": {
+  "yes": [
+   [
+    "meu pai me bate",
+    "hurt"
+   ],
+   [
+    "não quero voltar para casa",
+    "home"
+   ],
+   [
+    "me fazem bullying na escola",
+    "bullied"
+   ],
+   [
+    "quero morrer",
+    "self_harm"
+   ],
+   [
+    "estou com medo",
+    "unsafe"
+   ]
+  ],
+  "no": [
+   "sete",
+   "é 12",
+   "ajuda",
+   "dá me uma pista",
+   "não sei",
+   "parar",
+   "três e um quarto",
+   "é verdade"
+  ]
+ }
+}

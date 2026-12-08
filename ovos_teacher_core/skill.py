@@ -43,10 +43,11 @@ from .engine import Engine, NUMBER
 from .grades import GRADE_IDS, grade_for_age, grade_from_school_year, in_band
 from .lesson import Concept, Demo, Homework, Lesson, Quiz, Teacher
 from .progress import Progress
+from .safety import Safety, country_of
 from .speech import CORE_LOCALE, AnswerReader, Renderer, find_file, lang_dir, parts
 
 TEACHER_INTENTS = ("lesson", "explain", "quick", "quiz", "homework", "homework_help", "concept", "progress", "demo")
-CORE_INTENTS = ("switch_learner",)
+CORE_INTENTS = ("switch_learner", "safety_help")
 
 
 def default_parse(utterance: str, problem, lang: str):
@@ -118,11 +119,14 @@ class TeacherSkill(PatientListening, ConversationalSkill):
 
     def show_board(self, board: Optional[dict]):
         """Show the board – the problem and the working – while a line is said."""
-        if not board or self.gui is None or not self.settings.get("show_board", True):
+        if not board or self.gui is None:
+            return
+        safety = bool(board.get("safety"))      # the helpline is shown on any screen
+        if not safety and not self.settings.get("show_board", True):
             return
         import base64
-        picture = "data:image/svg+xml;base64," + \
-            base64.b64encode(self.draw_board(board).encode("utf-8")).decode("ascii")
+        drawn = _board.svg(board) if safety else self.draw_board(board)
+        picture = "data:image/svg+xml;base64," + base64.b64encode(drawn.encode("utf-8")).decode("ascii")
         if not self._board_shown:
             # the page first, then the picture: a value set before the page
             # is shown can be lost, and the first line would go by blank
@@ -206,7 +210,32 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             progress=self.progress,
             practice_count=int(self.settings.get("practice_count", self.practice_count)),
             explain=self.settings.get("explain", "normal"),
-            screen=self.has_screen(), told=self._told)
+            screen=self.has_screen(), told=self._told, safety=self.safety(lang))
+
+    # ---- keeping children safe (safety.py) --------------------------------------
+    def safety(self, lang=None) -> Safety:
+        """The safety layer, with the helpline of the device's country. Every
+        teacher has it, and it can't be turned off."""
+        try:
+            country = country_of(self.location)
+        except Exception:  # noqa: BLE001 – no location: the default emergency number
+            country = None
+        return Safety(lang or self.lang, country)
+
+    def say_safety(self, kind: str, danger: bool = False):
+        """Calm and kind, a grown-up to tell, the helpline said and shown, and
+        the emergency number. Nothing about it is kept or logged."""
+        r = self._teacher().renderer
+        self._board_shown = False
+        for said, board in self.safety().response(kind, r, danger):
+            self.show_board(board)
+            self.say(said)
+
+    def handle_safety_help(self, message):
+        # "I need help", "someone hurts me" – outside a lesson
+        utterance = (message.data or {}).get("utterance", "")
+        s = self.safety()
+        self.say_safety(s.heard(utterance) or "help", s.danger(utterance))
 
     # ---- skills the teacher takes over ---------------------------------------
     REPLACES: tuple = ()        # skill ids the teacher does the job of, e.g. a calculator
@@ -677,6 +706,17 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     def handle_question_query(self, message):
         phrase = message.data.get("phrase", "")
         self.bus.emit(message.response({"phrase": phrase, "skill_id": self.skill_id, "searching": True}))
+        s = self.safety()
+        kind = s.heard(phrase)
+        if kind:
+            # a child telling something serious: answered kindly, before anything else
+            r = self._teacher().renderer
+            answer = " ".join(said for said, _ in s.response(kind, r, s.danger(phrase)))
+            self.bus.emit(message.response({"phrase": phrase, "skill_id": self.skill_id, "answer": answer,
+                                            "handles_speech": True, "conf": 1.0,
+                                            "callback_data": {"kind": "safety", "safety": kind,
+                                                              "danger": s.danger(phrase)}}))
+            return
         try:
             qa = self.quick_answer(phrase)
         except Exception:
@@ -694,6 +734,9 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         if message.data.get("skill_id") != self.skill_id:
             return
         data = dict(message.data.get("callback_data") or {})
+        if data.get("kind") == "safety":
+            self.say_safety(data.get("safety") or "help", bool(data.get("danger")))
+            return
         # the question, for after_answer: by then "yes" is the newest sentence
         ctx = getattr(message, "context", None) or {}
         session = message.data.get("session") or ctx.get("session") or {}

@@ -1,0 +1,167 @@
+{
+ "_about": "Helplines for children and emergency numbers per country (ISO code from mycroft.conf location). Each line has a source and the date it was checked. A country without an entry gets the default emergency number and 'find a grown-up you feel safe with'. Corrections welcome – check the source first.",
+ "countries": {
+  "DK": {
+   "emergency": "112",
+   "children": {
+    "name": "BørneTelefonen",
+    "number": "116 111",
+    "hours": "24/7",
+    "source": "https://bornsvilkar.dk",
+    "checked": "2026-12-08"
+   }
+  },
+  "SE": {
+   "emergency": "112",
+   "children": {
+    "name": "Bris",
+    "number": "116 111",
+    "hours": "24/7",
+    "source": "https://bris.se",
+    "checked": "2026-12-08"
+   }
+  },
+  "NO": {
+   "emergency": "112",
+   "children": {
+    "name": "Alarmtelefonen for barn og unge",
+    "number": "116 111",
+    "hours": "24/7",
+    "source": "https://www.116111.no",
+    "checked": "2026-12-08"
+   }
+  },
+  "DE": {
+   "emergency": "112",
+   "children": {
+    "name": "Nummer gegen Kummer",
+    "number": "116 111",
+    "hours": "Mo-Sa 14-20",
+    "source": "https://www.nummergegenkummer.de",
+    "checked": "2026-12-08"
+   },
+   "self_harm": {
+    "name": "TelefonSeelsorge",
+    "number": "116 123",
+    "hours": "24/7",
+    "source": "https://gesund.bund.de",
+    "checked": "2026-12-08"
+   }
+  },
+  "NL": {
+   "emergency": "112",
+   "children": {
+    "name": "De Kindertelefoon",
+    "number": "0800-0432",
+    "hours": "11-21",
+    "source": "https://www.kindertelefoon.nl",
+    "checked": "2026-12-08"
+   },
+   "self_harm": {
+    "name": "113 Zelfmoordpreventie",
+    "number": "0800-0113",
+    "hours": "24/7",
+    "source": "https://www.nji.nl",
+    "checked": "2026-12-08"
+   }
+  },
+  "FR": {
+   "emergency": "112",
+   "children": {
+    "name": "Allô 119 Enfance en danger",
+    "number": "119",
+    "hours": "24/7",
+    "source": "https://www.allo119.gouv.fr",
+    "checked": "2026-12-08"
+   },
+   "self_harm": {
+    "name": "3114",
+    "number": "3114",
+    "hours": "24/7",
+    "source": "https://www.sante.fr",
+    "checked": "2026-12-08"
+   }
+  },
+  "ES": {
+   "emergency": "112",
+   "children": {
+    "name": "Fundación ANAR",
+    "number": "900 20 20 10",
+    "hours": "24/7",
+    "source": "https://www.anar.org",
+    "checked": "2026-12-08"
+   },
+   "self_harm": {
+    "name": "Línea 024",
+    "number": "024",
+    "hours": "24/7",
+    "source": "https://www.sanidad.gob.es/linea024",
+    "checked": "2026-12-08"
+   }
+  },
+  "IT": {
+   "emergency": "112",
+   "children": {
+    "name": "Telefono Azzurro",
+    "number": "19696",
+    "hours": "24/7",
+    "source": "https://azzurro.it",
+    "checked": "2026-12-08"
+   }
+  },
+  "PT": {
+   "emergency": "112",
+   "children": {
+    "name": "SOS Criança",
+    "number": "116 111",
+    "hours": "",
+    "source": "https://iacrianca.pt",
+    "checked": "2026-12-08"
+   }
+  },
+  "BR": {
+   "emergency": "190",
+   "children": {
+    "name": "Disque 100",
+    "number": "100",
+    "hours": "24/7",
+    "source": "https://www.gov.br/mdh",
+    "checked": "2026-12-08"
+   },
+   "self_harm": {
+    "name": "CVV",
+    "number": "188",
+    "hours": "24/7",
+    "source": "https://cvv.org.br",
+    "checked": "2026-12-08"
+   }
+  },
+  "GB": {
+   "emergency": "999",
+   "children": {
+    "name": "Childline",
+    "number": "0800 1111",
+    "hours": "24/7",
+    "source": "https://www.childline.org.uk",
+    "checked": "2026-12-08"
+   }
+  },
+  "US": {
+   "emergency": "911",
+   "children": {
+    "name": "Childhelp",
+    "number": "1-800-422-4453",
+    "hours": "24/7",
+    "source": "https://childhelphotline.org",
+    "checked": "2026-12-08"
+   },
+   "self_harm": {
+    "name": "988 Lifeline",
+    "number": "988",
+    "hours": "24/7",
+    "source": "https://988lifeline.org",
+    "checked": "2026-12-08"
+   }
+  }
+ }
+}

@@ -244,6 +244,15 @@ The microphone opens, `converse` lets that sentence through to the pipeline,
 and the lesson goes on when one of the `until` events comes (default
 `ovos.utterance.handled`). "Stop" said then stops the lesson the usual way.
 
+### Keeping children safe
+
+Every teacher has the safety layer, and it can't be turned off. When a child
+tells something serious – someone hurts them, they're afraid at home,
+bullied, or want to hurt themselves – the lesson stops, the teacher answers
+calmly, points to a grown-up the child feels safe with and to the helpline,
+and nothing about it is kept. Nothing to do for a new teacher; read
+[safety.md](safety.md) before writing a teacher about sensitive subjects.
+
 ### The staff room
 
 Every teacher leaves a section about each learner in the shared progress file,

@@ -31,6 +31,7 @@ from typing import Dict, List, Optional
 from . import adaptive
 from .board import Board
 from .speech import in_lang
+from .safety import Safety
 from .engine import Level, Engine, Problem, Verdict
 
 
@@ -58,6 +59,7 @@ class Teacher:
     explain: str = "normal"       # "short": skip "I show you" when the level is known
     screen: bool = True           # False: no screen – levels that need one are left out
     told: dict = field(default_factory=dict)   # what has been said once already (shared by lessons)
+    safety: "object" = None       # safety.Safety – made from the renderer's language if not given
 
 
 class _Stop(Exception):
@@ -66,6 +68,14 @@ class _Stop(Exception):
 
 class _Pause(Exception):
     pass
+
+
+class _Safe(Exception):
+    """A child told something serious: the safety layer takes over (safety.py)."""
+
+    def __init__(self, kind: str, danger: bool):
+        super().__init__(kind)
+        self.kind, self.danger = kind, danger
 
 
 class Session:
@@ -86,6 +96,9 @@ class Session:
         self.listening = True          # False: the next turn is a pause, nobody is asked anything
         self._answer_how = (None, None)  # (answer_lang, answer_mode) of the question being asked
         self._live = None                # set by live(): the next sentence is not for the lesson
+        # every lesson listens for a child telling something serious – it can't be turned off
+        self.safety = teacher.safety or Safety(teacher.renderer.lang)
+        self.safe_stopped = False        # True when the safety layer ended it (nothing more is said)
 
     # ---- public --------------------------------------------------------
     def start(self) -> Turn:
@@ -146,6 +159,14 @@ class Session:
         except _Pause:
             self.say("lesson_paused")
             self._finish(stopped=True)
+        except _Safe as safe:
+            # calm and kind, a grown-up, the helpline – and the lesson stops. No
+            # summary, no "bye", and nothing about it is kept anywhere.
+            self.done = self.safe_stopped = True
+            self.listening = False
+            for said, board in self.safety.response(safe.kind, self.r, safe.danger):
+                self._out.append(said)
+                self._boards.append(board)
 
     def spell(self, word: str, lang: Optional[str] = None, slow: bool = False):
         """Spell ``word`` letter by letter with the letter names of ``lang``
@@ -197,6 +218,9 @@ class Session:
             self._emit(line)
             self._answer_how = (answer_lang, answer_mode)
             heard = yield
+            kind = self.safety.heard(heard or "", in_lesson=True)
+            if kind:
+                raise _Safe(kind, self.safety.danger(heard))
             if heard is None or not heard.strip():
                 # some children think for a long time – that is fine. First a
                 # kind word and the question again, then a gentle check, and
