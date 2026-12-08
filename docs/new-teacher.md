@@ -209,6 +209,41 @@ teacher's own language.
   written by hand – the maths teacher sets sums out in columns with the carry
   above. By default teacher-core writes the lines in Emkay's colours.
 
+### Spelling a word
+
+`ovos_teacher_core.spelling` spells with the letter names of the word's
+language (`locale/<lang>/letter_names.json` – æ, ø, å, ß, é, ñ … included):
+
+```python
+from ovos_teacher_core import spelling
+
+spelling.say("berry", "en-US")                       # "bee, ee, double ar, why"
+spelling.say("dog", "en-US", voice_lang="da-DK")     # marked for the English voice
+spelling.heard("ess oh el", "en-US")                 # "sol" – also "s, o, l" and typed "sol"
+```
+
+In a lesson, `self.spell(word, lang=None, slow=False)` says it, and the board
+shows the word one box a letter; `slow` says one letter at a time, each lit
+up as it is said. `spelling.heard` turns a child's spelling back into the
+word, for `check()`. The letter names are machine made; `spelling.checked(lang)`
+is false until someone who speaks the language has read them
+(`"_checked": true` in the file).
+
+### A live step: let the next sentence go to the assistant
+
+Sometimes the best way to show something is on the assistant itself: the
+child says something, the real pipeline handles it, and the lesson talks
+about what happened. In a session:
+
+```python
+got = yield from self.live(self.r.pair("say_something"), until=["emkay.xray.turn"], timeout=30)
+# got: {"event": "emkay.xray.turn", "data": {...}, "utterance": "what time is it"} – None after the timeout
+```
+
+The microphone opens, `converse` lets that sentence through to the pipeline,
+and the lesson goes on when one of the `until` events comes (default
+`ovos.utterance.handled`). "Stop" said then stops the lesson the usual way.
+
 ## 6. The control-panel page
 
 Write `controlpanel.teacher.json` with `{"type": "teacher-core"}` where the

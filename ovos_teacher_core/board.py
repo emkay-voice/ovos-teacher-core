@@ -14,7 +14,8 @@ A board is plain data, so every front end can draw it its own way::
      "drawing": {...},                        # the problem's own drawing data, if any
      "step": 1,                               # the last worked step said (-1: none yet)
      "ask_step": None,                        # the step asked about now, together
-     "solving": False}                        # the learner is working it out alone
+     "solving": False,                        # the learner is working it out alone
+     "spelling": {"word": "sol", "at": 1}}    # only while a word is spelled: the letter said now lit up
 
 ``drawing``, ``step``, ``ask_step`` and ``solving`` let a teacher draw the
 working the way it is written by hand – a sum set out in columns, filled in
@@ -45,6 +46,7 @@ class Board:
     def clear(self, title: Optional[str] = None, drawing: Optional[dict] = None):
         self.title, self.lines, self.drawing = title, [], drawing
         self.step, self.ask_step, self.solving = -1, None, False
+        self.spelling = None
 
     def write(self, text: str):
         """Add a line – unless it is the title, or the line just written."""
@@ -56,10 +58,13 @@ class Board:
     def snapshot(self, current: Optional[str] = None) -> dict:
         """The board while ``current`` is said (written as on the board)."""
         last = current if current is not None else (self.lines[-1] if self.lines else "")
-        return {"title": self.title, "lines": list(self.lines), "asking": last.strip().endswith("?"),
+        snap = {"title": self.title, "lines": list(self.lines), "asking": last.strip().endswith("?"),
                 "current": last,
                 "drawing": self.drawing, "step": self.step, "ask_step": self.ask_step,
                 "solving": self.solving}
+        if self.spelling:
+            snap["spelling"] = dict(self.spelling)
+        return snap
 
 
 def svg(board: dict, width: int = 960, height: int = 600) -> str:
@@ -79,6 +84,22 @@ def svg(board: dict, width: int = 960, height: int = 600) -> str:
         y += 30
         out.append(f'<line x1="{pad + 20}" y1="{y}" x2="{width - pad - 20}" y2="{y}" stroke="{LINE}" stroke-width="3"/>')
     y += 20
+    spelling = board.get("spelling")
+    if spelling and spelling.get("word"):
+        # the word big, one box a letter, the one being said lit up
+        word = [c for c in spelling["word"] if not c.isspace()]
+        at, box = spelling.get("at"), min(96, int((width - 2 * pad) / max(len(word), 1)) - 8)
+        x = (width - len(word) * (box + 8)) / 2
+        y += 24
+        for i, c in enumerate(word):
+            lit = at is None or i == at
+            out.append(f'<rect x="{x}" y="{y}" width="{box}" height="{box}" rx="14" fill="{BACKGROUND}" '
+                       f'stroke="{ACCENT if i == at else LINE}" stroke-width="4"/>')
+            out.append(f'<text x="{x + box / 2}" y="{y + box * 0.72}" {font} font-size="{int(box * 0.62)}" '
+                       f'font-weight="bold" fill="{ACCENT if i == at else (TEXT if lit else DIM)}" '
+                       f'text-anchor="middle">{escape(c)}</text>')
+            x += box + 8
+        y += box + 10
     lines = board.get("lines") or []
     chars = int((width - 2 * pad - 40) / (size * 0.56))
     rows = []

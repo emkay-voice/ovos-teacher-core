@@ -141,6 +141,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         self._session = None
         self._board_shown = False
         self._heard = queue.Queue()
+        self._passing = None           # a list while a live step lets sentences through
         self._told = {}                     # said once while the skill runs ("some of this needs a screen")
         super().__init__(*args, **kwargs)
 
@@ -448,6 +449,9 @@ class TeacherSkill(PatientListening, ConversationalSkill):
                                  answer_mode=turn.answer_mode)
                     else:
                         self.say(line)
+                if turn.live and not turn.done and self._session is session:
+                    turn = session.respond(self._live_step(turn.live))
+                    continue
                 if not asking and not turn.done and self._session is session:
                     # a pause with nobody asked (a demo between examples): wait a
                     # little, unless "stop" comes, then go on
@@ -509,8 +513,35 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         utterances = message.data.get("utterances") or []
         if not utterances:
             return False
+        if self._passing is not None:          # a live step: this sentence is for the assistant
+            if not self._passing:
+                self._passing.append(utterances[0])
+            return False
         self._heard.put(utterances[0])
         return True
+
+    def _live_step(self, live: dict) -> Optional[dict]:
+        """A live step (``Session.live``): open the microphone, let the next
+        sentence through the pipeline, and wait for one of the events. What
+        came back goes to the lesson; None after the timeout. "Stop" said
+        then is the pipeline's, and stops the lesson the usual way."""
+        got = queue.Queue()
+        handlers = []
+        for name in live.get("until") or ():
+            handler = (lambda n: lambda m: got.put((n, dict(m.data or {}))))(name)
+            self.bus.on(name, handler)
+            handlers.append((name, handler))
+        self._passing = []
+        try:
+            self.bus.emit(Message("mycroft.mic.listen"))
+            event, data = got.get(timeout=float(live.get("timeout") or 30))
+        except queue.Empty:
+            return None
+        finally:
+            said, self._passing = self._passing, None
+            for name, handler in handlers:
+                self.bus.remove(name, handler)
+        return {"event": event, "data": data, "utterance": said[0] if said else None}
 
     def handle_lesson(self, message):
         self._lesson(message, "lesson")

@@ -30,6 +30,7 @@ from typing import Dict, List, Optional
 
 from . import adaptive
 from .board import Board
+from .speech import in_lang
 from .engine import Level, Engine, Problem, Verdict
 
 
@@ -42,6 +43,7 @@ class Turn:
     boards: List[dict] = None      # one per line: what the screen shows while it is said
     answer_lang: Optional[str] = None   # the answer is expected in this language (not the teacher's)
     answer_mode: Optional[str] = None   # "speech", "text" or "either": how it may be given
+    live: Optional[dict] = None   # {"until": [events], "timeout": s}: the next sentence goes to the pipeline
 
 
 @dataclass
@@ -83,6 +85,7 @@ class Session:
         self._gen = None
         self.listening = True          # False: the next turn is a pause, nobody is asked anything
         self._answer_how = (None, None)  # (answer_lang, answer_mode) of the question being asked
+        self._live = None                # set by live(): the next sentence is not for the lesson
 
     # ---- public --------------------------------------------------------
     def start(self) -> Turn:
@@ -130,8 +133,9 @@ class Session:
         lines, self._out = self._out, []
         boards, self._boards = self._boards, []
         (answer_lang, answer_mode), self._answer_how = self._answer_how, (None, None)
+        live, self._live = (self._live, None) if not self.done else (None, None)
         return Turn(lines, expect and self.listening and not self.done, self.display, self.done, boards,
-                    answer_lang, answer_mode)
+                    answer_lang, answer_mode, live)
 
     def _wrapped(self):
         try:
@@ -142,6 +146,43 @@ class Session:
         except _Pause:
             self.say("lesson_paused")
             self._finish(stopped=True)
+
+    def spell(self, word: str, lang: Optional[str] = None, slow: bool = False):
+        """Spell ``word`` letter by letter with the letter names of ``lang``
+        (the teacher's own if None; another language is said in its voice).
+        The board shows the word, one box a letter. ``slow``: one letter at a
+        time, each lit up as it is said, with a pause between them."""
+        from . import spelling
+        lang = lang or self.r.lang
+        own = lang.lower() == (self.r.lang or "").lower()
+        if not slow:
+            self.board.spelling = {"word": word, "at": None}
+            said = spelling.say(word, lang, voice_lang=None if own else self.r.lang)
+            self._out.append(said)
+            self._boards.append(self.board.snapshot(current=" ".join(spelling.letters(word))))
+            return
+        at = 0
+        for group in spelling._groups(word, lang):
+            self.board.spelling = {"word": word, "at": at}
+            said = spelling._said(group, lang)
+            self._out.append(said if own else in_lang(said, lang))
+            self._boards.append(self.board.snapshot(current="".join(group)))
+            at += len(group)
+
+    def live(self, line, until=("ovos.utterance.handled",), timeout: float = 30):
+        """Say ``line`` ("say something to me"), then let the next sentence go
+        to the assistant itself – the real pipeline – instead of the lesson.
+        The lesson goes on when one of the events in ``until`` comes (or after
+        ``timeout`` seconds), and gets ``{"event": name, "data": {...},
+        "utterance": what was said}`` back – None if nothing came. So a lesson
+        can show something live and talk about what really happened::
+
+            got = yield from self.live(self.r.pair("say_something"), until=["emkay.xray.turn"])
+        """
+        self._emit(line)
+        self._live = {"until": list(until), "timeout": timeout}
+        got = yield
+        return got if isinstance(got, dict) else None
 
     def ask(self, line, problem=None, answer_lang: Optional[str] = None, answer_mode: Optional[str] = None):
         """Say ``line`` and wait: ("answer", value) or ("command", name).
