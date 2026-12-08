@@ -25,12 +25,12 @@ subject's own, which every teacher has: ``topic_<engine>``,
 ``pattern_<mistake>``.
 """
 import random
-from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from dataclasses import dataclass, field, replace
+from typing import Callable, Dict, List, Optional
 
 from . import adaptive
 from .board import Board
-from .speech import in_lang
+from .speech import AnswerReader, _words, in_lang
 from .safety import Safety
 from .engine import Level, Engine, Problem, Verdict
 
@@ -197,17 +197,37 @@ class Session:
         self.calm = bool(on)
         self.r.calm = self.calm
 
-    def plan(self, phases, count: int):
-        """Calm mode: "First … Then … Then we are done.", and the steps on the board."""
+    def plan(self, steps, count: Optional[int] = None):
+        """Calm mode: "First … Then … Then we are done.", and the steps on the board.
+
+        ``steps``: the session's own steps, ``[("talk", {"topic": …}), ("questions",
+        {"count": 3})]`` – said with ``calm_step_<key>`` and shown with
+        ``calm_label_<key>`` (the teacher's or teacher-core's). A lesson gives its
+        phases and count: ``plan(["show", "together", "practise"], 6)``."""
         if not self.calm:
             return
-        steps = [("show", {}), ("together", {}), ("practise", {"count": count})]
-        steps = [(k, d) for k, d in steps if k in phases]
+        if count is not None or all(isinstance(x, str) for x in steps):
+            known = [("show", {}), ("together", {}), ("practise", {"count": count})]
+            steps = [(k, d) for k, d in known if k in steps]
         for i, (k, d) in enumerate(steps):
             self.say("calm_first" if i == 0 else "calm_then", {"step": self.r.line("calm_step_" + k, d)})
         self.say("calm_end")
         self.board.plan = {"steps": [self.r.pair("calm_label_" + k, d)[1] for k, d in steps]
                            + [self.r.pair("calm_label_done")[1]], "at": 0}
+
+    def say_sourced(self, key: str, data=None, sources: Optional[List[dict]] = None):
+        """Say a line, and show where it comes from small under it on the screen
+        (``sources``: ``[{"name": "sundhed.dk", "title": …, "url": …, "checked": …}]``)."""
+        said, written = self.r.pair(key, data)
+        self._emit((said, written))
+        if sources:
+            names = []
+            for x in sources:
+                if x.get("name") and x["name"] not in names:
+                    names.append(x["name"])
+            snap = self._boards[-1]
+            snap["source"] = [dict(x) for x in sources]
+            snap["source_label"] = self.r.pair("source_line", {"sources": self.r.join(names)})[1]
 
     def plan_at(self, i: int):
         if self.board.plan:
@@ -736,3 +756,163 @@ class Demo(Session):
         yield
         self.board.clear("Demo")
         self.say("demo_done")
+
+
+# ---- a talk: nobody is right or wrong ---------------------------------------
+class TalkReader(AnswerReader):
+    """Hears a choice in a talk. The child's own words come first – "nej" can
+    be a choice ("no, it's nobody's fault"), not a no – and the longest phrase
+    wins, so "ikke nogens skyld" is nobody's, not someone's. Only "stop" and
+    "I need a break" come before the choices. A choice is heard by the
+    teacher's ``opt_<choice>.voc`` (or the choice's own word), or as "the
+    first one" / "the second one"."""
+
+    def read(self, utterance: str, problem=None):
+        choices = list(getattr(problem, "choices", None) or [])
+        if problem is None or not choices:
+            return super().read(utterance, problem)
+        if self.command(utterance) == "stop":
+            return "command", "stop"
+        text = f" {_words(utterance)} "
+        found = []
+        for c in choices:
+            n = self.said(utterance, f"opt_{c}")
+            if not n and isinstance(c, str) and f" {_words(c)} " in text:
+                n = len(_words(c))
+            found.append((n, c))
+        found.sort(key=lambda x: -x[0])
+        pause = self.said(utterance, "pause", core=True)
+        if pause and pause >= found[0][0]:
+            return "command", "pause"       # "I need a break" – not "a little break where you move"
+        if found[0][0] and (len(found) == 1 or found[0][0] != found[1][0]):
+            return "answer", found[0][1]
+        nth = [i for i, name in enumerate(("choice_first", "choice_second", "choice_third"))
+               if self.said(utterance, name, core=True)]
+        if len(nth) == 1 and nth[0] < len(choices):
+            return "answer", choices[nth[0]]
+        if self.parse_answer:
+            value = self.parse_answer(utterance, problem, self.lang)
+            if value in choices:
+                return "answer", value
+        kind, value = super().read(utterance, problem)
+        if kind == "command" or (kind == "answer" and value in choices):
+            return kind, value               # "nej" when "no" is a choice: the choice
+        return "nothing", None
+
+
+class Talk(Session):
+    """A talk about a topic, where nobody is right or wrong – the rights
+    teacher's "what would you do?", the brain teacher's "what do you think?".
+
+    1. the topic's lines: ``talk_<topic>_1``, ``_2`` … (each may show its source)
+    2. its questions in a shuffled order: the child chooses, the teacher says
+       ``chose_right`` / ``chose_other`` / ``chose_unsure`` kindly, then the
+       explanation (``step_<key>``)
+    3. the closing lines: ``close_<topic>_1`` …, and the sources once
+
+    Nothing the child says or chooses is kept, and there are no levels. When
+    the talk went all the way through, ``covered(learner, topic)`` is called,
+    and the teacher decides what – if anything – is kept. A talk stopped half
+    way, paused, or ended by the safety layer is never counted. Calm mode, the
+    plan and "how many are left" work as in a lesson.
+
+    ``questions``: the problems to ask (default: one from each of the engine's
+    levels). ``sources``: ``key -> [{"name", "title", "url", "checked"}]`` for
+    lines that say where they come from."""
+
+    def __init__(self, teacher: Teacher, learner: dict, engine_id: str,
+                 covered: Optional[Callable[[dict, str], None]] = None,
+                 questions: Optional[List[Problem]] = None,
+                 sources: Optional[Callable[[str], Optional[List[dict]]]] = None,
+                 seed: Optional[int] = None):
+        r = teacher.reader
+        reader = TalkReader(r.lang, r.parse_answer, getattr(r, "locale_roots", []))
+        super().__init__(replace(teacher, reader=reader), seed)
+        self.learner = learner
+        self.engine = teacher.engines[engine_id]
+        self.covered = covered
+        self.sources = sources
+        self.used: List[dict] = []
+        self.finished_talk = False
+        if questions is None:
+            questions = [self.engine.generate(lvl.id, self.rng.randrange(2 ** 31)) for lvl in self.engine.levels]
+        self.questions = list(questions)
+        self.rng.shuffle(self.questions)
+
+    def _topic(self):
+        key = "topic_" + self.engine.id
+        return self.r.line(key) if self.r.has(key) else self.engine.id
+
+    def say_text(self, key: str, data=None):
+        found = self.sources(key) if self.sources else None
+        for x in found or []:
+            if x not in self.used:
+                self.used.append(x)
+        self.say_sourced(key, data, found)
+
+    def numbered(self, prefix: str):
+        """``prefix_1``, ``prefix_2`` … as long as they exist."""
+        n = 1
+        while self.r.has(f"{prefix}_{n}"):
+            self.say_text(f"{prefix}_{n}")
+            n += 1
+
+    def _run(self):
+        eid, topic = self.engine.id, self._topic()
+        self.set_calm(self.learner.get("calm"))
+        self.board.clear(topic)
+        self.say("talk_start", {"topic": topic, "name": self.learner.get("name", "")})
+        if self.questions:
+            self.plan([("talk", {"topic": topic}), ("questions", {"count": len(self.questions)})])
+        else:
+            self.plan([("talk", {"topic": topic})])
+        self.numbered(f"talk_{eid}")
+        self.plan_at(1)
+        if self.questions:
+            self.say("questions_intro", {"count": len(self.questions)})
+        for n, p in enumerate(self.questions):
+            left = len(self.questions) - n
+            if n and self.calm:
+                self.say("calm_last" if left == 1 else "calm_two_left" if left == 2 else "calm_left", {"left": left})
+            elif n:
+                self.say("next_question")
+            yield from self.question_talk(p)
+        self.numbered(f"close_{eid}")
+        if self.used:
+            names = []
+            for x in self.used:
+                if x.get("name") and x["name"] not in names:
+                    names.append(x["name"])
+            self.say("talk_sources", {"sources": self.r.join(names)})
+        if self.board.plan:
+            self.plan_at(len(self.board.plan["steps"]) - 1)
+        self.finished_talk = True
+
+    def question_talk(self, p: Problem):
+        """One small question: the child chooses, the teacher explains – kindly, whatever was chosen."""
+        self.last_problem, self.display = p, p.display
+        self.board.clear(self.title(p) or self._topic(), p.drawing)
+        line, hinted = self.question(p), False
+        while True:
+            kind, value = yield from self.ask(line, p)
+            if kind == "command" and value == "hint" and p.hints and not hinted:
+                self.say(p.hints[0].key, p.hints[0].data)
+                line, hinted = self.r.pair("ask_again"), True
+                continue
+            break
+        if kind == "answer" and value == p.answer:
+            self.say("chose_right")
+        elif kind == "answer" and value in (p.choices or []):
+            self.say("chose_other")
+        else:                                   # "I don't know", or not understood
+            self.say("chose_unsure")
+        for s in p.steps:
+            self.say_text("step_" + s.key, s.data)
+
+    def _finish(self, stopped=False):
+        if self.done:
+            return
+        self.done = True
+        if self.finished_talk and not stopped and self.covered:
+            self.covered(self.learner, self.engine.id)
+        self.say("talk_bye", {"name": self.learner.get("name", "")})

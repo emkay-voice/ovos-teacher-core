@@ -262,6 +262,16 @@ and shown on the board, how many are left is said, and there is more time to
 answer. "I need a break" works for everyone. Add `calm_<key>.dialog` for calm
 versions of your own lines – see [calm.md](calm.md).
 
+### A talk instead of a lesson
+
+For topics where nobody is right or wrong – children's rights, the brain, the
+body – use `Talk` instead of `Lesson`: lines, small questions explained kindly
+whatever was chosen, and only "talked about" kept. See [talk.md](talk.md), also
+for a source shown under a line, a note that stays on the board, and a calm
+plan with your own steps. `self.t.reader.said(utterance, "pause", core=True)`
+tells how long teacher-core's own phrase is in what was said, to weigh it
+against your own answers.
+
 ### The staff room
 
 Every teacher leaves a section about each learner in the shared progress file,

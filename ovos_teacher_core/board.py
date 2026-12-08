@@ -15,7 +15,10 @@ A board is plain data, so every front end can draw it its own way::
      "step": 1,                               # the last worked step said (-1: none yet)
      "ask_step": None,                        # the step asked about now, together
      "solving": False,                        # the learner is working it out alone
-     "spelling": {"word": "sol", "at": 1}}    # only while a word is spelled: the letter said now lit up
+     "spelling": {"word": "sol", "at": 1},    # only while a word is spelled: the letter said now lit up
+     "note": "Not reviewed yet",              # a note that stays on the screen (Board.note)
+     "source": [{"name": "sundhed.dk", ...}], # where the line being said comes from, drawn small under it
+     "source_label": "Source: sundhed.dk"}    # how that is written, in the teacher's language
 
 ``drawing``, ``step``, ``ask_step`` and ``solving`` let a teacher draw the
 working the way it is written by hand – a sum set out in columns, filled in
@@ -42,6 +45,7 @@ AMBER = "#ffb347"
 class Board:
     def __init__(self, title: Optional[str] = None):
         self.plan = None          # calm mode: {"steps": ["Look", "Together", "You", "Done"], "at": 1}
+        self.note = None          # a line that stays on the screen: "Not reviewed yet" – kept when cleared
         self.clear(title)
 
     def clear(self, title: Optional[str] = None, drawing: Optional[dict] = None):
@@ -67,6 +71,8 @@ class Board:
             snap["spelling"] = dict(self.spelling)
         if self.plan:
             snap["plan"] = {"steps": list(self.plan["steps"]), "at": self.plan["at"]}
+        if self.note:
+            snap["note"] = self.note
         return snap
 
 
@@ -78,6 +84,10 @@ def svg(board: dict, width: int = 960, height: int = 600) -> str:
            f'<rect x="16" y="16" width="{width - 32}" height="{height - 32}" rx="28" fill="{CARD}" '
            f'stroke="{LINE}" stroke-width="3"/>']
     font = 'font-family="DejaVu Sans, Arial, sans-serif"'
+    if board.get("note"):
+        # a note that stays on the screen, small at the top
+        out.append(f'<text x="{width / 2}" y="44" {font} font-size="18" fill="{DIM}" '
+                   f'text-anchor="middle">{escape(board["note"])}</text>')
     y = pad + title_size + 10
     title = board.get("title")
     if title:
@@ -110,7 +120,9 @@ def svg(board: dict, width: int = 960, height: int = 600) -> str:
         newest = i == len(lines) - 1
         for part in wrap(line, chars) or [""]:
             rows.append((part, newest))
-    room = int((height - y - pad - (70 if board.get("plan") else 0)) / (size * 1.45))
+    source = board.get("source_label") or (
+        " · ".join(x.get("name", "") for x in board.get("source") or [] if x.get("name")) or None)
+    room = int((height - y - pad - (70 if board.get("plan") else 0) - (30 if source else 0)) / (size * 1.45))
     rows = rows[-room:] if room > 0 else []
     for text, newest in rows:
         y += int(size * 1.45)
@@ -118,6 +130,10 @@ def svg(board: dict, width: int = 960, height: int = 600) -> str:
         weight = ' font-weight="bold"' if newest else ""
         out.append(f'<text x="{pad + 20}" y="{y}" {font} font-size="{size}"{weight} fill="{colour}">'
                    f'{escape(text)}</text>')
+    if source and rows:
+        # where the line being said comes from: small and quiet, under it
+        out.append(f'<text x="{pad + 20}" y="{y + 30}" {font} font-size="20" fill="{DIM}" '
+                   f'font-style="italic">{escape(source)}</text>')
     plan = board.get("plan")
     if plan and plan.get("steps"):
         # calm mode: the lesson's steps along the bottom, the done ones ticked

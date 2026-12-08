@@ -195,8 +195,10 @@ class AnswerReader:
                  locale_roots: List[str] = ()):
         self.lang = lang
         self.parse_answer = parse_answer
+        self.locale_roots = list(locale_roots)
         dirs = [d for d in (lang_dir(r, lang) or lang_dir(r, FALLBACK_LANG)
                             for r in [*locale_roots, CORE_LOCALE]) if d]
+        self.dirs = dirs
         self.vocab = {}
         for name in (*COMMANDS, *TRUTH):
             for d in dirs:
@@ -208,12 +210,36 @@ class AnswerReader:
     def _says(self, text: str, name: str) -> bool:
         return any(f" {phrase} " in text for phrase in self.vocab.get(name, []) if phrase)
 
-    def command(self, utterance: str) -> Optional[str]:
+    def phrases(self, name: str, core: bool = False) -> List[str]:
+        """The phrases of ``name``.voc – the teacher's own first, then
+        teacher-core's (only teacher-core's with ``core``)."""
+        key = ("core:" if core else "") + name
+        if key not in self.vocab:
+            dirs = [d for d in (lang_dir(CORE_LOCALE, self.lang) or lang_dir(CORE_LOCALE, FALLBACK_LANG),) if d] \
+                if core else self.dirs
+            self.vocab[key] = []
+            for d in dirs:
+                path = find_file(d, f"{name}.voc")
+                if path:
+                    self.vocab[key] = [_words(ln) for ln in _read_lines(path)]
+                    break
+        return self.vocab[key]
+
+    def said(self, utterance: str, name: str, core: bool = False) -> int:
+        """How long the longest phrase of ``name``.voc in ``utterance`` is – 0
+        for none. So a teacher can weigh teacher-core's "jeg har brug for en
+        pause" against its own answer "en lille pause, hvor du rører dig"."""
         text = f" {_words(utterance)} "
+        return max((len(p) for p in self.phrases(name, core) if p and f" {p} " in text), default=0)
+
+    def command(self, utterance: str) -> Optional[str]:
+        """The command said – the one with the longest phrase, if more match."""
+        best, length = None, 0
         for name in COMMANDS:
-            if self._says(text, name):
-                return name
-        return None
+            n = self.said(utterance, name)
+            if n > length:
+                best, length = name, n
+        return best
 
     def truth(self, utterance: str) -> Optional[str]:
         """"yes" for "rigtigt", "sandt", "that's right"; "no" for "forkert",

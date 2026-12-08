@@ -60,7 +60,7 @@ reading go well together.
 | [engine.py](ovos_teacher_core/engine.py) | The engine contract: an engine makes one kind of problem – with its knobs, its levels, worked steps, hints and typical mistakes – and checks an answer: right, wrong or nearly |
 | [grades.py](ovos_teacher_core/grades.py) | One grade ladder for every country, by age: pre-school (3) to grade 10 (16), and a step for adults |
 | [curriculum.py](ovos_teacher_core/curriculum.py) | Levels and curriculum maps in YAML: grade → goals → levels, with practical and oral goals marked |
-| [lesson.py](ovos_teacher_core/lesson.py) | The lesson, quick practice, review, homework help, the quiz and the demo – text in, text out |
+| [lesson.py](ovos_teacher_core/lesson.py) | The lesson, quick practice, review, homework help, the quiz, the demo, and a talk where nobody is right or wrong ([docs/talk.md](docs/talk.md)) – text in, text out |
 | [adaptive.py](ovos_teacher_core/adaptive.py) | Placement, up and down the levels, mastery, review after 1, 3, 7 and 21 days, mistake patterns |
 | [progress.py](ovos_teacher_core/progress.py) | Learners on the device, shared by all teachers ("it's Sofie's turn") |
 | [report.py](ovos_teacher_core/report.py) | What a learner has been through: said in a few sentences, shown on the screen, and as a PDF for the parents – one teacher, or the staff room: every teacher in one PDF ([docs/staffroom.md](docs/staffroom.md)) |
