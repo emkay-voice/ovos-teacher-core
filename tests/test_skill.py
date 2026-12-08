@@ -277,4 +277,7 @@ def test_questions_asked_of_the_assistant_are_answered_by_the_teacher(skill, mon
     assert ran == [["what is a capital"]]
     # switched off in the control panel: no answers
     skill.settings["answer_questions"] = False
-    assert skill.quick_answer("what is a capital") is None
+    try:
+        assert skill.quick_answer("what is a capital") is None
+    finally:
+        skill.settings["answer_questions"] = True
