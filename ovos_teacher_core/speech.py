@@ -248,11 +248,27 @@ def parts(text, lang: Optional[str] = None):
     return _joined(out)
 
 
+_PUNCT_START = re.compile(r"^[^\w\s]+")
+
+
 def _joined(out):
-    """Neighbouring parts in the same language as one; no empty parts."""
-    joined = []
+    """Neighbouring parts in the same language as one; no empty parts.
+    Punctuation right after a part goes with that part ("dog?", "für!"), and a
+    part with no letters or digits is never said on its own."""
+    moved = []
     for t, lang in out:
+        lead = _PUNCT_START.match(t) if moved else None
+        if lead:                                  # "?" or "!," right after the part before
+            moved[-1] = (moved[-1][0] + lead.group(0), moved[-1][1])
+            t = t[lead.end():]
+        moved.append((t, lang))
+    joined = []
+    for t, lang in moved:
         if not t.strip():
+            continue
+        if not any(ch.isalnum() for ch in t) and joined:
+            space = " " if t[:1].isspace() else ""
+            joined[-1] = (joined[-1][0] + space + t.strip(), joined[-1][1])
             continue
         if joined and joined[-1][1] == lang:
             joined[-1] = (joined[-1][0] + " " + t.strip(), lang)

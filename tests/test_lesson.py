@@ -257,3 +257,11 @@ def test_lines_in_more_languages_are_written_without_marks():
     assert plain(line) == "Hund hedder dog på engelsk."
     assert parts(line) == [("Hund hedder", None), ("dog", "en-US"), ("på engelsk.", None)]
     assert parts(["Sig", ("Hund", "de-DE"), "igen"], "da-DK") == [("Sig", "da-DK"), ("Hund", "de-DE"), ("igen", "da-DK")]
+
+
+def test_punctuation_after_another_language_goes_with_it():
+    from ovos_teacher_core.speech import parts
+    assert parts("Hvad betyder <lang=en-US>dog</lang>?") == [("Hvad betyder", None), ("dog?", "en-US")]
+    assert parts("Ja, <lang=de-DE>für</lang>! Godt, at du blev ved.") == [
+        ("Ja,", None), ("für!", "de-DE"), ("Godt, at du blev ved.", None)]
+    assert parts("<lang=en-US>dog</lang> – <lang=de-DE>Hund</lang>.") == [("dog –", "en-US"), ("Hund.", "de-DE")]
