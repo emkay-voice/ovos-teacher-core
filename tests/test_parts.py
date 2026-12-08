@@ -148,6 +148,15 @@ def test_commands():
     assert AnswerReader("en-US", lambda u, p, lang: None).read("hmm") == ("nothing", None)
 
 
+def test_a_time_said_in_portuguese_is_not_stop():
+    # "quinze para as três" is a quarter to three – "para" alone must not end the lesson
+    for lang in ("pt-BR", "pt-PT"):
+        a = AnswerReader(lang, lambda u, p, l: u)
+        assert a.read("quinze para as três") == ("answer", "quinze para as três")
+        assert a.read("quero parar") == ("command", "stop")
+        assert a.read("pare") == ("command", "stop")
+
+
 # ---- the test helpers themselves ----------------------------------------------
 
 def test_example_engine_passes_the_checks():
