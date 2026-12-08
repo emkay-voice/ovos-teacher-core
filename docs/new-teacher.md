@@ -124,6 +124,12 @@ class CapitalsTeacherSkill(TeacherSkill):
   asks about ("what is a capital?"). teacher-core says `concept_<concept>.dialog`
   and offers an example from the engine at the learner's level. Homework help
   tries a problem first, then a word, and asks again if it is neither.
+- Both also answer **questions asked of the whole assistant**, through OVOS'
+  common query, beside Wikipedia and the calculator: a short answer (the
+  `answer_<question>` dialog, else `qa_answer`, or the word's
+  `concept_<name>`), then an offer to show how. teacher-core does this for
+  you; override `quick_answer(utterance)` to change it. Parents can switch it
+  off ("Answer questions").
 - `write_value(value, field, lang)` – how a value is written on the board
   (`47`, `−6`, `3x + 4 = 19`). Return `None` to write it as it is.
 - `draw_board(board)` – draw the board your own way, as an SVG picture. The

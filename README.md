@@ -84,6 +84,12 @@ Learners and their progress are kept in one JSON file on the device
 a child is the same child in maths and in spelling. Nothing is sent anywhere.
 The format is plain, so My Emkay can sync it between a family's devices later.
 
+**Questions asked of the assistant** – "what is a denominator?", "what is 47
+times 23?" – are answered by the teacher through OVOS' common query, beside
+Wikipedia and the calculator, and the teacher wins on its own subject: a
+short answer, then "shall I show you how to work it out?". It can be switched
+off in the control panel.
+
 "How am I doing in maths?" gets a few sentences – steps mastered, what the
 child is good at, what to practise and go over again, the grade's goals
 reached – and the overview on the screen. In the control panel each learner

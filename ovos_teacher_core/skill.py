@@ -28,6 +28,8 @@ import queue
 
 from ovos_patient_listening import NOTHING, PatientListening
 
+from ovos_bus_client.message import Message
+
 try:
     from ovos_workshop.skills.converse import ConversationalSkill
 except ImportError:                                  # older ovos-workshop
@@ -160,6 +162,13 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         self.add_event(bus + "stop", lambda _: self.stop())
         self.add_event(bus + "demo", self.handle_demo)
         self.add_event(bus + "report", self.handle_panel_report)
+        # questions asked of the whole assistant – "what is a denominator?",
+        # "what is 47 times 23?": the teacher answers in OVOS' common query,
+        # beside Wikipedia and the calculator, and wins on its own topics
+        self.add_event("question:query", self.handle_question_query)
+        self.add_event("question:action", self.handle_question_action)
+        self.add_event("ovos.common_query.ping", self.handle_common_query_ping)
+        self.handle_common_query_ping(Message("ovos.common_query.ping"))
 
     def _lang_dirs(self, root):
         return [d for d in (lang_dir(root, lang) for lang in self.native_langs) if d]
@@ -462,6 +471,61 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         said = [message.data.get("utterance"), message.data.get("concept")]
         if not self._help([x for x in said if x]):
             self._guided_homework(first=False)
+
+    # ---- answering questions (OVOS common query) ---------------------------
+    QA_CONF = {"concept": 0.9, "problem": 0.85}
+
+    def handle_common_query_ping(self, message):
+        self.bus.emit(message.reply("ovos.common_query.pong", {"skill_id": self.skill_id, "is_classic_cq": True},
+                                    {"skill_id": self.skill_id}))
+
+    def quick_answer(self, utterance: str) -> Optional[dict]:
+        """A short answer to a question about one of the teacher's topics, or None:
+        {"answer": what is said, "kind": "problem"|"concept", "engine", …}. The
+        answer is followed by an offer to show how (or an example)."""
+        if not self.settings.get("answer_questions", True):
+            return None
+        r = self._teacher().renderer
+        found = self.homework_problem(utterance)
+        if found:
+            eid, p = found
+            data = {**p.data, "answer": p.answer}
+            key = "answer_" + p.question if r.has("answer_" + p.question) else "qa_answer"
+            return {"answer": r.line(key, data), "kind": "problem", "engine": eid}
+        found = self.concept(utterance)
+        if found:
+            concept, eid = found
+            return {"answer": r.line("concept_" + concept), "kind": "concept", "engine": eid, "concept": concept}
+        return None
+
+    def handle_question_query(self, message):
+        phrase = message.data.get("phrase", "")
+        self.bus.emit(message.response({"phrase": phrase, "skill_id": self.skill_id, "searching": True}))
+        try:
+            qa = self.quick_answer(phrase)
+        except Exception:
+            self.log.exception(f"{self.skill_id}: could not answer {phrase!r}")
+            qa = None
+        if not qa:
+            self.bus.emit(message.response({"phrase": phrase, "skill_id": self.skill_id, "searching": False}))
+            return
+        self.bus.emit(message.response({"phrase": phrase, "skill_id": self.skill_id, "answer": qa["answer"],
+                                        "handles_speech": True, "callback_data": {**qa, "phrase": phrase},
+                                        "conf": self.QA_CONF.get(qa["kind"], 0.8)}))
+
+    def handle_question_action(self, message):
+        # our answer was chosen: say it, then offer to show how
+        if message.data.get("skill_id") != self.skill_id:
+            return
+        data = message.data.get("callback_data") or {}
+        if data.get("answer"):
+            self.speak(data["answer"], wait=True)
+        self.activate()
+        r = self._teacher().renderer
+        offer = "qa_offer_how" if data.get("kind") == "problem" else "qa_offer_example"
+        yes = self.ask_yesno(r.line(offer))
+        if yes == "yes":
+            self._help([data.get("phrase", "")])
 
     def _help(self, said: List[str]) -> bool:
         """Help with what was said: a problem worked through, or a word

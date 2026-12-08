@@ -16,5 +16,7 @@
  "teacher.answer_seconds": "Time to think (seconds)",
  "teacher.answer_seconds.hint": "How long the teacher waits quietly for an answer – listening again now and then – before asking once more. Some children like a long think.",
  "teacher.report": "Download as PDF",
- "teacher.report_all": "All learners as PDF"
+ "teacher.report_all": "All learners as PDF",
+ "teacher.answer_questions": "Answer questions",
+ "teacher.answer_questions.hint": "Answer questions about the subject asked of the assistant – \"what is a denominator?\", \"what is 47 times 23?\" – before Wikipedia or the calculator, and offer to show how."
 }

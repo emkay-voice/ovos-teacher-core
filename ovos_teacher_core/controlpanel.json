@@ -88,6 +88,13 @@
      "step": 10
     },
     {
+     "name": "answer_questions",
+     "label": "teacher.answer_questions",
+     "hint": "teacher.answer_questions.hint",
+     "type": "checkbox",
+     "default": true
+    },
+    {
      "name": "show_board",
      "label": "teacher.show_board",
      "hint": "teacher.show_board.hint",

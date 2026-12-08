@@ -253,3 +253,28 @@ def test_homework_help_asks_for_the_problem_and_explains_a_word(skill, monkeypat
     skill.said = []
     skill.handle_homework_help(Message("x", {"utterance": "help me with my homework"}))
     assert len(ran) == 2 and skill.said[-1]
+
+
+def test_questions_asked_of_the_assistant_are_answered_by_the_teacher(skill, monkeypatch):
+    set_lang(skill, monkeypatch, "en-US")
+    p = skill.engines["capitals"].generate("nordic", 3)
+    monkeypatch.setattr(skill, "homework_problem", lambda text: ("capitals", p) if "norway" in text.lower() else None)
+    monkeypatch.setattr(skill, "concept", lambda text: ("capital", "capitals") if "capital" in text.lower() else None)
+    got = []
+    skill.bus.on("question:query.response", lambda m: got.append(m.data))
+    skill.handle_question_query(Message("question:query", {"phrase": "what is a capital"}))
+    answer = [g for g in got if "answer" in g][-1]
+    assert answer["conf"] >= 0.85 and answer["answer"].startswith("A capital is")
+    got.clear()
+    skill.handle_question_query(Message("question:query", {"phrase": "what is the weather"}))
+    assert got[-1].get("searching") is False and "answer" not in got[-1]
+    # chosen: said, and an offer to show how – "yes" goes on to the help
+    ran = []
+    monkeypatch.setattr(skill, "_help", lambda said: ran.append(said) or True)
+    monkeypatch.setattr(skill, "ask_yesno", lambda prompt, *a, **k: "yes")
+    skill.handle_question_action(Message("question:action", {"skill_id": skill.skill_id,
+                                                              "callback_data": {**answer["callback_data"]}}))
+    assert ran == [["what is a capital"]]
+    # switched off in the control panel: no answers
+    skill.settings["answer_questions"] = False
+    assert skill.quick_answer("what is a capital") is None
