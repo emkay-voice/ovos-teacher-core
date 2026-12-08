@@ -53,6 +53,74 @@ While the teacher talks, what it says is written on the screen – the problem
 big at the top, the working under it, the line being said lit up. Hearing and
 reading go well together.
 
+## Keeping children safe
+
+**Every teacher built on teacher-core has this, and it can't be turned off** –
+not by the teacher, not in the control panel. A teacher gets it without
+writing a line of code.
+
+When a child tells something serious – someone hurts them, they are afraid at
+home, they are being bullied, they want to hurt themselves – in the middle of
+a maths lesson too, the teacher:
+
+- stays **calm and kind**: it was good that you told me, and it's not your fault
+- **never asks** about it ("who did it?", "what happened?") and **never
+  promises to keep it a secret**
+- points to **a grown-up the child feels safe with** – a teacher, a
+  pedagogue, someone in the family, or mum or dad *if you feel safe with
+  them*. It never takes for granted that the parents are the safe ones
+- gives **the children's helpline of the child's country**, said digit by
+  digit and shown big on the screen, and **the emergency number**. If the
+  child is in danger right now ("he's coming"), the emergency number comes
+  first. For self-harm it uses the country's self-harm line where there is one
+- **stops the lesson**, with no summary and no goodbye, and doesn't bring it
+  up again
+
+It listens in lessons, quick practice, homework help and the quiz, and
+outside a lesson too: "I need help" or "someone hurts me" said to the
+assistant gets the same answer, before anything else answers.
+
+**Nothing about it is kept** – not in progress, learner profiles, the staff
+room, the PDFs for parents, logs or anything synced later. The grown-up it is
+about can be a parent, and parents can see the progress.
+
+The helplines are in [helplines.json](ovos_teacher_core/helplines.json)
+(Denmark, Sweden, Norway, Germany, the Netherlands, France, Spain, Italy,
+Portugal, Brazil, the UK and the US), each with its source and the date it was
+checked. Other countries get 112 and "tell a grown-up you feel safe with".
+
+> **Not reviewed yet.** The texts and the phrases that recognise a serious
+> sentence are machine made, in every language. They must be written or
+> reviewed by people who work with children – for example Børns Vilkår or
+> Red Barnet – and until then each language says `"reviewed": false`. A
+> teacher about sensitive subjects (children's rights, the body) should not
+> go into a store before that.
+
+All of it, and how a serious sentence is recognised, is in
+[docs/safety.md](docs/safety.md).
+
+## Calm mode, and a break for everyone
+
+Some children need the teachers calmer and more predictable – children with
+autism or ADHD, many children without a diagnosis, a tired child at the end
+of the day. A parent turns **calm mode** on per learner in the control panel:
+short sentences with the same words each time, quiet praise, the plan said
+first ("First: I show you one. Then: we do one together. Then: you do 6."),
+how many are left, a warning before the end, the steps on the screen and more
+time to answer. It is stored as `"calm": true` and nothing else – no label,
+no reason, no diagnosis.
+
+**"I need a break"** works for every child, calm mode or not: the lesson
+waits quietly and goes on where it stopped. See [docs/calm.md](docs/calm.md).
+
+## Which teacher answers "teach me …"
+
+With many teachers on one device, teacher-core's **teacher pipeline** decides
+who gets "teach me fractions", "shall we do some times tables" and "school
+time", in every language – the teacher of that topic, or a question when two
+fit. "School time" makes a plan across all the teachers. See
+[docs/pipeline.md](docs/pipeline.md).
+
 ## What is in it
 
 | Part | What |
@@ -109,9 +177,10 @@ teacher-core itself, so nothing needs installing, and it is made on the device.
 
 ## Languages
 
-The shared dialogs (praise, correction, hints, switching learner) are plain
-OpenVoiceOS `.dialog`, `.voc` and `.intent` files in
-[locale/](ovos_teacher_core/locale), so they translate like any other skill's.
+The shared texts (praise, correction, hints, switching learner, the safety
+layer, calm mode) are in [locale/](ovos_teacher_core/locale): what is said in
+one `teacher.json` per language, and what is heard as OpenVoiceOS `.voc` and
+`.intent` files, plus the teacher pipeline's ways of asking in `pipeline.json`.
 They are in every Emkay language: English and Danish written by hand, and
 Catalan, Basque, Galician, German, Spanish, French, Italian, Dutch, Norwegian,
 Portuguese (Portugal and Brazil) and Swedish **machine translated** – only
