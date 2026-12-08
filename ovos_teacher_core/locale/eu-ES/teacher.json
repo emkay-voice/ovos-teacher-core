@@ -506,6 +506,22 @@
  "safety_self_harm": [
   "Eskerrik asko kontatzeagatik. Pozten naiz esan duzulako. Garrantzitsua zara, eta ez duzu hau bakarrik eraman behar."
  ],
+ "school_done": [
+  "Hori izan da gaurko eskola, {name}. Lan bikaina!",
+  "Gaurkoz amaitu dugu, {name}. Oso ondo!"
+ ],
+ "school_later": [
+  "Ados, beste batean orduan.",
+  "Ondo, geroago egingo dugu."
+ ],
+ "school_next": [
+  "Oso ondo! Orain {subject}.",
+  "Lan ona. Hurrengoa: {subject}."
+ ],
+ "school_plan": [
+  "Eskola ordua, {name}! Gaur: {plan}. Hasiko gara?",
+  "Gaur {plan} egingo dugu, {name}. Prest?"
+ ],
  "screen_left_out": [
   "Hemen ez daukat marrazteko pantailarik, beraz pantaila behar duten zatiak utziko ditut. Gaia: {topic}."
  ],
@@ -566,6 +582,10 @@
  "topic_unknown": [
   "Hori ezin dut oraindik irakatsi. Hauek irakats ditzaket: {topics}."
  ],
+ "topic_unknown_all": [
+  "Hori ezin dizut oraindik irakatsi. Baina {subjects} irakats diezazkizuket.",
+  "Hori ez dakit oraindik irakasten, baina zer moduz {subjects}?"
+ ],
  "try_again": [
   "Saiatu berriro.",
   "Zer uste duzu orain?",
@@ -575,10 +595,17 @@
   "Ongi etorri, {name}! Ikas dezagun zerbait elkarrekin.",
   "Pozten naiz zu ezagutzeaz, {name}. Zure irakaslea izango naiz."
  ],
+ "which_teacher": [
+  "{choices} esan nahi duzu?",
+  "Zein: {choices}?"
+ ],
  "word_and": [
   "eta"
  ],
  "word_or": [
   "edo"
+ ],
+ "word_then": [
+  "eta gero"
  ]
 }

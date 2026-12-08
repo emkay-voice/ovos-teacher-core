@@ -1,0 +1,142 @@
+{
+ "lesson": [
+  "lær mig [lidt|noget|mere|lidt mere] [om] {topic}",
+  "lær mig at {topic}",
+  "(kan|vil) du [ikke] [godt] lære mig [lidt|noget|mere|lidt mere] [om] {topic}",
+  "(kan|vil) du [ikke] [godt] lære mig at {topic}",
+  "jeg (vil|vil gerne|vil godt|skal|skal have|har lyst til at) lære [lidt|noget|mere] [om] {topic}",
+  "jeg (vil|vil gerne|vil godt|skal) lære at {topic}",
+  "jeg vil [gerne] (blive bedre til|være bedre til|kunne) {topic}",
+  "hjælp mig med at (lære|forstå|blive bedre til) {topic}",
+  "(lad os|kan vi|skal vi) lære [lidt|noget] [om] {topic}",
+  "(lad os|kan vi|skal vi) (have|tage|lave) [lidt] {topic}",
+  "(giv mig|jeg vil have|kan jeg få|lad os få) en (time|lektion) i {topic}",
+  "(skal vi|kan vi|lad os) have en (time|lektion) i {topic}",
+  "undervis mig i {topic}",
+  "jeg har brug for hjælp (til|med) {topic}",
+  "tid til {topic}",
+  "(start|begynd) [på] {topic}"
+ ],
+ "explain": [
+  "forklar [mig] {topic} [igen|en gang til|forfra|fra starten]",
+  "(kan|vil) du [ikke] [godt] forklare [mig] {topic} [igen|en gang til|forfra|fra starten]",
+  "hvordan (virker|fungerer) {topic}",
+  "vis mig hvordan [man laver|man regner|man gør] {topic}",
+  "jeg (forstår|fatter|kan) ikke {topic}",
+  "jeg forstår stadig ikke {topic}",
+  "gennemgå {topic} [med mig] [igen|forfra]",
+  "jeg har glemt hvordan {topic} (virker|fungerer)",
+  "(gå|tag) {topic} igennem [med mig] [igen]"
+ ],
+ "quick": [
+  "(skal|kan) vi [ikke] (lave|regne|tage|øve) [nogle|et par|lidt] {topic}",
+  "(skal|kan) vi [ikke] (lave|regne|tage) [nogle|et par|lidt] (opgaver|stykker|regnestykker|spørgsmål) (i|med|om) {topic}",
+  "(lad os|kan vi|skal vi) (øve|træne|regne) [os] [lidt] [på|i] {topic}",
+  "jeg (vil|vil gerne|vil godt|skal) (øve|træne) [mig] [lidt] [på|i] {topic}",
+  "giv mig [nogle|et par|lidt|{count}] (opgaver|stykker|regnestykker|spørgsmål) (i|med|om) {topic}",
+  "giv mig [nogle|et par|{count}] {topic}",
+  "(øv|træn) [mig i] {topic}",
+  "hurtig (træning|øvelse) i {topic}",
+  "{count} hurtige {topic}",
+  "(forhør|hør|test|overhør) mig i {topic}",
+  "(stil|giv) mig [nogle] spørgsmål (om|i) {topic}",
+  "(må jeg få|jeg vil have|kan jeg få) [nogle|et par] (opgaver|stykker|regnestykker) (i|med|om) {topic}"
+ ],
+ "quiz": [
+  "(lad os|kan vi|skal vi) (have|lave|tage) en (quiz|konkurrence) (i|om|med) {topic}",
+  "(en|start en) (quiz|konkurrence) (i|om) {topic}",
+  "hvem er (bedst|hurtigst) til {topic}",
+  "quiz (i|om) {topic} for (os|os alle|alle)"
+ ],
+ "review": [
+  "(lad os|kan vi|skal vi) (repetere|gentage|genopfriske|gå over) {topic} [igen]",
+  "(repeter|gentag|genopfrisk) {topic} [med mig]",
+  "jeg (vil|vil gerne|vil godt|skal|har brug for at) (repetere|genopfriske|gentage) {topic}",
+  "mind mig om {topic}",
+  "mind mig om hvordan man (laver|regner) {topic}"
+ ],
+ "school": [
+  "[det er] skoletid",
+  "[nu er det] tid til skole",
+  "(lad os|kan vi|skal vi) (lege|have|holde) skole",
+  "(lad os|kan vi|skal vi) lære noget [nyt|i dag|sjovt]",
+  "lær mig noget [nyt|i dag|sjovt]",
+  "(kan|vil) du [ikke] [godt] lære mig noget [nyt|i dag|sjovt]",
+  "hvad (skal|kan) vi lære i dag",
+  "hvad kan du lære mig",
+  "hvad kan jeg lære",
+  "jeg keder mig [så] lær mig noget",
+  "jeg (vil|vil gerne|vil godt|har lyst til at) lære noget [nyt|i dag]",
+  "(lad os|kan vi|skal vi) lave nogle opgaver",
+  "(lad os|kan vi|skal vi) øve os [lidt]",
+  "(lad os|kan vi|skal vi) (lære|øve) noget",
+  "lær mig",
+  "(kan|vil) du [ikke] [godt] lære mig",
+  "undervis mig",
+  "jeg vil [gerne] lære",
+  "skole",
+  "(lad os|kan vi|skal vi) (starte|begynde) [på] skole[dagen]",
+  "(start|begynd) skoledagen"
+ ],
+ "words": {
+  "lesson": [
+   "lære",
+   "lær",
+   "undervis",
+   "undervise",
+   "lektion",
+   "forstå"
+  ],
+  "explain": [
+   "forklar",
+   "forklare",
+   "forklaring"
+  ],
+  "quick": [
+   "øve",
+   "øv",
+   "øver",
+   "træne",
+   "træn",
+   "opgaver",
+   "regnestykker",
+   "stykker"
+  ],
+  "quiz": [
+   "quiz",
+   "konkurrence"
+  ],
+  "review": [
+   "repetere",
+   "repeter",
+   "genopfriske",
+   "genopfrisk",
+   "gentage"
+  ]
+ },
+ "polite": [
+  "venligst",
+  "tak",
+  "please",
+  "hej emkay",
+  "hey emkay",
+  "emkay",
+  "okay",
+  "ok",
+  "hej",
+  "nå",
+  "nu",
+  "så",
+  "lige",
+  "du"
+ ],
+ "examples": [
+  "Lær mig {topic}.",
+  "Kan du lære mig {topic}?",
+  "Skal vi lave nogle opgaver i {topic}?",
+  "Forklar mig {topic}.",
+  "Lad os repetere {topic}.",
+  "Skoletid!",
+  "Hvad skal vi lære i dag?"
+ ]
+}

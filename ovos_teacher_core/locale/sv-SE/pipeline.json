@@ -1,0 +1,139 @@
+{
+ "lesson": [
+  "lär mig [lite|något|nåt|mer|lite mer] [om] {topic}",
+  "lär mig att {topic}",
+  "(kan|vill) du [inte] [snälla] lära mig [lite|något|nåt|mer] [om] {topic}",
+  "(kan|vill) du lära mig att {topic}",
+  "jag (vill|skulle vilja|måste|ska|har lust att|vill gärna) lära mig [lite|något|mer] [om] {topic}",
+  "jag vill [gärna] bli (bättre på|duktigare på) {topic}",
+  "hjälp mig [att] (lära mig|förstå|bli bättre på) {topic}",
+  "hjälp mig med {topic}",
+  "(låt oss|kan vi|ska vi|vi kan) lära oss [lite|något] [om] {topic}",
+  "(kan vi|ska vi|låt oss) (ha|köra|göra|jobba med) [lite] {topic}",
+  "(ge mig|jag vill ha|kan jag få) en lektion i {topic}",
+  "(ska vi|kan vi) ha en lektion i {topic}",
+  "undervisa mig i {topic}",
+  "jag behöver hjälp (med|i) {topic}",
+  "[nu är det] dags för {topic}",
+  "(starta|börja) [med] {topic}"
+ ],
+ "explain": [
+  "förklara [för mig] {topic} [igen|en gång till|från början]",
+  "förklara {topic} för mig [igen|en gång till|från början]",
+  "(kan|vill) du [inte] förklara {topic} [för mig] [igen|en gång till|från början]",
+  "hur (fungerar|funkar) {topic}",
+  "visa mig hur [man gör|man räknar] {topic}",
+  "jag (förstår|fattar|begriper|kan) inte {topic}",
+  "jag (förstår|fattar) (fortfarande|fortfarandes|ändå) inte {topic}",
+  "gå igenom {topic} [med mig] [igen|från början]",
+  "jag har glömt hur {topic} (fungerar|funkar)"
+ ],
+ "quick": [
+  "(ska|kan) vi [inte] (göra|räkna|ta|öva på) [några|ett par|lite] {topic}",
+  "(ska|kan) vi (göra|räkna) [några|ett par] (uppgifter|tal|frågor|övningar) (i|med|om) {topic}",
+  "(låt oss|kan vi|ska vi) (öva|träna|räkna) [lite] [på] {topic}",
+  "jag (vill|skulle vilja|måste) (öva|träna) [lite] [på] {topic}",
+  "ge mig [några|ett par|{count}] (uppgifter|tal|frågor|övningar) (i|med|om) {topic}",
+  "ge mig [några|ett par|{count}] {topic}",
+  "(öva|träna) [med mig på] {topic}",
+  "snabb (träning|övning) i {topic}",
+  "{count} snabba {topic}",
+  "(förhör|testa|kolla|förhöra) mig (i|på) {topic}",
+  "(ställ|ge) mig [några] frågor (om|i|på) {topic}",
+  "(kan jag få|jag vill ha) [några|ett par] (uppgifter|tal|övningar) (i|med|om) {topic}"
+ ],
+ "quiz": [
+  "(låt oss|kan vi|ska vi) (ha|göra|köra) en (quiz|frågesport|tävling) (i|om|med) {topic}",
+  "(en|starta en) (quiz|frågesport|tävling) (i|om) {topic}",
+  "vem är (bäst|snabbast|duktigast) på {topic}",
+  "(quiz|frågesport) (i|om) {topic} för (oss|oss alla|alla)"
+ ],
+ "review": [
+  "(låt oss|kan vi|ska vi) (repetera|gå igenom|fräscha upp) {topic} [igen]",
+  "(repetera|fräscha upp) {topic} [med mig]",
+  "jag (vill|behöver|måste) (repetera|fräscha upp) {topic}",
+  "påminn mig om {topic}",
+  "påminn mig om hur man (gör|räknar) {topic}",
+  "vi (repeterar|repetera|går igenom) {topic} [igen]"
+ ],
+ "school": [
+  "[det är] skoldags",
+  "[nu är det] dags för (skolan|skola)",
+  "(låt oss|kan vi|ska vi) leka skola",
+  "(låt oss|kan vi|ska vi) lära oss (något|nåt) [nytt|idag|i dag|roligt]",
+  "lär mig (något|nåt) [nytt|idag|roligt]",
+  "(kan|vill) du [inte] lära mig (något|nåt) [nytt|idag|roligt]",
+  "vad (ska|kan) vi lära oss [idag|i dag]",
+  "vad kan du lära mig",
+  "vad kan jag lära mig",
+  "jag har (tråkigt|så tråkigt) [så] lär mig (något|nåt)",
+  "jag (vill|skulle vilja) lära mig (något|nåt) [nytt|idag]",
+  "lektionsdags",
+  "(låt oss|kan vi|ska vi) göra några (uppgifter|övningar)",
+  "(låt oss|kan vi|ska vi) öva [lite]",
+  "lär mig",
+  "(kan|vill) du lära mig",
+  "undervisa mig",
+  "jag vill lära mig",
+  "(skola|skolan)",
+  "(låt oss|kan vi|ska vi) (starta|börja) skoldagen",
+  "(starta|börja) skoldagen"
+ ],
+ "words": {
+  "lesson": [
+   "lära",
+   "lär",
+   "undervisa",
+   "lektion",
+   "förstå"
+  ],
+  "explain": [
+   "förklara",
+   "förklaring"
+  ],
+  "quick": [
+   "öva",
+   "övning",
+   "övningar",
+   "träna",
+   "uppgifter",
+   "tal",
+   "förhör"
+  ],
+  "quiz": [
+   "quiz",
+   "frågesport",
+   "tävling"
+  ],
+  "review": [
+   "repetera",
+   "repetition",
+   "fräscha upp"
+  ]
+ },
+ "polite": [
+  "snälla",
+  "tack",
+  "hej emkay",
+  "hallå emkay",
+  "emkay",
+  "okej",
+  "ok",
+  "okay",
+  "hej",
+  "nu",
+  "så",
+  "då",
+  "bara",
+  "alltså"
+ ],
+ "examples": [
+  "Lär mig {topic}.",
+  "Kan du lära mig {topic}?",
+  "Ska vi räkna några tal i {topic}?",
+  "Förklara {topic} en gång till.",
+  "Vi repeterar {topic}!",
+  "Skoldags!",
+  "Vad ska vi lära oss idag?"
+ ]
+}

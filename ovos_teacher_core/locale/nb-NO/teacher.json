@@ -506,6 +506,22 @@
  "safety_self_harm": [
   "Takk for at du fortalte meg det. Jeg er glad for at du sa det. Du er viktig, og du trenger ikke bære dette alene."
  ],
+ "school_done": [
+  "Det var skolen for i dag, {name}. Godt jobba!",
+  "Ferdig med skolen for i dag, {name}. Kjempebra!"
+ ],
+ "school_later": [
+  "Greit, da tar vi det en annen gang.",
+  "Fint, så gjør vi det senere."
+ ],
+ "school_next": [
+  "Bra jobba! Nå er det {subject}.",
+  "Flott. Neste: {subject}."
+ ],
+ "school_plan": [
+  "Skoletid, {name}! I dag: {plan}. Skal vi starte?",
+  "I dag skal vi ha {plan}, {name}. Er du klar?"
+ ],
  "screen_left_out": [
   "Jeg har ingen skjerm å tegne på her, så jeg hopper over de delene av {topic} som trenger en."
  ],
@@ -566,6 +582,10 @@
  "topic_unknown": [
   "Det kan jeg ikke lære bort ennå. Jeg kan lære bort {topics}."
  ],
+ "topic_unknown_all": [
+  "Det kan jeg dessverre ikke lære deg ennå. Men jeg kan lære deg {subjects}.",
+  "Det kan jeg ikke lære deg ennå – men hva med {subjects}?"
+ ],
  "try_again": [
   "Prøv igjen.",
   "Hva tror du nå?",
@@ -575,10 +595,17 @@
   "Velkommen, {name}! Nå skal vi lære noe sammen.",
   "Hyggelig å møte deg, {name}. Jeg blir læreren din."
  ],
+ "which_teacher": [
+  "Mener du {choices}?",
+  "Hvilken av dem: {choices}?"
+ ],
  "word_and": [
   "og"
  ],
  "word_or": [
   "eller"
+ ],
+ "word_then": [
+  "og så"
  ]
 }

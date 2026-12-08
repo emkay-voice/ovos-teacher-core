@@ -1,0 +1,154 @@
+{
+ "lesson": [
+  "(leer me|leer mij) [iets|wat|meer|een beetje] [over] {topic}",
+  "(kun|kan|wil) je me [alsjeblieft] [iets|wat|meer] [over] {topic} leren",
+  "(kunt|wilt) u me [alstublieft] [iets|meer] [over] {topic} leren",
+  "ik (wil|zou graag|moet|wil graag|zou willen) [iets|meer] [over] {topic} leren",
+  "ik wil (leren hoe|weten hoe) {topic} werkt",
+  "ik wil [graag] beter worden in {topic}",
+  "help me (met|bij) {topic}",
+  "help me {topic} (leren|begrijpen|snappen)",
+  "(laten we|kunnen we|zullen we|gaan we) [iets|wat] [over] {topic} leren",
+  "(laten we|kunnen we|zullen we|gaan we) [een beetje] {topic} doen",
+  "(geef me|ik wil|mag ik|kan ik) een (les|lesje) [in|over] {topic}",
+  "(kunnen we|zullen we|laten we) een (les|lesje) [in|over] {topic} (doen|hebben)",
+  "(een|start een|begin een) {topic} les",
+  "ik heb hulp nodig (met|bij) {topic}",
+  "[het is] tijd voor {topic}",
+  "(start|begin) [met] {topic}"
+ ],
+ "explain": [
+  "leg [me|mij] {topic} [nog een keer|nog eens|opnieuw|vanaf het begin] uit",
+  "(kun|kan|wil) je [me] {topic} [nog een keer|nog eens|opnieuw|vanaf het begin] uitleggen",
+  "(kunt|wilt) u [me] {topic} [nog eens|opnieuw] uitleggen",
+  "hoe (werkt|werken|zit het met) {topic}",
+  "laat [me] zien hoe {topic} (werkt|gaat)",
+  "ik (snap|begrijp|snap nog steeds|begrijp nog steeds|snap echt) {topic} niet",
+  "ik ben vergeten hoe {topic} (werkt|gaat)",
+  "(ga|loop) {topic} [nog een keer|nog eens] met me door",
+  "uitleg (over|van) {topic}"
+ ],
+ "quick": [
+  "(zullen|kunnen|gaan) we [een paar|wat] {topic} (oefenen|sommen maken|opgaven maken|doen)",
+  "(zullen|kunnen|gaan) we [een paar|wat] (sommen|opgaven|oefeningen|vragen) (met|over) {topic} (maken|doen)",
+  "(laten we|kunnen we|zullen we) [een beetje|wat] {topic} (oefenen|trainen)",
+  "ik (wil|zou graag|moet|wil graag) {topic} (oefenen|trainen)",
+  "geef me [een paar|wat|{count}] (sommen|opgaven|oefeningen|vragen) (met|over|in) {topic}",
+  "geef me [een paar|wat|{count}] {topic} (sommen|opgaven|oefeningen|vragen)",
+  "(oefen|train) {topic} [met me]",
+  "(snelle|korte) {topic} (oefening|training|ronde)",
+  "{count} [snelle] {topic} (sommen|vragen|opgaven)",
+  "(overhoor|test|toets) me (in|op|over) {topic}",
+  "overhoor me [met] {topic}",
+  "(stel|geef) me [een paar|wat] vragen over {topic}",
+  "(mag ik|ik wil|kan ik) [een paar|wat] {topic} (sommen|opgaven|oefeningen)"
+ ],
+ "quiz": [
+  "(laten we|kunnen we|zullen we) een (quiz|wedstrijd|competitie) (in|over|met) {topic} (doen|houden|spelen)",
+  "(een|start een) {topic} (quiz|wedstrijd)",
+  "(een|start een) (quiz|wedstrijd) over {topic}",
+  "wie is het (best|beste|snelst|snelste) in {topic}",
+  "quiz over {topic} voor (ons|ons allemaal|iedereen)"
+ ],
+ "review": [
+  "(laten we|kunnen we|zullen we) {topic} [nog een keer|nog eens|opnieuw] (herhalen|doornemen|opfrissen)",
+  "herhaal {topic} [met me]",
+  "ik (wil|moet|zou graag) {topic} (herhalen|opfrissen|nog eens doornemen)",
+  "herinner me aan {topic}",
+  "(help me herinneren|vertel me nog eens) hoe {topic} werkt",
+  "herhaling (van|over) {topic}"
+ ],
+ "school": [
+  "[het is] schooltijd",
+  "[het is] tijd voor school",
+  "(laten we|kunnen we|zullen we) schooltje spelen",
+  "(laten we|kunnen we|zullen we) (iets|wat) [nieuws|leuks] leren",
+  "(leer me|leer mij) (iets|wat) [nieuws|leuks]",
+  "(kun|kan|wil) je me (iets|wat) [nieuws|leuks] leren",
+  "(kunt|wilt) u me iets [nieuws] leren",
+  "wat (gaan we|zullen we|kunnen we) vandaag leren",
+  "wat leren we vandaag",
+  "wat (kun|kan) je me leren",
+  "wat kan ik leren",
+  "ik verveel me [dus] leer me iets",
+  "ik (wil|zou graag|wil graag) [vandaag] iets [nieuws] leren",
+  "lestijd",
+  "(laten we|kunnen we|zullen we) wat (sommen|opgaven|oefeningen) (maken|doen)",
+  "(laten we|kunnen we|zullen we) (iets|wat) (oefenen|leren)",
+  "leer me",
+  "(kun|kan|wil) je me iets leren",
+  "ik wil leren",
+  "school",
+  "(laten we|kunnen we|zullen we) met school beginnen",
+  "(start|begin) de schooldag"
+ ],
+ "words": {
+  "lesson": [
+   "leren",
+   "leer",
+   "les",
+   "lesje",
+   "begrijpen"
+  ],
+  "explain": [
+   "uitleggen",
+   "uitleg",
+   "leg uit"
+  ],
+  "quick": [
+   "oefenen",
+   "oefen",
+   "oefening",
+   "oefeningen",
+   "sommen",
+   "opgaven",
+   "trainen",
+   "overhoren",
+   "overhoor"
+  ],
+  "quiz": [
+   "quiz",
+   "wedstrijd",
+   "competitie"
+  ],
+  "review": [
+   "herhalen",
+   "herhaling",
+   "opfrissen",
+   "doornemen"
+  ]
+ },
+ "polite": [
+  "alsjeblieft",
+  "alstublieft",
+  "astublieft",
+  "dank je",
+  "dankjewel",
+  "bedankt",
+  "hoi emkay",
+  "hey emkay",
+  "hallo emkay",
+  "emkay",
+  "oké",
+  "oke",
+  "ok",
+  "okay",
+  "hoi",
+  "hey",
+  "hallo",
+  "nou",
+  "dus",
+  "nu",
+  "even",
+  "eens"
+ ],
+ "examples": [
+  "Leer me {topic}.",
+  "Kun je me {topic} leren?",
+  "Zullen we wat sommen met {topic} maken?",
+  "Leg {topic} nog een keer uit.",
+  "Laten we {topic} herhalen.",
+  "Het is schooltijd!",
+  "Wat gaan we vandaag leren?"
+ ]
+}

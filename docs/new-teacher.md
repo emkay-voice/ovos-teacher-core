@@ -344,6 +344,15 @@ next to reading next to programming. A `TeacherSkill` does it by itself; add
 format, and how a teacher that is no skill hands its section over, is in
 [staffroom.md](staffroom.md).
 
+### The teacher pipeline
+
+"Teach me …", "shall we do some … exercises", "school time": with many
+teachers, one pipeline plugin decides who gets them
+([pipeline.md](pipeline.md)). A teacher gives it a `subject.voc` – the names
+of its subject, the first the one said – beside its `topic_<engine>.voc`, and
+nothing else. Make the store examples with
+`python -m ovos_teacher_core.examples <skill> --topics a,b`.
+
 ## 6. The control-panel page
 
 Write `controlpanel.teacher.json` with `{"type": "teacher-core"}` where the

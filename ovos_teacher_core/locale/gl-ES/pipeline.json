@@ -1,0 +1,145 @@
+{
+ "lesson": [
+  "(ensíname|ensiname) [un pouco de|algo de|máis|mais|máis sobre|sobre|a] {topic}",
+  "(ensínasme|ensinasme|podes ensinarme|poderías ensinarme|poderias ensinarme|me podes ensinar) [un pouco de|algo de|máis|sobre|a] {topic}",
+  "(ensíneme|ensineme|pode ensinarme|podería ensinarme) [un pouco de|sobre|a] {topic}",
+  "(quero|querería|gustaríame|gustariame|necesito|teño que|teño ganas de) aprender [un pouco de|algo de|máis|máis de|mais de|sobre|a] {topic}",
+  "quero (mellorar en|ser mellor en|saber máis de|saber mais de) {topic}",
+  "(axúdame|axudame|axúdasme|axudasme|podes axudarme) (a aprender|a entender|con|a mellorar en) {topic}",
+  "(imos|podemos|vamos) aprender [algo de|un pouco de|sobre] {topic}",
+  "aprendamos [un pouco de] {topic}",
+  "(facemos|podemos facer|imos facer) unha (clase|lección|leccion) de {topic}",
+  "(dáme|dame|quero|daríasme) unha (clase|lección|leccion) de {topic}",
+  "(unha|empeza unha|comeza unha) clase de {topic}",
+  "(imos facer|podemos facer|facemos|imos estudar) {topic}",
+  "quero estudar {topic}",
+  "necesito axuda (con|en) {topic}",
+  "[xa] [é|e] hora de {topic}",
+  "(empeza|empezamos|comeza|comezamos) [con|por] {topic}"
+ ],
+ "explain": [
+  "(explícame|explicame|explíqueme) {topic} [outra vez|de novo|dende o principio|desde o principio]",
+  "(explícasme|explicasme|podes explicarme|poderías explicarme|poderias explicarme|pode explicarme) {topic} [outra vez|de novo|dende o principio]",
+  "(como|cómo) funciona[n] {topic}",
+  "(amósame|amosame|ensíname|ensiname) como (funciona|se fai|se fan) {topic}",
+  "non (entendo|o entendo|comprendo) {topic}",
+  "(sigo sen entender|aínda non entendo|ainda non entendo) {topic}",
+  "(esquecín|esquecin|esqueceume|esquecinme de) como (funciona|se fai) {topic}"
+ ],
+ "quick": [
+  "(facemos|podemos facer|imos facer|fagamos) [uns|algúns|alguns|uns cantos] (exercicios|problemas|preguntas|contas|deberes) de {topic}",
+  "(imos|podemos|quero|necesito|gustaríame) (practicar|adestrar) [un pouco de|un pouco] {topic}",
+  "practiquemos [un pouco de] {topic}",
+  "(dáme|dame|ponme|pásame|pasame) [uns|algúns|uns cantos|{count}] (exercicios|problemas|preguntas|contas) de {topic}",
+  "(practica|adestra|repasa) {topic} comigo",
+  "(práctica|practica) [rápida|rapida] de {topic}",
+  "{count} (exercicios|problemas|contas) [rápidos|rapidos] de {topic}",
+  "{count} preguntas [rápidas|rapidas] de {topic}",
+  "(pregúntame|preguntame|faime preguntas|examíname|examiname|ponme a proba) (de|sobre) {topic}",
+  "quero facer [uns|algúns] (exercicios|problemas|contas) de {topic}"
+ ],
+ "quiz": [
+  "(facemos|podemos facer|imos facer|fagamos) un (concurso|quiz|trivial|reto) (de|sobre) {topic}",
+  "(un|empeza un) (concurso|quiz) (de|sobre) {topic}",
+  "quen (é|e) (o|a) (mellor|máis rápido|máis rápida|mais rapido|mais rapida) en {topic}",
+  "(concurso|quiz) de {topic} para (todos|nós|nos|todos nós)",
+  "[unha] (competición|competicion) de {topic}"
+ ],
+ "review": [
+  "(imos|podemos|quero|necesito|teño que) (repasar|repetir) {topic} [outra vez|de novo]",
+  "(repasemos|repasamos) {topic} [outra vez]",
+  "(repasa|repite) {topic} comigo",
+  "(lémbrame|lembrame|recórdame|recordame) como (funciona|se fai) {topic}",
+  "(lémbrame|lembrame|recórdame|recordame) {topic}",
+  "[un|facemos un] repaso de {topic}"
+ ],
+ "school": [
+  "[xa] [é|e] hora (de ir á escola|de ir a escola|de ir ao cole|da escola|de clase|do cole)",
+  "(imos|podemos|quero) xogar (ás escolas|as escolas|aos mestres|á escola|aos profes)",
+  "(imos|podemos|vamos) aprender algo [novo|hoxe|divertido]",
+  "(ensíname|ensiname) algo [novo|hoxe|divertido]",
+  "(ensínasme|ensinasme|podes ensinarme|poderías ensinarme|pode ensinarme) algo [novo|hoxe|divertido]",
+  "(que|qué) (imos|podemos) aprender hoxe",
+  "(que|qué) (aprendemos|facemos|estudamos) hoxe",
+  "(que|qué) (me podes|me pode) ensinar",
+  "(que|qué) podo aprender",
+  "(estou aburrido|estou aburrida|abúrrome|aburrome) [así que|asi que] (ensíname|ensiname) algo",
+  "(quero|querería|gustaríame|gustariame) aprender algo [novo|hoxe]",
+  "hora de clase",
+  "(imos|podemos) facer [uns|algúns] (exercicios|deberes)",
+  "(imos|podemos) (practicar|aprender|estudar) algo",
+  "(ensíname|ensiname)",
+  "(ensínasme|ensinasme|podes ensinarme)",
+  "quero aprender",
+  "(escola|cole|colexio)",
+  "(empeza|empecemos|comezamos|comecemos) (a escola|as clases|a clase|o día de escola|o dia de escola)"
+ ],
+ "words": {
+  "lesson": [
+   "aprender",
+   "ensinar",
+   "ensíname",
+   "ensiname",
+   "clase",
+   "lección",
+   "entender",
+   "estudar"
+  ],
+  "explain": [
+   "explica",
+   "explícame",
+   "explicame",
+   "explicar",
+   "explicación"
+  ],
+  "quick": [
+   "practicar",
+   "práctica",
+   "practica",
+   "exercicios",
+   "problemas",
+   "adestrar",
+   "contas"
+  ],
+  "quiz": [
+   "concurso",
+   "quiz",
+   "trivial",
+   "competición"
+  ],
+  "review": [
+   "repasar",
+   "repaso",
+   "repasemos",
+   "repetir"
+  ]
+ },
+ "polite": [
+  "por favor",
+  "grazas",
+  "moitas grazas",
+  "ola emkay",
+  "oe emkay",
+  "ei emkay",
+  "emkay",
+  "vale",
+  "ok",
+  "okay",
+  "oe",
+  "ola",
+  "bo",
+  "pois",
+  "agora",
+  "veña",
+  "home"
+ ],
+ "examples": [
+  "Ensíname {topic}.",
+  "Podes ensinarme {topic}?",
+  "Facemos uns exercicios de {topic}?",
+  "Explícame {topic} outra vez.",
+  "Imos repasar {topic}.",
+  "É hora da escola!",
+  "Que imos aprender hoxe?"
+ ]
+}

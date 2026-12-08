@@ -506,6 +506,22 @@
  "safety_self_harm": [
   "Merci de me l'avoir dit. Je suis content que tu l'aies dit. Tu comptes, et tu n'as pas à porter ça tout seul."
  ],
+ "school_done": [
+  "C'est fini pour l'école aujourd'hui, {name}. Super travail !",
+  "L'école est finie pour aujourd'hui, {name}. Bravo !"
+ ],
+ "school_later": [
+  "D'accord, une autre fois alors.",
+  "Pas de souci, on le fera plus tard."
+ ],
+ "school_next": [
+  "Bravo ! Maintenant, c'est {subject}.",
+  "Bon travail. Ensuite : {subject}."
+ ],
+ "school_plan": [
+  "C'est l'heure de l'école, {name} ! Aujourd'hui : {plan}. On commence ?",
+  "Aujourd'hui, on fait {plan}, {name}. On y va ?"
+ ],
  "screen_left_out": [
   "Je n'ai pas d'écran pour dessiner ici, alors je laisse de côté les parties de {topic} qui en ont besoin."
  ],
@@ -566,6 +582,10 @@
  "topic_unknown": [
   "Je ne sais pas encore enseigner ça. Je peux enseigner {topics}."
  ],
+ "topic_unknown_all": [
+  "Je ne peux pas encore t'apprendre ça. Mais je peux t'apprendre {subjects}.",
+  "Ça, je ne sais pas encore l'enseigner – mais que dirais-tu de {subjects} ?"
+ ],
  "try_again": [
   "Essaie encore.",
   "Qu'en penses-tu maintenant ?",
@@ -575,10 +595,17 @@
   "Bienvenue, {name} ! Apprenons quelque chose ensemble.",
   "Ça me fait plaisir de te rencontrer, {name}. Je serai ton professeur."
  ],
+ "which_teacher": [
+  "Tu veux dire {choices} ?",
+  "Lequel : {choices} ?"
+ ],
  "word_and": [
   "et"
  ],
  "word_or": [
   "ou"
+ ],
+ "word_then": [
+  "et ensuite"
  ]
 }

@@ -506,6 +506,22 @@
  "safety_self_harm": [
   "Gràcies per explicar-m'ho. M'alegro que ho hagis dit. Tu importes, i no has de portar això tot sol."
  ],
+ "school_done": [
+  "Això ha estat l'escola d'avui, {name}. Molt bona feina!",
+  "Per avui ja hem acabat, {name}. Molt ben fet!"
+ ],
+ "school_later": [
+  "D'acord, doncs un altre dia.",
+  "Molt bé, ho farem més tard."
+ ],
+ "school_next": [
+  "Molt bé! Ara toca {subject}.",
+  "Bona feina. Ara ve {subject}."
+ ],
+ "school_plan": [
+  "Hora d'escola, {name}! Avui: {plan}. Comencem?",
+  "Avui farem {plan}, {name}. A punt?"
+ ],
  "screen_left_out": [
   "Aquí no tinc pantalla per dibuixar, així que deixaré fora les parts de {topic} que en necessiten una."
  ],
@@ -566,6 +582,10 @@
  "topic_unknown": [
   "Això encara no ho sé ensenyar. Puc ensenyar {topics}."
  ],
+ "topic_unknown_all": [
+  "Això encara no t'ho puc ensenyar. Però et puc ensenyar {subjects}.",
+  "Això encara no ho sé ensenyar, però què et sembla {subjects}?"
+ ],
  "try_again": [
   "Torna-ho a provar.",
   "Què en penses ara?",
@@ -575,10 +595,17 @@
   "Benvingut, {name}! Aprenguem alguna cosa junts.",
   "Encantat de conèixer-te, {name}. Seré el teu mestre."
  ],
+ "which_teacher": [
+  "Vols dir {choices}?",
+  "Quin: {choices}?"
+ ],
  "word_and": [
   "i"
  ],
  "word_or": [
   "o"
+ ],
+ "word_then": [
+  "i després"
  ]
 }

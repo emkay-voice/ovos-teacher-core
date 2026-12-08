@@ -1,0 +1,140 @@
+{
+ "lesson": [
+  "lær meg [litt|noe|mer|litt mer] [om] {topic}",
+  "lær meg (å|aa) {topic}",
+  "(kan|vil) du [ikke] [være så snill og] lære meg [litt|noe|mer|litt mer] [om] {topic}",
+  "(kan|vil) du lære meg (å|aa) {topic}",
+  "jeg (vil|vil gjerne|skal|må|har lyst til å|ønsker å) lære [litt|noe|mer] [om] {topic}",
+  "jeg (vil|vil gjerne|skal) lære (å|aa) {topic}",
+  "jeg vil [gjerne] bli (bedre i|bedre på|flinkere i|flinkere til|flinkere på) {topic}",
+  "hjelp meg (å|med å) (lære|forstå|bli bedre i) {topic}",
+  "(la oss|kan vi|skal vi) lære [litt|noe] [om] {topic}",
+  "(la oss|kan vi|skal vi) (ha|ta|gjøre|jobbe med) [litt] {topic}",
+  "(gi meg|jeg vil ha|kan jeg få|la oss ha) en (time|leksjon|skoletime) i {topic}",
+  "(skal vi|kan vi|la oss) ha en (time|leksjon|skoletime) i {topic}",
+  "undervis meg i {topic}",
+  "jeg trenger hjelp (til|med|i) {topic}",
+  "[nå er det] (på tide med|tid for) {topic}",
+  "(start|begynn) [på|med] {topic}"
+ ],
+ "explain": [
+  "forklar [meg] {topic} [igjen|en gang til|fra starten|fra begynnelsen]",
+  "(kan|vil) du [ikke] forklare [meg] {topic} [igjen|en gang til|fra starten|fra begynnelsen]",
+  "hvordan (virker|fungerer|funker) {topic}",
+  "vis meg hvordan [man gjør|en gjør|man regner] {topic}",
+  "jeg (forstår|skjønner|tar|fatter) ikke {topic}",
+  "jeg (forstår|skjønner) (fortsatt|fremdeles) ikke {topic}",
+  "(gå|ta) gjennom {topic} [med meg] [igjen|fra starten]",
+  "jeg har glemt hvordan {topic} (virker|fungerer|funker)"
+ ],
+ "quick": [
+  "(skal|kan) vi [ikke] (gjøre|regne|ta|øve på) [noen|et par|litt] {topic}",
+  "(skal|kan) vi (gjøre|regne) [noen|et par] (oppgaver|regnestykker|stykker|spørsmål) (i|med|om) {topic}",
+  "(la oss|kan vi|skal vi) (øve|trene|regne) [litt] [på|i] {topic}",
+  "jeg (vil|vil gjerne|skal|må) (øve|trene) [litt] [på|i] {topic}",
+  "gi meg [noen|et par|{count}] (oppgaver|stykker|regnestykker|spørsmål) (i|med|om) {topic}",
+  "gi meg [noen|et par|{count}] {topic}",
+  "(øv|tren) [meg i|med meg på] {topic}",
+  "rask (trening|øving) i {topic}",
+  "{count} raske {topic}",
+  "(forhør|test|hør) meg (i|på) {topic}",
+  "(still|gi) meg [noen] spørsmål (om|i) {topic}",
+  "(kan jeg få|jeg vil ha) [noen|et par] (oppgaver|stykker|regnestykker) (i|med|om) {topic}"
+ ],
+ "quiz": [
+  "(la oss|kan vi|skal vi) (ha|lage|ta) en (quiz|konkurranse) (i|om|med) {topic}",
+  "(en|start en) (quiz|konkurranse) (i|om) {topic}",
+  "hvem er (best|raskest|flinkest) i {topic}",
+  "quiz (i|om) {topic} for (oss|oss alle|alle)"
+ ],
+ "review": [
+  "(la oss|kan vi|skal vi) (repetere|gå gjennom|friske opp) {topic} [igjen]",
+  "(repeter|frisk opp) {topic} [med meg]",
+  "jeg (vil|vil gjerne|må|trenger å) (repetere|friske opp) {topic}",
+  "minn meg på {topic}",
+  "minn meg på hvordan man (gjør|regner) {topic}"
+ ],
+ "school": [
+  "[det er] skoletid",
+  "[nå er det] (på tide med|tid for) skole",
+  "(la oss|kan vi|skal vi) leke skole",
+  "(la oss|kan vi|skal vi) (lære|øve på) noe [nytt|i dag|morsomt]",
+  "lær meg noe [nytt|i dag|morsomt]",
+  "(kan|vil) du [ikke] lære meg noe [nytt|i dag|morsomt]",
+  "hva (skal|kan) vi lære i dag",
+  "hva kan du lære meg",
+  "hva kan jeg lære",
+  "jeg kjeder meg [så] lær meg noe",
+  "jeg (vil|vil gjerne|har lyst til å) lære noe [nytt|i dag]",
+  "(la oss|kan vi|skal vi) gjøre noen oppgaver",
+  "(la oss|kan vi|skal vi) øve [litt]",
+  "lær meg",
+  "(kan|vil) du lære meg",
+  "undervis meg",
+  "jeg vil [gjerne] lære",
+  "skole",
+  "(la oss|kan vi|skal vi) (starte|begynne) [på] skoledagen",
+  "(start|begynn) skoledagen"
+ ],
+ "words": {
+  "lesson": [
+   "lære",
+   "lær",
+   "undervis",
+   "undervise",
+   "leksjon",
+   "forstå"
+  ],
+  "explain": [
+   "forklar",
+   "forklare",
+   "forklaring"
+  ],
+  "quick": [
+   "øve",
+   "øv",
+   "øving",
+   "trene",
+   "tren",
+   "oppgaver",
+   "regnestykker",
+   "stykker",
+   "forhør"
+  ],
+  "quiz": [
+   "quiz",
+   "konkurranse"
+  ],
+  "review": [
+   "repetere",
+   "repeter",
+   "friske opp",
+   "repetisjon"
+  ]
+ },
+ "polite": [
+  "vær så snill",
+  "takk",
+  "hei emkay",
+  "hallo emkay",
+  "emkay",
+  "okei",
+  "ok",
+  "okay",
+  "hei",
+  "nå",
+  "så",
+  "da",
+  "bare",
+  "altså"
+ ],
+ "examples": [
+  "Lær meg {topic}.",
+  "Kan du lære meg {topic}?",
+  "Skal vi gjøre noen oppgaver i {topic}?",
+  "Forklar {topic} en gang til.",
+  "La oss repetere {topic}.",
+  "Det er skoletid!",
+  "Hva skal vi lære i dag?"
+ ]
+}

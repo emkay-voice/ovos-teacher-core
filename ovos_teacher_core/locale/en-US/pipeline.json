@@ -1,0 +1,137 @@
+{
+ "lesson": [
+  "teach me [about|some|a bit about|something about|more about|how to do|how to] {topic}",
+  "(can|could|will|would) you [please] teach me [about|some|a bit about|something about|more about|how to do|how to] {topic}",
+  "i (want|would like|'d like|wanna|need|have) to learn [about|some|more about|how to do|how to] {topic}",
+  "i (want|would like|'d like) to get better at {topic}",
+  "help me (learn|understand|get better at) {topic}",
+  "(let's|let us|can we|could we|shall we) learn [about|some] {topic}",
+  "(can|could|shall) we (do|have) a (lesson|class) (in|on|about) {topic}",
+  "(give me|i want|can i have|let's have|let's do) a (lesson|class) (in|on|about) {topic}",
+  "(a|start a|start the) {topic} (lesson|class)",
+  "(let's|can we) (do|have) {topic}",
+  "i need help with {topic}",
+  "time for {topic}",
+  "(start|begin) {topic}"
+ ],
+ "explain": [
+  "explain {topic} [to me] [again|once more|from the start|from the beginning]",
+  "(can|could|will|would) you [please] explain {topic} [to me] [again|once more|from the start|from the beginning]",
+  "how (does|do) {topic} work",
+  "show me how [to do] {topic} [works]",
+  "i (don't|do not|still don't) (understand|get) {topic}",
+  "go (through|over) {topic} [with me] [again|from the start]",
+  "i (forgot|have forgotten) how {topic} works"
+ ],
+ "quick": [
+  "(shall|can|could) we do [some|a few] {topic} [exercises|problems|questions|tasks|sums]",
+  "(shall|can|could) we do [some|a few] (exercises|problems|questions|tasks|sums) (in|on|with|about) {topic}",
+  "(let's|let us|can we|shall we) (practise|practice|train|drill) [some] {topic}",
+  "i (want|would like|'d like|wanna|need) to (practise|practice|train) [some] {topic}",
+  "give me [some|a few|{count}] {topic} (exercises|problems|questions|tasks|sums)",
+  "give me [some|a few|{count}] (exercises|problems|questions|tasks|sums) (in|on|with|about) {topic}",
+  "(practise|practice|train|drill) {topic}",
+  "quick {topic} [practice|training|drill|round]",
+  "{count} quick {topic}",
+  "(test|check|drill) me (on|in) {topic}",
+  "(quiz|ask) me [some questions] (on|in|about) {topic}",
+  "(i want|let's do|can i do|can i have) [some|a few] {topic} (exercises|problems|questions|sums)",
+  "(some|a few) {topic} (exercises|problems|questions|sums) please"
+ ],
+ "quiz": [
+  "(let's|can we|shall we) have a (quiz|competition|contest) (in|on|about|with) {topic}",
+  "(a|start a) {topic} (quiz|competition|contest)",
+  "who is (best|fastest) at {topic}",
+  "quiz (in|on|about) {topic} for (us|all of us|everyone)"
+ ],
+ "review": [
+  "(let's|can we|shall we) (revise|review|repeat|go over|brush up on) {topic} [again]",
+  "(revise|review|repeat) {topic} [with me]",
+  "i (want|would like|'d like|need) to (revise|review|brush up on|go over) {topic}",
+  "remind me (about|of|how to do) {topic}",
+  "brush up [on] {topic}"
+ ],
+ "school": [
+  "[it's|it is] school time",
+  "time for school",
+  "(let's|can we|shall we) (have|play|do) school",
+  "(let's|can we|shall we) learn something [new|today]",
+  "teach me something [new|today|fun]",
+  "(can|could|will|would) you [please] teach me something [new|today|fun]",
+  "what (shall|should|can|will) we learn today",
+  "what can you teach me",
+  "what can i learn",
+  "i'm bored [so] teach me something",
+  "i (want|would like|'d like|wanna) to learn something [new|today]",
+  "lesson time",
+  "(let's|can we|shall we) do some (exercises|learning|practice|homework practice|problems)",
+  "(let's|can we|shall we) (learn|practise|practice) something",
+  "teach me",
+  "(can|could|will|would) you teach me",
+  "i want to learn",
+  "school",
+  "(start|begin) [the] school day",
+  "(let's|can we) start school"
+ ],
+ "words": {
+  "lesson": [
+   "learn",
+   "learning",
+   "teach",
+   "lesson",
+   "understand"
+  ],
+  "explain": [
+   "explain",
+   "explanation"
+  ],
+  "quick": [
+   "practise",
+   "practice",
+   "practising",
+   "practicing",
+   "exercises",
+   "problems",
+   "train",
+   "training",
+   "drill",
+   "sums"
+  ],
+  "quiz": [
+   "quiz",
+   "competition",
+   "contest"
+  ],
+  "review": [
+   "revise",
+   "revision",
+   "review",
+   "brush up",
+   "go over"
+  ]
+ },
+ "polite": [
+  "please",
+  "hey emkay",
+  "hi emkay",
+  "emkay",
+  "ok",
+  "okay",
+  "hey",
+  "hi",
+  "so",
+  "now",
+  "thanks",
+  "thank you",
+  "right"
+ ],
+ "examples": [
+  "Teach me {topic}.",
+  "Can you teach me {topic}?",
+  "Shall we do some {topic} exercises?",
+  "Explain {topic} to me.",
+  "Let's revise {topic}.",
+  "School time!",
+  "What shall we learn today?"
+ ]
+}

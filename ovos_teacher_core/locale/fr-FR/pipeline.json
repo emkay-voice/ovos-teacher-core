@@ -1,0 +1,154 @@
+{
+ "lesson": [
+  "(apprends moi|apprenez moi|apprendsmoi) [un peu|un peu de|plus de|des choses sur|à|a] {topic}",
+  "(tu peux|est ce que tu peux|tu pourrais|peux tu|vous pouvez|pourriez vous|est ce que vous pouvez|tu veux bien) m'apprendre [un peu|un peu de|à|a|plus sur|des choses sur] {topic}",
+  "(je veux apprendre|je voudrais apprendre|j'aimerais apprendre|je dois apprendre|j'ai envie d'apprendre|j'ai besoin d'apprendre|il faut que j'apprenne|je veux bien apprendre) [un peu|à|a|plus sur|des choses sur] {topic}",
+  "je (veux|voudrais) (progresser|m'améliorer|m'ameliorer|devenir meilleur|devenir meilleure|être meilleur|etre meilleur|être meilleure) en {topic}",
+  "(aide moi|aidez moi|tu peux m'aider|vous pouvez m'aider) (à|a) (apprendre|comprendre|progresser en) {topic}",
+  "(aide moi|aidez moi) (en|pour|avec) {topic}",
+  "(on apprend|on peut apprendre|apprenons|on va apprendre) [un peu|un peu de|à|a|des choses sur] {topic}",
+  "(on fait|on peut faire|on va faire|faisons|on pourrait faire) (un cours|une leçon|une lecon|une séance) (de|sur|en) {topic}",
+  "(je veux|je voudrais|donne moi|donnez moi) (un cours|une leçon|une lecon) (de|sur|en) {topic}",
+  "(on fait|on peut faire|on va faire|faisons) [un peu] [du|de la|des] {topic}",
+  "je veux (étudier|etudier|travailler) {topic}",
+  "j'ai besoin d'aide (en|pour|avec) {topic}",
+  "c'est l'heure (de|du|de la|des) {topic}",
+  "(commence|commençons|commencons|on commence) [avec|par] {topic}"
+ ],
+ "explain": [
+  "(explique moi|expliquez moi|explique|réexplique moi|reexplique moi) {topic} [encore|encore une fois|depuis le début|depuis le debut|à nouveau|a nouveau]",
+  "(tu peux|est ce que tu peux|tu pourrais|peux tu|vous pouvez|pourriez vous) m'expliquer {topic} [encore une fois|depuis le début|depuis le debut|à nouveau]",
+  "(tu peux|vous pouvez) me réexpliquer {topic}",
+  "comment (fonctionne|fonctionnent|marche|marchent) {topic}",
+  "(montre moi|montrez moi) comment (on fait|faire|marche|fonctionne) {topic}",
+  "je (ne comprends pas|comprends pas|ne comprends toujours pas|comprends toujours pas|pige pas|capte pas) {topic}",
+  "j'ai (oublié|oublie) comment (on fait|marche|fonctionne|on fait pour) {topic}",
+  "(reprends|reprenez|on reprend) {topic} depuis le (début|debut)"
+ ],
+ "quick": [
+  "(on fait|on peut faire|on va faire|faisons) [quelques|des] (exercices|problèmes|problemes|calculs|questions) (de|en|sur) {topic}",
+  "(on s'entraîne|on s'entraine|entraînons nous|entrainons nous|on peut s'entraîner|on peut s'entrainer|je veux m'entraîner|je veux m'entrainer|je voudrais m'entraîner) (en|à|a|sur) {topic}",
+  "(on travaille|travaillons|je veux travailler|on peut travailler|je veux pratiquer|on pratique) {topic}",
+  "(donne moi|donnez moi|tu me donnes|vous me donnez) [quelques|des|{count}] (exercices|problèmes|calculs|questions) (de|en|sur) {topic}",
+  "(interroge moi|interrogez moi|teste moi|testez moi|pose moi des questions|posez moi des questions) (sur|en) {topic}",
+  "(petit|court) entraînement (de|en|sur) {topic}",
+  "(petit|court) entrainement (de|en|sur) {topic}",
+  "{count} (exercices|calculs|questions) [rapides] (de|en|sur) {topic}",
+  "(je veux|je voudrais|j'aimerais) (des|quelques) (exercices|calculs|questions) (de|en|sur) {topic}",
+  "(entraîne moi|entraine moi|fais moi travailler) (en|sur) {topic}"
+ ],
+ "quiz": [
+  "(on fait|on peut faire|faisons|on organise) un (quiz|concours|défi|defi) (de|sur|en) {topic}",
+  "(un|lance un|lancer un) (quiz|concours) (de|sur) {topic}",
+  "qui est (le|la) (meilleur|meilleure|plus rapide|plus fort|plus forte) en {topic}",
+  "(quiz|concours) de {topic} pour (nous|tout le monde|nous tous)",
+  "[une] (compétition|competition) de {topic}"
+ ],
+ "review": [
+  "(on révise|on revise|révisons|revisons|on peut réviser|on peut reviser|on va réviser) {topic} [encore|encore une fois]",
+  "(je veux|je voudrais|je dois|il faut que je) (réviser|reviser|revoir) {topic}",
+  "(révise|revise|revois|révisez) {topic} avec moi",
+  "(rappelle moi|rappelez moi) comment (on fait|marche|fonctionne) {topic}",
+  "(rappelle moi|rappelez moi) {topic}",
+  "(fais moi|faites moi) réviser {topic}",
+  "(on revoit|revoyons) {topic}"
+ ],
+ "school": [
+  "[c'est] l'heure (de l'école|de l'ecole|de la classe|d'aller à l'école|d'aller a l'ecole)",
+  "(on joue|on peut jouer|jouons|on va jouer) (à|a) (l'école|l'ecole|la maîtresse|la maitresse|la maîtresse d'école)",
+  "(on apprend|on peut apprendre|apprenons|on va apprendre) quelque chose [de nouveau|aujourd'hui|de rigolo]",
+  "(apprends moi|apprenez moi) (quelque chose|un truc) [de nouveau|de rigolo|aujourd'hui]",
+  "(tu peux|tu pourrais|vous pouvez|est ce que tu peux) m'apprendre (quelque chose|un truc) [de nouveau|de rigolo]",
+  "qu'est ce qu'on (apprend|va apprendre|peut apprendre|fait) aujourd'hui",
+  "on apprend quoi aujourd'hui",
+  "qu'est ce que (tu peux|vous pouvez) m'apprendre",
+  "qu'est ce que je peux apprendre",
+  "je m'ennuie [alors] (apprends moi|apprenez moi) (quelque chose|un truc)",
+  "(je veux|je voudrais|j'aimerais) apprendre quelque chose [de nouveau|aujourd'hui]",
+  "c'est l'heure de la (leçon|lecon)",
+  "(on fait|faisons|on peut faire) (des|quelques) exercices",
+  "(on peut|on va) (apprendre|travailler) [un peu]",
+  "(apprends moi|apprenez moi)",
+  "(tu peux|vous pouvez) m'apprendre",
+  "je veux apprendre",
+  "(école|ecole)",
+  "(on commence|commençons|commencons) (l'école|l'ecole|la classe|la journée d'école|la journee d'ecole)"
+ ],
+ "words": {
+  "lesson": [
+   "apprendre",
+   "apprends",
+   "apprenez",
+   "cours",
+   "leçon",
+   "lecon",
+   "comprendre",
+   "étudier"
+  ],
+  "explain": [
+   "explique",
+   "expliquer",
+   "expliquez",
+   "explication"
+  ],
+  "quick": [
+   "exercices",
+   "entraîner",
+   "entrainer",
+   "entraînement",
+   "entrainement",
+   "pratiquer",
+   "calculs",
+   "problèmes",
+   "interroge"
+  ],
+  "quiz": [
+   "quiz",
+   "concours",
+   "compétition",
+   "competition",
+   "défi"
+  ],
+  "review": [
+   "réviser",
+   "reviser",
+   "révise",
+   "révision",
+   "revision",
+   "revoir"
+  ]
+ },
+ "polite": [
+  "s'il te plaît",
+  "s'il te plait",
+  "s'il vous plaît",
+  "s'il vous plait",
+  "stp",
+  "svp",
+  "merci",
+  "salut emkay",
+  "hé emkay",
+  "hey emkay",
+  "dis emkay",
+  "emkay",
+  "ok",
+  "okay",
+  "d'accord",
+  "salut",
+  "bon",
+  "alors",
+  "allez",
+  "maintenant",
+  "bah",
+  "dis"
+ ],
+ "examples": [
+  "Apprends-moi {topic}.",
+  "Tu peux m'apprendre {topic} ?",
+  "On fait quelques exercices de {topic} ?",
+  "Explique-moi encore {topic}.",
+  "On révise {topic} ?",
+  "C'est l'heure de l'école !",
+  "Qu'est-ce qu'on apprend aujourd'hui ?"
+ ]
+}

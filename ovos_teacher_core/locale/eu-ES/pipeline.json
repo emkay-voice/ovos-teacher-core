@@ -1,0 +1,149 @@
+{
+ "lesson": [
+  "(irakatsi|irakats) iezadazu [pixka bat|zerbait|gehiago] {topic}",
+  "{topic} (irakatsi|irakats) iezadazu [pixka bat|mesedez]",
+  "(irakatsiko al didazu|irakatsiko didazu|irakats al diezadakezu|irakats diezadakezu) [pixka bat] {topic}",
+  "{topic} (irakatsiko al didazu|irakatsiko didazu|irakats al diezadakezu|irakats diezadakezu)",
+  "{topic} [buruz] (ikasi nahi dut|ikasi behar dut|ikastea gustatuko litzaidake|ikasi nahiko nuke|ikasteko gogoa dut)",
+  "(ikasi nahi dut|ikasi behar dut|ikasi nahiko nuke) {topic}",
+  "{topic} hobeto (egin|ulertu|jakin) nahi dut",
+  "lagun iezadazu {topic} (ikasten|ulertzen)",
+  "{topic} (ikasten|ulertzen) lagun iezadazu",
+  "(ikas dezagun|ikasiko dugu|ikasiko al dugu) [pixka bat] {topic}",
+  "{topic} (ikas dezagun|ikasiko dugu|ikasiko al dugu|egin dezagun|landuko dugu)",
+  "{topic} (klasea|ikasgaia|eskola) (nahi dut|egingo dugu|egin dezagun|egingo al dugu)",
+  "(klase bat|ikasgai bat) {topic}",
+  "laguntza behar dut {topic}",
+  "{topic} laguntza behar dut",
+  "[orain] {topic} ordua [da]",
+  "(hasi|has gaitezen|hasiko gara) {topic}",
+  "{topic} (hasi|has gaitezen|hasiko gara)"
+ ],
+ "explain": [
+  "(azaldu|azal) iezadazu {topic} [berriro|berriz|hasieratik|mesedez]",
+  "{topic} (azaldu|azal) iezadazu [berriro|berriz|hasieratik]",
+  "(azalduko al didazu|azalduko didazu|azal al diezadakezu|azal diezadakezu) {topic} [berriro|berriz]",
+  "{topic} (azalduko al didazu|azalduko didazu|azal al diezadakezu|azal diezadakezu) [berriro|berriz]",
+  "nola (funtzionatzen du|funtzionatzen dute|egiten da) {topic}",
+  "{topic} nola (funtzionatzen du|funtzionatzen dute|egiten da)",
+  "erakutsi iezadazu nola (egiten den|funtzionatzen duen) {topic}",
+  "[oraindik] ez dut {topic} ulertzen",
+  "{topic} [oraindik] ez dut ulertzen",
+  "ahaztu (zait|egin zait) nola (egiten den|funtzionatzen duen) {topic}",
+  "{topic} ahaztu (zait|egin zait)"
+ ],
+ "quick": [
+  "{topic} (ariketak|ariketa batzuk|galderak|galdera batzuk|kalkuluak) (egin ditzagun|egingo ditugu|egin ditzakegu|egingo al ditugu)",
+  "(ariketa batzuk|galdera batzuk) (egin ditzagun|egingo ditugu) {topic}",
+  "{topic} (landu|praktikatu|entrenatu) (dezagun|nahi dut|behar dut|dezakegu)",
+  "(landu|praktikatu|entrenatu) (dezagun|nahi dut) {topic}",
+  "eman iezadazu [{count}|batzuk] {topic} (ariketa|ariketak|galdera|galderak)",
+  "(eman|jarri) iezadazu [{count}] (ariketa|ariketak|galdera|galderak) [batzuk] {topic}",
+  "{count} {topic} (ariketa|galdera) [azkar]",
+  "(galdetu iezadazu|azter nazazu|proba nazazu) {topic}",
+  "{topic} (galdetu iezadazu|azter nazazu|proba nazazu)",
+  "{topic} praktika azkarra",
+  "praktika azkarra {topic}"
+ ],
+ "quiz": [
+  "{topic} (lehiaketa|quiz|galdetegi) [bat] (egin dezagun|egingo dugu|egin dezakegu|egingo al dugu)",
+  "(lehiaketa|quiz) [bat] {topic}",
+  "nor da (onena|azkarrena) {topic}",
+  "{topic} nor da (onena|azkarrena)",
+  "{topic} (lehiaketa|quiz) (guztiontzat|denontzat)"
+ ],
+ "review": [
+  "{topic} (berrikusi|errepasatu|errepikatu) (dezagun|nahi dut|behar dut|dezakegu) [berriro|berriz]",
+  "(berrikusi|errepasatu|errepika) dezagun {topic}",
+  "(berrikusi|errepasatu|errepikatu) {topic} nirekin",
+  "gogorarazi iezadazu {topic}",
+  "gogorarazi iezadazu nola (egiten den|funtzionatzen duen) {topic}",
+  "{topic} (errepasoa|berrikuspena)"
+ ],
+ "school": [
+  "eskola ordua [da]",
+  "eskolara joateko ordua [da]",
+  "(eskoletara|eskolara|irakasleetara) jolastu (dezagun|nahi dut|gaitezke)",
+  "(ikas dezagun|ikasiko dugu) zerbait [berria|gaur|dibertigarria]",
+  "zerbait [berria|dibertigarria] (ikas dezagun|ikasi nahi dut|ikasiko dugu)",
+  "(irakatsi|irakats) iezadazu zerbait [berria|dibertigarria]",
+  "zerbait [berria|dibertigarria] (irakatsi|irakats) iezadazu",
+  "zerbait irakatsiko (didazu|al didazu)",
+  "zer (ikasiko dugu|ikas dezakegu) gaur",
+  "gaur zer (ikasiko dugu|ikas dezakegu)",
+  "zer (irakats diezadakezu|irakatsiko didazu)",
+  "zer ikas dezaket",
+  "aspertuta nago [beraz] (irakatsi iezadazu zerbait|zerbait irakatsi iezadazu)",
+  "[gaur] zerbait [berria] ikasi nahi dut",
+  "klase ordua [da]",
+  "ariketa batzuk (egin ditzagun|egin nahi ditut)",
+  "zerbait (landu|praktikatu) dezagun",
+  "irakatsi iezadazu",
+  "ikasi nahi dut",
+  "eskola",
+  "(has dezagun|hasi|hasiko gara) eskola [eguna]",
+  "eskola eguna hasi"
+ ],
+ "words": {
+  "lesson": [
+   "ikasi",
+   "ikastea",
+   "irakatsi",
+   "irakats",
+   "klasea",
+   "ulertu"
+  ],
+  "explain": [
+   "azaldu",
+   "azal",
+   "azalpena"
+  ],
+  "quick": [
+   "landu",
+   "praktikatu",
+   "ariketak",
+   "ariketa",
+   "entrenatu",
+   "kalkuluak"
+  ],
+  "quiz": [
+   "lehiaketa",
+   "quiz",
+   "galdetegia"
+  ],
+  "review": [
+   "berrikusi",
+   "errepasatu",
+   "errepasoa",
+   "errepikatu",
+   "berrikuspena"
+  ]
+ },
+ "polite": [
+  "mesedez",
+  "eskerrik asko",
+  "eskerrik",
+  "kaixo emkay",
+  "aizu emkay",
+  "emkay",
+  "ados",
+  "ok",
+  "okay",
+  "aizu",
+  "kaixo",
+  "beno",
+  "orain",
+  "tira",
+  "bada",
+  "ea"
+ ],
+ "examples": [
+  "Irakatsi iezadazu {topic}.",
+  "{topic} irakatsiko al didazu?",
+  "{topic} ariketa batzuk egingo ditugu?",
+  "Azaldu iezadazu {topic} berriro.",
+  "{topic} errepasatu dezagun.",
+  "Eskola ordua da!",
+  "Zer ikasiko dugu gaur?"
+ ]
+}

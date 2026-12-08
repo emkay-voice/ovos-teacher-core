@@ -19,6 +19,7 @@ The teacher's own ``locale/<lang>/`` holds its intents – ``lesson.intent``
 subject's dialogs. Switching learner ("it's Sofie's turn") and the shared
 dialogs come from teacher-core's own ``locale/``.
 """
+import os
 import re
 from os.path import join
 from typing import List, Optional
@@ -45,9 +46,12 @@ from .lesson import Concept, Demo, Homework, Lesson, Quiz, Teacher
 from .progress import Progress
 from .safety import Safety, country_of
 from .speech import CORE_LOCALE, AnswerReader, Renderer, find_file, lang_dir, parts
+from .pipeline import normalize as normalize_words
 
 TEACHER_INTENTS = ("lesson", "explain", "quick", "quiz", "homework", "homework_help", "concept", "progress", "demo")
 CORE_INTENTS = ("switch_learner", "safety_help")
+# the intents the teacher pipeline takes over when it is in intents.pipeline
+PIPELINE_INTENTS = ("lesson", "explain", "quick", "quiz")
 
 
 def default_parse(utterance: str, problem, lang: str):
@@ -158,7 +162,10 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         self.engines = {e.id: e for e in self.make_engines()}
         self.curriculum = curriculum.load(self.curriculum_dir, list(self.engines.values()))
         self.progress = self.make_progress(self.settings.get("learners_file") or None, self.teacher_id)
+        piped = self.pipeline_on()
         for name in TEACHER_INTENTS:
+            if piped and name in PIPELINE_INTENTS:
+                continue                    # the teacher pipeline decides who gets "teach me …"
             handler = getattr(self, f"handle_{name}")
             if any(find_file(d, f"{name}.intent") for d in self._lang_dirs(join(self.res_dir, "locale"))):
                 self.register_intent_file(f"{name}.intent", handler)
@@ -171,6 +178,10 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         self.add_event(bus + "report", self.handle_panel_report)
         self.add_event(bus + "staffroom", self.handle_panel_staffroom)
         self.add_event(bus + "calm", self.handle_panel_calm)
+        # the teacher pipeline (pipeline.py): what this teacher teaches, and its requests
+        self.add_event(bus + "request", self.handle_teacher_request)
+        self.add_event("ovos.teacher.pipeline.ping", self.announce)
+        self.announce()
         # the staff room: every teacher's section of a learner, and teachers that
         # are no skill (Code Teacher in Emkay Blocks) hand theirs over here
         self.add_event("ovos.teacher.progress", self.handle_progress_handed)
@@ -253,6 +264,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
 
     def shutdown(self):
         # the teacher goes (uninstalled, reloaded): give back what it took over
+        self.bus.emit(Message("ovos.teacher.gone", {"teacher_id": self.teacher_id}))
         for skill_id in self.REPLACES:
             self.bus.emit(Message("skillmanager.activate", {"skill": skill_id}, {"skill_id": self.skill_id}))
         super().shutdown()
@@ -612,7 +624,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         level = None
         if not eid:
             eid, level, chosen = self.choose(learner)
-            mode = chosen if mode == "lesson" else mode
+            mode = chosen if mode in ("lesson", "review") else mode
         if self._screen_only(eid):
             return
         if mode == "explain" and self.voc_match_core(utterance, "from_start"):
@@ -667,6 +679,171 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         said = [message.data.get("utterance"), message.data.get("concept")]
         if not self._help([x for x in said if x]):
             self._guided_homework(first=False)
+
+    # ---- the teacher pipeline ------------------------------------------------
+    #
+    # One pipeline plugin (pipeline.py) hears "teach me fractions", "shall we do
+    # some times tables", "school time" for every teacher and sends the one it
+    # belongs to ovos.teacher.<id>.request. The teacher tells it what it
+    # teaches when it starts and when the pipeline asks.
+
+    def pipeline_on(self) -> bool:
+        """True when the teacher pipeline is in ``intents.pipeline``: the
+        teacher's own lesson intents are then not registered."""
+        try:
+            from ovos_config import Configuration
+            pipeline = (Configuration().get("intents") or {}).get("pipeline") or []
+        except Exception:
+            return False
+        return any(str(p).startswith("ovos-teacher-pipeline") for p in pipeline)
+
+    def _locale_phrases(self, lang: str, name: str) -> List[str]:
+        """A voc of the teacher's in any language, every sentence spelled out."""
+        from .pipeline import expand
+        from .speech import _read_lines
+        d = lang_dir(join(self.res_dir, "locale"), lang)
+        path = find_file(d, f"{name}.voc") if d else None
+        if not path:
+            return []
+        out = []
+        for line in _read_lines(path):
+            out += [s for s in expand(line) if s not in out]
+        return out
+
+    def announcement(self) -> dict:
+        """What this teacher teaches, in every language it speaks: its
+        subject's names (``subject.voc``) and each topic's phrases
+        (``topic_<engine>.voc``, the groups' ``group_<name>.voc`` too)."""
+        langs = {}
+        root = join(self.res_dir, "locale")
+        try:
+            folders = sorted(d for d in os.listdir(root) if os.path.isdir(join(root, d)))
+        except OSError:
+            folders = []
+        for lang in folders or self.native_langs:
+            topics = {eid: self._locale_phrases(lang, f"topic_{eid}") for eid in self.engines}
+            for group in self.topic_groups:
+                topics[f"group_{group}"] = self._locale_phrases(lang, f"group_{group}")
+            topics = {k: v for k, v in topics.items() if v}
+            subject = self._locale_phrases(lang, "subject")
+            if topics or subject:
+                langs[lang] = {"subject": subject, "topics": topics}
+        grades = {eid: [e.grade_from, e.grade_to] for eid, e in self.engines.items()}
+        return {"teacher_id": self.teacher_id, "skill_id": self.skill_id, "langs": langs, "grades": grades}
+
+    def announce(self, message=None):
+        self.bus.emit(Message("ovos.teacher.announce", self.announcement(), {"skill_id": self.skill_id}))
+
+    def handle_teacher_request(self, message):
+        """The pipeline's request: ``mode`` lesson, explain, review, quick,
+        quiz, school, ask (two teachers fit) or unknown (none does)."""
+        try:
+            self.activate()                    # answers come through converse
+        except Exception:
+            pass
+        mode = message.data.get("mode", "lesson")
+        if mode in ("lesson", "explain", "review"):
+            self._lesson(message, mode)
+        elif mode == "quick":
+            self.handle_quick(message)
+        elif mode == "quiz":
+            self.handle_quiz(message)
+        elif mode == "school":
+            self.handle_school(message)
+        elif mode == "ask":
+            self.handle_which(message)
+        elif mode == "unknown":
+            names = message.data.get("names") or {}
+            subjects = [names.get(t, t) for t in message.data.get("teachers") or [self.teacher_id]]
+            self._say("topic_unknown_all", {"topic": message.data.get("topic", ""),
+                                            "subjects": self._teacher().renderer.join(subjects, "or")})
+
+    def _hand_over(self, message, tid: str, data: dict):
+        if tid == self.teacher_id:
+            self.handle_teacher_request(message.forward(message.msg_type, data))
+        else:
+            self.bus.emit(message.forward(f"ovos.teacher.{tid}.request", data))
+
+    def handle_which(self, message):
+        """Two teachers fit ("teach me about the heart": body or brain?): ask
+        which, and hand it to that one."""
+        data = dict(message.data)
+        choices = data.get("choices") or [self.teacher_id]
+        names = data.get("names") or {}
+        r = self._teacher().renderer
+        said = self.get_response(r.line("which_teacher", {"choices": r.join([names.get(t, t) for t in choices], "or")}))
+        if not said:
+            return
+        picked = None
+        for tid in choices:
+            if f" {normalize_words(names.get(tid, tid))} " in f" {normalize_words(said)} ":
+                picked = tid
+        for k, voc in enumerate(("choice_first", "choice_second", "choice_third")):
+            if picked is None and k < len(choices) and self.voc_match_core(said, voc):
+                picked = choices[k]
+        if picked is None:
+            if self.voc_match_core(said, "no") or self.voc_match_core(said, "stop"):
+                return
+            picked = choices[0]
+        data.update({"mode": data.get("asked", "lesson"), "teacher_id": picked})
+        self._hand_over(message, picked, data)
+
+    def school_plan(self, learner: dict, teachers: List[str], size: int = 2) -> List[str]:
+        """Which teachers today, in order: the ones with the most reviews due
+        across the staff room first, then this teacher and the others in turn."""
+        due = {}
+        for tid in teachers:
+            try:
+                due[tid] = len(self.progress.due(learner, tid))
+            except Exception:
+                due[tid] = 0
+        plan = sorted([t for t in teachers if due[t]], key=lambda t: -due[t])[:size]
+        for tid in [self.teacher_id] + list(teachers):
+            if len(plan) >= size:
+                break
+            if tid not in plan and tid in teachers:
+                plan.append(tid)
+        return plan
+
+    def handle_school(self, message):
+        """ "School time": a plan from what is due across all the teachers –
+        "Today: maths, then reading. Shall we start?" – and from one teacher to
+        the next. The first teacher makes the plan; each one teaches its part
+        and hands over (``plan`` and ``step`` in the request)."""
+        learner = self._learner()
+        if not learner:
+            return
+        data = dict(message.data)
+        r = self._teacher().renderer
+        names = data.get("names") or {}
+        plan = data.get("plan")
+        if plan is None:
+            plan = self.school_plan(learner, data.get("teachers") or [self.teacher_id])
+            said = self.get_response(r.line("school_plan", {
+                "name": learner["name"], "plan": r.join([names.get(t, t) for t in plan], "then")}))
+            if not said or self.voc_match_core(said, "no") or self.voc_match_core(said, "stop"):
+                self._say("school_later")
+                return
+            data.update({"plan": plan, "step": 0})
+            if plan[0] != self.teacher_id:
+                self._hand_over(message, plan[0], data)
+                return
+        step = int(data.get("step") or 0)
+        eid, level, mode = self.choose(learner)
+        if self._screen_only(eid):
+            session = None
+        else:
+            session = Lesson(self._teacher(), learner, eid, level=level, mode=mode)
+            self.run(session)
+        if session is not None and getattr(session, "stopped", False):
+            return
+        if step + 1 < len(plan):
+            nxt = plan[step + 1]
+            self._say("school_next", {"subject": names.get(nxt, nxt)})
+            data.update({"step": step + 1, "teacher_id": nxt})
+            self._hand_over(message, nxt, data)
+        else:
+            self._say("school_done", {"name": learner["name"]})
 
     # ---- answering questions (OVOS common query) ---------------------------
     QA_CONF = {"concept": 0.9, "problem": 0.85}

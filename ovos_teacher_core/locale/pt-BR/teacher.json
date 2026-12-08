@@ -506,6 +506,22 @@
  "safety_self_harm": [
   "Obrigado por me contar. Fico feliz que você falou. Você importa, e não precisa carregar isso sozinho."
  ],
+ "school_done": [
+  "Acabou a escola por hoje, {name}. Ótimo trabalho!",
+  "Por hoje é só, {name}. Mandou bem!"
+ ],
+ "school_later": [
+  "Tá bom, outra hora então.",
+  "Beleza, a gente faz mais tarde."
+ ],
+ "school_next": [
+  "Muito bem! Agora é {subject}.",
+  "Bom trabalho. Agora vem {subject}."
+ ],
+ "school_plan": [
+  "Hora da escola, {name}! Hoje: {plan}. Vamos começar?",
+  "Hoje a gente vai fazer {plan}, {name}. Bora?"
+ ],
  "screen_left_out": [
   "Aqui não tenho tela para desenhar, então vou deixar de fora as partes de {topic} que precisam de uma."
  ],
@@ -566,6 +582,10 @@
  "topic_unknown": [
   "Isso eu ainda não sei ensinar. Posso ensinar {topics}."
  ],
+ "topic_unknown_all": [
+  "Isso eu ainda não sei ensinar. Mas posso te ensinar {subjects}.",
+  "Isso eu ainda não consigo ensinar – que tal {subjects}?"
+ ],
  "try_again": [
   "Tente de novo.",
   "O que você acha agora?",
@@ -575,10 +595,17 @@
   "Bem-vindo, {name}! Vamos aprender alguma coisa juntos.",
   "Prazer em conhecer você, {name}. Vou ser seu professor."
  ],
+ "which_teacher": [
+  "Você quer dizer {choices}?",
+  "Qual: {choices}?"
+ ],
  "word_and": [
   "e"
  ],
  "word_or": [
   "ou"
+ ],
+ "word_then": [
+  "e depois"
  ]
 }

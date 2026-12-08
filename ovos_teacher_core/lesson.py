@@ -99,6 +99,7 @@ class Session:
         # every lesson listens for a child telling something serious – it can't be turned off
         self.safety = teacher.safety or Safety(teacher.renderer.lang)
         self.safe_stopped = False        # True when the safety layer ended it (nothing more is said)
+        self.stopped = False             # True when it ended early ("stop", a pause, the safety layer)
         self.calm = False                # calm mode for this learner (set_calm)
 
     # ---- public --------------------------------------------------------
@@ -121,6 +122,7 @@ class Session:
 
     def stop(self) -> Turn:
         if not self.done:
+            self.stopped = True
             if self._gen:
                 self._gen.close()
             self._finish(stopped=True)
@@ -156,14 +158,16 @@ class Session:
             yield from self._run()
             self._finish()
         except _Stop:
+            self.stopped = True
             self._finish(stopped=True)
         except _Pause:
+            self.stopped = True
             self.say("lesson_paused")
             self._finish(stopped=True)
         except _Safe as safe:
             # calm and kind, a grown-up, the helpline – and the lesson stops. No
             # summary, no "bye", and nothing about it is kept anywhere.
-            self.done = self.safe_stopped = True
+            self.done = self.safe_stopped = self.stopped = True
             self.listening = False
             for said, board in self.safety.response(safe.kind, self.r, safe.danger):
                 self._out.append(said)

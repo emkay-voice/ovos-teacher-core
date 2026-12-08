@@ -506,6 +506,22 @@
  "safety_self_harm": [
   "Tack för att du berättade det för mig. Jag är glad att du sa det. Du är viktig, och du behöver inte bära det här ensam."
  ],
+ "school_done": [
+  "Det var dagens skola, {name}. Bra jobbat!",
+  "Nu har vi slutat för idag, {name}. Snyggt jobbat!"
+ ],
+ "school_later": [
+  "Okej, en annan gång då.",
+  "Okej, vi tar det senare."
+ ],
+ "school_next": [
+  "Bra jobbat! Nu är det {subject}.",
+  "Snyggt. Nästa: {subject}."
+ ],
+ "school_plan": [
+  "Skoldags, {name}! Idag: {plan}. Ska vi börja?",
+  "Idag ska vi ha {plan}, {name}. Är du redo?"
+ ],
  "screen_left_out": [
   "Jag har ingen skärm att rita på här, så jag hoppar över de delar av {topic} som behöver en."
  ],
@@ -566,6 +582,10 @@
  "topic_unknown": [
   "Det kan jag inte lära ut än. Jag kan lära ut {topics}."
  ],
+ "topic_unknown_all": [
+  "Det kan jag tyvärr inte lära dig än. Men jag kan lära dig {subjects}.",
+  "Det kan jag inte lära dig än – men vad sägs om {subjects}?"
+ ],
  "try_again": [
   "Försök igen.",
   "Vad tror du nu?",
@@ -575,10 +595,17 @@
   "Välkommen, {name}! Nu ska vi lära oss något tillsammans.",
   "Kul att träffas, {name}. Jag blir din lärare."
  ],
+ "which_teacher": [
+  "Menar du {choices}?",
+  "Vilken av dem: {choices}?"
+ ],
  "word_and": [
   "och"
  ],
  "word_or": [
   "eller"
+ ],
+ "word_then": [
+  "och sen"
  ]
 }

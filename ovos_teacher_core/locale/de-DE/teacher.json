@@ -506,6 +506,22 @@
  "safety_self_harm": [
   "Danke, dass du mir das erzählt hast. Ich bin froh, dass du es gesagt hast. Du bist wichtig, und du musst das nicht allein tragen."
  ],
+ "school_done": [
+  "Das war die Schule für heute, {name}. Tolle Arbeit!",
+  "Schulschluss für heute, {name}. Gut gemacht!"
+ ],
+ "school_later": [
+  "Okay, dann ein andermal.",
+  "Gut, dann machen wir das später."
+ ],
+ "school_next": [
+  "Gut gemacht! Jetzt kommt {subject}.",
+  "Super. Als Nächstes: {subject}."
+ ],
+ "school_plan": [
+  "Schulzeit, {name}! Heute: {plan}. Wollen wir anfangen?",
+  "Heute machen wir {plan}, {name}. Bist du bereit?"
+ ],
  "screen_left_out": [
   "Ich habe hier keinen Bildschirm zum Zeichnen, also lasse ich die Teile von {topic} weg, die einen brauchen."
  ],
@@ -566,6 +582,10 @@
  "topic_unknown": [
   "Das kann ich noch nicht unterrichten. Ich kann {topics}."
  ],
+ "topic_unknown_all": [
+  "Das kann ich dir leider noch nicht beibringen. Aber ich kann dir {subjects} beibringen.",
+  "Das kann ich noch nicht – aber wie wäre es mit {subjects}?"
+ ],
  "try_again": [
   "Versuch es noch einmal.",
   "Was meinst du jetzt?",
@@ -575,10 +595,17 @@
   "Willkommen, {name}! Lass uns zusammen etwas lernen.",
   "Schön, dich kennenzulernen, {name}. Ich bin dein Lehrer."
  ],
+ "which_teacher": [
+  "Meinst du {choices}?",
+  "Welches denn: {choices}?"
+ ],
  "word_and": [
   "und"
  ],
  "word_or": [
   "oder"
+ ],
+ "word_then": [
+  "und dann"
  ]
 }

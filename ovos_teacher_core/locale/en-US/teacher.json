@@ -506,6 +506,22 @@
  "safety_self_harm": [
   "Thank you for telling me. I'm glad you said it. You matter, and you don't have to carry this alone."
  ],
+ "school_done": [
+  "That was school for today, {name}. Great work!",
+  "School's out for today, {name}. Well done!"
+ ],
+ "school_later": [
+  "Okay, another time then.",
+  "Fine, we'll do it later."
+ ],
+ "school_next": [
+  "Well done! Now it's {subject}.",
+  "Good work. Next up: {subject}."
+ ],
+ "school_plan": [
+  "School time, {name}! Today: {plan}. Shall we start?",
+  "Today we'll do {plan}, {name}. Ready?"
+ ],
  "screen_left_out": [
   "I've no screen to draw on here, so I'll leave out the parts of {topic} that need one."
  ],
@@ -566,6 +582,10 @@
  "topic_unknown": [
   "I can't teach that yet. I can teach {topics}."
  ],
+ "topic_unknown_all": [
+  "I can't teach you that yet. But I can teach you {subjects}.",
+  "That's not something I can teach yet – but how about {subjects}?"
+ ],
  "try_again": [
   "Have another go.",
   "What do you think now?",
@@ -575,10 +595,17 @@
   "Welcome, {name}! Let's learn something together.",
   "Nice to meet you, {name}. I'll be your teacher."
  ],
+ "which_teacher": [
+  "Do you mean {choices}?",
+  "Which one: {choices}?"
+ ],
  "word_and": [
   "and"
  ],
  "word_or": [
   "or"
+ ],
+ "word_then": [
+  "and then"
  ]
 }

@@ -1,0 +1,149 @@
+{
+ "lesson": [
+  "(me ensina|me ensine|ensina me|ensine me) [um pouco de|um pouco sobre|mais sobre|sobre|a] {topic}",
+  "(você pode|voce pode|você poderia|voce poderia|pode|poderia|tem como|dá pra|da pra) me ensinar [um pouco de|sobre|mais sobre|a] {topic}",
+  "(quero|queria|eu quero|eu queria|gostaria de|preciso|tenho que|to querendo|tô querendo) aprender [um pouco de|sobre|mais sobre|a|mais] {topic}",
+  "quero (melhorar em|ficar melhor em|saber mais sobre|ficar bom em|ficar boa em) {topic}",
+  "(me ajuda|me ajude|ajuda me) a (aprender|entender|melhorar em) {topic}",
+  "(me ajuda|me ajude) (com|em) {topic}",
+  "(vamos|bora|a gente pode|podemos|vamos lá) aprender [um pouco de|sobre] {topic}",
+  "(vamos|a gente pode|podemos) (ter|fazer) uma aula de {topic}",
+  "(bora|bora fazer) uma aula de {topic}",
+  "(me dá|me da|quero|eu quero|queria) uma aula de {topic}",
+  "(uma|começa uma|comeca uma) aula de {topic}",
+  "(vamos|bora|a gente pode) (fazer|estudar) {topic}",
+  "quero estudar {topic}",
+  "preciso de ajuda (com|em) {topic}",
+  "[já|ja] [é|e] hora de {topic}",
+  "(começa|comeca|vamos começar|vamos comecar) [com|por] {topic}"
+ ],
+ "explain": [
+  "(me explica|me explique|explica|explique) {topic} [de novo|outra vez|desde o começo|do começo|do comeco|direito]",
+  "(você pode|voce pode|pode|poderia|você poderia|dá pra|da pra) me explicar {topic} [de novo|outra vez|desde o começo]",
+  "como funciona[m] {topic}",
+  "(me mostra|me mostre|mostra) como (funciona|se faz|faz) {topic}",
+  "[eu] (não|nao) (entendo|entendi|tô entendendo|to entendendo|estou entendendo) {topic}",
+  "ainda (não|nao) (entendi|entendo) {topic}",
+  "(esqueci|eu esqueci) como (funciona|se faz|faz) {topic}"
+ ],
+ "quick": [
+  "(vamos|bora|podemos|a gente pode) fazer [uns|alguns|umas] (exercícios|exercicios|problemas|perguntas|contas|continhas) de {topic}",
+  "(vamos|bora|podemos|quero|preciso|queria) (praticar|treinar|exercitar) [um pouco de|um pouco] {topic}",
+  "(me dá|me da|me passa|me passe|me dê|me de) [uns|alguns|{count}] (exercícios|exercicios|problemas|perguntas|contas|continhas) de {topic}",
+  "(pratica|treina) {topic} comigo",
+  "(treino|treininho) [rápido|rapido] de {topic}",
+  "{count} (exercícios|exercicios|contas|continhas) [rápidos|rapidos|rápidas|rapidas] de {topic}",
+  "{count} perguntas [rápidas|rapidas] de {topic}",
+  "(me pergunta|me faz perguntas|me faça perguntas|me testa|me teste|me faz umas perguntas) (de|sobre) {topic}",
+  "quero fazer [uns|alguns] (exercícios|exercicios|contas) de {topic}"
+ ],
+ "quiz": [
+  "(vamos|bora|podemos) fazer um (quiz|concurso|desafio|campeonato) (de|sobre) {topic}",
+  "(um|começa um) (quiz|desafio|concurso) (de|sobre) {topic}",
+  "quem (é|e) (o|a) (melhor|mais rápido|mais rapido|mais rápida|mais rapida) em {topic}",
+  "(quiz|desafio) de {topic} para (todo mundo|a gente|nós|todos)",
+  "[uma] (competição|competicao) de {topic}"
+ ],
+ "review": [
+  "(vamos|bora|podemos|quero|preciso) (revisar|repassar|rever) {topic} [de novo|outra vez]",
+  "(revisa|revise|repassa) {topic} comigo",
+  "(me lembra|me lembre) (como funciona|como se faz|como faz) {topic}",
+  "(me lembra|me lembre) [de] {topic}",
+  "[uma] (revisão|revisao) de {topic}"
+ ],
+ "school": [
+  "[já|ja] [é|e] hora (da escola|de ir pra escola|de aula|da aula)",
+  "(vamos|bora|podemos) brincar de (escolinha|escola|professora|professor)",
+  "(vamos|bora|podemos|a gente pode) aprender (alguma coisa|algo) [novo|nova|hoje|legal]",
+  "(me ensina|me ensine) (alguma coisa|algo) [novo|nova|hoje|legal]",
+  "(você pode|voce pode|pode|dá pra) me ensinar (alguma coisa|algo) [novo|nova|legal]",
+  "(o que|que) (a gente vai|vamos|a gente pode|podemos) aprender hoje",
+  "(o que|que) (você|voce) (pode|consegue) me ensinar",
+  "(o que|que) eu posso aprender",
+  "(tô|to|estou) (entediado|entediada) [então|entao] me ensina alguma coisa",
+  "(quero|queria|eu quero) aprender (alguma coisa|algo) [novo|nova|hoje]",
+  "hora da aula",
+  "(vamos|bora) fazer (uns|alguns) (exercícios|exercicios)",
+  "(vamos|bora) (estudar|praticar|aprender)",
+  "me ensina [alguma coisa]",
+  "(você pode|voce pode|pode) me ensinar",
+  "quero aprender",
+  "escola",
+  "(vamos|bora) começar a aula",
+  "(começa|comeca) o dia de escola"
+ ],
+ "words": {
+  "lesson": [
+   "aprender",
+   "ensinar",
+   "ensina",
+   "aula",
+   "entender",
+   "estudar"
+  ],
+  "explain": [
+   "explica",
+   "explicar",
+   "explique",
+   "explicação",
+   "explicacao"
+  ],
+  "quick": [
+   "praticar",
+   "treinar",
+   "exercícios",
+   "exercicios",
+   "problemas",
+   "contas",
+   "continhas",
+   "treino"
+  ],
+  "quiz": [
+   "quiz",
+   "concurso",
+   "desafio",
+   "competição",
+   "competicao"
+  ],
+  "review": [
+   "revisar",
+   "revisão",
+   "revisao",
+   "repassar",
+   "rever"
+  ]
+ },
+ "polite": [
+  "por favor",
+  "obrigado",
+  "obrigada",
+  "oi emkay",
+  "ei emkay",
+  "olá emkay",
+  "ola emkay",
+  "emkay",
+  "ok",
+  "okay",
+  "tá",
+  "ta",
+  "beleza",
+  "oi",
+  "ei",
+  "olá",
+  "então",
+  "entao",
+  "agora",
+  "bom",
+  "aí",
+  "ai"
+ ],
+ "examples": [
+  "Me ensina {topic}.",
+  "Você pode me ensinar {topic}?",
+  "Bora fazer uns exercícios de {topic}?",
+  "Me explica {topic} de novo.",
+  "Vamos revisar {topic}.",
+  "Hora da escola!",
+  "O que a gente vai aprender hoje?"
+ ]
+}

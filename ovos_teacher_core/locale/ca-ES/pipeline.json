@@ -1,0 +1,149 @@
+{
+ "lesson": [
+  "(ensenya'm|ensenyam|ensenya me) [una mica de|alguna cosa de|més|mes|més sobre|sobre|a] {topic}",
+  "(m'ensenyes|em pots ensenyar|pots ensenyar me|pots ensenyarme|em podries ensenyar|m'ensenyaries) [una mica de|alguna cosa de|més|sobre|a] {topic}",
+  "(m'ensenya|em pot ensenyar|ensenyi'm|em podria ensenyar) [una mica de|sobre|a] {topic}",
+  "(vull aprendre|voldria aprendre|m'agradaria aprendre|necessito aprendre|he d'aprendre|haig d'aprendre|tinc ganes d'aprendre) [una mica de|més|més de|mes de|sobre|a] {topic}",
+  "vull (millorar en|ser millor en|saber més de|saber mes de) {topic}",
+  "(ajuda'm|ajudam|m'ajudes|em pots ajudar) (a aprendre|a entendre|amb|a millorar en) {topic}",
+  "(podem|anem a|volem) aprendre [una mica de|alguna cosa de|sobre] {topic}",
+  "aprenguem [una mica de] {topic}",
+  "(fem|podem fer|farem|fem ara) una (classe|lliçó|lliço|llico) de {topic}",
+  "(dona'm|vull|em dones|voldria) una (classe|lliçó|llico) de {topic}",
+  "(una|comença una|comencem la) classe de {topic}",
+  "(fem|podem fer|anem a fer) {topic}",
+  "vull estudiar {topic}",
+  "necessito ajuda (amb|en) {topic}",
+  "[ja] [és|es] hora de {topic}",
+  "(comença|comencem|comenca|comencem amb|comença amb) {topic}"
+ ],
+ "explain": [
+  "(explica'm|explicam|expliqui'm) {topic} [una altra vegada|un altre cop|de nou|des del principi]",
+  "(m'expliques|em pots explicar|pots explicar me|em podries explicar|m'explica|em pot explicar) {topic} [una altra vegada|un altre cop|de nou|des del principi]",
+  "com funciona[n] {topic}",
+  "(ensenya'm|mostra'm|mostram) com (funciona|es fa|es fan) {topic}",
+  "no (entenc|ho entenc|comprenc) {topic}",
+  "encara no (entenc|comprenc) {topic}",
+  "(he oblidat|m'he oblidat de|se m'ha oblidat) com (funciona|es fa) {topic}",
+  "tornem a veure {topic} des del principi"
+ ],
+ "quick": [
+  "(fem|podem fer|farem|anem a fer) [uns|alguns|uns quants] (exercicis|problemes|preguntes|comptes|deures) de {topic}",
+  "(podem|anem a|vull|voldria|necessito) (practicar|entrenar) [una mica de|una mica] {topic}",
+  "practiquem [una mica de] {topic}",
+  "(dona'm|em dones|posa'm|em poses) [uns|alguns|uns quants|{count}] (exercicis|problemes|preguntes|comptes) de {topic}",
+  "(practica|entrena) {topic} amb mi",
+  "(pràctica|practica) [ràpida|rapida] de {topic}",
+  "{count} (exercicis|problemes|comptes) [ràpids|rapids] de {topic}",
+  "{count} preguntes [ràpides|rapides] de {topic}",
+  "(pregunta'm|fes me preguntes|examina'm|posa'm a prova) (de|sobre) {topic}",
+  "vull fer [uns|alguns] (exercicis|problemes|comptes) de {topic}"
+ ],
+ "quiz": [
+  "(fem|podem fer|farem) un (concurs|quiz|trivial|repte) (de|sobre) {topic}",
+  "(un|comença un) (concurs|quiz) (de|sobre) {topic}",
+  "qui (és|es) (el|la) (millor|més ràpid|més ràpida|mes rapid|mes rapida) en {topic}",
+  "(concurs|quiz) de {topic} per a (tots|nosaltres|tothom)",
+  "[una] (competició|competicio) de {topic}"
+ ],
+ "review": [
+  "(podem|anem a|vull|necessito|he de) (repassar|repetir) {topic} [una altra vegada|de nou]",
+  "repassem {topic} [una altra vegada]",
+  "(repassa|repeteix) {topic} amb mi",
+  "(recorda'm|recordam) com (funciona|es fa) {topic}",
+  "(recorda'm|recordam) {topic}",
+  "[un|fem un] (repàs|repas) de {topic}"
+ ],
+ "school": [
+  "[ja] [és|es] hora (d'anar a l'escola|de l'escola|de classe|d'escola)",
+  "(juguem|podem jugar|anem a jugar) a (escoles|escoletes|mestres)",
+  "(podem|anem a) aprendre alguna cosa [nova|avui|divertida]",
+  "aprenguem alguna cosa [nova]",
+  "(ensenya'm|ensenyam|ensenya me) alguna cosa [nova|avui|divertida]",
+  "(m'ensenyes|em pots ensenyar|pots ensenyar me|m'ensenya|em pot ensenyar) alguna cosa [nova|avui|divertida]",
+  "(què|que) (aprendrem|aprenem|podem aprendre|hem d'aprendre|fem) avui",
+  "(què|que) (em pots|em pot) ensenyar",
+  "(què|que) puc aprendre",
+  "(m'avorreixo|estic avorrit|estic avorrida) [així que|aixi que] (ensenya'm|ensenyam|ensenya me) alguna cosa",
+  "(vull|voldria|m'agradaria) aprendre alguna cosa [nova|avui]",
+  "hora de classe",
+  "(fem|podem fer) [uns|alguns] (exercicis|deures)",
+  "(podem|anem a) (practicar|aprendre|estudiar) alguna cosa",
+  "(ensenya'm|ensenyam|ensenya me)",
+  "(m'ensenyes|em pots ensenyar)",
+  "vull aprendre",
+  "escola",
+  "(comença|comencem) (l'escola|la classe|les classes|el dia d'escola)"
+ ],
+ "words": {
+  "lesson": [
+   "aprendre",
+   "ensenyar",
+   "ensenya'm",
+   "ensenyam",
+   "classe",
+   "lliçó",
+   "entendre",
+   "estudiar"
+  ],
+  "explain": [
+   "explica",
+   "explica'm",
+   "explicam",
+   "explicar",
+   "explicació"
+  ],
+  "quick": [
+   "practicar",
+   "practiquem",
+   "pràctica",
+   "exercicis",
+   "problemes",
+   "entrenar",
+   "comptes"
+  ],
+  "quiz": [
+   "concurs",
+   "quiz",
+   "trivial",
+   "competició"
+  ],
+  "review": [
+   "repassar",
+   "repàs",
+   "repas",
+   "repassem",
+   "repetir"
+  ]
+ },
+ "polite": [
+  "si us plau",
+  "sisplau",
+  "siusplau",
+  "gràcies",
+  "gracies",
+  "hola emkay",
+  "ei emkay",
+  "emkay",
+  "vale",
+  "d'acord",
+  "ok",
+  "okay",
+  "ei",
+  "hola",
+  "bé",
+  "doncs",
+  "ara",
+  "au",
+  "apa"
+ ],
+ "examples": [
+  "Ensenya'm {topic}.",
+  "Em pots ensenyar {topic}?",
+  "Fem uns exercicis de {topic}?",
+  "Explica'm {topic} una altra vegada.",
+  "Repassem {topic}.",
+  "És hora d'anar a l'escola!",
+  "Què aprendrem avui?"
+ ]
+}

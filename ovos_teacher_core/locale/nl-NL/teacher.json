@@ -506,6 +506,22 @@
  "safety_self_harm": [
   "Dank je dat je het me vertelt. Ik ben blij dat je het zei. Jij doet ertoe, en je hoeft dit niet alleen te dragen."
  ],
+ "school_done": [
+  "Dat was school voor vandaag, {name}. Goed gewerkt!",
+  "De school is uit voor vandaag, {name}. Goed gedaan!"
+ ],
+ "school_later": [
+  "Oké, dan een andere keer.",
+  "Prima, dan doen we het later."
+ ],
+ "school_next": [
+  "Goed gedaan! Nu is het {subject}.",
+  "Knap. Hierna: {subject}."
+ ],
+ "school_plan": [
+  "Schooltijd, {name}! Vandaag: {plan}. Zullen we beginnen?",
+  "Vandaag doen we {plan}, {name}. Ben je er klaar voor?"
+ ],
  "screen_left_out": [
   "Ik heb hier geen scherm om op te tekenen, dus ik sla de delen van {topic} over die er een nodig hebben."
  ],
@@ -566,6 +582,10 @@
  "topic_unknown": [
   "Dat kan ik nog niet leren. Ik kan {topics} leren."
  ],
+ "topic_unknown_all": [
+  "Dat kan ik je nog niet leren. Maar ik kan je wel {subjects} leren.",
+  "Dat kan ik je nog niet leren – maar wat dacht je van {subjects}?"
+ ],
  "try_again": [
   "Probeer het nog eens.",
   "Wat denk je nu?",
@@ -575,10 +595,17 @@
   "Welkom, {name}! Laten we samen iets leren.",
   "Leuk je te ontmoeten, {name}. Ik word je leraar."
  ],
+ "which_teacher": [
+  "Bedoel je {choices}?",
+  "Welke: {choices}?"
+ ],
  "word_and": [
   "en"
  ],
  "word_or": [
   "of"
+ ],
+ "word_then": [
+  "en dan"
  ]
 }

@@ -1,0 +1,141 @@
+{
+ "lesson": [
+  "(insegnami|insegnatemi|mi insegni|mi insegna|m'insegni) [un po' di|qualcosa di|qualcosa su|di più su|di piu su|a] {topic}",
+  "(puoi insegnarmi|potresti insegnarmi|mi puoi insegnare|mi potresti insegnare|può insegnarmi|puo insegnarmi|mi può insegnare|potrebbe insegnarmi|mi insegneresti) [un po' di|qualcosa su|di più su|a] {topic}",
+  "(voglio|vorrei|mi piacerebbe|devo|ho bisogno di|ho voglia di|io voglio) imparare [un po' di|qualcosa su|di più su|di piu su|a|meglio] {topic}",
+  "voglio (migliorare in|diventare più bravo in|diventare più brava in|diventare piu bravo in|essere più bravo in|essere più brava in) {topic}",
+  "(aiutami|mi aiuti|mi puoi aiutare|mi aiuta) a (imparare|capire|migliorare in) {topic}",
+  "(aiutami|mi aiuti) (con|in) {topic}",
+  "(impariamo|possiamo imparare|vogliamo imparare|andiamo a imparare) [un po' di|qualcosa su] {topic}",
+  "(facciamo|possiamo fare|vogliamo fare|ci fai) una lezione (di|su) {topic}",
+  "(dammi|voglio|vorrei|mi fai) una lezione (di|su) {topic}",
+  "(una|inizia una|iniziamo la|cominciamo la) lezione di {topic}",
+  "(facciamo|possiamo fare|vogliamo fare|studiamo) [un po' di] {topic}",
+  "(voglio|vorrei) studiare {topic}",
+  "ho bisogno di (aiuto|una mano) (in|con|per) {topic}",
+  "[è|e] (ora|l'ora) di {topic}",
+  "(inizia|iniziamo|cominciamo|comincia) (con|da) {topic}"
+ ],
+ "explain": [
+  "(spiegami|mi spieghi|mi spiega|spiegatemi|rispiegami) {topic} [di nuovo|ancora|un'altra volta|dall'inizio]",
+  "(puoi spiegarmi|potresti spiegarmi|mi puoi spiegare|mi potresti spiegare|può spiegarmi|mi può spiegare|mi rispieghi) {topic} [di nuovo|un'altra volta|dall'inizio]",
+  "come funziona[no] {topic}",
+  "(fammi vedere|mostrami|fammi capire) come (funziona|si fa|si fanno|funzionano) {topic}",
+  "non (capisco|ho capito|riesco a capire) {topic}",
+  "(ancora non capisco|non capisco ancora|ancora non ho capito) {topic}",
+  "(ho dimenticato|mi sono dimenticato|mi sono dimenticata|non ricordo|non mi ricordo) come (funziona|si fa|si fanno) {topic}",
+  "(rivediamo|riprendiamo) {topic} dall'inizio"
+ ],
+ "quick": [
+  "(facciamo|possiamo fare|vogliamo fare) [qualche|degli|un po' di|alcuni] (esercizi|problemi|domande|calcoli|conti) (di|su) {topic}",
+  "(esercitiamoci|alleniamoci|possiamo esercitarci|vorrei esercitarmi|voglio esercitarmi|voglio allenarmi|mi voglio esercitare) (in|su|con|a) {topic}",
+  "(dammi|mi dai|mi puoi dare|fammi fare) [qualche|degli|alcuni|{count}] (esercizi|problemi|domande|calcoli|conti) (di|su) {topic}",
+  "(esercitami|allenami|interrogami|mettimi alla prova|fammi domande|fammi delle domande|fammi qualche domanda) (in|su|di) {topic}",
+  "(allenamento|esercizio) (veloce|rapido) (di|su) {topic}",
+  "{count} (esercizi|domande|calcoli|conti) [veloci|rapidi] (di|su) {topic}",
+  "(un po' di|qualche) esercizi[o] di {topic}",
+  "(voglio|vorrei) fare [qualche|degli] (esercizi|calcoli|conti) (di|su) {topic}"
+ ],
+ "quiz": [
+  "(facciamo|possiamo fare|vogliamo fare) (un quiz|una gara|una sfida|una competizione) (di|su) {topic}",
+  "(un|inizia un|iniziamo un) quiz (di|su) {topic}",
+  "chi (è|e) (il più|la più|il piu|la piu) (bravo|brava|veloce) (in|a) {topic}",
+  "(quiz|gara|sfida) di {topic} per (tutti|noi|tutti noi)"
+ ],
+ "review": [
+  "(ripassiamo|possiamo ripassare|rivediamo|vogliamo ripassare) {topic} [di nuovo|ancora|insieme]",
+  "(voglio|vorrei|devo|dovrei|ho bisogno di) (ripassare|rivedere|ripetere) {topic}",
+  "(ripassa|rivedi|ripeti) {topic} con me",
+  "(ricordami|mi ricordi) come (funziona|si fa|si fanno) {topic}",
+  "(ricordami|rinfrescami la memoria su) {topic}",
+  "(un|facciamo un) ripasso (di|su) {topic}"
+ ],
+ "school": [
+  "[è|e] (ora|l'ora) di (scuola|andare a scuola|fare scuola|lezione)",
+  "(giochiamo|possiamo giocare|vogliamo giocare) (a scuola|alla scuola|alla maestra|al maestro)",
+  "(impariamo|possiamo imparare|vogliamo imparare) qualcosa [di nuovo|oggi|di divertente]",
+  "(insegnami|mi insegni) qualcosa [di nuovo|di divertente|oggi]",
+  "(puoi insegnarmi|potresti insegnarmi|mi puoi insegnare|mi insegneresti|può insegnarmi) qualcosa [di nuovo|di divertente]",
+  "[che] cosa (impariamo|possiamo imparare|dobbiamo imparare|imparo|facciamo) oggi",
+  "che (impariamo|studiamo) oggi",
+  "[che] cosa (mi puoi insegnare|puoi insegnarmi|mi può insegnare|mi insegni)",
+  "[che] cosa posso imparare",
+  "mi annoio [quindi|allora] insegnami qualcosa",
+  "(voglio|vorrei|mi piacerebbe) imparare qualcosa [di nuovo|oggi]",
+  "(facciamo|possiamo fare) [degli|qualche] (esercizi|compiti)",
+  "(esercitiamoci|impariamo qualcosa|studiamo un po')",
+  "insegnami",
+  "mi (insegni|puoi insegnare) [qualcosa]",
+  "voglio imparare",
+  "scuola",
+  "(inizia|iniziamo|cominciamo) (la scuola|la lezione|la giornata di scuola)"
+ ],
+ "words": {
+  "lesson": [
+   "imparare",
+   "insegnami",
+   "insegnare",
+   "lezione",
+   "capire",
+   "studiare"
+  ],
+  "explain": [
+   "spiegami",
+   "spiegare",
+   "spiega",
+   "spiegazione"
+  ],
+  "quick": [
+   "esercizi",
+   "esercizio",
+   "esercitarmi",
+   "esercitiamoci",
+   "allenamento",
+   "allenarmi",
+   "problemi",
+   "calcoli",
+   "interrogami"
+  ],
+  "quiz": [
+   "quiz",
+   "gara",
+   "sfida",
+   "competizione"
+  ],
+  "review": [
+   "ripassare",
+   "ripassiamo",
+   "ripasso",
+   "rivedere"
+  ]
+ },
+ "polite": [
+  "per favore",
+  "per piacere",
+  "grazie",
+  "ciao emkay",
+  "ehi emkay",
+  "hey emkay",
+  "emkay",
+  "ok",
+  "okay",
+  "va bene",
+  "dai",
+  "ehi",
+  "ciao",
+  "allora",
+  "adesso",
+  "ora",
+  "su",
+  "senti"
+ ],
+ "examples": [
+  "Insegnami {topic}.",
+  "Mi insegni {topic}?",
+  "Facciamo qualche esercizio di {topic}?",
+  "Spiegami {topic} un'altra volta.",
+  "Ripassiamo {topic}.",
+  "È ora di scuola!",
+  "Cosa impariamo oggi?"
+ ]
+}
