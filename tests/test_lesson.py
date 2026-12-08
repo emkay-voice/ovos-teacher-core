@@ -236,3 +236,24 @@ def test_a_child_is_never_stuck_on_what_is_not_understood(tmp_path):
     lesson = Lesson(t, learner, "capitals")
     said = play(lesson, lambda s: "blabla")
     assert lesson.done and said
+
+
+def test_a_question_can_ask_for_an_answer_in_another_language_or_written(tmp_path):
+    from ovos_teacher_core.lesson import Session
+
+    class Ask(Session):
+        def _run(self):
+            kind, value = yield from self.ask("Hvad hedder hund på engelsk?", answer_lang="en-US", answer_mode="text")
+            self.got = value
+
+    s = Ask(make_teacher(tmp_path))
+    turn = s.start()
+    assert turn.expect and turn.answer_lang == "en-US" and turn.answer_mode == "text"
+
+
+def test_lines_in_more_languages_are_written_without_marks():
+    from ovos_teacher_core.speech import in_lang, parts, plain
+    line = f"Hund hedder {in_lang('dog', 'en-US')} på engelsk."
+    assert plain(line) == "Hund hedder dog på engelsk."
+    assert parts(line) == [("Hund hedder", None), ("dog", "en-US"), ("på engelsk.", None)]
+    assert parts(["Sig", ("Hund", "de-DE"), "igen"], "da-DK") == [("Sig", "da-DK"), ("Hund", "de-DE"), ("igen", "da-DK")]

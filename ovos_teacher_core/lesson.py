@@ -40,6 +40,8 @@ class Turn:
     display: Optional[str] = None
     done: bool = False
     boards: List[dict] = None      # one per line: what the screen shows while it is said
+    answer_lang: Optional[str] = None   # the answer is expected in this language (not the teacher's)
+    answer_mode: Optional[str] = None   # "speech", "text" or "either": how it may be given
 
 
 @dataclass
@@ -78,6 +80,7 @@ class Session:
         self._boards = []
         self._gen = None
         self.listening = True          # False: the next turn is a pause, nobody is asked anything
+        self._answer_how = (None, None)  # (answer_lang, answer_mode) of the question being asked
 
     # ---- public --------------------------------------------------------
     def start(self) -> Turn:
@@ -124,7 +127,9 @@ class Session:
     def _turn(self, expect):
         lines, self._out = self._out, []
         boards, self._boards = self._boards, []
-        return Turn(lines, expect and self.listening and not self.done, self.display, self.done, boards)
+        (answer_lang, answer_mode), self._answer_how = self._answer_how, (None, None)
+        return Turn(lines, expect and self.listening and not self.done, self.display, self.done, boards,
+                    answer_lang, answer_mode)
 
     def _wrapped(self):
         try:
@@ -136,11 +141,18 @@ class Session:
             self.say("lesson_paused")
             self._finish(stopped=True)
 
-    def ask(self, line, problem=None):
-        """Say ``line`` and wait: ("answer", value) or ("command", name)."""
+    def ask(self, line, problem=None, answer_lang: Optional[str] = None, answer_mode: Optional[str] = None):
+        """Say ``line`` and wait: ("answer", value) or ("command", name).
+
+        ``answer_lang``: the answer is expected in another language than the
+        teacher's ("hvad hedder hund på engelsk?" – answered in en-US); it is
+        sent to the listener as ``request_lang``. ``answer_mode``: "speech",
+        "text" (written, e.g. spelling) or "either" – a hint a device with a
+        keyboard can use to open its text field. Others ignore both."""
         silent = misheard = 0
         while True:
             self._emit(line)
+            self._answer_how = (answer_lang, answer_mode)
             heard = yield
             if heard is None or not heard.strip():
                 # some children think for a long time – that is fine. First a

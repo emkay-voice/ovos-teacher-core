@@ -119,7 +119,7 @@ class Renderer:
         text = expand_options(text, self.rng)
         data = data or {}
         own = self.variants("write_" + key)
-        written = self.fill(own[0] if own else text, data, written=True)
+        written = plain(self.fill(own[0] if own else text, data, written=True))
         return self.fill(text, data), written
 
     def fill(self, text: str, data: dict, written: bool = False) -> str:
@@ -213,3 +213,54 @@ class AnswerReader:
         if cmd:
             return "command", cmd
         return "nothing", None
+
+
+# ---- speech in more than one language ---------------------------------------
+#
+# A line can have parts in another language than the teacher's: "Hund hedder
+# <lang=en-US>dog</lang> på engelsk." The skill says each part as its own
+# speak message with that part's ``lang``, so the TTS picks a voice for it;
+# the board shows the line without the marks.
+
+_LANG = re.compile(r"<lang=([A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*)>(.*?)</lang>", re.S)
+
+
+def in_lang(text: str, lang: str) -> str:
+    """``text`` marked as said in ``lang`` – for a dialog value or a line."""
+    return f"<lang={lang}>{text}</lang>" if text and lang else text or ""
+
+
+def parts(text, lang: Optional[str] = None):
+    """[(text, lang)] of a line: ``lang`` (None: the teacher's own) for the
+    unmarked parts, the marked language for the rest. ``text`` may also be a
+    list of strings and (text, lang) pairs."""
+    if isinstance(text, (list, tuple)):
+        out = []
+        for part in text:
+            out += parts(part[0], part[1]) if isinstance(part, tuple) else parts(part, lang)
+        return _joined(out)
+    out, at = [], 0
+    for m in _LANG.finditer(text or ""):
+        out.append((text[at:m.start()], lang))
+        out.append((m.group(2), m.group(1)))
+        at = m.end()
+    out.append(((text or "")[at:], lang))
+    return _joined(out)
+
+
+def _joined(out):
+    """Neighbouring parts in the same language as one; no empty parts."""
+    joined = []
+    for t, lang in out:
+        if not t.strip():
+            continue
+        if joined and joined[-1][1] == lang:
+            joined[-1] = (joined[-1][0] + " " + t.strip(), lang)
+        else:
+            joined.append((t.strip(), lang))
+    return joined
+
+
+def plain(text: str) -> str:
+    """A line without its language marks, for the screen."""
+    return _LANG.sub(lambda m: m.group(2), text or "")

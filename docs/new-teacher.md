@@ -128,8 +128,53 @@ class CapitalsTeacherSkill(TeacherSkill):
   common query, beside Wikipedia and the calculator: a short answer (the
   `answer_<question>` dialog, else `qa_answer`, or the word's
   `concept_<name>`), then an offer to show how. teacher-core does this for
-  you; override `quick_answer(utterance)` to change it. Parents can switch it
-  off ("Answer questions").
+  you. Parents can switch it off ("Answer questions").
+- `answer_question(utterance)` – the hook for **other** questions the teacher
+  knows the answer to ("hvordan udtales squirrel?", "hvad hedder egern på
+  engelsk?"). Return `None` to leave the question to other skills, or a dict:
+  `answer` (what is said – it may mix languages, below), `conf` (0–1: high only
+  when the teacher really knows; Wikipedia and the calculator answer the rest),
+  and optionally `offer` – a dialog key asked as yes/no afterwards ("Skal jeg
+  sætte det på din gloseliste?"), with `offer_data` – and whatever else
+  `after_answer(data)` needs: that is called when the answer to the offer is
+  yes. Keep the dict to plain JSON; it travels on the bus.
+
+### Speaking more than one language
+
+`self.say(text, lang=None)` speaks like `speak`, but a line may mix
+languages. Each part is sent as its own `speak` message with `data.lang`, so
+the TTS picks a voice for that language:
+
+```python
+from ovos_teacher_core.speech import in_lang
+
+self.say(f"Hund hedder {in_lang('dog', 'en-US')} på engelsk.")   # da-DK, en-US, da-DK
+self.say(["Hvad hedder", ("Hund", "de-DE"), "på dansk?"])         # parts as a list
+```
+
+The marks (`<lang=en-US>dog</lang>`) work in dialogs and values too: a
+`say_value` can return `in_lang(word, target)`. The board shows the line
+without them. Lessons say every line through `say`.
+
+### Answers in another language, or written
+
+In a lesson, `Session.ask(line, problem, answer_lang=…, answer_mode=…)`;
+outside one, `self.ask(prompt, answer_lang=…, answer_mode=…)` (like
+`get_response`):
+
+- `answer_lang` – the answer is expected in another language than the
+  teacher's. It is sent as `request_lang` for the next answer (OVOS-SESSION-1),
+  so a listener that can hears it in that language.
+- `answer_mode` – `"speech"` (the default), `"text"` (written: spelling,
+  special letters) or `"either"`. A device with a keyboard can open its text
+  field; others ignore it. The written answer comes back as an ordinary
+  utterance.
+
+Both go in the data of the last `speak` (the one with `expect_response`), in
+the message context (so the listener's `mycroft.mic.listen` carries them),
+and as an `ovos.teacher.expect_answer` event `{skill_id, request_lang,
+answer_mode}` for a screen. Nothing is sent when the answer is spoken in the
+teacher's own language.
 - `write_value(value, field, lang)` – how a value is written on the board
   (`47`, `−6`, `3x + 4 = 19`). Return `None` to write it as it is.
 - `draw_board(board)` – draw the board your own way, as an SVG picture. The

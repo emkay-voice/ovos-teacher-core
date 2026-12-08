@@ -28,7 +28,8 @@ import queue
 
 from ovos_patient_listening import NOTHING, PatientListening
 
-from ovos_bus_client.message import Message
+from ovos_bus_client.message import Message, dig_for_message
+from ovos_bus_client.session import SessionManager
 
 try:
     from ovos_workshop.skills.converse import ConversationalSkill
@@ -42,7 +43,7 @@ from .engine import Engine, NUMBER
 from .grades import GRADE_IDS, grade_for_age, grade_from_school_year, in_band
 from .lesson import Concept, Demo, Homework, Lesson, Quiz, Teacher
 from .progress import Progress
-from .speech import CORE_LOCALE, AnswerReader, Renderer, find_file, lang_dir
+from .speech import CORE_LOCALE, AnswerReader, Renderer, find_file, lang_dir, parts
 
 TEACHER_INTENTS = ("lesson", "explain", "quick", "quiz", "homework", "homework_help", "concept", "progress", "demo")
 CORE_INTENTS = ("switch_learner",)
@@ -194,8 +195,73 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             practice_count=int(self.settings.get("practice_count", self.practice_count)),
             explain=self.settings.get("explain", "normal"))
 
+    # ---- speaking in more than one language ------------------------------------
+    ANSWER_MODES = ("speech", "text", "either")
+
+    def say(self, text, lang: Optional[str] = None, expect_response: bool = False, wait=True,
+            answer_lang: Optional[str] = None, answer_mode: Optional[str] = None, meta: Optional[dict] = None):
+        """Say ``text``, which may mix languages: a line with
+        ``<lang=en-US>dog</lang>`` marks (speech.in_lang), or a list of strings
+        and (text, lang) pairs. Each part is its own speak message with
+        ``data.lang`` – the teacher's own language unless ``lang`` or the part
+        says otherwise – so the TTS picks a voice for it.
+
+        With ``expect_response``, ``answer_lang`` and ``answer_mode`` go with the
+        last part: see :meth:`ask`."""
+        said = parts(text, lang)
+        if not said:
+            return
+        message = dig_for_message()
+        for k, (t, part_lang) in enumerate(said):
+            last = k == len(said) - 1
+            data = {"utterance": t, "expect_response": bool(expect_response and last),
+                    "meta": {**(meta or {}), "skill": self.skill_id}, "lang": part_lang or self.lang}
+            if last and expect_response:
+                data.update(self._answer_hint(answer_lang, answer_mode))
+            m = message.forward("speak", data) if message else Message("speak", data)
+            m.context["skill_id"] = self.skill_id
+            self.bus.emit(m)
+        if wait:
+            sess = SessionManager.get(m)
+            sess.is_speaking = True
+            SessionManager.wait_while_speaking(15 if wait is True else wait, sess)
+
+    def _answer_hint(self, answer_lang, answer_mode) -> dict:
+        """What the next answer is expected as: in data of the speak and listen
+        messages, in the message context (so the listener's mycroft.mic.listen
+        carries it), and as ``ovos.teacher.expect_answer`` for a screen that
+        wants to open its keyboard. Devices that don't know them ignore them."""
+        hint = {}
+        if answer_lang and answer_lang != self.lang:
+            hint["request_lang"] = answer_lang
+        if answer_mode in self.ANSWER_MODES and answer_mode != "speech":
+            hint["answer_mode"] = answer_mode
+        message = dig_for_message()
+        if message is not None:
+            for key in ("request_lang", "answer_mode"):
+                message.context.pop(key, None)
+            message.context.update(hint)
+        if hint:
+            self.bus.emit(Message("ovos.teacher.expect_answer", {"skill_id": self.skill_id, **hint},
+                                  {"skill_id": self.skill_id}))
+        return hint
+
+    def ask(self, prompt, answer_lang: Optional[str] = None, answer_mode: str = "speech",
+            lang: Optional[str] = None, num_retries: int = -1) -> Optional[str]:
+        """Ask outside a lesson and return what is answered (or None) – like
+        get_response, with a prompt that may mix languages (:meth:`say`).
+
+        ``answer_lang``: the answer is expected in this language, sent as
+        ``request_lang`` for the next answer (OVOS-SESSION-1) – the listener
+        hears it in that language if it can. ``answer_mode``: "speech",
+        "text" (written – a device with a keyboard opens its text field) or
+        "either". In a lesson, Session.ask takes the same two."""
+        self.say(prompt, lang=lang, wait=True)
+        self._answer_hint(answer_lang, answer_mode)
+        return self.get_response(num_retries=num_retries)
+
     def _say(self, key, data=None):
-        self.speak(self._teacher().renderer.line(key, data), wait=True)
+        self.say(self._teacher().renderer.line(key, data))
 
     # ---- learners ------------------------------------------------------------
     def _learner(self, ask: bool = True) -> Optional[dict]:
@@ -333,7 +399,11 @@ class TeacherSkill(PatientListening, ConversationalSkill):
                         return
                     self.show_board(board)
                     last = k == len(lines) - 1
-                    self.speak(line, expect_response=asking and last, wait=True)
+                    if asking and last:
+                        self.say(line, expect_response=True, answer_lang=turn.answer_lang,
+                                 answer_mode=turn.answer_mode)
+                    else:
+                        self.say(line)
                 if not asking and not turn.done and self._session is session:
                     # a pause with nobody asked (a demo between examples): wait a
                     # little, unless "stop" comes, then go on
@@ -479,12 +549,31 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         self.bus.emit(message.reply("ovos.common_query.pong", {"skill_id": self.skill_id, "is_classic_cq": True},
                                     {"skill_id": self.skill_id}))
 
+    def answer_question(self, utterance: str) -> Optional[dict]:
+        """Hook: the teacher's own answer to a question asked of the whole
+        assistant, or None to leave it to others. A dict with
+        ``answer`` (said; may mix languages, see say), ``conf`` (0–1: only
+        high when the teacher really knows), and optionally ``offer`` (a dialog
+        key asked as yes/no afterwards: "Skal jeg sætte det på din
+        gloseliste?") and anything :meth:`after_answer` needs. Problems and
+        words (homework_problem, concept) are answered without it."""
+        return None
+
+    def after_answer(self, data: dict):
+        """Hook: the learner said yes to the offer after an answer – by
+        default work the problem through or explain the word with an example,
+        and then offer one like it together."""
+        self._help([data.get("phrase", "")])
+
     def quick_answer(self, utterance: str) -> Optional[dict]:
         """A short answer to a question about one of the teacher's topics, or None:
-        {"answer": what is said, "kind": "problem"|"concept", "engine", …}. The
+        {"answer": what is said, "kind": "problem"|"concept"|…, "engine", …}. The
         answer is followed by an offer to show how (or an example)."""
         if not self.settings.get("answer_questions", True):
             return None
+        own = self.answer_question(utterance)
+        if own and own.get("answer"):
+            return {"kind": "own", **own}
         r = self._teacher().renderer
         found = self.homework_problem(utterance)
         if found:
@@ -511,7 +600,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             return
         self.bus.emit(message.response({"phrase": phrase, "skill_id": self.skill_id, "answer": qa["answer"],
                                         "handles_speech": True, "callback_data": {**qa, "phrase": phrase},
-                                        "conf": self.QA_CONF.get(qa["kind"], 0.8)}))
+                                        "conf": qa.get("conf", self.QA_CONF.get(qa["kind"], 0.8))}))
 
     def handle_question_action(self, message):
         # our answer was chosen: say it, then offer to show how
@@ -521,13 +610,16 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         if data.get("answer"):
             # not wait=True: on Emkay the wait for the sound to end held up
             # everything else; the offer below is said after it anyway
-            self.speak(data["answer"])
+            self.say(data["answer"], wait=False)
         self.activate()
         r = self._teacher().renderer
-        offer = "qa_offer_how" if data.get("kind") == "problem" else "qa_offer_example"
-        yes = self.ask_yesno(r.line(offer))
+        offer = data.get("offer") or ("qa_offer_how" if data.get("kind") == "problem" else
+                                      "qa_offer_example" if data.get("kind") == "concept" else None)
+        if not offer:
+            return
+        yes = self.ask_yesno(r.line(offer, data.get("offer_data")))
         if yes == "yes":
-            self._help([data.get("phrase", "")])
+            self.after_answer(data)
 
     def _help(self, said: List[str]) -> bool:
         """Help with what was said: a problem worked through, or a word
@@ -583,7 +675,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             return
         self._show_svg(report.svg(s, r))
         for line in report.spoken(s, r):
-            self.speak(line, wait=True)
+            self.say(line)
 
     def _show_svg(self, svg: str):
         if self.gui is None or not self.settings.get("show_board", True):

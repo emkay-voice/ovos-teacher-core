@@ -13,6 +13,7 @@ def skill(tmp_path, monkeypatch):
     s.initialize()
     s.said = []
     monkeypatch.setattr(s, "speak", lambda text, *a, **k: s.said.append(text))
+    monkeypatch.setattr(s, "say", lambda text, *a, **k: s.said.append(text))
     s.gui = None
     return s
 
@@ -136,7 +137,7 @@ def test_what_is_said_in_a_lesson_reaches_it_through_converse(skill, monkeypatch
         spoken.append((text, expect_response))
         if expect_response:
             asked.set()
-    monkeypatch.setattr(skill, "speak", speak)
+    monkeypatch.setattr(skill, "say", speak)
     msg = lambda text: Message("converse", {"utterances": [text]})
     assert not skill.can_converse(msg("Oslo"))               # no lesson: not ours
 
@@ -281,3 +282,58 @@ def test_questions_asked_of_the_assistant_are_answered_by_the_teacher(skill, mon
         assert skill.quick_answer("what is a capital") is None
     finally:
         skill.settings["answer_questions"] = True
+
+
+def test_say_sends_each_language_as_its_own_speak_message(tmp_path, monkeypatch):
+    s = CapitalsTeacherSkill(bus=FakeBus(), skill_id="capitals-example.test")
+    s.settings["learners_file"] = str(tmp_path / "learners.json")
+    s.initialize()
+    set_lang(s, monkeypatch, "da-DK")
+    spoken, hints = [], []
+    s.bus.on("speak", lambda m: spoken.append(m.data))
+    s.bus.on("ovos.teacher.expect_answer", lambda m: hints.append(m.data))
+    s.say("Hund hedder <lang=en-US>dog</lang> på engelsk.", wait=False)
+    assert [(d["utterance"], d["lang"]) for d in spoken] == [("Hund hedder", "da-DK"), ("dog", "en-US"),
+                                                            ("på engelsk.", "da-DK")]
+    assert not any(d["expect_response"] for d in spoken) and not hints
+    spoken.clear()
+    s.say(["Hvad hedder", ("Hund", "de-DE"), "på dansk?"], expect_response=True, wait=False,
+          answer_lang="en-US", answer_mode="text")
+    assert spoken[-1]["expect_response"] and spoken[-1]["request_lang"] == "en-US"
+    assert spoken[-1]["answer_mode"] == "text" and "request_lang" not in spoken[0]
+    assert hints == [{"skill_id": s.skill_id, "request_lang": "en-US", "answer_mode": "text"}]
+    # the teacher's own language and plain speech: no hint at all
+    spoken.clear()
+    s.say("Hvad er 2 plus 2?", expect_response=True, wait=False, answer_lang="da-DK", answer_mode="speech")
+    assert "request_lang" not in spoken[-1] and "answer_mode" not in spoken[-1] and len(hints) == 1
+
+
+def test_ask_outside_a_lesson_hints_the_answer_language(tmp_path, monkeypatch):
+    s = CapitalsTeacherSkill(bus=FakeBus(), skill_id="capitals-example.test")
+    s.settings["learners_file"] = str(tmp_path / "learners.json")
+    s.initialize()
+    set_lang(s, monkeypatch, "da-DK")
+    said, hints = [], []
+    monkeypatch.setattr(s, "say", lambda text, *a, **k: said.append(text))
+    monkeypatch.setattr(s, "get_response", lambda *a, **k: "dog")
+    s.bus.on("ovos.teacher.expect_answer", lambda m: hints.append(m.data))
+    assert s.ask("Hvad hedder hund på engelsk?", answer_lang="en-US", answer_mode="either") == "dog"
+    assert hints[-1]["request_lang"] == "en-US" and hints[-1]["answer_mode"] == "either"
+
+
+def test_a_teacher_can_answer_its_own_questions_with_an_offer(skill, monkeypatch):
+    set_lang(skill, monkeypatch, "en-US")
+    monkeypatch.setattr(skill, "answer_question", lambda text: {"answer": "Dog is <lang=de-DE>Hund</lang>.",
+                                                                 "conf": 0.95, "offer": "qa_offer_example",
+                                                                 "word": "dog"} if "dog" in text else None)
+    got = []
+    skill.bus.on("question:query.response", lambda m: got.append(m.data))
+    skill.handle_question_query(Message("question:query", {"phrase": "what is dog in german"}))
+    answer = [g for g in got if "answer" in g][-1]
+    assert answer["conf"] == 0.95 and answer["callback_data"]["kind"] == "own"
+    after = []
+    monkeypatch.setattr(skill, "after_answer", lambda data: after.append(data["word"]))
+    monkeypatch.setattr(skill, "ask_yesno", lambda prompt, *a, **k: "yes")
+    skill.handle_question_action(Message("question:action", {"skill_id": skill.skill_id,
+                                                              "callback_data": answer["callback_data"]}))
+    assert skill.said[-1] == "Dog is <lang=de-DE>Hund</lang>." and after == ["dog"]
