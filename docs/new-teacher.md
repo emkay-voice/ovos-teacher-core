@@ -317,6 +317,11 @@ calmly, points to a grown-up the child feels safe with and to the helpline,
 and nothing about it is kept. Nothing to do for a new teacher; read
 [safety.md](safety.md) before writing a teacher about sensitive subjects.
 
+It is part of what an Emkay teacher is, so say it in the teacher's README
+too: a section "Keeping children safe, and calm mode" before "Settings",
+pointing to [safety.md](safety.md) and [calm.md](calm.md) – the maths
+teacher's README has one to copy.
+
 ### Calm mode, and a break
 
 A parent can turn on calm mode per learner in the control panel. In calm
