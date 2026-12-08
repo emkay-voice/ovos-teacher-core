@@ -28,6 +28,10 @@
       "name": "{file}.pdf",
       "type": "application/pdf"
      }
+    },
+    {
+     "label": "teacher.calm",
+     "send": "{bus}calm"
     }
    ]
   },

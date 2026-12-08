@@ -20,5 +20,7 @@
  "teacher.answer_questions": "Vragen beantwoorden",
  "teacher.answer_questions.hint": "Vragen over het vak die aan de assistent worden gesteld – „wat is een noemer?”, „wat is 47 keer 23?” – beantwoorden vóór Wikipedia of de rekenmachine, en aanbieden te laten zien hoe het moet.",
  "teacher.staffroom": "Alle leraren als pdf",
- "teacher.staffroom_all": "Alle leerlingen: alle leraren als pdf"
+ "teacher.staffroom_all": "Alle leerlingen: alle leraren als pdf",
+ "teacher.calm": "Rustige stand",
+ "teacher.calm.hint": "Rustige stand aan of uit voor deze leerling"
 }

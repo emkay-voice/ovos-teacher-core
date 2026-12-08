@@ -37,6 +37,10 @@
       "name": "{file}.pdf",
       "type": "application/pdf"
      }
+    },
+    {
+     "label": "teacher.calm",
+     "send": "ovos.teacher.capitals.calm"
     }
    ]
   },

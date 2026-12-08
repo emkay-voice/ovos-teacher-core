@@ -41,6 +41,7 @@ AMBER = "#ffb347"
 
 class Board:
     def __init__(self, title: Optional[str] = None):
+        self.plan = None          # calm mode: {"steps": ["Look", "Together", "You", "Done"], "at": 1}
         self.clear(title)
 
     def clear(self, title: Optional[str] = None, drawing: Optional[dict] = None):
@@ -64,6 +65,8 @@ class Board:
                 "solving": self.solving}
         if self.spelling:
             snap["spelling"] = dict(self.spelling)
+        if self.plan:
+            snap["plan"] = {"steps": list(self.plan["steps"]), "at": self.plan["at"]}
         return snap
 
 
@@ -107,7 +110,7 @@ def svg(board: dict, width: int = 960, height: int = 600) -> str:
         newest = i == len(lines) - 1
         for part in wrap(line, chars) or [""]:
             rows.append((part, newest))
-    room = int((height - y - pad) / (size * 1.45))
+    room = int((height - y - pad - (70 if board.get("plan") else 0)) / (size * 1.45))
     rows = rows[-room:] if room > 0 else []
     for text, newest in rows:
         y += int(size * 1.45)
@@ -115,5 +118,20 @@ def svg(board: dict, width: int = 960, height: int = 600) -> str:
         weight = ' font-weight="bold"' if newest else ""
         out.append(f'<text x="{pad + 20}" y="{y}" {font} font-size="{size}"{weight} fill="{colour}">'
                    f'{escape(text)}</text>')
+    plan = board.get("plan")
+    if plan and plan.get("steps"):
+        # calm mode: the lesson's steps along the bottom, the done ones ticked
+        steps, at = plan["steps"], plan.get("at", 0)
+        w = (width - 2 * pad) / len(steps)
+        y0 = height - pad - 30
+        for i, label in enumerate(steps):
+            x = pad + i * w
+            colour = ACCENT if i == at else (TEXT if i < at else LINE)
+            out.append(f'<rect x="{x + 6:.0f}" y="{y0 - 26}" width="{w - 12:.0f}" height="44" rx="22" '
+                       f'fill="{BACKGROUND}" stroke="{colour}" stroke-width="3"/>')
+            mark = "✓ " if i < at else ""
+            out.append(f'<text x="{x + w / 2:.0f}" y="{y0 + 4}" {font} font-size="22" '
+                       f'fill="{colour if i == at else DIM}" text-anchor="middle"'
+                       f'{" font-weight=" + chr(34) + "bold" + chr(34) if i == at else ""}>{escape(mark + label)}</text>')
     out.append("</svg>")
     return "".join(out)

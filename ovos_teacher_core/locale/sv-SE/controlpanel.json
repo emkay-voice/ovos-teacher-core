@@ -20,5 +20,7 @@
  "teacher.answer_questions": "Svara på frågor",
  "teacher.answer_questions.hint": "Svara på frågor om ämnet som ställs till assistenten – ”vad är en nämnare?”, ”vad är 47 gånger 23?” – före Wikipedia eller miniräknaren, och erbjud att visa hur.",
  "teacher.staffroom": "Alla lärare som PDF",
- "teacher.staffroom_all": "Alla elever: alla lärare som PDF"
+ "teacher.staffroom_all": "Alla elever: alla lärare som PDF",
+ "teacher.calm": "Lugnt läge",
+ "teacher.calm.hint": "Lugnt läge på eller av för den här eleven"
 }

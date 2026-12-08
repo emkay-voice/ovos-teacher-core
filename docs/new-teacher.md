@@ -253,6 +253,14 @@ calmly, points to a grown-up the child feels safe with and to the helpline,
 and nothing about it is kept. Nothing to do for a new teacher; read
 [safety.md](safety.md) before writing a teacher about sensitive subjects.
 
+### Calm mode, and a break
+
+A parent can turn on calm mode per learner in the control panel. In calm
+mode lines are short and the same each time, the lesson's plan is said first
+and shown on the board, how many are left is said, and there is more time to
+answer. "I need a break" works for everyone. Add `calm_<key>.dialog` for calm
+versions of your own lines – see [calm.md](calm.md).
+
 ### The staff room
 
 Every teacher leaves a section about each learner in the shared progress file,

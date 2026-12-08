@@ -31,7 +31,7 @@ from typing import Callable, List, Optional
 
 CORE_LOCALE = join(dirname(__file__), "locale")
 FALLBACK_LANG = "en-us"
-COMMANDS = ("stop", "hint", "repeat", "dont_know", "yes", "no", "next")
+COMMANDS = ("stop", "pause", "hint", "repeat", "dont_know", "yes", "no", "next")
 TRUTH = ("true", "false")      # "rigtigt"/"forkert" for a yes/no question
 
 
@@ -95,8 +95,16 @@ class Renderer:
         self.dirs = [d for d in (lang_dir(r, lang) or lang_dir(r, FALLBACK_LANG) for r in roots) if d]
         self._cache = {}
         self._last = {}
+        self.calm = False      # calm mode: calm_<key> where there is one, and always the same words
 
     def variants(self, key: str) -> List[str]:
+        if self.calm and not key.startswith(("calm_", "write_")):
+            own = self._variants("calm_" + key)
+            if own:
+                return own
+        return self._variants(key)
+
+    def _variants(self, key: str) -> List[str]:
         if key not in self._cache:
             self._cache[key] = []
             for d in self.dirs:
@@ -118,13 +126,16 @@ class Renderer:
         options = self.variants(key)
         if not options:
             raise KeyError(f"{self.lang}: no dialog {key!r}")
-        if len(options) > 1 and self._last.get(key) in options:
+        if self.calm:
+            options = options[:1]          # the same few phrases, not lots of variation
+        elif len(options) > 1 and self._last.get(key) in options:
             options = [o for o in options if o != self._last[key]]
         text = self.rng.choice(options)
         self._last[key] = text
         text = expand_options(text, self.rng)
         data = data or {}
-        own = self.variants("write_" + key)
+        calm = self.calm and not key.startswith("calm_") and bool(self._variants("calm_" + key))
+        own = self._variants("write_calm_" + key) if calm else self._variants("write_" + key)
         written = plain(self.fill(own[0] if own else text, data, written=True))
         return self.fill(text, data), written
 

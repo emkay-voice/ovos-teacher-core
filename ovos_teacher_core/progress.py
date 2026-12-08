@@ -46,6 +46,7 @@ class Progress:
         self.path = path or default_path()
         self.owner = owner                # this teacher's id: only its part is written
         self._handed = set()              # (learner key, teacher) sections handed over (put_section)
+        self._calm_set = set()            # learners whose calm mode was changed here, not yet saved
         self.data = self._read() or {"current": None, "learners": {}}
 
     def _read(self) -> Optional[dict]:
@@ -69,6 +70,11 @@ class Progress:
             if ln is None:
                 mine[key] = theirs
                 continue
+            if self.owner is not None and key not in self._calm_set:
+                if theirs.get("calm"):                # set in another teacher's control panel
+                    ln["calm"] = True
+                else:
+                    ln.pop("calm", None)
             for part in ("teachers", "sections"):
                 for teacher, value in (theirs.get(part) or {}).items():
                     if self._mine(key, teacher, part):
@@ -88,6 +94,7 @@ class Progress:
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(self.data, f, ensure_ascii=False, indent=1)
         os.replace(tmp, self.path)
+        self._calm_set.clear()
 
     # ---- learners ------------------------------------------------------
     def learner(self, name: Optional[str] = None) -> Optional[dict]:
@@ -112,6 +119,16 @@ class Progress:
 
     def set_grade(self, learner: dict, grade: str):
         learner["grade"] = grade
+
+    def set_calm(self, learner: dict, on: bool):
+        """Calm mode for this learner: a plain setting – no label, no reason, no diagnosis."""
+        if on:
+            learner["calm"] = True
+        else:
+            learner.pop("calm", None)
+        for key, ln in self.data["learners"].items():
+            if ln is learner:
+                self._calm_set.add(key)
 
     # ---- the staff room ------------------------------------------------
     def put_section(self, name: str, teacher: str, section: dict) -> dict:

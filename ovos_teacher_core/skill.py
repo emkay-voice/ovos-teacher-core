@@ -170,6 +170,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         self.add_event(bus + "demo", self.handle_demo)
         self.add_event(bus + "report", self.handle_panel_report)
         self.add_event(bus + "staffroom", self.handle_panel_staffroom)
+        self.add_event(bus + "calm", self.handle_panel_calm)
         # the staff room: every teacher's section of a learner, and teachers that
         # are no skill (Code Teacher in Emkay Blocks) hand theirs over here
         self.add_event("ovos.teacher.progress", self.handle_progress_handed)
@@ -532,8 +533,11 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     def wait_for_answer(self) -> Optional[str]:
         """The next thing said in the lesson, or None after ``answer_seconds``
         of quiet."""
+        seconds = None
+        if getattr(self._session, "calm", False):        # calm mode: more time to think
+            seconds = float(self._pl_setting("answer_seconds")) * 1.5
         heard = self.wait_listening(lambda seconds: self._heard.get(timeout=seconds),
-                                    still=lambda: self._session is not None)
+                                    seconds=seconds, still=lambda: self._session is not None)
         return None if heard is NOTHING else heard
 
     def _drain(self):
@@ -829,6 +833,15 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         self.progress.put_section(name, teacher, section)
         self.progress.save()
 
+    def handle_panel_calm(self, message):
+        # the control panel's "Calm mode" on a learner's row: on, or off again
+        self.progress.reload()
+        ln = self.progress.learner((message.data or {}).get("name"))
+        if ln:
+            self.progress.set_calm(ln, not ln.get("calm"))
+            self.progress.save()
+        self.bus.emit(message.response({"calm": bool(ln and ln.get("calm"))}))
+
     def handle_panel_staffroom(self, message):
         # the control panel's download: every teacher's section, one learner or all
         import base64
@@ -913,7 +926,8 @@ class TeacherSkill(PatientListening, ConversationalSkill):
                     e = self.engines[eid]
                     topics.append(f'{r.line(f"topic_{eid}")} {e.level_index(st["level"]) + 1}/{len(e.levels)}')
             s = self._summary(ln)
-            rows.append({"name": ln["name"], "grade": r.line(f'grade_{ln["grade"]}'),
+            grade = r.line(f'grade_{ln["grade"]}') + (f' · {r.line("calm_mode_name")}' if ln.get("calm") else "")
+            rows.append({"name": ln["name"], "grade": grade,
                          "topics": ", ".join(topics),
                          "totals": r.pair("report_board_totals", {"mastered": s["mastered"],
                                                                    "pct": s["pct"] or 0})[1]})

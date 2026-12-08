@@ -20,5 +20,7 @@
  "teacher.answer_questions": "Svar på spørgsmål",
  "teacher.answer_questions.hint": "Svar på spørgsmål om faget, som assistenten får – \"hvad er en nævner?\", \"hvad er 47 gange 23?\" – før Wikipedia eller lommeregneren, og tilbyd at vise hvordan.",
  "teacher.staffroom": "Alle lærere som PDF",
- "teacher.staffroom_all": "Alle elever: alle lærere som PDF"
+ "teacher.staffroom_all": "Alle elever: alle lærere som PDF",
+ "teacher.calm": "Rolig tilstand",
+ "teacher.calm.hint": "Rolig tilstand til eller fra for denne elev"
 }

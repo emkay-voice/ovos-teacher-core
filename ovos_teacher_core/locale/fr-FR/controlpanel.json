@@ -20,5 +20,7 @@
  "teacher.answer_questions": "Répondre aux questions",
  "teacher.answer_questions.hint": "Répondre aux questions sur la matière posées à l'assistant – « c'est quoi un dénominateur ? », « combien font 47 fois 23 ? » – avant Wikipédia ou la calculatrice, et proposer de montrer comment faire.",
  "teacher.staffroom": "Tous les professeurs en PDF",
- "teacher.staffroom_all": "Tous les élèves : tous les professeurs en PDF"
+ "teacher.staffroom_all": "Tous les élèves : tous les professeurs en PDF",
+ "teacher.calm": "Mode calme",
+ "teacher.calm.hint": "Mode calme activé ou désactivé pour cet élève"
 }

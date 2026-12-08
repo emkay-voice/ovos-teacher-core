@@ -99,6 +99,7 @@ class Session:
         # every lesson listens for a child telling something serious – it can't be turned off
         self.safety = teacher.safety or Safety(teacher.renderer.lang)
         self.safe_stopped = False        # True when the safety layer ended it (nothing more is said)
+        self.calm = False                # calm mode for this learner (set_calm)
 
     # ---- public --------------------------------------------------------
     def start(self) -> Turn:
@@ -190,6 +191,28 @@ class Session:
             self._boards.append(self.board.snapshot(current="".join(group)))
             at += len(group)
 
+    def set_calm(self, on: bool):
+        """Calm mode: short lines, the same words each time, quiet praise, the
+        plan said first and shown, and how many are left (docs/calm.md)."""
+        self.calm = bool(on)
+        self.r.calm = self.calm
+
+    def plan(self, phases, count: int):
+        """Calm mode: "First … Then … Then we are done.", and the steps on the board."""
+        if not self.calm:
+            return
+        steps = [("show", {}), ("together", {}), ("practise", {"count": count})]
+        steps = [(k, d) for k, d in steps if k in phases]
+        for i, (k, d) in enumerate(steps):
+            self.say("calm_first" if i == 0 else "calm_then", {"step": self.r.line("calm_step_" + k, d)})
+        self.say("calm_end")
+        self.board.plan = {"steps": [self.r.pair("calm_label_" + k, d)[1] for k, d in steps]
+                           + [self.r.pair("calm_label_done")[1]], "at": 0}
+
+    def plan_at(self, i: int):
+        if self.board.plan:
+            self.board.plan["at"] = i
+
     def live(self, line, until=("ovos.utterance.handled",), timeout: float = 30):
         """Say ``line`` ("say something to me"), then let the next sentence go
         to the assistant itself – the real pipeline – instead of the lesson.
@@ -204,6 +227,26 @@ class Session:
         self._live = {"until": list(until), "timeout": timeout}
         got = yield
         return got if isinstance(got, dict) else None
+
+    def take_break(self):
+        """A break: the lesson waits quietly until the child is ready – then the
+        question is asked again. A long, quiet break ends the lesson kindly."""
+        self.say("break_start")
+        quiet = 0
+        while True:
+            heard = yield
+            if heard is None or not heard.strip():
+                quiet += 1
+                if quiet >= 20:
+                    raise _Pause()
+                continue
+            kind = self.safety.heard(heard, in_lesson=True)
+            if kind:
+                raise _Safe(kind, self.safety.danger(heard))
+            if self.t.reader.command(heard) == "stop":
+                raise _Stop()
+            self.say("break_back")
+            return
 
     def ask(self, line, problem=None, answer_lang: Optional[str] = None, answer_mode: Optional[str] = None):
         """Say ``line`` and wait: ("answer", value) or ("command", name).
@@ -233,6 +276,11 @@ class Session:
             kind, value = self.t.reader.read(heard, problem)
             if kind == "command" and value == "stop":
                 raise _Stop()
+            if kind == "command" and value == "pause":
+                # "I need a break": calm, and on from where we were
+                yield from self.take_break()
+                silent = misheard = 0
+                continue
             if kind == "command" and value == "repeat":
                 continue
             if kind == "nothing":
@@ -436,10 +484,13 @@ class Lesson(Session):
 
     def _run(self):
         name = self.learner["name"]
+        self.set_calm(self.learner.get("calm"))
         self.board.clear(self._topic())
         key = {"lesson": "lesson_intro", "explain": "explain_again", "quick": "quick_intro",
                "review": "lesson_review"}[self.mode]
         self.say(key, {"topic": self._topic(), "name": name, "count": self.count})
+        self.plan(self.phases, self.count)
+        stage = 0
         if self.left_out and not self.t.told.get("screen"):
             self.t.told["screen"] = True          # once: some of this needs a screen
             self.say("screen_left_out", {"topic": self._topic()})
@@ -451,12 +502,20 @@ class Lesson(Session):
             self.say("q_" + p.question, p.data)
             self.steps(p)
             self.answer(p)
+            stage += 1
         if "together" in self.phases:
+            self.plan_at(stage)
             yield from self.together(self.engine, self.problem(self.engine, self.level))
+            stage += 1
+        self.plan_at(stage)
         if self.mode in ("lesson", "explain"):
             self.say("practice_intro", {"count": self.count})
         for i in range(self.count):
-            if i:
+            left = self.count - i
+            if self.calm and i:
+                # how many are left – and a warning before it ends
+                self.say("calm_last" if left == 1 else "calm_two_left" if left == 2 else "calm_left", {"left": left})
+            elif i:
                 self.say("next_problem", {"n": i + 1, "count": self.count})
             p = self.problem(self.engine, self.level)
             result, mistake = yield from self.solve(self.engine, p, self.streak)
@@ -496,6 +555,8 @@ class Lesson(Session):
             return
         self.done = True
         t, ln, eid = self.t, self.learner, self.engine.id
+        if self.board.plan:
+            self.plan_at(len(self.board.plan["steps"]) - 1)     # done
         st = t.progress.state(ln, t.id, eid)
         st["level"] = st.get("level") or self.level
         if self.mode == "review" and self.total:

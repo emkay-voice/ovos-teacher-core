@@ -20,5 +20,7 @@
  "teacher.answer_questions": "Rispondi alle domande",
  "teacher.answer_questions.hint": "Rispondi alle domande sulla materia fatte all'assistente («che cos'è un denominatore?», «quanto fa 47 per 23?») prima di Wikipedia o della calcolatrice, e offri di mostrare come si fa.",
  "teacher.staffroom": "Tutti gli insegnanti in PDF",
- "teacher.staffroom_all": "Tutti gli alunni: tutti gli insegnanti in PDF"
+ "teacher.staffroom_all": "Tutti gli alunni: tutti gli insegnanti in PDF",
+ "teacher.calm": "Modalità calma",
+ "teacher.calm.hint": "Modalità calma sì o no per questo alunno"
 }

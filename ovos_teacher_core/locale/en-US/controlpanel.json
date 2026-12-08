@@ -20,5 +20,7 @@
  "teacher.answer_questions": "Answer questions",
  "teacher.answer_questions.hint": "Answer questions about the subject asked of the assistant – \"what is a denominator?\", \"what is 47 times 23?\" – before Wikipedia or the calculator, and offer to show how.",
  "teacher.staffroom": "All teachers as PDF",
- "teacher.staffroom_all": "Everyone: all teachers as PDF"
+ "teacher.staffroom_all": "Everyone: all teachers as PDF",
+ "teacher.calm": "Calm mode",
+ "teacher.calm.hint": "Calm mode on or off for this learner"
 }

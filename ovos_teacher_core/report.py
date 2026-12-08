@@ -396,6 +396,8 @@ def staffroom_pdf(learners: List[dict], r, now: Optional[float] = None) -> bytes
                                          key=lambda kv: (kv[1].get("title") or kv[0]).lower())]
         made = int(now or time.time())
         _header(doc, line("report_pdf_staffroom", {"name": ln.get("name", "")}), ln.get("grade"), made, line)
+        if ln.get("calm"):
+            doc.text(56, doc.y + 14, line("calm_mode_name"), size=9, grey=True)
         if not secs:
             doc.text(56, doc.y, line("progress_none", {"name": ln.get("name", "")}), size=11, grey=True)
         for sec in secs:

@@ -20,5 +20,7 @@
  "teacher.answer_questions": "Responder preguntas",
  "teacher.answer_questions.hint": "Responder a las preguntas sobre la materia que se le hacen al asistente («¿qué es un denominador?», «¿cuánto es 47 por 23?») antes que Wikipedia o la calculadora, y ofrecer enseñar cómo se hace.",
  "teacher.staffroom": "Todos los profesores en PDF",
- "teacher.staffroom_all": "Todos los alumnos: todos los profesores en PDF"
+ "teacher.staffroom_all": "Todos los alumnos: todos los profesores en PDF",
+ "teacher.calm": "Modo tranquilo",
+ "teacher.calm.hint": "Modo tranquilo sí o no para este alumno"
 }
