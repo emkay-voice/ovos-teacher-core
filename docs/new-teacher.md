@@ -194,6 +194,11 @@ the message context (so the listener's `mycroft.mic.listen` carries them),
 and as an `ovos.teacher.expect_answer` event `{skill_id, request_lang,
 answer_mode}` for a screen. Nothing is sent when the answer is spoken in the
 teacher's own language.
+- `REPLACES = ("ovos-skill-calculator.emkay-voice",)` – skills the teacher does
+  the job of. They are switched off while the teacher runs (OVOS'
+  `skillmanager.deactivate`) and on again when the setting `replace_skills`
+  is turned off or the teacher goes, so "what is 47 times 23?" reaches the
+  teacher. Add a `replace_skills` checkbox to your own control-panel form.
 - `write_value(value, field, lang)` – how a value is written on the board
   (`47`, `−6`, `3x + 4 = 19`). Return `None` to write it as it is.
 - `draw_board(board)` – draw the board your own way, as an SVG picture. The

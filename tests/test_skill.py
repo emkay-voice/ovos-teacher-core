@@ -351,3 +351,16 @@ def test_a_topic_that_needs_a_screen_is_not_taught_without_one(skill, monkeypatc
         assert "needs a screen" in skill.said[-1]
     finally:
         skill.settings["show_board"] = True
+
+
+def test_a_teacher_switches_off_the_skills_it_takes_over(skill, monkeypatch):
+    sent = []
+    skill.bus.on("skillmanager.deactivate", lambda m: sent.append(("off", m.data["skill"])))
+    skill.bus.on("skillmanager.activate", lambda m: sent.append(("on", m.data["skill"])))
+    monkeypatch.setattr(type(skill), "REPLACES", ("ovos-skill-calculator.test",))
+    skill.replace_skills()
+    assert sent == [("off", "ovos-skill-calculator.test")]
+    skill.settings["replace_skills"] = False
+    skill.replace_skills()
+    assert sent[-1] == ("on", "ovos-skill-calculator.test")
+    skill.settings["replace_skills"] = True

@@ -171,6 +171,11 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         self.add_event("question:action", self.handle_question_action)
         self.add_event("ovos.common_query.ping", self.handle_common_query_ping)
         self.handle_common_query_ping(Message("ovos.common_query.ping"))
+        # skills the teacher does the job of (the calculator): switched off while
+        # it runs, back on when "Take over from …" is turned off or it goes
+        self.add_event("mycroft.ready", lambda _: self.replace_skills())
+        self.settings_change_callback = self.replace_skills
+        self.replace_skills()
 
     def _lang_dirs(self, root):
         return [d for d in (lang_dir(root, lang) for lang in self.native_langs) if d]
@@ -196,6 +201,25 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             practice_count=int(self.settings.get("practice_count", self.practice_count)),
             explain=self.settings.get("explain", "normal"),
             screen=self.has_screen(), told=self._told)
+
+    # ---- skills the teacher takes over ---------------------------------------
+    REPLACES: tuple = ()        # skill ids the teacher does the job of, e.g. a calculator
+
+    def replace_skills(self, *_):
+        """Switch off the skills in ``REPLACES`` (OVOS' skillmanager.deactivate),
+        so "what is 47 times 23?" reaches the teacher, which answers and offers
+        to show how. With "replace_skills" off in the control panel they are
+        switched on again. A skill that isn't installed is not affected."""
+        on = bool(self.settings.get("replace_skills", True))
+        for skill_id in self.REPLACES:
+            self.bus.emit(Message("skillmanager.deactivate" if on else "skillmanager.activate",
+                                  {"skill": skill_id}, {"skill_id": self.skill_id}))
+
+    def shutdown(self):
+        # the teacher goes (uninstalled, reloaded): give back what it took over
+        for skill_id in self.REPLACES:
+            self.bus.emit(Message("skillmanager.activate", {"skill": skill_id}, {"skill_id": self.skill_id}))
+        super().shutdown()
 
     def has_screen(self) -> bool:
         """Is there a screen to draw on? "Write on the screen" in the control
