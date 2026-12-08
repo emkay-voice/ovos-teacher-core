@@ -263,3 +263,40 @@ def test_store_examples_come_from_the_shared_phrases(tmp_path):
     assert "School time!" in done["en-US"]
     assert "It's Sofie's turn" in done["en-US"] and "Teach me capitals" not in done["en-US"]
     assert done["da-DK"][0] == "Lær mig geografi."
+
+
+def test_a_teachers_own_lesson_handler_is_what_runs(tmp_path, monkeypatch):
+    """A teacher with its own handle_lesson (a talk, a parent's switch) gets the
+    pipeline's requests through it – lessons, reviews and its part of school time."""
+    from examples.capitals import CapitalsTeacherSkill
+
+    class Own(CapitalsTeacherSkill):
+        def handle_lesson(self, message):
+            self.ran.append(message.data.get("topic"))
+
+    s = Own(bus=FakeBus(), skill_id="own.test")
+    s.ran = []
+    s.settings["learners_file"] = str(tmp_path / "learners.json")
+    s.initialize()
+    s.said = []
+    monkeypatch.setattr(s, "say", lambda text, *a, **k: s.said.append(text))
+    s.progress.add("emil", "g5")
+    s.handle_teacher_request(Message("x", {"mode": "lesson", "topic": "capitals"}))
+    s.handle_teacher_request(Message("x", {"mode": "review", "topic": "capitals"}))
+    s.handle_teacher_request(Message("x", {"mode": "school", "plan": ["capitals"], "step": 0}))
+    assert s.ran == ["capitals", "capitals", ""]
+
+
+def test_a_teacher_switched_off_takes_no_requests_and_is_gone(skill, monkeypatch):
+    sent = []
+    monkeypatch.setattr(skill.bus, "emit", lambda m: sent.append(m))
+    monkeypatch.setattr(type(skill), "pipeline_open", lambda self: False)
+    skill.announce()
+    assert sent[-1].msg_type == "ovos.teacher.gone"
+    skill.handle_teacher_request(Message("x", {"mode": "unknown", "topic": "x"}))
+    assert skill.said == []
+
+
+def test_only_the_topics_turned_on_are_announced(skill, monkeypatch):
+    monkeypatch.setattr(type(skill), "announced_engines", lambda self: [])
+    assert "capitals" not in skill.announcement()["langs"]["en-US"]["topics"]

@@ -97,6 +97,22 @@ The match is a bus message to the teacher – `ovos.teacher.<id>.request` with
 `{"mode", "topic", "utterance", "count", …}` – and `TeacherSkill` handles it,
 so a teacher's own code doesn't change.
 
+## A teacher with its own way
+
+The request goes through the teacher's handlers – `handle_lesson`,
+`handle_explain`, `handle_quick`, `handle_quiz` – so a teacher that has its
+own (a talk instead of a lesson, a parent's switch in front) gets it the same
+way as before. A review and its part of school time go through its own
+`handle_lesson` too, with no topic, so it picks one itself.
+
+Two hooks for a teacher behind a parent's switch or level:
+
+- `pipeline_open()` – `False` while the teacher takes no requests. It then
+  tells the pipeline it is gone, and takes nothing it is sent. Call
+  `self.announce()` when the switch changes.
+- `announced_engines()` – the topics the pipeline may send it; only those
+  turned on.
+
 ## School time
 
 "School time" goes to the first teacher with every teacher's id. It makes a

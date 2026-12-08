@@ -147,6 +147,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     def __init__(self, *args, **kwargs):
         # before OVOSSkill's own setup: OVOS may ask can_converse early
         self._session = None
+        self._last_session = None          # the last session run (school time asks if it was stopped)
         self._board_shown = False
         self._heard = queue.Queue()
         self._passing = None           # a list while a live step lets sentences through
@@ -482,7 +483,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         """Speak a session's turns and listen, until it is done. While each
         line is said, the board shows it written. Answers come through
         converse, so whatever is said during the lesson reaches it."""
-        self._session = session
+        self._session = self._last_session = session
         self._board_shown = False
         self._drain()
         self.listen_on()
@@ -710,6 +711,20 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             out += [s for s in expand(line) if s not in out]
         return out
 
+    def pipeline_open(self) -> bool:
+        """Hook: False while the teacher takes no requests (a parent has
+        switched it off). It then tells the pipeline nothing."""
+        return True
+
+    def announced_engines(self) -> List[str]:
+        """Hook: the topics the pipeline may send here (all of them; a teacher
+        behind a parent's level gives only those turned on)."""
+        return list(self.engines)
+
+    def _own(self, name: str) -> bool:
+        """True when the teacher has its own ``name`` instead of TeacherSkill's."""
+        return getattr(type(self), name, None) is not getattr(TeacherSkill, name, None)
+
     def announcement(self) -> dict:
         """What this teacher teaches, in every language it speaks: its
         subject's names (``subject.voc``) and each topic's phrases
@@ -721,7 +736,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         except OSError:
             folders = []
         for lang in folders or self.native_langs:
-            topics = {eid: self._locale_phrases(lang, f"topic_{eid}") for eid in self.engines}
+            topics = {eid: self._locale_phrases(lang, f"topic_{eid}") for eid in self.announced_engines()}
             for group in self.topic_groups:
                 topics[f"group_{group}"] = self._locale_phrases(lang, f"group_{group}")
             topics = {k: v for k, v in topics.items() if v}
@@ -732,6 +747,10 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         return {"teacher_id": self.teacher_id, "skill_id": self.skill_id, "langs": langs, "grades": grades}
 
     def announce(self, message=None):
+        """Tell the pipeline what this teacher teaches – or, switched off, that it is gone."""
+        if not self.pipeline_open():
+            self.bus.emit(Message("ovos.teacher.gone", {"teacher_id": self.teacher_id}))
+            return
         self.bus.emit(Message("ovos.teacher.announce", self.announcement(), {"skill_id": self.skill_id}))
 
     def handle_teacher_request(self, message):
@@ -741,9 +760,20 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             self.activate()                    # answers come through converse
         except Exception:
             pass
+        if not self.pipeline_open():
+            return
         mode = message.data.get("mode", "lesson")
-        if mode in ("lesson", "explain", "review"):
-            self._lesson(message, mode)
+        # through the handlers, so a teacher's own (a talk instead of a lesson,
+        # a parent's switch) is what runs
+        if mode == "lesson":
+            self.handle_lesson(message)
+        elif mode == "explain":
+            self.handle_explain(message)
+        elif mode == "review":
+            if self._own("handle_lesson"):
+                self.handle_lesson(message)
+            else:
+                self._lesson(message, "review")
         elif mode == "quick":
             self.handle_quick(message)
         elif mode == "quiz":
@@ -829,13 +859,15 @@ class TeacherSkill(PatientListening, ConversationalSkill):
                 self._hand_over(message, plan[0], data)
                 return
         step = int(data.get("step") or 0)
-        eid, level, mode = self.choose(learner)
-        if self._screen_only(eid):
-            session = None
+        self._last_session = None
+        if self._own("handle_lesson"):
+            # the teacher's own way (a talk, a parent's level): it picks the topic
+            self.handle_lesson(message.forward(message.msg_type, {"utterance": "", "topic": ""}))
         else:
-            session = Lesson(self._teacher(), learner, eid, level=level, mode=mode)
-            self.run(session)
-        if session is not None and getattr(session, "stopped", False):
+            eid, level, mode = self.choose(learner)
+            if not self._screen_only(eid):
+                self.run(Lesson(self._teacher(), learner, eid, level=level, mode=mode))
+        if getattr(self._last_session, "stopped", False):
             return
         if step + 1 < len(plan):
             nxt = plan[step + 1]
