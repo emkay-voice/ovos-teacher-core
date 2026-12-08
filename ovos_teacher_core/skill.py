@@ -386,6 +386,8 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             return "p4"
         if self.voc_match_core(said, "grade_k"):
             return "k"
+        if self.voc_match_core(said, "grade_a"):
+            return "a"
         n = default_parse(said, None, self.lang)
         if n is None:
             return None

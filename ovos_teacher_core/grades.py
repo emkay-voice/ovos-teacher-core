@@ -1,7 +1,8 @@
 """The shared grade ladder.
 
 One ladder for every teacher, country and language, keyed by age: from
-pre-school (age 3) to grade 10 (age 16). Each language names the steps the
+pre-school (age 3) to grade 10 (age 16), and one step for adults (``a``,
+16 and up) – grown-ups learning a language, Python, how Emkay works. Each language names the steps the
 way schools there do, in ``locale/<lang>/dialog/grade_<id>.dialog``
 ("0. klasse", "kindergarten", "förskoleklass").
 """
@@ -21,7 +22,11 @@ GRADES = [
     ("g8", 13, 14),
     ("g9", 14, 15),
     ("g10", 15, 16),
+    ("a", 16, 120),  # adults: a teacher's grade_to can be "a", an engine can be for adults only
 ]
+
+ADULT = "a"
+ADULT_FROM = 17      # grade_for_age gives "a" from this age
 
 GRADE_IDS = [g[0] for g in GRADES]
 
@@ -45,8 +50,10 @@ def grade_from_school_year(n: int) -> str:
 
 
 def grade_for_age(age: int) -> str:
-    """The grade a child of this age is usually in."""
-    for gid, age_from, _ in GRADES:
+    """The grade a child of this age is usually in – "a" from 17."""
+    if age >= ADULT_FROM:
+        return ADULT
+    for gid, age_from, _ in GRADES[:-1]:
         if age <= age_from:
             return gid
-    return GRADES[-1][0]
+    return "g10"

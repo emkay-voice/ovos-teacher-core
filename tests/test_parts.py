@@ -275,3 +275,13 @@ def test_yes_and_no_answer_a_yes_no_question():
     assert reader.read("nej", p) == ("answer", "no")
     assert reader.read("ja", p) == ("answer", "yes")
     assert reader.read("ja") == ("command", "yes")
+
+
+def test_a_step_for_adults_on_the_grade_ladder():
+    from ovos_teacher_core.grades import GRADE_IDS, grade_for_age, in_band
+    assert GRADE_IDS[-1] == "a" and GRADE_IDS[-2] == "g10"
+    assert grade_for_age(15) == "g10" and grade_for_age(16) == "g10"
+    assert grade_for_age(17) == "a" and grade_for_age(45) == "a"
+    assert in_band("a", "g8", "a") and not in_band("a", "g1", "g10")
+    assert in_band("a", "a", "a") and not in_band("g10", "a", "a")   # an engine for adults only
+    assert Renderer("da-DK", []).line("grade_a") == "voksen"

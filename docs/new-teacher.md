@@ -13,7 +13,8 @@ files. Copy it and change it; this page walks through it.
 
 Write down what a child should be able to do, grade by grade, on the shared
 grade ladder (pre-school `p3`, `p4`, the year before grade 1 `k`, then `g1` to
-`g10`). For each thing, ask: *what would one problem be, and how do you work it
+`g10`, and `a` for adults – 17 and up, or anyone who says "I'm an adult"; an
+engine can be for adults only with `grade_from = "a"`). For each thing, ask: *what would one problem be, and how do you work it
 out?* That answer is an engine.
 
 ## 2. An engine per kind of problem

@@ -438,3 +438,11 @@ def test_the_staff_room_gets_this_teacher_and_the_others(skill, monkeypatch):
     skill.bus.on("ovos.teacher.capitals.staffroom.response", lambda m: got.append(m.data))
     skill.handle_panel_staffroom(Message("ovos.teacher.capitals.staffroom", {"name": "Sofie"}))
     assert got and base64.b64decode(got[0]["pdf"]).startswith(b"%PDF") and got[0]["file"] == "staffroom-Sofie"
+
+
+def test_a_learner_can_be_an_adult(skill, monkeypatch):
+    set_lang(skill, monkeypatch, "da-DK")
+    assert skill.grade_in("jeg er voksen") == "a"
+    assert skill.grade_in("jeg er 40 år") == "a"
+    set_lang(skill, monkeypatch, "en-US")
+    assert skill.grade_in("I'm an adult") == "a"
