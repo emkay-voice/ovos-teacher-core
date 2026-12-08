@@ -18,5 +18,7 @@
  "teacher.report": "Descarregar em PDF",
  "teacher.report_all": "Todos os alunos em PDF",
  "teacher.answer_questions": "Responder a perguntas",
- "teacher.answer_questions.hint": "Responder às perguntas sobre a matéria feitas ao assistente («o que é um denominador?», «quanto é 47 vezes 23?») antes da Wikipédia ou da calculadora, e oferecer mostrar como se faz."
+ "teacher.answer_questions.hint": "Responder às perguntas sobre a matéria feitas ao assistente («o que é um denominador?», «quanto é 47 vezes 23?») antes da Wikipédia ou da calculadora, e oferecer mostrar como se faz.",
+ "teacher.staffroom": "Todos os professores em PDF",
+ "teacher.staffroom_all": "Todos os alunos: todos os professores em PDF"
 }

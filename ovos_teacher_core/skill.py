@@ -153,7 +153,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             pass
         self.engines = {e.id: e for e in self.make_engines()}
         self.curriculum = curriculum.load(self.curriculum_dir, list(self.engines.values()))
-        self.progress = Progress(self.settings.get("learners_file") or None)
+        self.progress = Progress(self.settings.get("learners_file") or None, owner=self.teacher_id)
         for name in TEACHER_INTENTS:
             handler = getattr(self, f"handle_{name}")
             if any(find_file(d, f"{name}.intent") for d in self._lang_dirs(join(self.res_dir, "locale"))):
@@ -165,6 +165,10 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         self.add_event(bus + "stop", lambda _: self.stop())
         self.add_event(bus + "demo", self.handle_demo)
         self.add_event(bus + "report", self.handle_panel_report)
+        self.add_event(bus + "staffroom", self.handle_panel_staffroom)
+        # the staff room: every teacher's section of a learner, and teachers that
+        # are no skill (Code Teacher in Emkay Blocks) hand theirs over here
+        self.add_event("ovos.teacher.progress", self.handle_progress_handed)
         # questions asked of the whole assistant – "what is a denominator?",
         # "what is 47 times 23?": the teacher answers in OVOS' common query,
         # beside Wikipedia and the calculator, and wins on its own topics
@@ -175,6 +179,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         # skills the teacher does the job of (the calculator): switched off while
         # it runs, back on when "Take over from …" is turned off or it goes
         self.add_event("mycroft.ready", lambda _: self.replace_skills())
+        self.publish_sections()       # the staff room has this teacher's part from the start
         self.settings_change_callback = self.replace_skills
         self.replace_skills()
 
@@ -478,6 +483,9 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             if self._session is session:
                 self._session = None
             self.listen_as_before()
+            learner = self.progress.learner()
+            if learner:
+                self.publish_sections([learner])
             if self.gui is not None and self._board_shown:
                 self.gui.release()
             self._board_shown = False
@@ -748,6 +756,50 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     def _summary(self, learner) -> dict:
         return report.summary(learner, self.teacher_id, self.engines, self.curriculum)
 
+    # ---- the staff room ------------------------------------------------------------
+    def section(self, learner) -> dict:
+        """What this teacher shows of ``learner`` in the staff room
+        (docs/staffroom.md). A teacher may override it to add its own."""
+        r = self._teacher().renderer
+        title = r.line("subject") if r.has("subject") else self.teacher_id
+        return report.section(self._summary(learner), r, self.teacher_id, title, learner)
+
+    def publish_sections(self, learners=None):
+        """Leave this teacher's section of each learner (all if None) in the
+        shared progress file, for the staff room."""
+        try:
+            for ln in learners if learners is not None else [self.progress.learner(n) for n in self.progress.names()]:
+                if ln and ln.get("teachers", {}).get(self.teacher_id):
+                    ln.setdefault("sections", {})[self.teacher_id] = self.section(ln)
+            self.progress.save()
+        except Exception as err:  # noqa: BLE001 – the overview must never stop a lesson
+            self.log.warning(f"staff room: {err!r}")
+
+    def handle_progress_handed(self, message):
+        """``ovos.teacher.progress`` {"learner": "Sofie", "section": {...}} – a
+        teacher that is no skill hands over its section (docs/staffroom.md)."""
+        data = message.data or {}
+        section, name = data.get("section") or {}, data.get("learner")
+        teacher = section.get("teacher")
+        if not (name and teacher and isinstance(section, dict)) or teacher == self.teacher_id:
+            return
+        self.progress.put_section(name, teacher, section)
+        self.progress.save()
+
+    def handle_panel_staffroom(self, message):
+        # the control panel's download: every teacher's section, one learner or all
+        import base64
+        self.progress.reload()
+        r = self._teacher().renderer
+        name = (message.data or {}).get("name")
+        names = [name] if name else self.progress.names()
+        learners = [ln for ln in (self.progress.learner(n) for n in names) if ln]
+        self.publish_sections(learners)
+        data = report.staffroom_pdf(learners, r)
+        file = "-".join(x for x in (r.line("staffroom_file"), learners[0]["name"] if name and learners else "")
+                        if x) or "staffroom"
+        self.bus.emit(message.response({"pdf": base64.b64encode(data).decode("ascii"), "file": file}))
+
     def handle_progress(self, message):
         # "hvordan går det med min matematik": a few sentences, and the
         # overview on the screen – every topic with its steps and share right
@@ -783,7 +835,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         names = [name] if name else self.progress.names()
         learners = [ln for ln in (self.progress.learner(n) for n in names) if ln]
         subject = r.line("subject") if r.has("subject") else ""
-        data = report.pdf([self._summary(ln) for ln in learners], r, subject)
+        data = report.pdf([self._summary(ln) for ln in learners], r, subject, self.teacher_id)
         file = "-".join(x for x in (subject, learners[0]["name"] if name and learners else "") if x) or "report"
         self.bus.emit(message.response({"pdf": base64.b64encode(data).decode("ascii"), "file": file}))
 

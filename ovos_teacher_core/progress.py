@@ -12,6 +12,16 @@ the same child in maths and in spelling:
            "mistakes": {"neighbour_fact": 3}, "mistakes_talked": {},
            "last_seen": 1765090000}}}}}}
 
+Each teacher also leaves a ``sections`` entry per learner – what it has to
+say about the learner, already in words – for the shared overview, the staff
+room (``report.staffroom_pdf``; the format is in docs/staffroom.md):
+
+    "sofie": {..., "sections": {"math": {"title": "Maths", "topics": [...]}}}
+
+Several teachers share the file. A teacher's Progress has an ``owner`` (its
+id); saving keeps what the other teachers wrote since, and writes only the
+owner's part (and sections it was handed), so no teacher undoes another's.
+
 Nothing leaves the device. The format is plain so My Emkay can sync it later.
 """
 import json
@@ -32,17 +42,47 @@ def default_path() -> str:
 
 
 class Progress:
-    def __init__(self, path: Optional[str] = None):
+    def __init__(self, path: Optional[str] = None, owner: Optional[str] = None):
         self.path = path or default_path()
-        self.data = {"current": None, "learners": {}}
-        if os.path.isfile(self.path):
-            try:
-                with open(self.path, encoding="utf-8") as f:
-                    self.data = json.load(f)
-            except (OSError, ValueError):
-                pass
+        self.owner = owner                # this teacher's id: only its part is written
+        self._handed = set()              # (learner key, teacher) sections handed over (put_section)
+        self.data = self._read() or {"current": None, "learners": {}}
+
+    def _read(self) -> Optional[dict]:
+        if not os.path.isfile(self.path):
+            return None
+        try:
+            with open(self.path, encoding="utf-8") as f:
+                data = json.load(f)
+            return data if isinstance(data, dict) and "learners" in data else None
+        except (OSError, ValueError):
+            return None
+
+    def reload(self):
+        """Take in what the other teachers wrote – the learner dicts in use stay the same."""
+        disk = self._read()
+        if not disk:
+            return
+        mine = self.data["learners"]
+        for key, theirs in disk.get("learners", {}).items():
+            ln = mine.get(key)
+            if ln is None:
+                mine[key] = theirs
+                continue
+            for part in ("teachers", "sections"):
+                for teacher, value in (theirs.get(part) or {}).items():
+                    if self._mine(key, teacher, part):
+                        continue
+                    ln.setdefault(part, {})[teacher] = value
+
+    def _mine(self, key: str, teacher: str, part: str) -> bool:
+        if self.owner is None:
+            return True                     # no owner: everything in memory is the truth (old way)
+        return teacher == self.owner or (part == "sections" and (key, teacher) in self._handed)
 
     def save(self):
+        if self.owner is not None:
+            self.reload()
         os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
         tmp = self.path + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
@@ -72,6 +112,19 @@ class Progress:
 
     def set_grade(self, learner: dict, grade: str):
         learner["grade"] = grade
+
+    # ---- the staff room ------------------------------------------------
+    def put_section(self, name: str, teacher: str, section: dict) -> dict:
+        """What ``teacher`` has to say about learner ``name`` (docs/staffroom.md).
+        A learner not known yet is added – the same child in every teacher."""
+        learner = self.learner(name)
+        if learner is None:
+            learner = {"name": " ".join(w.capitalize() for w in name.split()),
+                       "grade": section.get("grade"), "teachers": {}}
+            self.data["learners"][_key(name)] = learner
+        learner.setdefault("sections", {})[teacher] = section
+        self._handed.add((_key(name), teacher))
+        return learner
 
     # ---- one engine of one teacher --------------------------------------
     def state(self, learner: dict, teacher: str, engine: str) -> dict:

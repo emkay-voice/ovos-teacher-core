@@ -236,17 +236,54 @@ class _Pdf:
         return bytes(out)
 
 
-def _learner_pages(pdf: _Pdf, s: dict, line, subject: str):
+# ---- a teacher's section, in words (docs/staffroom.md) ------------------------------
+def section(s: dict, r, teacher: str, title: str = "", learner: Optional[dict] = None) -> dict:
+    """``summary()`` put into the teacher's words, as plain JSON: what the
+    staff room shows of this teacher. Teachers that are no skill (Code Teacher
+    in Emkay Blocks) write the same by hand."""
+    line = _Words(r, written=True)
+    titles = lambda eids: [line(f"topic_{e}") for e in eids]
+    mistakes = []
+    for eid, st in ((learner or {}).get("teachers", {}).get(teacher, {}) or {}).items():
+        for m, n in (st.get("mistakes") or {}).items():
+            if n >= 3 and r.has(f"mistake_name_{m}"):    # the ones that keep coming back
+                mistakes.append({"title": line(f"mistake_name_{m}"), "topic": line(f"topic_{eid}"), "count": n})
+    mistakes.sort(key=lambda m: -m["count"])
+    return {"teacher": teacher, "title": title, "made": s["made"], "grade": s.get("grade"),
+            "mastered": s["mastered"], "tried": s["tried"], "pct": s["pct"],
+            "strong": titles(s["strong"]), "weak": titles(s["weak"]), "due": titles(s["due"]),
+            "this_week": titles(s["this_week"]),
+            "topics": [{"title": line(f"topic_{t['engine']}"), "step": t["step"], "steps": t["steps"],
+                        "tried": t["tried"], "pct": t["pct"], "due": t["due"], "last_seen": t["last_seen"],
+                        "full": t["step"] == t["steps"] and t["mastered"] >= t["steps"]} for t in s["topics"]],
+            "goals": [{"title": line(f"goal_{g['id']}") if line.has(f"goal_{g['id']}") else _topics(line, g["engines"]),
+                       "state": g["state"]} for g in s["goals"]],
+            "mistakes": mistakes[:5]}
+
+
+def _header(pdf: _Pdf, name: str, grade: Optional[str], made: Optional[int], line):
+    L = 56
+    pdf.text(L, pdf.y, name, size=22, bold=True)
+    pdf.y -= 22
+    grade_said = line("grade_" + grade) if grade and line.has("grade_" + grade) else ""
+    pdf.text(L, pdf.y, f"{grade_said}   ·   {line('report_made', {'date': _date(made, line)})}"
+             if grade_said else line("report_made", {"date": _date(made, line)}), size=10, grey=True)
+    pdf.y -= 30
+
+
+def _section_pages(pdf: _Pdf, sec: dict, line, name: str = "", heading: bool = False):
+    """One teacher's section. ``heading``: its title over it (the staff room)."""
     L = 56
     R = pdf.W - 56
-    pdf.text(L, pdf.y, f"{subject} - {s['name']}" if subject else s["name"], size=22, bold=True)
-    pdf.y -= 22
-    pdf.text(L, pdf.y, f"{line('grade_' + s['grade']) if s.get('grade') else ''}   ·   "
-                       f"{line('report_made', {'date': _date(s['made'], line)})}", size=10, grey=True)
-    pdf.y -= 30
+    if heading:
+        pdf.need(140)
+        pdf.box(L, pdf.y - 6, R - L, 26, (0.13, 0.65, 0.94))
+        pdf.text(L + 10, pdf.y + 2, sec.get("title") or sec.get("teacher", ""), size=14, bold=True)
+        pdf.y -= 34
     # the totals in three boxes
-    facts = [(s["mastered"], line("report_pdf_mastered")), (s["tried"], line("report_pdf_tried")),
-             (f"{s['pct']} %" if s["pct"] is not None else "–", line("report_pdf_right"))]
+    pct = sec.get("pct")
+    facts = [(sec.get("mastered", 0), line("report_pdf_mastered")), (sec.get("tried", 0), line("report_pdf_tried")),
+             (f"{pct} %" if pct is not None else "–", line("report_pdf_right"))]
     bw = (R - L - 20) / 3
     for i, (value, label) in enumerate(facts):
         x = L + i * (bw + 10)
@@ -254,16 +291,17 @@ def _learner_pages(pdf: _Pdf, s: dict, line, subject: str):
         pdf.text(x + 12, pdf.y - 14, value, size=20, bold=True)
         pdf.text(x + 12, pdf.y - 34, label, size=9, grey=True)
     pdf.y -= 74
-    for key, eids in (("report_pdf_strong", s["strong"]), ("report_pdf_weak", s["weak"]),
-                      ("report_pdf_due", s["due"]), ("report_pdf_week", s["this_week"])):
-        if eids:
+    for key, items in (("report_pdf_strong", sec.get("strong")), ("report_pdf_weak", sec.get("weak")),
+                       ("report_pdf_due", sec.get("due")), ("report_pdf_week", sec.get("this_week"))):
+        if items:
             pdf.text(L, pdf.y, line(key), size=10, bold=True)
-            for part in wrap(_topics(line, eids), 62):
+            for part in wrap(line.join(items), 62):
                 pdf.text(L + 110, pdf.y, part, size=10)
                 pdf.y -= 14
             pdf.y -= 2
     pdf.y -= 14
     # the topics
+    topics = sec.get("topics") or []
     pdf.text(L, pdf.y, line("report_pdf_topics"), size=14, bold=True)
     pdf.y -= 20
     cols = [(L, line("report_pdf_topic")), (L + 200, line("report_pdf_step")), (L + 330, line("report_pdf_tried")),
@@ -273,55 +311,93 @@ def _learner_pages(pdf: _Pdf, s: dict, line, subject: str):
     pdf.y -= 6
     pdf.rule(L, pdf.y, R)
     pdf.y -= 16
-    if any(t["due"] for t in s["topics"]):
+    if any(t.get("due") for t in topics):
         pdf.box(R - 120, pdf.y + 24, 5, 5, (0.95, 0.65, 0.15))
         pdf.text(R - 110, pdf.y + 22, line("report_pdf_due_dot"), size=8, grey=True)
-    if not s["topics"]:
-        pdf.text(L, pdf.y, line("progress_none", {"name": s["name"]}), size=11, grey=True)
+    if not topics:
+        pdf.text(L, pdf.y, line("progress_none", {"name": name}), size=11, grey=True)
         pdf.y -= 18
-    for t in s["topics"]:
+    for t in topics:
         pdf.need(20)
-        if t["due"]:                                   # due for review: a dot, as on the screen
+        if t.get("due"):                               # due for review: a dot, as on the screen
             pdf.box(L - 11, pdf.y + 2, 5, 5, (0.95, 0.65, 0.15))
-        pdf.text(L, pdf.y, line(f"topic_{t['engine']}"), size=10)
+        pdf.text(L, pdf.y, t.get("title", ""), size=10)
+        steps = max(int(t.get("steps") or 1), 1)
+        step = min(int(t.get("step") or 0), steps)
         bx = L + 200
         pdf.box(bx, pdf.y - 1, 80, 8, (0.88, 0.9, 0.93))
-        full = t["step"] == t["steps"] and t["mastered"] >= t["steps"]
-        pdf.box(bx, pdf.y - 1, 80 * t["step"] / t["steps"], 8, (0.13, 0.55, 0.3) if full else (0.12, 0.5, 0.85))
-        pdf.text(bx + 86, pdf.y, f"{t['step']}/{t['steps']}", size=9)
-        pdf.text(L + 330, pdf.y, t["tried"], size=10)
-        pdf.text(L + 395, pdf.y, "–" if t["pct"] is None else f"{t['pct']} %", size=10)
-        pdf.text(L + 450, pdf.y, _date(t["last_seen"], line), size=9, grey=True)
+        pdf.box(bx, pdf.y - 1, 80 * step / steps, 8, (0.13, 0.55, 0.3) if t.get("full") else (0.12, 0.5, 0.85))
+        pdf.text(bx + 86, pdf.y, f"{step}/{steps}", size=9)
+        pdf.text(L + 330, pdf.y, t.get("tried", 0), size=10)
+        pdf.text(L + 395, pdf.y, "–" if t.get("pct") is None else f"{t['pct']} %", size=10)
+        pdf.text(L + 450, pdf.y, _date(t.get("last_seen"), line), size=9, grey=True)
         pdf.y -= 18
+    # the mistakes that keep coming back
+    if sec.get("mistakes"):
+        pdf.need(40)
+        pdf.y -= 10
+        pdf.text(L, pdf.y, line("report_pdf_mistakes"), size=14, bold=True)
+        pdf.y -= 20
+        for m in sec["mistakes"]:
+            pdf.need(16)
+            pdf.text(L, pdf.y, m.get("title", ""), size=10)
+            pdf.text(L + 330, pdf.y, m.get("topic", ""), size=9, grey=True)
+            pdf.text(R, pdf.y, f"{m.get('count', '')} x", size=9, grey=True, right=True)
+            pdf.y -= 16
     # the grade's goals
-    if s["goals"]:
+    if sec.get("goals"):
         pdf.need(60)
         pdf.y -= 14
-        pdf.text(L, pdf.y, line("report_pdf_goals", {"grade": line("grade_" + s["grade"])}), size=14, bold=True)
+        grade = sec.get("grade")
+        pdf.text(L, pdf.y, line("report_pdf_goals", {"grade": line("grade_" + grade) if grade else ""}),
+                 size=14, bold=True)
         pdf.y -= 20
-        for g in s["goals"]:
+        for g in sec["goals"]:
             pdf.need(18)
-            if g["state"] == "done":
+            state = g.get("state")
+            if state == "done":
                 pdf.check(L, pdf.y - 1)
-            elif g["state"] == "begun":
+            elif state == "begun":
                 pdf.box(L + 1, pdf.y + 1, 7, 7, (0.95, 0.65, 0.15))
             else:
                 pdf.box(L + 1, pdf.y + 1, 7, 7, (0.85, 0.86, 0.88))
-            pdf.text(L + 18, pdf.y, line(f"goal_{g['id']}") if line.has(f"goal_{g['id']}")
-                     else _topics(line, g["engines"]), size=10)
-            pdf.text(R, pdf.y, line(f"report_goal_{g['state']}"), size=9, grey=True, right=True)
+            pdf.text(L + 18, pdf.y, g.get("title", ""), size=10)
+            if state in ("done", "begun", "not_yet"):
+                pdf.text(R, pdf.y, line(f"report_goal_{state}"), size=9, grey=True, right=True)
             pdf.y -= 16
         pdf.y -= 4
         pdf.text(L, pdf.y, line("report_pdf_goals_note"), size=8, grey=True)
         pdf.y -= 12
+    pdf.y -= 18
 
 
-def pdf(summaries: List[dict], r, subject: str = "") -> bytes:
-    """One PDF with a learner on each page (or more, if there is much)."""
+def pdf(summaries: List[dict], r, subject: str = "", teacher: str = "") -> bytes:
+    """One teacher's PDF: a learner on each page (or more, if there is much)."""
     line = _Words(r, written=True)
     doc = _Pdf()
     for i, s in enumerate(summaries):
         if i:
             doc.page()
-        _learner_pages(doc, s, line, subject)
+        _header(doc, f"{subject} - {s['name']}" if subject else s["name"], s.get("grade"), s["made"], line)
+        _section_pages(doc, section(s, r, teacher, subject), line, s["name"])
+    return doc.build()
+
+
+def staffroom_pdf(learners: List[dict], r, now: Optional[float] = None) -> bytes:
+    """The staff room: every teacher's section of each learner, one after the
+    other – maths next to reading next to programming. ``learners``: learner
+    dicts from the progress file (with their ``sections``)."""
+    line = _Words(r, written=True)
+    doc = _Pdf()
+    for i, ln in enumerate(learners):
+        if i:
+            doc.page()
+        secs = [sec for _, sec in sorted((ln.get("sections") or {}).items(),
+                                         key=lambda kv: (kv[1].get("title") or kv[0]).lower())]
+        made = int(now or time.time())
+        _header(doc, line("report_pdf_staffroom", {"name": ln.get("name", "")}), ln.get("grade"), made, line)
+        if not secs:
+            doc.text(56, doc.y, line("progress_none", {"name": ln.get("name", "")}), size=11, grey=True)
+        for sec in secs:
+            _section_pages(doc, sec, line, ln.get("name", ""), heading=True)
     return doc.build()

@@ -18,5 +18,7 @@
  "teacher.report": "Last ned som PDF",
  "teacher.report_all": "Alle elever som PDF",
  "teacher.answer_questions": "Svar på spørsmål",
- "teacher.answer_questions.hint": "Svar på spørsmål om faget som stilles til assistenten – «hva er en nevner?», «hva er 47 ganger 23?» – før Wikipedia eller kalkulatoren, og tilby å vise hvordan."
+ "teacher.answer_questions.hint": "Svar på spørsmål om faget som stilles til assistenten – «hva er en nevner?», «hva er 47 ganger 23?» – før Wikipedia eller kalkulatoren, og tilby å vise hvordan.",
+ "teacher.staffroom": "Alle lærere som PDF",
+ "teacher.staffroom_all": "Alle elever: alle lærere som PDF"
 }

@@ -18,5 +18,7 @@
  "teacher.report": "Als PDF herunterladen",
  "teacher.report_all": "Alle Lernenden als PDF",
  "teacher.answer_questions": "Fragen beantworten",
- "teacher.answer_questions.hint": "Fragen zum Fach, die dem Assistenten gestellt werden – „was ist ein Nenner?“, „was ist 47 mal 23?“ – vor Wikipedia oder dem Rechner beantworten und anbieten, den Rechenweg zu zeigen."
+ "teacher.answer_questions.hint": "Fragen zum Fach, die dem Assistenten gestellt werden – „was ist ein Nenner?“, „was ist 47 mal 23?“ – vor Wikipedia oder dem Rechner beantworten und anbieten, den Rechenweg zu zeigen.",
+ "teacher.staffroom": "Alle Lehrer als PDF",
+ "teacher.staffroom_all": "Alle Lernenden: alle Lehrer als PDF"
 }

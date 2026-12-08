@@ -18,5 +18,7 @@
  "teacher.report": "Deskargatu PDF gisa",
  "teacher.report_all": "Ikasle guztiak PDF gisa",
  "teacher.answer_questions": "Galderei erantzun",
- "teacher.answer_questions.hint": "Laguntzaileari egiten zaizkion gaiari buruzko galderei erantzun («zer da izendatzailea?», «zenbat da 47 bider 23?») Wikipediaren edo kalkulagailuaren aurretik, eta nola egiten den erakustea eskaini."
+ "teacher.answer_questions.hint": "Laguntzaileari egiten zaizkion gaiari buruzko galderei erantzun («zer da izendatzailea?», «zenbat da 47 bider 23?») Wikipediaren edo kalkulagailuaren aurretik, eta nola egiten den erakustea eskaini.",
+ "teacher.staffroom": "Irakasle guztiak PDFan",
+ "teacher.staffroom_all": "Ikasle guztiak: irakasle guztiak PDFan"
 }

@@ -244,6 +244,15 @@ The microphone opens, `converse` lets that sentence through to the pipeline,
 and the lesson goes on when one of the `until` events comes (default
 `ovos.utterance.handled`). "Stop" said then stops the lesson the usual way.
 
+### The staff room
+
+Every teacher leaves a section about each learner in the shared progress file,
+and any teacher's control panel can download all of them as one PDF: maths
+next to reading next to programming. A `TeacherSkill` does it by itself; add
+`mistake_name_<id>` dialogs to list the mistakes that keep coming back. The
+format, and how a teacher that is no skill hands its section over, is in
+[staffroom.md](staffroom.md).
+
 ## 6. The control-panel page
 
 Write `controlpanel.teacher.json` with `{"type": "teacher-core"}` where the

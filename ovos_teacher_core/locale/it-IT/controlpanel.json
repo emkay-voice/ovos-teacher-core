@@ -18,5 +18,7 @@
  "teacher.report": "Scarica in PDF",
  "teacher.report_all": "Tutti gli allievi in PDF",
  "teacher.answer_questions": "Rispondi alle domande",
- "teacher.answer_questions.hint": "Rispondi alle domande sulla materia fatte all'assistente («che cos'è un denominatore?», «quanto fa 47 per 23?») prima di Wikipedia o della calcolatrice, e offri di mostrare come si fa."
+ "teacher.answer_questions.hint": "Rispondi alle domande sulla materia fatte all'assistente («che cos'è un denominatore?», «quanto fa 47 per 23?») prima di Wikipedia o della calcolatrice, e offri di mostrare come si fa.",
+ "teacher.staffroom": "Tutti gli insegnanti in PDF",
+ "teacher.staffroom_all": "Tutti gli alunni: tutti gli insegnanti in PDF"
 }

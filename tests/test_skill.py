@@ -421,3 +421,20 @@ def test_a_live_step_goes_on_after_the_timeout(skill, monkeypatch):
 
     skill.run(Show(skill._teacher()))
     assert seen == [None]
+
+
+def test_the_staff_room_gets_this_teacher_and_the_others(skill, monkeypatch):
+    import base64
+    set_lang(skill, monkeypatch, "en-US")
+    answers(skill, monkeypatch, ["my name is Sofie", "I'm in grade 3"] + ["Oslo"] * 20)
+    skill.handle_lesson(Message("x", {"utterance": "teach me capitals", "topic": "capitals"}))
+    sofie = skill.progress.learner("sofie")
+    assert sofie["sections"]["capitals"]["topics"][0]["title"]      # left after the lesson
+    # Code Teacher in Emkay Blocks hands its part over on the bus
+    skill.handle_progress_handed(Message("ovos.teacher.progress", {"learner": "Sofie", "section": {
+        "teacher": "code", "title": "Programming", "topics": [{"title": "Loops", "step": 1, "steps": 3}]}}))
+    assert set(sofie["sections"]) == {"capitals", "code"}
+    got = []
+    skill.bus.on("ovos.teacher.capitals.staffroom.response", lambda m: got.append(m.data))
+    skill.handle_panel_staffroom(Message("ovos.teacher.capitals.staffroom", {"name": "Sofie"}))
+    assert got and base64.b64decode(got[0]["pdf"]).startswith(b"%PDF") and got[0]["file"] == "staffroom-Sofie"

@@ -19,6 +19,15 @@
       "name": "{file}.pdf",
       "type": "application/pdf"
      }
+    },
+    {
+     "label": "teacher.staffroom",
+     "download": "{bus}staffroom",
+     "file": {
+      "data": "pdf",
+      "name": "{file}.pdf",
+      "type": "application/pdf"
+     }
     }
    ]
   },
@@ -28,6 +37,15 @@
     {
      "label": "teacher.report_all",
      "download": "{bus}report",
+     "file": {
+      "data": "pdf",
+      "name": "{file}.pdf",
+      "type": "application/pdf"
+     }
+    },
+    {
+     "label": "teacher.staffroom_all",
+     "download": "{bus}staffroom",
      "file": {
       "data": "pdf",
       "name": "{file}.pdf",

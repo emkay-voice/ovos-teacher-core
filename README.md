@@ -63,7 +63,8 @@ reading go well together.
 | [lesson.py](ovos_teacher_core/lesson.py) | The lesson, quick practice, review, homework help, the quiz and the demo – text in, text out |
 | [adaptive.py](ovos_teacher_core/adaptive.py) | Placement, up and down the levels, mastery, review after 1, 3, 7 and 21 days, mistake patterns |
 | [progress.py](ovos_teacher_core/progress.py) | Learners on the device, shared by all teachers ("it's Sofie's turn") |
-| [report.py](ovos_teacher_core/report.py) | What a learner has been through: said in a few sentences, shown on the screen, and as a PDF for the parents |
+| [report.py](ovos_teacher_core/report.py) | What a learner has been through: said in a few sentences, shown on the screen, and as a PDF for the parents – one teacher, or the staff room: every teacher in one PDF ([docs/staffroom.md](docs/staffroom.md)) |
+| [spelling.py](ovos_teacher_core/spelling.py) | Spelling a word letter by letter with the letter names of its language, and hearing a word spelled |
 | [board.py](ovos_teacher_core/board.py) | The board: everything said is written on the screen as it is said – the problem at the top, the working under it |
 | [speech.py](ovos_teacher_core/speech.py) | Dialogs and vocab in OpenVoiceOS' own format; the teacher decides how values are said and answers heard |
 | [skill.py](ovos_teacher_core/skill.py) | `TeacherSkill`, the OpenVoiceOS skill a teacher builds on |
@@ -83,6 +84,9 @@ Learners and their progress are kept in one JSON file on the device
 (`~/.local/share/ovos-teacher-core/learners.json`), shared by every teacher, so
 a child is the same child in maths and in spelling. Nothing is sent anywhere.
 The format is plain, so My Emkay can sync it between a family's devices later.
+Each teacher also leaves its part of the overview there – the staff room – and
+a teacher that is no skill (Code Teacher in Emkay Blocks) can hand its part
+over on the bus ([docs/staffroom.md](docs/staffroom.md)).
 
 **Questions asked of the assistant** – "what is a denominator?", "what is 47
 times 23?" – are answered by the teacher through OVOS' common query, beside

@@ -18,5 +18,7 @@
  "teacher.report": "Baixa en PDF",
  "teacher.report_all": "Tots els alumnes en PDF",
  "teacher.answer_questions": "Respondre preguntes",
- "teacher.answer_questions.hint": "Respondre les preguntes sobre la matèria que es fan a l'assistent («què és un denominador?», «quant fa 47 per 23?») abans que la Viquipèdia o la calculadora, i oferir-se a ensenyar com es fa."
+ "teacher.answer_questions.hint": "Respondre les preguntes sobre la matèria que es fan a l'assistent («què és un denominador?», «quant fa 47 per 23?») abans que la Viquipèdia o la calculadora, i oferir-se a ensenyar com es fa.",
+ "teacher.staffroom": "Tots els mestres en PDF",
+ "teacher.staffroom_all": "Tots els alumnes: tots els mestres en PDF"
 }

@@ -28,6 +28,15 @@
       "name": "{file}.pdf",
       "type": "application/pdf"
      }
+    },
+    {
+     "label": "teacher.staffroom",
+     "download": "ovos.teacher.capitals.staffroom",
+     "file": {
+      "data": "pdf",
+      "name": "{file}.pdf",
+      "type": "application/pdf"
+     }
     }
    ]
   },
@@ -37,6 +46,15 @@
     {
      "label": "teacher.report_all",
      "download": "ovos.teacher.capitals.report",
+     "file": {
+      "data": "pdf",
+      "name": "{file}.pdf",
+      "type": "application/pdf"
+     }
+    },
+    {
+     "label": "teacher.staffroom_all",
+     "download": "ovos.teacher.capitals.staffroom",
      "file": {
       "data": "pdf",
       "name": "{file}.pdf",
