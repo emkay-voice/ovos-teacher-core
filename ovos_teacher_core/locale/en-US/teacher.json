@@ -1,0 +1,584 @@
+{
+ "answer_is": [
+  "The answer is {answer}.",
+  "So it's {answer}."
+ ],
+ "ask_again": [
+  "So what's your answer?",
+  "What do you get?"
+ ],
+ "ask_grade": [
+  "{Name}, which grade are you in? If you don't go to school yet, tell me how old you are."
+ ],
+ "ask_name": [
+  "Who's learning today? What's your name?",
+  "Hi! What's your name?"
+ ],
+ "break_back": [
+  "Good. We go on."
+ ],
+ "break_start": [
+  "Okay. We take a break. Say \"ready\" when you want to go on."
+ ],
+ "bye": [
+  "Good work. See you next time!",
+  "Thanks for today!",
+  "Nicely done. Bye for now!"
+ ],
+ "calm_bye": [
+  "We are done. Good work."
+ ],
+ "calm_end": [
+  "Then we are done."
+ ],
+ "calm_first": [
+  "First: {step}."
+ ],
+ "calm_label_done": [
+  "Done"
+ ],
+ "calm_label_practise": [
+  "You"
+ ],
+ "calm_label_questions": [
+  "Questions"
+ ],
+ "calm_label_show": [
+  "Look"
+ ],
+ "calm_label_talk": [
+  "Talk"
+ ],
+ "calm_label_together": [
+  "Together"
+ ],
+ "calm_last": [
+  "Last one. Then we stop."
+ ],
+ "calm_left": [
+  "{left} left."
+ ],
+ "calm_lesson_intro": [
+  "Now: {topic}."
+ ],
+ "calm_level_up": [
+  "Good. Now a little harder."
+ ],
+ "calm_mode_name": [
+  "Calm mode"
+ ],
+ "calm_next_problem": [
+  "Next."
+ ],
+ "calm_practice_intro": [
+  "Now you. {count} tasks."
+ ],
+ "calm_right": [
+  "Right. {answer}."
+ ],
+ "calm_right_after_help": [
+  "Right. {answer}."
+ ],
+ "calm_right_streak": [
+  "Right. {answer}."
+ ],
+ "calm_show_intro": [
+  "I show you one first."
+ ],
+ "calm_step_practise": [
+  "you do {count}"
+ ],
+ "calm_step_questions": [
+  "{count} questions"
+ ],
+ "calm_step_show": [
+  "I show you one"
+ ],
+ "calm_step_talk": [
+  "I tell you about {topic}"
+ ],
+ "calm_step_together": [
+  "we do one together"
+ ],
+ "calm_summary": [
+  "{Right} of {total} right."
+ ],
+ "calm_then": [
+  "Then: {step}."
+ ],
+ "calm_together_intro": [
+  "Now we do one together."
+ ],
+ "calm_two_left": [
+  "Two more. Then we stop."
+ ],
+ "chose_other": [
+  "That's a good thought. Here's what we know."
+ ],
+ "chose_right": [
+  "Yes, that's how it is."
+ ],
+ "chose_unsure": [
+  "That's fine. Let me tell you."
+ ],
+ "concept_example": [
+  "Here's one."
+ ],
+ "concept_offer": [
+  "Shall I show you an example?",
+  "Would you like to see an example?"
+ ],
+ "demo_done": [
+  "That was the whole demo."
+ ],
+ "demo_intro": [
+  "Here is every topic, {count} of them, with one example each. Say stop when you've seen enough."
+ ],
+ "demo_level": [
+  "Level {n} of {total}, {grade}."
+ ],
+ "demo_one_topic": [
+  "Here are all {count} levels of {topic}, from the easiest to the hardest."
+ ],
+ "demo_topic": [
+  "Topic {n} of {total}: {topic}, {grade}."
+ ],
+ "didnt_hear": [
+  "I didn't hear anything. I'll ask again.",
+  "Sorry, I didn't catch that."
+ ],
+ "didnt_understand": [
+  "I didn't quite get that. Just say your answer, or say \"hint\".",
+  "Sorry? Say your answer, or ask for a hint."
+ ],
+ "explain_again": [
+  "Okay, {name} – let me explain {topic} again, from the beginning.",
+  "Of course. Let's go through {topic} again together, {name}."
+ ],
+ "explain_intro": [
+  "Let's look at it together.",
+  "I'll show you how it goes.",
+  "Here's how it works."
+ ],
+ "grade_a": [
+  "adult"
+ ],
+ "grade_g1": [
+  "grade 1"
+ ],
+ "grade_g10": [
+  "grade 10"
+ ],
+ "grade_g2": [
+  "grade 2"
+ ],
+ "grade_g3": [
+  "grade 3"
+ ],
+ "grade_g4": [
+  "grade 4"
+ ],
+ "grade_g5": [
+  "grade 5"
+ ],
+ "grade_g6": [
+  "grade 6"
+ ],
+ "grade_g7": [
+  "grade 7"
+ ],
+ "grade_g8": [
+  "grade 8"
+ ],
+ "grade_g9": [
+  "grade 9"
+ ],
+ "grade_k": [
+  "kindergarten"
+ ],
+ "grade_p3": [
+  "pre-school, age 3 to 4"
+ ],
+ "grade_p4": [
+  "pre-school, age 4 to 5"
+ ],
+ "hello_again": [
+  "Hi again, {name}!",
+  "Welcome back, {name}.",
+  "Hi {name}, good to hear you."
+ ],
+ "hint_not_it": [
+  "It isn't {not_it}."
+ ],
+ "homework_again": [
+  "I didn't quite catch that one. Say the numbers and what to do with them – for example \"three quarters plus a half\".",
+  "Try saying it another way – the numbers and plus, minus, times or divided by."
+ ],
+ "homework_ask": [
+  "Of course! Say the problem as it stands in your book – for example \"47 times 23\" or \"3x plus 5 equals 20\". You can also ask me what a word means.",
+  "Happy to help. What does the problem say? Read it out to me."
+ ],
+ "homework_intro": [
+  "Let's go through it step by step.",
+  "Good question. Here's how it goes."
+ ],
+ "homework_offer": [
+  "Shall we do one like it together?",
+  "Do you want to try one like it with me?"
+ ],
+ "homework_together": [
+  "Shall we work it out together, so you find the answer yourself? Or I can show you how."
+ ],
+ "homework_unknown": [
+  "I can't help with that one yet. Try saying it another way."
+ ],
+ "lesson_intro": [
+  "Right, {name}! Today we're working on {topic}.",
+  "Let's get going with {topic}, {name}.",
+  "{Topic}, here we go, {name}!",
+  "Hi {name}. Let's practise {topic} together."
+ ],
+ "lesson_paused": [
+  "I'll take a break here. Just ask when you want to carry on."
+ ],
+ "lesson_review": [
+  "{Name}, let's have a quick look at {topic} again, so it sticks.",
+  "Time for a little review of {topic}, {name}."
+ ],
+ "level_down": [
+  "Let's take a few easier ones so it really sticks.",
+  "We'll step back a little and practise a bit more."
+ ],
+ "level_up": [
+  "You've got this, {name}! Let's make it a bit harder.",
+  "Brilliant! We're moving up a step.",
+  "That's going really well – time for something a little trickier."
+ ],
+ "month_1": [
+  "January"
+ ],
+ "month_10": [
+  "October"
+ ],
+ "month_11": [
+  "November"
+ ],
+ "month_12": [
+  "December"
+ ],
+ "month_2": [
+  "February"
+ ],
+ "month_3": [
+  "March"
+ ],
+ "month_4": [
+  "April"
+ ],
+ "month_5": [
+  "May"
+ ],
+ "month_6": [
+  "June"
+ ],
+ "month_7": [
+  "July"
+ ],
+ "month_8": [
+  "August"
+ ],
+ "month_9": [
+  "September"
+ ],
+ "nearly": [
+  "Nearly!",
+  "Oh, so close!",
+  "Almost there!"
+ ],
+ "needs_screen": [
+  "{Topic} needs a screen to draw on, so I can't teach it here. Pick another topic, or turn on writing on the screen in the control panel."
+ ],
+ "next_problem": [
+  "Next one.",
+  "Number {n}.",
+  "Here's the next.",
+  "And another."
+ ],
+ "next_question": [
+  "Next question."
+ ],
+ "no_more_hints": [
+  "I've no more hints for this one. Say \"I don't know\" and I'll show you."
+ ],
+ "not_quite": [
+  "Not quite.",
+  "That's not quite right.",
+  "Hmm, not that one."
+ ],
+ "practice_intro": [
+  "Now it's your turn. I've got {count} for you.",
+  "Now you try on your own. {count} of them.",
+  "Your turn! Here come {count}."
+ ],
+ "praise_short": [
+  "Yes!",
+  "Right.",
+  "Exactly.",
+  "Good.",
+  "Spot on."
+ ],
+ "progress_intro": [
+  "Here's where you are, {name}:"
+ ],
+ "progress_nobody": [
+  "I don't know who you are yet. Say \"it's Sofie's turn\" – with your own name."
+ ],
+ "progress_none": [
+  "We haven't practised together yet, {name}."
+ ],
+ "progress_topic": [
+  "{Topic}: level {level} of {levels}."
+ ],
+ "qa_answer": [
+  "The answer is {answer}."
+ ],
+ "qa_offer_example": [
+  "Would you like to see an example?"
+ ],
+ "qa_offer_how": [
+  "Shall I show you how to work it out?"
+ ],
+ "qa_offer_lesson": [
+  "Shall we practise {topic} a bit?"
+ ],
+ "questions_intro": [
+  "Now a few small questions. There is no wrong answer."
+ ],
+ "quick_intro": [
+  "{Count} quick ones in {topic}, {name}. Ready?",
+  "Quick practice: {count} in {topic}. Here we go."
+ ],
+ "quiz_intro": [
+  "Quiz time! {names}, you take turns. {rounds} rounds of {topic}.",
+  "A quiz in {topic} for {names}. {rounds} rounds – each at your own level."
+ ],
+ "quiz_needs_two": [
+  "A quiz needs at least two learners. Tell me who's playing by saying \"it's Sofie's turn\"."
+ ],
+ "quiz_score": [
+  "{Name}: {points} points.",
+  "{Name} got {points} points."
+ ],
+ "quiz_tie": [
+  "It's a draw! Well played, everyone.",
+  "Nobody beat anybody – well played, all of you."
+ ],
+ "quiz_turn": [
+  "{Name}, your turn.",
+  "Over to you, {name}.",
+  "{Name}, this one is for you."
+ ],
+ "quiz_winner": [
+  "And the winner is {name}! Well played, everyone.",
+  "{Name} wins! Great quiz, all of you."
+ ],
+ "report_board_totals": [
+  "{mastered} steps mastered · {pct} % right"
+ ],
+ "report_date": [
+  "{day} {month} {year}"
+ ],
+ "report_due": [
+  "Time to go over {topics} again soon."
+ ],
+ "report_goal_begun": [
+  "on the way"
+ ],
+ "report_goal_done": [
+  "reached"
+ ],
+ "report_goal_not_yet": [
+  "not yet"
+ ],
+ "report_goals": [
+  "Of the {goals} goals for {grade}, you've reached {done}."
+ ],
+ "report_made": [
+  "made {date}"
+ ],
+ "report_more": [
+  "… and {more} more – the whole list is in the PDF in the control panel."
+ ],
+ "report_pdf_covered": [
+  "Gone through"
+ ],
+ "report_pdf_due": [
+  "Go over again"
+ ],
+ "report_pdf_due_dot": [
+  "= go over again"
+ ],
+ "report_pdf_goals": [
+  "Goals for {grade}"
+ ],
+ "report_pdf_goals_note": [
+  "The goals are the teacher's reading of what children of this age usually learn – not a national curriculum."
+ ],
+ "report_pdf_last": [
+  "Last practised"
+ ],
+ "report_pdf_mastered": [
+  "steps mastered"
+ ],
+ "report_pdf_mistakes": [
+  "Keeps coming back"
+ ],
+ "report_pdf_right": [
+  "right"
+ ],
+ "report_pdf_staffroom": [
+  "{name} – all teachers"
+ ],
+ "report_pdf_step": [
+  "Step"
+ ],
+ "report_pdf_strong": [
+  "Good at"
+ ],
+ "report_pdf_topic": [
+  "Topic"
+ ],
+ "report_pdf_topics": [
+  "Topics"
+ ],
+ "report_pdf_tried": [
+  "problems"
+ ],
+ "report_pdf_weak": [
+  "Practise more"
+ ],
+ "report_pdf_week": [
+  "This week"
+ ],
+ "report_said": [
+  "{Name}, you have mastered {mastered} steps in {topics} topics and done {tried} problems – {pct} percent right."
+ ],
+ "report_strong": [
+  "You're really good at {topics}."
+ ],
+ "report_weak": [
+  "{Topics} could do with a bit more practice."
+ ],
+ "right": [
+  "Right! It's {answer}.",
+  "Well done, {answer} is right.",
+  "Yes, {answer}!",
+  "Exactly!",
+  "That's it!",
+  "Correct!",
+  "Good thinking – {answer}."
+ ],
+ "right_after_help": [
+  "Yes, {answer}! Good that you kept going.",
+  "Right! You got there.",
+  "That's it – {answer}. Well done."
+ ],
+ "right_streak": [
+  "Right! That's {streak} in a row.",
+  "You're on a roll – {streak} in a row!",
+  "{Streak} right in a row. Brilliant!"
+ ],
+ "safety_danger": [
+  "If you are in danger right now, call {emergency}."
+ ],
+ "safety_grownup": [
+  "Tell a grown-up you feel safe with. It could be a teacher, a pedagogue, someone in your family, or your mum or dad if you feel safe with them."
+ ],
+ "safety_heard": [
+  "Thank you for telling me. It was really good that you said it. It is not your fault."
+ ],
+ "safety_helpline": [
+  "You can also call {name} on {number}. It's free, and they are there to listen to children."
+ ],
+ "safety_later": [
+  "We'll stop the lesson now. You can come back to it whenever you like."
+ ],
+ "safety_self_harm": [
+  "Thank you for telling me. I'm glad you said it. You matter, and you don't have to carry this alone."
+ ],
+ "screen_left_out": [
+  "I've no screen to draw on here, so I'll leave out the parts of {topic} that need one."
+ ],
+ "show_intro": [
+  "First I'll show you how it's done.",
+  "Watch me do the first one.",
+  "Let me show you one first."
+ ],
+ "source_line": [
+  "Source: {sources}"
+ ],
+ "staffroom_file": [
+  "staffroom"
+ ],
+ "still_there": [
+  "Are you still there? Here it is once more – or say \"I don't know\", and we'll do it together."
+ ],
+ "summary": [
+  "You got {right} out of {total} right, {name}.",
+  "{Right} of {total} right today, {name}."
+ ],
+ "summary_level_up": [
+  "And you moved up a level today!",
+  "And you went up a step today. Well done!"
+ ],
+ "take_your_time": [
+  "Take your time – there's no hurry. Say \"hint\" if you'd like some help.",
+  "Have a good think. I'll wait."
+ ],
+ "talk_bye": [
+  "Thank you for talking with me, {name}."
+ ],
+ "talk_sources": [
+  "What I told you comes from {sources}."
+ ],
+ "talk_start": [
+  "Let's talk about {topic}, {name}."
+ ],
+ "together_final": [
+  "So what's the answer?",
+  "So what do we get?",
+  "And the answer is?"
+ ],
+ "together_help": [
+  "That's all right. Look:",
+  "No problem, let's see:",
+  "Let's look at it together:"
+ ],
+ "together_intro": [
+  "Now let's do one together.",
+  "The next one we'll do together.",
+  "Now you help me with this one."
+ ],
+ "top_level": [
+  "Wow, {name}, you can do every level of {topic}!",
+  "That's the top level of {topic}. Fantastic, {name}!"
+ ],
+ "topic_unknown": [
+  "I can't teach that yet. I can teach {topics}."
+ ],
+ "try_again": [
+  "Have another go.",
+  "What do you think now?",
+  "Try once more."
+ ],
+ "welcome_learner": [
+  "Welcome, {name}! Let's learn something together.",
+  "Nice to meet you, {name}. I'll be your teacher."
+ ],
+ "word_and": [
+  "and"
+ ],
+ "word_or": [
+  "or"
+ ]
+}

@@ -62,8 +62,8 @@ def test_the_working_is_said_after_a_right_answer_when_asked_for(words, tmp_path
     t, progress = session(words, tmp_path)
     ln = progress.add("ida", "g3")
     said = play(Lesson(t, ln, "festivals", mode="quick", count=1), lambda s: "christmas")
-    i = max(i for i, x in enumerate(said) if "christmas" in x.lower() and "tree" not in x)
-    assert "Many festivals have lights." in said[i:] and "Christmas has a tree." in said[i:]
+    i = said.index("Which festival has a tree?")
+    assert "Many festivals have lights." in said[i + 1:] and "Christmas has a tree." in said[i + 1:]
     # and in the quiz
     said = play(Quiz(t, [ln], "festivals", rounds=1), lambda s: "christmas")
     assert "Many festivals have lights." in said

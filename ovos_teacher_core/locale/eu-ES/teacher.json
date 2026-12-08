@@ -1,0 +1,584 @@
+{
+ "answer_is": [
+  "Erantzuna {answer} da.",
+  "Beraz, {answer} da."
+ ],
+ "ask_again": [
+  "Beraz, zein da zure erantzuna?",
+  "Zer ateratzen zaizu?"
+ ],
+ "ask_grade": [
+  "{Name}, zein mailatan zaude? Oraindik eskolara joaten ez bazara, esan zenbat urte dituzun."
+ ],
+ "ask_name": [
+  "Nor ari da gaur ikasten? Nola duzu izena?",
+  "Kaixo! Nola duzu izena?"
+ ],
+ "break_back": [
+  "Ondo. Jarraituko dugu."
+ ],
+ "break_start": [
+  "Ados. Atseden bat hartuko dugu. Esan \"prest\" jarraitu nahi duzunean."
+ ],
+ "bye": [
+  "Lan ona. Hurrengora arte!",
+  "Eskerrik asko gaurkoagatik!",
+  "Oso ondo egina. Agur, oraingoz!"
+ ],
+ "calm_bye": [
+  "Amaitu dugu. Lan ona."
+ ],
+ "calm_end": [
+  "Gero amaitu dugu."
+ ],
+ "calm_first": [
+  "Lehenik: {step}."
+ ],
+ "calm_label_done": [
+  "Amaitua"
+ ],
+ "calm_label_practise": [
+  "Zu"
+ ],
+ "calm_label_questions": [
+  "Galderak"
+ ],
+ "calm_label_show": [
+  "Begiratu"
+ ],
+ "calm_label_talk": [
+  "Kontatu"
+ ],
+ "calm_label_together": [
+  "Elkarrekin"
+ ],
+ "calm_last": [
+  "Azkena. Gero gelditu egingo gara."
+ ],
+ "calm_left": [
+  "{left} falta dira."
+ ],
+ "calm_lesson_intro": [
+  "Orain: {topic}."
+ ],
+ "calm_level_up": [
+  "Ondo. Orain apur bat zailagoa."
+ ],
+ "calm_mode_name": [
+  "Modu lasaia"
+ ],
+ "calm_next_problem": [
+  "Hurrengoa."
+ ],
+ "calm_practice_intro": [
+  "Orain zuk. {count} ariketa."
+ ],
+ "calm_right": [
+  "Ondo. {answer}."
+ ],
+ "calm_right_after_help": [
+  "Ondo. {answer}."
+ ],
+ "calm_right_streak": [
+  "Ondo. {answer}."
+ ],
+ "calm_show_intro": [
+  "Lehenik bat erakutsiko dizut."
+ ],
+ "calm_step_practise": [
+  "zuk {count} egingo dituzu"
+ ],
+ "calm_step_questions": [
+  "{count} galdera"
+ ],
+ "calm_step_show": [
+  "bat erakutsiko dizut"
+ ],
+ "calm_step_talk": [
+  "honi buruz kontatuko dizut: {topic}"
+ ],
+ "calm_step_together": [
+  "bat elkarrekin egingo dugu"
+ ],
+ "calm_summary": [
+  "{Right} ondo, {total} artean."
+ ],
+ "calm_then": [
+  "Gero: {step}."
+ ],
+ "calm_together_intro": [
+  "Orain bat elkarrekin egingo dugu."
+ ],
+ "calm_two_left": [
+  "Bi gehiago. Gero gelditu egingo gara."
+ ],
+ "chose_other": [
+  "Ideia ona da. Hau dakigu."
+ ],
+ "chose_right": [
+  "Bai, horrela da."
+ ],
+ "chose_unsure": [
+  "Ondo dago. Kontatuko dizut."
+ ],
+ "concept_example": [
+  "Hona hemen bat."
+ ],
+ "concept_offer": [
+  "Adibide bat erakutsiko dizut?",
+  "Adibide bat ikusi nahi duzu?"
+ ],
+ "demo_done": [
+  "Hori izan da erakustaldi osoa."
+ ],
+ "demo_intro": [
+  "Hona hemen gai guztiak, {count} guztira, bakoitzetik adibide batekin. Esan gelditu nahikoa ikusi duzunean."
+ ],
+ "demo_level": [
+  "{n}. maila, {total} mailatatik. Ikasturtea: {grade}."
+ ],
+ "demo_one_topic": [
+  "Gaia: {topic}. Hona hemen {count} maila guztiak, errazenetik zailenera."
+ ],
+ "demo_topic": [
+  "{n}. gaia, {total} gaietatik: {topic}. Ikasturtea: {grade}."
+ ],
+ "didnt_hear": [
+  "Ez dut ezer entzun. Berriro galdetuko dizut.",
+  "Barkatu, ez dut ulertu."
+ ],
+ "didnt_understand": [
+  "Ez dut ondo ulertu. Esan zure erantzuna, edo esan «pista».",
+  "Barkatu? Esan zure erantzuna, edo eskatu pista bat."
+ ],
+ "explain_again": [
+  "Ados, {name}. Gaia berriro azalduko dizut hasieratik: {topic}.",
+  "Noski. Errepasa dezagun berriro elkarrekin, {name}: {topic}."
+ ],
+ "explain_intro": [
+  "Ikus dezagun elkarrekin.",
+  "Nola egiten den erakutsiko dizut.",
+  "Honela funtzionatzen du."
+ ],
+ "grade_a": [
+  "heldua"
+ ],
+ "grade_g1": [
+  "Lehen Hezkuntzako 1. maila"
+ ],
+ "grade_g10": [
+  "DBHko 4. maila"
+ ],
+ "grade_g2": [
+  "Lehen Hezkuntzako 2. maila"
+ ],
+ "grade_g3": [
+  "Lehen Hezkuntzako 3. maila"
+ ],
+ "grade_g4": [
+  "Lehen Hezkuntzako 4. maila"
+ ],
+ "grade_g5": [
+  "Lehen Hezkuntzako 5. maila"
+ ],
+ "grade_g6": [
+  "Lehen Hezkuntzako 6. maila"
+ ],
+ "grade_g7": [
+  "DBHko 1. maila"
+ ],
+ "grade_g8": [
+  "DBHko 2. maila"
+ ],
+ "grade_g9": [
+  "DBHko 3. maila"
+ ],
+ "grade_k": [
+  "Haur Hezkuntza, 5 urte"
+ ],
+ "grade_p3": [
+  "Haur Hezkuntza, 3-4 urte"
+ ],
+ "grade_p4": [
+  "Haur Hezkuntza, 4-5 urte"
+ ],
+ "hello_again": [
+  "Kaixo berriro, {name}!",
+  "Ongi etorri berriro, {name}.",
+  "Kaixo {name}, pozten naiz zu entzuteaz."
+ ],
+ "hint_not_it": [
+  "Ez da hau: {not_it}."
+ ],
+ "homework_again": [
+  "Hori ez dut ondo ulertu. Esan zenbakiak eta zer egin behar den haiekin, adibidez «hiru laurden gehi erdi bat».",
+  "Saiatu beste modu batera esaten: zenbakiak eta gehi, ken, bider edo zati."
+ ],
+ "homework_ask": [
+  "Noski! Esan ariketa zure liburuan dagoen bezala, adibidez «47 bider 23» edo «3x gehi 5 berdin 20». Hitz batek zer esan nahi duen ere galde diezadakezu.",
+  "Gustura lagunduko dizut. Zer dio ariketak? Irakurri niri."
+ ],
+ "homework_intro": [
+  "Goazen urratsez urrats.",
+  "Galdera ona. Honela egiten da."
+ ],
+ "homework_offer": [
+  "Antzeko bat egingo dugu elkarrekin?",
+  "Antzeko bat probatu nahi duzu nirekin?"
+ ],
+ "homework_together": [
+  "Elkarrekin ebatziko dugu, zuk zeuk erantzuna aurki dezazun? Edo nola egiten den erakuts diezazuket."
+ ],
+ "homework_unknown": [
+  "Horrekin ezin dizut oraindik lagundu. Saiatu beste modu batera esaten."
+ ],
+ "lesson_intro": [
+  "Ekin diezaiogun, {name}! Gaurko gaia: {topic}.",
+  "Has gaitezen, {name}. Gaia: {topic}.",
+  "{Topic}: hasiko gara, {name}!",
+  "Kaixo {name}. Elkarrekin landuko dugu gai hau: {topic}."
+ ],
+ "lesson_paused": [
+  "Atsedena hartuko dut hemen. Esan jarraitu nahi duzunean."
+ ],
+ "lesson_review": [
+  "{Name}, errepasa dezagun azkar gai hau, ahaztu ez dadin: {topic}.",
+  "Errepaso txiki baten ordua da, {name}: {topic}."
+ ],
+ "level_down": [
+  "Egin ditzagun errazago batzuk, ondo finka dadin.",
+  "Urrats txiki bat atzera egin eta pixka bat gehiago landuko dugu."
+ ],
+ "level_up": [
+  "Badakizu, {name}! Pixka bat zailago egingo dugu.",
+  "Bikain! Maila bat igoko gara.",
+  "Oso ondo doa: zerbait zailagoren ordua da."
+ ],
+ "month_1": [
+  "urtarrila"
+ ],
+ "month_10": [
+  "urria"
+ ],
+ "month_11": [
+  "azaroa"
+ ],
+ "month_12": [
+  "abendua"
+ ],
+ "month_2": [
+  "otsaila"
+ ],
+ "month_3": [
+  "martxoa"
+ ],
+ "month_4": [
+  "apirila"
+ ],
+ "month_5": [
+  "maiatza"
+ ],
+ "month_6": [
+  "ekaina"
+ ],
+ "month_7": [
+  "uztaila"
+ ],
+ "month_8": [
+  "abuztua"
+ ],
+ "month_9": [
+  "iraila"
+ ],
+ "nearly": [
+  "Ia-ia!",
+  "Ai, gutxigatik!",
+  "Ia lortu duzu!"
+ ],
+ "needs_screen": [
+  "Gai honek marrazteko pantaila behar du, beraz ezin dut hemen irakatsi: {topic}. Aukeratu beste gai bat, edo aktibatu pantailan idaztea kontrol panelean."
+ ],
+ "next_problem": [
+  "Hurrengoa.",
+  "{n}. zenbakia.",
+  "Hona hurrengoa.",
+  "Eta beste bat."
+ ],
+ "next_question": [
+  "Hurrengo galdera."
+ ],
+ "no_more_hints": [
+  "Ez daukat pista gehiagorik honetarako. Esan «ez dakit», eta erakutsiko dizut."
+ ],
+ "not_quite": [
+  "Ez guztiz.",
+  "Hori ez da guztiz zuzena.",
+  "Hmm, hori ez."
+ ],
+ "practice_intro": [
+  "Orain zure txanda da. Zuretzat dauzkat: {count}.",
+  "Orain zuk bakarrik. Guztira: {count}.",
+  "Zure txanda! Hona hemen: {count}."
+ ],
+ "praise_short": [
+  "Bai!",
+  "Zuzen.",
+  "Hori da.",
+  "Ondo.",
+  "Ederki."
+ ],
+ "progress_intro": [
+  "Hona hemen nola zabiltzan, {name}:"
+ ],
+ "progress_nobody": [
+  "Oraindik ez dakit nor zaren. Esan «Sofiaren txanda da», zure izenarekin."
+ ],
+ "progress_none": [
+  "Oraindik ez dugu elkarrekin landu, {name}."
+ ],
+ "progress_topic": [
+  "{Topic}: {level}. maila, guztira {levels}."
+ ],
+ "qa_answer": [
+  "Erantzuna {answer} da."
+ ],
+ "qa_offer_example": [
+  "Adibide bat ikusi nahi duzu?"
+ ],
+ "qa_offer_how": [
+  "Nola kalkulatzen den erakutsiko dizut?"
+ ],
+ "qa_offer_lesson": [
+  "Pixka bat landuko dugu? Gaia: {topic}."
+ ],
+ "questions_intro": [
+  "Orain galdera txiki batzuk. Ez dago erantzun okerrik."
+ ],
+ "quick_intro": [
+  "Ariketa azkarrak, {name}: {count}. Gaia: {topic}. Prest?",
+  "Praktika azkarra: {count}. Gaia: {topic}. Goazen."
+ ],
+ "quiz_intro": [
+  "Lehiaketaren ordua! {names}, txandaka ariko zarete. Txandak: {rounds}. Gaia: {topic}.",
+  "Lehiaketa bat honako hauentzat: {names}. Gaia: {topic}. Txandak: {rounds}, bakoitza bere mailan."
+ ],
+ "quiz_needs_two": [
+  "Lehiaketa batek gutxienez bi behar ditu. Esan nor ari den jokatzen, «Sofiaren txanda da» esanez."
+ ],
+ "quiz_score": [
+  "{Name}: {points} puntu.",
+  "{Name}: guztira {points} puntu."
+ ],
+ "quiz_tie": [
+  "Berdinketa! Ondo jokatu duzue denok.",
+  "Inork ez du irabazi: ondo jokatu duzue denok."
+ ],
+ "quiz_turn": [
+  "{Name}, zure txanda.",
+  "Orain zu, {name}.",
+  "{Name}, hau zuretzat da."
+ ],
+ "quiz_winner": [
+  "Eta irabazlea: {name}! Ondo jokatu duzue denok.",
+  "Irabazlea: {name}! Lehiaketa bikaina, denok."
+ ],
+ "report_board_totals": [
+  "{mastered} urrats menderatuta · % {pct} zuzen"
+ ],
+ "report_date": [
+  "{year}ko {month}ren {day}a"
+ ],
+ "report_due": [
+  "Laster errepasatu beharko dira: {topics}."
+ ],
+ "report_goal_begun": [
+  "bidean"
+ ],
+ "report_goal_done": [
+  "lortuta"
+ ],
+ "report_goal_not_yet": [
+  "oraindik ez"
+ ],
+ "report_goals": [
+  "Ikasturtea: {grade}. Helburuak: {goals}. Lortutakoak: {done}."
+ ],
+ "report_made": [
+  "sortua: {date}"
+ ],
+ "report_more": [
+  "… eta beste {more}: zerrenda osoa kontrol paneleko PDFan dago."
+ ],
+ "report_pdf_covered": [
+  "Landuta"
+ ],
+ "report_pdf_due": [
+  "Errepasatu"
+ ],
+ "report_pdf_due_dot": [
+  "= errepasatu"
+ ],
+ "report_pdf_goals": [
+  "Helburuak: {grade}"
+ ],
+ "report_pdf_goals_note": [
+  "Helburuak adin honetako haurrek normalean ikasten dutenari buruzko irakaslearen irakurketa dira, ez curriculum ofizial bat."
+ ],
+ "report_pdf_last": [
+  "Azken praktika"
+ ],
+ "report_pdf_mastered": [
+  "urrats menderatuta"
+ ],
+ "report_pdf_mistakes": [
+  "Behin eta berriz agertzen da"
+ ],
+ "report_pdf_right": [
+  "zuzen"
+ ],
+ "report_pdf_staffroom": [
+  "{name} – irakasle guztiak"
+ ],
+ "report_pdf_step": [
+  "Urratsa"
+ ],
+ "report_pdf_strong": [
+  "Ona da"
+ ],
+ "report_pdf_topic": [
+  "Gaia"
+ ],
+ "report_pdf_topics": [
+  "Gaiak"
+ ],
+ "report_pdf_tried": [
+  "ariketa"
+ ],
+ "report_pdf_weak": [
+  "Gehiago landu"
+ ],
+ "report_pdf_week": [
+  "Aste honetan"
+ ],
+ "report_said": [
+  "{Name}, {mastered} urrats menderatu dituzu, {topics} gaitan, eta {tried} ariketa egin dituzu: ehuneko {pct} zuzen."
+ ],
+ "report_strong": [
+  "Oso ona zara gai hauetan: {topics}."
+ ],
+ "report_weak": [
+  "Gai hauek praktika gehiago behar dute: {topics}."
+ ],
+ "right": [
+  "Zuzen! {answer} da.",
+  "Oso ondo, {answer} zuzena da.",
+  "Bai, {answer}!",
+  "Hori da!",
+  "Horixe!",
+  "Zuzena!",
+  "Ondo pentsatua: {answer}."
+ ],
+ "right_after_help": [
+  "Bai, {answer}! Ondo egin duzu jarraitzea.",
+  "Zuzen! Lortu duzu.",
+  "Horixe: {answer}. Oso ondo."
+ ],
+ "right_streak": [
+  "Zuzen! Jarraian: {streak}.",
+  "Ederki zoaz: {streak} jarraian!",
+  "{Streak} zuzen jarraian. Bikain!"
+ ],
+ "safety_danger": [
+  "Orain bertan arriskuan bazaude, deitu {emergency} zenbakira."
+ ],
+ "safety_grownup": [
+  "Kontatu seguru sentiarazten zaituen heldu bati. Irakasle bat izan daiteke, hezitzaile bat, zure familiako norbait, edo zure ama edo aita, haiekin seguru sentitzen bazara."
+ ],
+ "safety_heard": [
+  "Eskerrik asko kontatzeagatik. Oso ondo egin duzu esatean. Ez da zure errua."
+ ],
+ "safety_helpline": [
+  "{name} ere dei dezakezu, zenbaki honetara: {number}. Doakoa da, eta haurrei entzuteko daude."
+ ],
+ "safety_later": [
+  "Orain eskola utziko dugu. Nahi duzunean itzul zaitezke."
+ ],
+ "safety_self_harm": [
+  "Eskerrik asko kontatzeagatik. Pozten naiz esan duzulako. Garrantzitsua zara, eta ez duzu hau bakarrik eraman behar."
+ ],
+ "screen_left_out": [
+  "Hemen ez daukat marrazteko pantailarik, beraz pantaila behar duten zatiak utziko ditut. Gaia: {topic}."
+ ],
+ "show_intro": [
+  "Lehenengo nola egiten den erakutsiko dizut.",
+  "Begira nola egiten dudan lehenengoa.",
+  "Lehenengo bat erakutsiko dizut."
+ ],
+ "source_line": [
+  "Iturria: {sources}"
+ ],
+ "staffroom_file": [
+  "irakasle-gela"
+ ],
+ "still_there": [
+  "Hor zaude oraindik? Hona hemen berriro, edo esan «ez dakit» eta elkarrekin egingo dugu."
+ ],
+ "summary": [
+  "{Total}tik {right} asmatu dituzu, {name}.",
+  "Gaur {right} zuzen, guztira {total}, {name}."
+ ],
+ "summary_level_up": [
+  "Eta gaur maila igo duzu!",
+  "Eta gaur maila bat gora egin duzu. Oso ondo!"
+ ],
+ "take_your_time": [
+  "Hartu behar duzun denbora, ez dago presarik. Esan «pista» laguntza nahi baduzu.",
+  "Pentsa ezazu lasai. Itxarongo dut."
+ ],
+ "talk_bye": [
+  "Eskerrik asko nirekin hitz egiteagatik, {name}."
+ ],
+ "talk_sources": [
+  "Kontatu dizudana hemendik dator: {sources}."
+ ],
+ "talk_start": [
+  "Hitz egin dezagun honi buruz: {topic}, {name}."
+ ],
+ "together_final": [
+  "Beraz, zein da erantzuna?",
+  "Beraz, zer ateratzen zaigu?",
+  "Eta erantzuna da?"
+ ],
+ "together_help": [
+  "Ez dago arazorik. Begira:",
+  "Lasai, ikus dezagun:",
+  "Ikus dezagun elkarrekin:"
+ ],
+ "together_intro": [
+  "Orain bat egingo dugu elkarrekin.",
+  "Hurrengoa elkarrekin egingo dugu.",
+  "Orain zuk lagunduko didazu honekin."
+ ],
+ "top_level": [
+  "Ene, {name}, maila guztiak badakizkizu: {topic}!",
+  "Hori da mailarik altuena: {topic}. Zoragarria, {name}!"
+ ],
+ "topic_unknown": [
+  "Hori ezin dut oraindik irakatsi. Hauek irakats ditzaket: {topics}."
+ ],
+ "try_again": [
+  "Saiatu berriro.",
+  "Zer uste duzu orain?",
+  "Probatu beste behin."
+ ],
+ "welcome_learner": [
+  "Ongi etorri, {name}! Ikas dezagun zerbait elkarrekin.",
+  "Pozten naiz zu ezagutzeaz, {name}. Zure irakaslea izango naiz."
+ ],
+ "word_and": [
+  "eta"
+ ],
+ "word_or": [
+  "edo"
+ ]
+}

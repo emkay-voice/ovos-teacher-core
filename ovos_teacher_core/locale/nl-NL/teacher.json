@@ -1,0 +1,584 @@
+{
+ "answer_is": [
+  "Het antwoord is {answer}.",
+  "Het is dus {answer}."
+ ],
+ "ask_again": [
+  "Wat is je antwoord?",
+  "Wat krijg je eruit?"
+ ],
+ "ask_grade": [
+  "{Name}, in welke groep zit je? Als je nog niet naar school gaat, zeg dan hoe oud je bent."
+ ],
+ "ask_name": [
+  "Wie gaat er vandaag leren? Hoe heet je?",
+  "Hoi! Hoe heet je?"
+ ],
+ "break_back": [
+  "Fijn. We gaan verder."
+ ],
+ "break_start": [
+  "Oké. We nemen een pauze. Zeg \"klaar\" als je verder wilt."
+ ],
+ "bye": [
+  "Goed gewerkt. Tot de volgende keer!",
+  "Bedankt voor vandaag!",
+  "Mooi gedaan. Doei!"
+ ],
+ "calm_bye": [
+  "We zijn klaar. Goed gedaan."
+ ],
+ "calm_end": [
+  "Dan zijn we klaar."
+ ],
+ "calm_first": [
+  "Eerst: {step}."
+ ],
+ "calm_label_done": [
+  "Klaar"
+ ],
+ "calm_label_practise": [
+  "Jij"
+ ],
+ "calm_label_questions": [
+  "Vragen"
+ ],
+ "calm_label_show": [
+  "Kijken"
+ ],
+ "calm_label_talk": [
+  "Vertellen"
+ ],
+ "calm_label_together": [
+  "Samen"
+ ],
+ "calm_last": [
+  "De laatste. Dan stoppen we."
+ ],
+ "calm_left": [
+  "Nog {left}."
+ ],
+ "calm_lesson_intro": [
+  "Nu: {topic}."
+ ],
+ "calm_level_up": [
+  "Fijn. Nu iets moeilijker."
+ ],
+ "calm_mode_name": [
+  "Rustige stand"
+ ],
+ "calm_next_problem": [
+  "Volgende."
+ ],
+ "calm_practice_intro": [
+  "Nu jij. {count} opdrachten."
+ ],
+ "calm_right": [
+  "Goed. {answer}."
+ ],
+ "calm_right_after_help": [
+  "Goed. {answer}."
+ ],
+ "calm_right_streak": [
+  "Goed. {answer}."
+ ],
+ "calm_show_intro": [
+  "Ik laat er eerst een zien."
+ ],
+ "calm_step_practise": [
+  "jij doet er {count}"
+ ],
+ "calm_step_questions": [
+  "{count} vragen"
+ ],
+ "calm_step_show": [
+  "ik laat er een zien"
+ ],
+ "calm_step_talk": [
+  "ik vertel over {topic}"
+ ],
+ "calm_step_together": [
+  "we doen er een samen"
+ ],
+ "calm_summary": [
+  "{Right} van de {total} goed."
+ ],
+ "calm_then": [
+  "Dan: {step}."
+ ],
+ "calm_together_intro": [
+  "Nu doen we er een samen."
+ ],
+ "calm_two_left": [
+  "Nog twee. Dan stoppen we."
+ ],
+ "chose_other": [
+  "Dat is een goede gedachte. Dit is wat we weten."
+ ],
+ "chose_right": [
+  "Ja, zo is het."
+ ],
+ "chose_unsure": [
+  "Dat is prima. Ik vertel het je."
+ ],
+ "concept_example": [
+  "Hier is er een."
+ ],
+ "concept_offer": [
+  "Zal ik je een voorbeeld laten zien?",
+  "Wil je een voorbeeld zien?"
+ ],
+ "demo_done": [
+  "Dat was de hele demo."
+ ],
+ "demo_intro": [
+  "Hier zijn alle {count} onderwerpen, met van elk één voorbeeld. Zeg stop als je genoeg hebt gezien."
+ ],
+ "demo_level": [
+  "Niveau {n} van {total}, {grade}."
+ ],
+ "demo_one_topic": [
+  "Hier zijn alle {count} niveaus van {topic}, van het makkelijkste tot het moeilijkste."
+ ],
+ "demo_topic": [
+  "Onderwerp {n} van {total}: {topic}, {grade}."
+ ],
+ "didnt_hear": [
+  "Ik hoorde niets. Ik vraag het nog een keer.",
+  "Sorry, dat verstond ik niet."
+ ],
+ "didnt_understand": [
+  "Dat begreep ik niet helemaal. Zeg gewoon je antwoord, of zeg „hint”.",
+  "Sorry? Zeg je antwoord, of vraag om een hint."
+ ],
+ "explain_again": [
+  "Oké, {name} – ik leg {topic} nog een keer uit, vanaf het begin.",
+  "Natuurlijk. We gaan {topic} nog een keer samen door, {name}."
+ ],
+ "explain_intro": [
+  "Laten we er samen naar kijken.",
+  "Ik laat je zien hoe het gaat.",
+  "Zo werkt het."
+ ],
+ "grade_a": [
+  "volwassene"
+ ],
+ "grade_g1": [
+  "groep 3"
+ ],
+ "grade_g10": [
+  "klas 4 van de middelbare school"
+ ],
+ "grade_g2": [
+  "groep 4"
+ ],
+ "grade_g3": [
+  "groep 5"
+ ],
+ "grade_g4": [
+  "groep 6"
+ ],
+ "grade_g5": [
+  "groep 7"
+ ],
+ "grade_g6": [
+  "groep 8"
+ ],
+ "grade_g7": [
+  "de brugklas"
+ ],
+ "grade_g8": [
+  "klas 2 van de middelbare school"
+ ],
+ "grade_g9": [
+  "klas 3 van de middelbare school"
+ ],
+ "grade_k": [
+  "groep 2"
+ ],
+ "grade_p3": [
+  "peuterspeelzaal, 3 tot 4 jaar"
+ ],
+ "grade_p4": [
+  "groep 1, 4 tot 5 jaar"
+ ],
+ "hello_again": [
+  "Hoi nog eens, {name}!",
+  "Welkom terug, {name}.",
+  "Hoi {name}, fijn om je te horen."
+ ],
+ "hint_not_it": [
+  "Het is niet {not_it}."
+ ],
+ "homework_again": [
+  "Die verstond ik niet helemaal. Zeg de getallen en wat je ermee moet doen – bijvoorbeeld „drie kwart plus een half”.",
+  "Probeer het anders te zeggen – de getallen en plus, min, keer of gedeeld door."
+ ],
+ "homework_ask": [
+  "Natuurlijk! Zeg de opgave zoals hij in je boek staat – bijvoorbeeld „47 keer 23” of „3x plus 5 is gelijk aan 20”. Je kunt me ook vragen wat een woord betekent.",
+  "Ik help je graag. Wat staat er in de opgave? Lees hem aan me voor."
+ ],
+ "homework_intro": [
+  "Laten we het stap voor stap doorlopen.",
+  "Goede vraag. Zo gaat het."
+ ],
+ "homework_offer": [
+  "Zullen we er samen een maken die erop lijkt?",
+  "Wil je er samen met mij een proberen die erop lijkt?"
+ ],
+ "homework_together": [
+  "Zullen we hem samen oplossen, zodat je het antwoord zelf vindt? Of ik laat je zien hoe het moet."
+ ],
+ "homework_unknown": [
+  "Daar kan ik nog niet mee helpen. Probeer het anders te zeggen."
+ ],
+ "lesson_intro": [
+  "Goed, {name}! Vandaag werken we aan {topic}.",
+  "Laten we beginnen met {topic}, {name}.",
+  "{Topic}, daar gaan we, {name}!",
+  "Hoi {name}. Laten we samen {topic} oefenen."
+ ],
+ "lesson_paused": [
+  "Ik neem hier even pauze. Zeg het maar als je verder wilt."
+ ],
+ "lesson_review": [
+  "{Name}, laten we nog even snel naar {topic} kijken, zodat het blijft hangen.",
+  "Tijd voor een kleine herhaling van {topic}, {name}."
+ ],
+ "level_down": [
+  "We nemen er een paar die makkelijker zijn, zodat het echt blijft hangen.",
+  "We gaan een klein stapje terug en oefenen nog wat."
+ ],
+ "level_up": [
+  "Je kunt het, {name}! We maken het iets moeilijker.",
+  "Geweldig! We gaan een stap omhoog.",
+  "Dat gaat echt goed – tijd voor iets lastigers."
+ ],
+ "month_1": [
+  "januari"
+ ],
+ "month_10": [
+  "oktober"
+ ],
+ "month_11": [
+  "november"
+ ],
+ "month_12": [
+  "december"
+ ],
+ "month_2": [
+  "februari"
+ ],
+ "month_3": [
+  "maart"
+ ],
+ "month_4": [
+  "april"
+ ],
+ "month_5": [
+  "mei"
+ ],
+ "month_6": [
+  "juni"
+ ],
+ "month_7": [
+  "juli"
+ ],
+ "month_8": [
+  "augustus"
+ ],
+ "month_9": [
+  "september"
+ ],
+ "nearly": [
+  "Bijna!",
+  "Oh, zo dichtbij!",
+  "Bijna goed!"
+ ],
+ "needs_screen": [
+  "{Topic} heeft een scherm nodig om op te tekenen, dus dat kan ik hier niet leren. Kies een ander onderwerp, of zet schrijven op het scherm aan in het configuratiescherm."
+ ],
+ "next_problem": [
+  "De volgende.",
+  "Nummer {n}.",
+  "Hier komt de volgende.",
+  "En nog een."
+ ],
+ "next_question": [
+  "Volgende vraag."
+ ],
+ "no_more_hints": [
+  "Ik heb geen hints meer voor deze. Zeg „ik weet het niet”, dan laat ik het je zien."
+ ],
+ "not_quite": [
+  "Niet helemaal.",
+  "Dat klopt niet helemaal.",
+  "Hm, die niet."
+ ],
+ "practice_intro": [
+  "Nu ben jij aan de beurt. Ik heb er {count} voor je.",
+  "Nu probeer je het zelf. {count} stuks.",
+  "Jouw beurt! Hier komen er {count}."
+ ],
+ "praise_short": [
+  "Ja!",
+  "Goed.",
+  "Precies.",
+  "Prima.",
+  "Helemaal goed."
+ ],
+ "progress_intro": [
+  "Zo ver ben je, {name}:"
+ ],
+ "progress_nobody": [
+  "Ik weet nog niet wie je bent. Zeg „Sofie is aan de beurt” – met je eigen naam."
+ ],
+ "progress_none": [
+  "We hebben nog niet samen geoefend, {name}."
+ ],
+ "progress_topic": [
+  "{Topic}: niveau {level} van {levels}."
+ ],
+ "qa_answer": [
+  "Het antwoord is {answer}."
+ ],
+ "qa_offer_example": [
+  "Wil je een voorbeeld zien?"
+ ],
+ "qa_offer_how": [
+  "Zal ik je laten zien hoe je het uitrekent?"
+ ],
+ "qa_offer_lesson": [
+  "Zullen we {topic} een beetje oefenen?"
+ ],
+ "questions_intro": [
+  "Nu een paar kleine vragen. Er is geen fout antwoord."
+ ],
+ "quick_intro": [
+  "{Count} snelle in {topic}, {name}. Klaar?",
+  "Snel oefenen: {count} in {topic}. Daar gaan we."
+ ],
+ "quiz_intro": [
+  "Quiztijd! {names}, jullie zijn om de beurt. {rounds} rondes {topic}.",
+  "Een quiz in {topic} voor {names}. {rounds} rondes – ieder op zijn eigen niveau."
+ ],
+ "quiz_needs_two": [
+  "Voor een quiz zijn er minstens twee nodig. Zeg wie er meedoet met „Sofie is aan de beurt”."
+ ],
+ "quiz_score": [
+  "{Name}: {points} punten.",
+  "{Name} heeft {points} punten."
+ ],
+ "quiz_tie": [
+  "Gelijkspel! Goed gespeeld, allemaal.",
+  "Niemand won van niemand – goed gespeeld, allemaal."
+ ],
+ "quiz_turn": [
+  "{Name}, jouw beurt.",
+  "Aan jou, {name}.",
+  "{Name}, deze is voor jou."
+ ],
+ "quiz_winner": [
+  "En de winnaar is {name}! Goed gespeeld, allemaal.",
+  "{Name} wint! Mooie quiz, allemaal."
+ ],
+ "report_board_totals": [
+  "{mastered} stappen beheerst · {pct} % goed"
+ ],
+ "report_date": [
+  "{day} {month} {year}"
+ ],
+ "report_due": [
+  "Binnenkort tijd om {topics} te herhalen."
+ ],
+ "report_goal_begun": [
+  "onderweg"
+ ],
+ "report_goal_done": [
+  "gehaald"
+ ],
+ "report_goal_not_yet": [
+  "nog niet"
+ ],
+ "report_goals": [
+  "Van de {goals} doelen voor {grade} heb je er {done} gehaald."
+ ],
+ "report_made": [
+  "gemaakt op {date}"
+ ],
+ "report_more": [
+  "… en nog {more} – de hele lijst staat in de pdf in het configuratiescherm."
+ ],
+ "report_pdf_covered": [
+  "Behandeld"
+ ],
+ "report_pdf_due": [
+  "Herhalen"
+ ],
+ "report_pdf_due_dot": [
+  "= herhalen"
+ ],
+ "report_pdf_goals": [
+  "Doelen voor {grade}"
+ ],
+ "report_pdf_goals_note": [
+  "De doelen zijn de inschatting van de leraar van wat kinderen van deze leeftijd meestal leren – geen officieel leerplan."
+ ],
+ "report_pdf_last": [
+  "Laatst geoefend"
+ ],
+ "report_pdf_mastered": [
+  "stappen beheerst"
+ ],
+ "report_pdf_mistakes": [
+  "Komt steeds terug"
+ ],
+ "report_pdf_right": [
+  "goed"
+ ],
+ "report_pdf_staffroom": [
+  "{name} – alle leraren"
+ ],
+ "report_pdf_step": [
+  "Stap"
+ ],
+ "report_pdf_strong": [
+  "Goed in"
+ ],
+ "report_pdf_topic": [
+  "Onderwerp"
+ ],
+ "report_pdf_topics": [
+  "Onderwerpen"
+ ],
+ "report_pdf_tried": [
+  "opgaven"
+ ],
+ "report_pdf_weak": [
+  "Meer oefenen"
+ ],
+ "report_pdf_week": [
+  "Deze week"
+ ],
+ "report_said": [
+  "{Name}, je beheerst {mastered} stappen in {topics} onderwerpen en hebt {tried} opgaven gemaakt – {pct} procent goed."
+ ],
+ "report_strong": [
+  "Je bent echt goed in {topics}."
+ ],
+ "report_weak": [
+  "{Topics} kan nog wat extra oefening gebruiken."
+ ],
+ "right": [
+  "Goed! Het is {answer}.",
+  "Goed gedaan, {answer} klopt.",
+  "Ja, {answer}!",
+  "Precies!",
+  "Dat is het!",
+  "Juist!",
+  "Goed nagedacht – {answer}."
+ ],
+ "right_after_help": [
+  "Ja, {answer}! Goed dat je doorging.",
+  "Goed! Het is je gelukt.",
+  "Dat is het – {answer}. Goed gedaan."
+ ],
+ "right_streak": [
+  "Goed! Dat zijn er {streak} achter elkaar.",
+  "Je bent op dreef – {streak} achter elkaar!",
+  "{Streak} goed achter elkaar. Geweldig!"
+ ],
+ "safety_danger": [
+  "Als je nu meteen in gevaar bent, bel dan {emergency}."
+ ],
+ "safety_grownup": [
+  "Vertel het aan een volwassene bij wie je je veilig voelt. Dat kan een juf of meester zijn, een begeleider, iemand uit je familie, of je mama of papa als je je bij hen veilig voelt."
+ ],
+ "safety_heard": [
+  "Dank je dat je het me vertelt. Het was heel goed dat je het zei. Het is niet jouw schuld."
+ ],
+ "safety_helpline": [
+  "Je kunt ook {name} bellen op {number}. Dat is gratis, en ze luisteren daar naar kinderen."
+ ],
+ "safety_later": [
+  "We stoppen nu met de les. Je kunt er terugkomen wanneer je maar wilt."
+ ],
+ "safety_self_harm": [
+  "Dank je dat je het me vertelt. Ik ben blij dat je het zei. Jij doet ertoe, en je hoeft dit niet alleen te dragen."
+ ],
+ "screen_left_out": [
+  "Ik heb hier geen scherm om op te tekenen, dus ik sla de delen van {topic} over die er een nodig hebben."
+ ],
+ "show_intro": [
+  "Eerst laat ik zien hoe het moet.",
+  "Kijk hoe ik de eerste doe.",
+  "Ik laat je er eerst een zien."
+ ],
+ "source_line": [
+  "Bron: {sources}"
+ ],
+ "staffroom_file": [
+  "lerarenkamer"
+ ],
+ "still_there": [
+  "Ben je er nog? Hier is hij nog een keer – of zeg „ik weet het niet”, dan doen we het samen."
+ ],
+ "summary": [
+  "Je had er {right} van de {total} goed, {name}.",
+  "{Right} van de {total} goed vandaag, {name}."
+ ],
+ "summary_level_up": [
+  "En je bent vandaag een niveau omhoog gegaan!",
+  "En je bent vandaag een stap verder gekomen. Goed gedaan!"
+ ],
+ "take_your_time": [
+  "Neem je tijd – er is geen haast. Zeg „hint” als je wat hulp wilt.",
+  "Denk rustig na. Ik wacht."
+ ],
+ "talk_bye": [
+  "Dank je dat je met me praatte, {name}."
+ ],
+ "talk_sources": [
+  "Wat ik vertelde komt van {sources}."
+ ],
+ "talk_start": [
+  "Laten we praten over {topic}, {name}."
+ ],
+ "together_final": [
+  "Wat is dus het antwoord?",
+  "Wat krijgen we dus?",
+  "En het antwoord is?"
+ ],
+ "together_help": [
+  "Dat geeft niet. Kijk:",
+  "Geen probleem, eens kijken:",
+  "Laten we er samen naar kijken:"
+ ],
+ "together_intro": [
+  "Nu doen we er een samen.",
+  "De volgende doen we samen.",
+  "Nu help jij mij met deze."
+ ],
+ "top_level": [
+  "Wauw, {name}, je kunt alle niveaus van {topic}!",
+  "Dat is het hoogste niveau van {topic}. Fantastisch, {name}!"
+ ],
+ "topic_unknown": [
+  "Dat kan ik nog niet leren. Ik kan {topics} leren."
+ ],
+ "try_again": [
+  "Probeer het nog eens.",
+  "Wat denk je nu?",
+  "Nog een keer proberen."
+ ],
+ "welcome_learner": [
+  "Welkom, {name}! Laten we samen iets leren.",
+  "Leuk je te ontmoeten, {name}. Ik word je leraar."
+ ],
+ "word_and": [
+  "en"
+ ],
+ "word_or": [
+  "of"
+ ]
+}

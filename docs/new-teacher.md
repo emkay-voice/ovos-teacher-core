@@ -257,6 +257,27 @@ and the lesson goes on when one of the `until` events comes (default
 - Or the engine makes its hints itself: `hint(problem, given, n)` returning a
   `Step` (or None), with `max_hints` saying how many it may give.
 
+### One teacher.json per language
+
+Everything a teacher *says* can live in one file per language,
+`locale/<lang>/teacher.json` – `{"<dialog name>": ["line", "line"], …}` –
+instead of one `.dialog` file per key. In Emkay every file is unpacked into
+the browser at every start, and thousands of small files make that slow; the
+maths teacher went from about 2,400 files per language to 285.
+
+```
+python -m ovos_teacher_core.pack <skill folder>            # moves every .dialog into teacher.json
+python -m ovos_teacher_core.pack <skill folder> --dry-run  # only counts
+python -m ovos_teacher_core.pack <skill folder> --keep some_dialog   # leaves that one as a file
+```
+
+`.voc`, `.intent`, `.value` and `.json` files stay normal OVOS files. The
+skill's code doesn't change: the Renderer reads the JSON with the same random
+choice between lines, and a key not in it is still looked for as a `.dialog`
+file – so new dialogs can be added as files and packed later. `check_locale`
+and `check_dialogs` read the JSON too. teacher-core's own texts are packed the
+same way. OVOS Localize can translate the JSON.
+
 ### Small helpers
 
 - An answer from `answer_question()` that names an `engine` offers a lesson in

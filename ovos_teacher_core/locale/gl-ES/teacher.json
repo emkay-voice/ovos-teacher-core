@@ -1,0 +1,584 @@
+{
+ "answer_is": [
+  "A resposta é {answer}.",
+  "Así que é {answer}."
+ ],
+ "ask_again": [
+  "Entón, cal é a túa resposta?",
+  "Que che sae?"
+ ],
+ "ask_grade": [
+  "{Name}, en que curso estás? Se aínda non vas ao colexio, dime cantos anos tes."
+ ],
+ "ask_name": [
+  "Quen aprende hoxe? Como te chamas?",
+  "Ola! Como te chamas?"
+ ],
+ "break_back": [
+  "Ben. Seguimos."
+ ],
+ "break_start": [
+  "Vale. Facemos unha pausa. Di \"listo\" cando queiras seguir."
+ ],
+ "bye": [
+  "Bo traballo. Ata a próxima!",
+  "Grazas por hoxe!",
+  "Moi ben feito. Ata logo!"
+ ],
+ "calm_bye": [
+  "Rematamos. Bo traballo."
+ ],
+ "calm_end": [
+  "Despois rematamos."
+ ],
+ "calm_first": [
+  "Primeiro: {step}."
+ ],
+ "calm_label_done": [
+  "Feito"
+ ],
+ "calm_label_practise": [
+  "Ti"
+ ],
+ "calm_label_questions": [
+  "Preguntas"
+ ],
+ "calm_label_show": [
+  "Mirar"
+ ],
+ "calm_label_talk": [
+  "Falar"
+ ],
+ "calm_label_together": [
+  "Xuntos"
+ ],
+ "calm_last": [
+  "O último. Despois paramos."
+ ],
+ "calm_left": [
+  "Quedan {left}."
+ ],
+ "calm_lesson_intro": [
+  "Agora: {topic}."
+ ],
+ "calm_level_up": [
+  "Ben. Agora un pouco máis difícil."
+ ],
+ "calm_mode_name": [
+  "Modo tranquilo"
+ ],
+ "calm_next_problem": [
+  "Seguinte."
+ ],
+ "calm_practice_intro": [
+  "Agora ti. {count} exercicios."
+ ],
+ "calm_right": [
+  "Ben. {answer}."
+ ],
+ "calm_right_after_help": [
+  "Ben. {answer}."
+ ],
+ "calm_right_streak": [
+  "Ben. {answer}."
+ ],
+ "calm_show_intro": [
+  "Primeiro amósoche un."
+ ],
+ "calm_step_practise": [
+  "ti fas {count}"
+ ],
+ "calm_step_questions": [
+  "{count} preguntas"
+ ],
+ "calm_step_show": [
+  "amósoche un"
+ ],
+ "calm_step_talk": [
+  "cóntoche de {topic}"
+ ],
+ "calm_step_together": [
+  "facemos un xuntos"
+ ],
+ "calm_summary": [
+  "{Right} de {total} ben."
+ ],
+ "calm_then": [
+  "Despois: {step}."
+ ],
+ "calm_together_intro": [
+  "Agora facemos un xuntos."
+ ],
+ "calm_two_left": [
+  "Dous máis. Despois paramos."
+ ],
+ "chose_other": [
+  "É unha boa idea. Isto é o que sabemos."
+ ],
+ "chose_right": [
+  "Si, é así."
+ ],
+ "chose_unsure": [
+  "Está ben. Cóntocho."
+ ],
+ "concept_example": [
+  "Aquí tes un."
+ ],
+ "concept_offer": [
+  "Ensínoche un exemplo?",
+  "Queres ver un exemplo?"
+ ],
+ "demo_done": [
+  "Esa foi toda a demostración."
+ ],
+ "demo_intro": [
+  "Aquí están todos os temas, {count} en total, cun exemplo de cada un. Di para cando xa viras dabondo."
+ ],
+ "demo_level": [
+  "Nivel {n} de {total}, {grade}."
+ ],
+ "demo_one_topic": [
+  "Aquí están os {count} niveis de {topic}, do máis doado ao máis difícil."
+ ],
+ "demo_topic": [
+  "Tema {n} de {total}: {topic}, {grade}."
+ ],
+ "didnt_hear": [
+  "Non oín nada. Pregúntoche outra vez.",
+  "Perdoa, non o entendín."
+ ],
+ "didnt_understand": [
+  "Non o entendín de todo. Di a túa resposta, ou di «pista».",
+  "Como? Di a túa resposta, ou pide unha pista."
+ ],
+ "explain_again": [
+  "Vale, {name}: explícoche {topic} outra vez, dende o principio.",
+  "Claro. Repasemos {topic} xuntos outra vez, {name}."
+ ],
+ "explain_intro": [
+  "Vexámolo xuntos.",
+  "Ensínoche como se fai.",
+  "Funciona así."
+ ],
+ "grade_a": [
+  "adulto"
+ ],
+ "grade_g1": [
+  "primeiro de primaria"
+ ],
+ "grade_g10": [
+  "cuarto da ESO"
+ ],
+ "grade_g2": [
+  "segundo de primaria"
+ ],
+ "grade_g3": [
+  "terceiro de primaria"
+ ],
+ "grade_g4": [
+  "cuarto de primaria"
+ ],
+ "grade_g5": [
+  "quinto de primaria"
+ ],
+ "grade_g6": [
+  "sexto de primaria"
+ ],
+ "grade_g7": [
+  "primeiro da ESO"
+ ],
+ "grade_g8": [
+  "segundo da ESO"
+ ],
+ "grade_g9": [
+  "terceiro da ESO"
+ ],
+ "grade_k": [
+  "infantil de cinco anos"
+ ],
+ "grade_p3": [
+  "infantil, de 3 a 4 anos"
+ ],
+ "grade_p4": [
+  "infantil, de 4 a 5 anos"
+ ],
+ "hello_again": [
+  "Ola outra vez, {name}!",
+  "Benvido de novo, {name}.",
+  "Ola {name}, que ben oírte."
+ ],
+ "hint_not_it": [
+  "Non é {not_it}."
+ ],
+ "homework_again": [
+  "Ese non o entendín ben. Di os números e que hai que facer con eles, por exemplo «tres cuartos máis un medio».",
+  "Tenta dicilo doutra maneira: os números e máis, menos, por ou entre."
+ ],
+ "homework_ask": [
+  "Claro! Dime o exercicio tal como está no teu libro, por exemplo «47 por 23» ou «3x máis 5 igual a 20». Tamén me podes preguntar que significa unha palabra.",
+  "Axúdoche con gusto. Que di o exercicio? Leme."
+ ],
+ "homework_intro": [
+  "Imos paso a paso.",
+  "Boa pregunta. Así se fai."
+ ],
+ "homework_offer": [
+  "Facemos un parecido xuntos?",
+  "Queres probar un parecido comigo?"
+ ],
+ "homework_together": [
+  "Resolvémolo xuntos, para que atopes a resposta ti mesmo? Ou podo ensinarche como se fai."
+ ],
+ "homework_unknown": [
+  "Con ese aínda non te podo axudar. Tenta dicilo doutra maneira."
+ ],
+ "lesson_intro": [
+  "Imos, {name}! Hoxe traballamos {topic}.",
+  "Comecemos con {topic}, {name}.",
+  "{Topic}, alá imos, {name}!",
+  "Ola {name}. Imos practicar {topic} xuntos."
+ ],
+ "lesson_paused": [
+  "Fago unha pausa aquí. Avísame cando queiras seguir."
+ ],
+ "lesson_review": [
+  "{Name}, repasemos rápido {topic}, para que non se esqueza.",
+  "Toca un pequeno repaso de {topic}, {name}."
+ ],
+ "level_down": [
+  "Fagamos uns cantos máis doados para que quede ben.",
+  "Imos dar un pasiño atrás e practicar un pouco máis."
+ ],
+ "level_up": [
+  "Xa o dominas, {name}! Imos poñelo un pouco máis difícil.",
+  "Xenial! Subimos un nivel.",
+  "Vai moi ben: é hora de algo un pouco máis difícil."
+ ],
+ "month_1": [
+  "xaneiro"
+ ],
+ "month_10": [
+  "outubro"
+ ],
+ "month_11": [
+  "novembro"
+ ],
+ "month_12": [
+  "decembro"
+ ],
+ "month_2": [
+  "febreiro"
+ ],
+ "month_3": [
+  "marzo"
+ ],
+ "month_4": [
+  "abril"
+ ],
+ "month_5": [
+  "maio"
+ ],
+ "month_6": [
+  "xuño"
+ ],
+ "month_7": [
+  "xullo"
+ ],
+ "month_8": [
+  "agosto"
+ ],
+ "month_9": [
+  "setembro"
+ ],
+ "nearly": [
+  "Case!",
+  "Ai, por moi pouco!",
+  "Xa case!"
+ ],
+ "needs_screen": [
+  "{Topic} precisa dunha pantalla para debuxar, así que aquí non o podo ensinar. Escolle outro tema, ou activa escribir na pantalla no panel de control."
+ ],
+ "next_problem": [
+  "O seguinte.",
+  "Número {n}.",
+  "Aquí vai o seguinte.",
+  "E outro máis."
+ ],
+ "next_question": [
+  "Seguinte pregunta."
+ ],
+ "no_more_hints": [
+  "Non teño máis pistas para este. Di «non o sei» e ensínocho."
+ ],
+ "not_quite": [
+  "Non de todo.",
+  "Non é de todo correcto.",
+  "Mmm, ese non."
+ ],
+ "practice_intro": [
+  "Agora tócache a ti. Teño {count} para ti.",
+  "Agora proba ti só. Son {count}.",
+  "A túa quenda! Aquí veñen {count}."
+ ],
+ "praise_short": [
+  "Si!",
+  "Correcto.",
+  "Exacto.",
+  "Ben.",
+  "Perfecto."
+ ],
+ "progress_intro": [
+  "Así vas, {name}:"
+ ],
+ "progress_nobody": [
+  "Aínda non sei quen es. Di «tócalle a Sofía», co teu propio nome."
+ ],
+ "progress_none": [
+  "Aínda non practicamos xuntos, {name}."
+ ],
+ "progress_topic": [
+  "{Topic}: nivel {level} de {levels}."
+ ],
+ "qa_answer": [
+  "A resposta é {answer}."
+ ],
+ "qa_offer_example": [
+  "Queres ver un exemplo?"
+ ],
+ "qa_offer_how": [
+  "Ensínoche como se calcula?"
+ ],
+ "qa_offer_lesson": [
+  "Practicamos un pouco {topic}?"
+ ],
+ "questions_intro": [
+  "Agora unhas preguntas pequenas. Non hai resposta incorrecta."
+ ],
+ "quick_intro": [
+  "{Count} rápidos de {topic}, {name}. Listo?",
+  "Práctica rápida: {count} de {topic}. Alá imos."
+ ],
+ "quiz_intro": [
+  "Hora do concurso! {names}, ides por quendas. {rounds} roldas de {topic}.",
+  "Un concurso de {topic} para {names}. {rounds} roldas, cada un no seu nivel."
+ ],
+ "quiz_needs_two": [
+  "Para un concurso fan falta polo menos dous. Dime quen xoga dicindo «tócalle a Sofía»."
+ ],
+ "quiz_score": [
+  "{Name}: {points} puntos.",
+  "{Name} fixo {points} puntos."
+ ],
+ "quiz_tie": [
+  "Empate! Ben xogado, todos.",
+  "Ninguén lle gañou a ninguén: ben xogado, todos."
+ ],
+ "quiz_turn": [
+  "{Name}, tócache.",
+  "A túa quenda, {name}.",
+  "{Name}, este é para ti."
+ ],
+ "quiz_winner": [
+  "E o gañador é {name}! Ben xogado, todos.",
+  "Gaña {name}! Gran concurso, todos."
+ ],
+ "report_board_totals": [
+  "{mastered} pasos dominados · {pct} % de acertos"
+ ],
+ "report_date": [
+  "{day} de {month} de {year}"
+ ],
+ "report_due": [
+  "Axiña tocará repasar {topics}."
+ ],
+ "report_goal_begun": [
+  "en camiño"
+ ],
+ "report_goal_done": [
+  "acadado"
+ ],
+ "report_goal_not_yet": [
+  "aínda non"
+ ],
+ "report_goals": [
+  "Dos {goals} obxectivos de {grade}, acadaches {done}."
+ ],
+ "report_made": [
+  "creado o {date}"
+ ],
+ "report_more": [
+  "… e {more} máis: a lista completa está no PDF do panel de control."
+ ],
+ "report_pdf_covered": [
+  "Visto"
+ ],
+ "report_pdf_due": [
+  "Repasar"
+ ],
+ "report_pdf_due_dot": [
+  "= repasar"
+ ],
+ "report_pdf_goals": [
+  "Obxectivos de {grade}"
+ ],
+ "report_pdf_goals_note": [
+  "Os obxectivos son a lectura do mestre do que adoitan aprender os nenos desta idade, non un currículo oficial."
+ ],
+ "report_pdf_last": [
+  "Última práctica"
+ ],
+ "report_pdf_mastered": [
+  "pasos dominados"
+ ],
+ "report_pdf_mistakes": [
+  "Repítese a miúdo"
+ ],
+ "report_pdf_right": [
+  "acertos"
+ ],
+ "report_pdf_staffroom": [
+  "{name} – todos os mestres"
+ ],
+ "report_pdf_step": [
+  "Paso"
+ ],
+ "report_pdf_strong": [
+  "Dáselle ben"
+ ],
+ "report_pdf_topic": [
+  "Tema"
+ ],
+ "report_pdf_topics": [
+  "Temas"
+ ],
+ "report_pdf_tried": [
+  "exercicios"
+ ],
+ "report_pdf_weak": [
+  "Practicar máis"
+ ],
+ "report_pdf_week": [
+  "Esta semana"
+ ],
+ "report_said": [
+  "{Name}, dominaches {mastered} pasos en {topics} temas e fixeches {tried} exercicios, cun {pct} por cento de acertos."
+ ],
+ "report_strong": [
+  "Dáseche moi ben {topics}."
+ ],
+ "report_weak": [
+  "A {topics} viríalle ben un pouco máis de práctica."
+ ],
+ "right": [
+  "Correcto! É {answer}.",
+  "Moi ben, {answer} é correcto.",
+  "Si, {answer}!",
+  "Exacto!",
+  "Iso é!",
+  "Correcto!",
+  "Ben pensado: {answer}."
+ ],
+ "right_after_help": [
+  "Si, {answer}! Moi ben que seguiches.",
+  "Correcto! Conseguíchelo.",
+  "Iso é: {answer}. Moi ben."
+ ],
+ "right_streak": [
+  "Correcto! Levas {streak} seguidos.",
+  "Estás en racha: {streak} seguidos!",
+  "{Streak} acertos seguidos. Xenial!"
+ ],
+ "safety_danger": [
+  "Se estás en perigo agora mesmo, chama ao {emergency}."
+ ],
+ "safety_grownup": [
+  "Cóntallo a un adulto co que te sintas seguro. Pode ser un mestre, un monitor, alguén da túa familia, ou a túa nai ou o teu pai se te sentes seguro con eles."
+ ],
+ "safety_heard": [
+  "Grazas por contármolo. Estivo moi ben que o dixeses. Non é culpa túa."
+ ],
+ "safety_helpline": [
+  "Tamén podes chamar a {name} ao {number}. É de balde, e están aí para escoitar aos nenos."
+ ],
+ "safety_later": [
+  "Paramos a clase agora. Podes volver cando queiras."
+ ],
+ "safety_self_harm": [
+  "Grazas por contármolo. Alégrome de que o dixeses. Ti importas, e non tes que cargar con isto só."
+ ],
+ "screen_left_out": [
+  "Aquí non teño pantalla para debuxar, así que deixarei fóra as partes de {topic} que a precisan."
+ ],
+ "show_intro": [
+  "Primeiro ensínoche como se fai.",
+  "Mira como fago o primeiro.",
+  "Primeiro ensínoche un."
+ ],
+ "source_line": [
+  "Fonte: {sources}"
+ ],
+ "staffroom_file": [
+  "sala-de-mestres"
+ ],
+ "still_there": [
+  "Segues aí? Aquí o tes outra vez, ou di «non o sei» e facémolo xuntos."
+ ],
+ "summary": [
+  "Acertaches {right} de {total}, {name}.",
+  "{Right} de {total} acertos hoxe, {name}."
+ ],
+ "summary_level_up": [
+  "E hoxe subiches de nivel!",
+  "E hoxe subiches un chanzo. Moi ben!"
+ ],
+ "take_your_time": [
+  "Tómate o teu tempo, non hai présa. Di «pista» se queres axuda.",
+  "Pénsao ben. Agárdote."
+ ],
+ "talk_bye": [
+  "Grazas por falar comigo, {name}."
+ ],
+ "talk_sources": [
+  "O que che contei vén de {sources}."
+ ],
+ "talk_start": [
+  "Falemos de {topic}, {name}."
+ ],
+ "together_final": [
+  "Entón, cal é a resposta?",
+  "Entón, que nos sae?",
+  "E a resposta é?"
+ ],
+ "together_help": [
+  "Non pasa nada. Mira:",
+  "Sen problema, vexamos:",
+  "Vexámolo xuntos:"
+ ],
+ "together_intro": [
+  "Agora facemos un xuntos.",
+  "O seguinte facémolo xuntos.",
+  "Agora axúdasme ti con este."
+ ],
+ "top_level": [
+  "Vaia, {name}, dominas todos os niveis de {topic}!",
+  "Ese é o nivel máis alto de {topic}. Fantástico, {name}!"
+ ],
+ "topic_unknown": [
+  "Iso aínda non o sei ensinar. Podo ensinar {topics}."
+ ],
+ "try_again": [
+  "Téntao outra vez.",
+  "Que pensas agora?",
+  "Proba unha vez máis."
+ ],
+ "welcome_learner": [
+  "Benvido, {name}! Imos aprender algo xuntos.",
+  "Encantado de coñecerte, {name}. Serei o teu mestre."
+ ],
+ "word_and": [
+  "e"
+ ],
+ "word_or": [
+  "ou"
+ ]
+}

@@ -24,6 +24,7 @@ teacher has a ``write_<key>.dialog`` – a written form of its own, such as
 """
 import os
 import random
+import json
 import re
 import string
 from os.path import dirname, isdir, isfile, join
@@ -71,6 +72,49 @@ def _read_lines(path):
         return [ln.strip() for ln in f if ln.strip() and not ln.strip().startswith("#")]
 
 
+# ---- all of a teacher's dialogs in one file per language ----------------------
+#
+# A teacher can keep everything it *says* in ``locale/<lang>/teacher.json``
+# instead of one .dialog file per key: ``{"carry_explain": ["…", "…"], …}`` –
+# the key is the dialog's name, the value its lines (or one string). Thousands
+# of small files make Emkay slow to start in the browser; one file doesn't.
+# ``python -m ovos_teacher_core.pack <skill folder>`` moves a skill over. A key
+# not in the file is looked for as a .dialog file, so a half-moved skill works.
+
+PACK = "teacher.json"
+_packs: Dict[str, Tuple[float, Dict[str, List[str]]]] = {}
+
+
+def pack(lang_folder: str) -> Dict[str, List[str]]:
+    """The dialogs in a language folder's ``teacher.json`` ({} when it has none)."""
+    path = join(lang_folder, PACK)
+    if not isfile(path):
+        return {}
+    mtime = os.path.getmtime(path)
+    cached = _packs.get(path)
+    if cached is None or cached[0] != mtime:
+        with open(path, encoding="utf-8") as f:
+            raw = json.load(f)
+        table = {k: ([v] if isinstance(v, str) else [x for x in v if isinstance(x, str) and x.strip()])
+                 for k, v in raw.items() if not k.startswith("_")}
+        _packs[path] = cached = (mtime, table)
+    return cached[1]
+
+
+def dialog_lines(lang_folder: str, key: str) -> List[str]:
+    """The lines of dialog ``key`` in a language folder: from ``teacher.json``,
+    or from ``<key>.dialog`` – [] when it has neither."""
+    table = pack(lang_folder)
+    if key in table:
+        return list(table[key])
+    path = find_file(lang_folder, f"{key}.dialog")
+    return _read_lines(path) if path else []
+
+
+def has_dialog(lang_folder: str, key: str) -> bool:
+    return key in pack(lang_folder) or find_file(lang_folder, f"{key}.dialog") is not None
+
+
 _ALT = re.compile(r"\(([^()]*\|[^()]*)\)")
 
 
@@ -109,9 +153,9 @@ class Renderer:
         if key not in self._cache:
             self._cache[key] = []
             for d in self.dirs:
-                path = find_file(d, f"{key}.dialog")
-                if path:
-                    self._cache[key] = _read_lines(path)
+                lines = dialog_lines(d, key)
+                if lines:
+                    self._cache[key] = lines
                     break
         return self._cache[key]
 

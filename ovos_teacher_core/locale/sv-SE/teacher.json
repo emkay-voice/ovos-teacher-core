@@ -1,0 +1,584 @@
+{
+ "answer_is": [
+  "Svaret är {answer}.",
+  "Så det är {answer}."
+ ],
+ "ask_again": [
+  "Vad är ditt svar?",
+  "Vad får du?"
+ ],
+ "ask_grade": [
+  "{Name}, vilken klass går du i? Om du inte går i skolan än, säg hur gammal du är."
+ ],
+ "ask_name": [
+  "Vem lär sig i dag? Vad heter du?",
+  "Hej! Vad heter du?"
+ ],
+ "break_back": [
+  "Bra. Vi fortsätter."
+ ],
+ "break_start": [
+  "Okej. Vi tar en paus. Säg \"redo\" när du vill fortsätta."
+ ],
+ "bye": [
+  "Bra jobbat. Vi ses nästa gång!",
+  "Tack för i dag!",
+  "Snyggt gjort. Hej då så länge!"
+ ],
+ "calm_bye": [
+  "Vi är klara. Bra jobbat."
+ ],
+ "calm_end": [
+  "Sedan är vi klara."
+ ],
+ "calm_first": [
+  "Först: {step}."
+ ],
+ "calm_label_done": [
+  "Klar"
+ ],
+ "calm_label_practise": [
+  "Du"
+ ],
+ "calm_label_questions": [
+  "Frågor"
+ ],
+ "calm_label_show": [
+  "Titta"
+ ],
+ "calm_label_talk": [
+  "Berätta"
+ ],
+ "calm_label_together": [
+  "Tillsammans"
+ ],
+ "calm_last": [
+  "Den sista. Sedan slutar vi."
+ ],
+ "calm_left": [
+  "{left} kvar."
+ ],
+ "calm_lesson_intro": [
+  "Nu: {topic}."
+ ],
+ "calm_level_up": [
+  "Bra. Nu lite svårare."
+ ],
+ "calm_mode_name": [
+  "Lugnt läge"
+ ],
+ "calm_next_problem": [
+  "Nästa."
+ ],
+ "calm_practice_intro": [
+  "Nu du. {count} uppgifter."
+ ],
+ "calm_right": [
+  "Rätt. {answer}."
+ ],
+ "calm_right_after_help": [
+  "Rätt. {answer}."
+ ],
+ "calm_right_streak": [
+  "Rätt. {answer}."
+ ],
+ "calm_show_intro": [
+  "Jag visar dig en först."
+ ],
+ "calm_step_practise": [
+  "du gör {count}"
+ ],
+ "calm_step_questions": [
+  "{count} frågor"
+ ],
+ "calm_step_show": [
+  "jag visar dig en"
+ ],
+ "calm_step_talk": [
+  "jag berättar om {topic}"
+ ],
+ "calm_step_together": [
+  "vi gör en tillsammans"
+ ],
+ "calm_summary": [
+  "{Right} av {total} rätt."
+ ],
+ "calm_then": [
+  "Sedan: {step}."
+ ],
+ "calm_together_intro": [
+  "Nu gör vi en tillsammans."
+ ],
+ "calm_two_left": [
+  "Två till. Sedan slutar vi."
+ ],
+ "chose_other": [
+  "Det är en bra tanke. Så här vet vi."
+ ],
+ "chose_right": [
+  "Ja, så är det."
+ ],
+ "chose_unsure": [
+  "Det är helt okej. Jag berättar."
+ ],
+ "concept_example": [
+  "Här är ett."
+ ],
+ "concept_offer": [
+  "Ska jag visa dig ett exempel?",
+  "Vill du se ett exempel?"
+ ],
+ "demo_done": [
+  "Det var hela visningen."
+ ],
+ "demo_intro": [
+  "Här är alla {count} områden, med ett exempel på varje. Säg stopp när du har sett nog."
+ ],
+ "demo_level": [
+  "Nivå {n} av {total}, {grade}."
+ ],
+ "demo_one_topic": [
+  "Här är alla {count} nivåer i {topic}, från den lättaste till den svåraste."
+ ],
+ "demo_topic": [
+  "Område {n} av {total}: {topic}, {grade}."
+ ],
+ "didnt_hear": [
+  "Jag hörde ingenting. Jag frågar igen.",
+  "Förlåt, det uppfattade jag inte."
+ ],
+ "didnt_understand": [
+  "Det förstod jag inte riktigt. Säg bara ditt svar, eller säg ”ledtråd”.",
+  "Förlåt? Säg ditt svar, eller be om en ledtråd."
+ ],
+ "explain_again": [
+  "Okej, {name} – jag förklarar {topic} igen, från början.",
+  "Självklart. Vi går igenom {topic} igen tillsammans, {name}."
+ ],
+ "explain_intro": [
+  "Vi tittar på det tillsammans.",
+  "Jag visar dig hur det går till.",
+  "Så här fungerar det."
+ ],
+ "grade_a": [
+  "vuxen"
+ ],
+ "grade_g1": [
+  "årskurs 1"
+ ],
+ "grade_g10": [
+  "första året på gymnasiet"
+ ],
+ "grade_g2": [
+  "årskurs 2"
+ ],
+ "grade_g3": [
+  "årskurs 3"
+ ],
+ "grade_g4": [
+  "årskurs 4"
+ ],
+ "grade_g5": [
+  "årskurs 5"
+ ],
+ "grade_g6": [
+  "årskurs 6"
+ ],
+ "grade_g7": [
+  "årskurs 7"
+ ],
+ "grade_g8": [
+  "årskurs 8"
+ ],
+ "grade_g9": [
+  "årskurs 9"
+ ],
+ "grade_k": [
+  "förskoleklass"
+ ],
+ "grade_p3": [
+  "förskola, 3 till 4 år"
+ ],
+ "grade_p4": [
+  "förskola, 4 till 5 år"
+ ],
+ "hello_again": [
+  "Hej igen, {name}!",
+  "Välkommen tillbaka, {name}.",
+  "Hej {name}, roligt att höra dig."
+ ],
+ "hint_not_it": [
+  "Det är inte {not_it}."
+ ],
+ "homework_again": [
+  "Det uppfattade jag inte riktigt. Säg talen och vad du ska göra med dem – till exempel ”tre fjärdedelar plus en halv”.",
+  "Försök säga det på ett annat sätt – talen och plus, minus, gånger eller delat med."
+ ],
+ "homework_ask": [
+  "Absolut! Säg uppgiften som den står i din bok – till exempel ”47 gånger 23” eller ”3x plus 5 är lika med 20”. Du kan också fråga vad ett ord betyder.",
+  "Jag hjälper gärna till. Vad står det i uppgiften? Läs den för mig."
+ ],
+ "homework_intro": [
+  "Vi går igenom det steg för steg.",
+  "Bra fråga. Så här går det till."
+ ],
+ "homework_offer": [
+  "Ska vi göra en liknande tillsammans?",
+  "Vill du prova en liknande med mig?"
+ ],
+ "homework_together": [
+  "Ska vi lösa den tillsammans, så att du hittar svaret själv? Eller så visar jag hur man gör."
+ ],
+ "homework_unknown": [
+  "Den kan jag inte hjälpa till med än. Försök säga det på ett annat sätt."
+ ],
+ "lesson_intro": [
+  "Nu kör vi, {name}! I dag jobbar vi med {topic}.",
+  "Vi sätter igång med {topic}, {name}.",
+  "{Topic}, nu kör vi, {name}!",
+  "Hej {name}. Vi övar {topic} tillsammans."
+ ],
+ "lesson_paused": [
+  "Jag tar en paus här. Säg bara till när du vill fortsätta."
+ ],
+ "lesson_review": [
+  "{Name}, vi tittar snabbt på {topic} igen, så att det sitter.",
+  "Dags för en liten repetition av {topic}, {name}."
+ ],
+ "level_down": [
+  "Vi tar några lättare så att det verkligen sitter.",
+  "Vi tar ett litet steg tillbaka och övar lite till."
+ ],
+ "level_up": [
+  "Det här kan du, {name}! Vi gör det lite svårare.",
+  "Toppen! Vi går upp ett steg.",
+  "Det går riktigt bra – dags för något lite klurigare."
+ ],
+ "month_1": [
+  "januari"
+ ],
+ "month_10": [
+  "oktober"
+ ],
+ "month_11": [
+  "november"
+ ],
+ "month_12": [
+  "december"
+ ],
+ "month_2": [
+  "februari"
+ ],
+ "month_3": [
+  "mars"
+ ],
+ "month_4": [
+  "april"
+ ],
+ "month_5": [
+  "maj"
+ ],
+ "month_6": [
+  "juni"
+ ],
+ "month_7": [
+  "juli"
+ ],
+ "month_8": [
+  "augusti"
+ ],
+ "month_9": [
+  "september"
+ ],
+ "nearly": [
+  "Nästan!",
+  "Åh, så nära!",
+  "Nästan där!"
+ ],
+ "needs_screen": [
+  "{Topic} behöver en skärm att rita på, så det kan jag inte lära ut här. Välj ett annat område, eller slå på skrift på skärmen i kontrollpanelen."
+ ],
+ "next_problem": [
+  "Nästa.",
+  "Nummer {n}.",
+  "Här kommer nästa.",
+  "Och en till."
+ ],
+ "next_question": [
+  "Nästa fråga."
+ ],
+ "no_more_hints": [
+  "Jag har inga fler ledtrådar till den här. Säg ”jag vet inte” så visar jag dig."
+ ],
+ "not_quite": [
+  "Inte riktigt.",
+  "Det stämmer inte riktigt.",
+  "Hm, inte den."
+ ],
+ "practice_intro": [
+  "Nu är det din tur. Jag har {count} till dig.",
+  "Nu provar du själv. {count} stycken.",
+  "Din tur! Här kommer {count}."
+ ],
+ "praise_short": [
+  "Ja!",
+  "Rätt.",
+  "Precis.",
+  "Bra.",
+  "Helt rätt."
+ ],
+ "progress_intro": [
+  "Så här långt har du kommit, {name}:"
+ ],
+ "progress_nobody": [
+  "Jag vet inte vem du är än. Säg ”det är Sofies tur” – med ditt eget namn."
+ ],
+ "progress_none": [
+  "Vi har inte övat tillsammans än, {name}."
+ ],
+ "progress_topic": [
+  "{Topic}: nivå {level} av {levels}."
+ ],
+ "qa_answer": [
+  "Svaret är {answer}."
+ ],
+ "qa_offer_example": [
+  "Vill du se ett exempel?"
+ ],
+ "qa_offer_how": [
+  "Ska jag visa dig hur man räknar ut det?"
+ ],
+ "qa_offer_lesson": [
+  "Ska vi öva lite på {topic}?"
+ ],
+ "questions_intro": [
+  "Nu kommer några små frågor. Det finns inget fel svar."
+ ],
+ "quick_intro": [
+  "{Count} snabba i {topic}, {name}. Redo?",
+  "Snabbträning: {count} i {topic}. Nu kör vi."
+ ],
+ "quiz_intro": [
+  "Frågesport! {names}, ni turas om. {rounds} omgångar {topic}.",
+  "En frågesport i {topic} för {names}. {rounds} omgångar – var och en på sin egen nivå."
+ ],
+ "quiz_needs_two": [
+  "En frågesport behöver minst två. Säg vem som är med genom att säga ”det är Sofies tur”."
+ ],
+ "quiz_score": [
+  "{Name}: {points} poäng.",
+  "{Name} fick {points} poäng."
+ ],
+ "quiz_tie": [
+  "Oavgjort! Bra spelat, allihop.",
+  "Ingen slog någon – bra spelat, allihop."
+ ],
+ "quiz_turn": [
+  "{Name}, din tur.",
+  "Nu du, {name}.",
+  "{Name}, den här är till dig."
+ ],
+ "quiz_winner": [
+  "Och vinnaren är {name}! Bra spelat, allihop.",
+  "{Name} vinner! Härlig frågesport, allihop."
+ ],
+ "report_board_totals": [
+  "{mastered} steg klarade · {pct} % rätt"
+ ],
+ "report_date": [
+  "{day} {month} {year}"
+ ],
+ "report_due": [
+  "Snart dags att repetera {topics}."
+ ],
+ "report_goal_begun": [
+  "på väg"
+ ],
+ "report_goal_done": [
+  "uppnått"
+ ],
+ "report_goal_not_yet": [
+  "inte än"
+ ],
+ "report_goals": [
+  "Av de {goals} målen för {grade} har du nått {done}."
+ ],
+ "report_made": [
+  "skapad {date}"
+ ],
+ "report_more": [
+  "… och {more} till – hela listan finns i PDF:en i kontrollpanelen."
+ ],
+ "report_pdf_covered": [
+  "Genomgått"
+ ],
+ "report_pdf_due": [
+  "Repetera"
+ ],
+ "report_pdf_due_dot": [
+  "= repetera"
+ ],
+ "report_pdf_goals": [
+  "Mål för {grade}"
+ ],
+ "report_pdf_goals_note": [
+  "Målen är lärarens bedömning av vad barn i den åldern brukar lära sig – inte en officiell läroplan."
+ ],
+ "report_pdf_last": [
+  "Senast övat"
+ ],
+ "report_pdf_mastered": [
+  "steg klarade"
+ ],
+ "report_pdf_mistakes": [
+  "Kommer tillbaka gång på gång"
+ ],
+ "report_pdf_right": [
+  "rätt"
+ ],
+ "report_pdf_staffroom": [
+  "{name} – alla lärare"
+ ],
+ "report_pdf_step": [
+  "Steg"
+ ],
+ "report_pdf_strong": [
+  "Bra på"
+ ],
+ "report_pdf_topic": [
+  "Område"
+ ],
+ "report_pdf_topics": [
+  "Områden"
+ ],
+ "report_pdf_tried": [
+  "uppgifter"
+ ],
+ "report_pdf_weak": [
+  "Öva mer"
+ ],
+ "report_pdf_week": [
+  "Den här veckan"
+ ],
+ "report_said": [
+  "{Name}, du har klarat {mastered} steg i {topics} områden och gjort {tried} uppgifter – {pct} procent rätt."
+ ],
+ "report_strong": [
+  "Du är riktigt bra på {topics}."
+ ],
+ "report_weak": [
+  "{Topics} behöver lite mer övning."
+ ],
+ "right": [
+  "Rätt! Det är {answer}.",
+  "Bra jobbat, {answer} är rätt.",
+  "Ja, {answer}!",
+  "Precis!",
+  "Det är det!",
+  "Korrekt!",
+  "Bra tänkt – {answer}."
+ ],
+ "right_after_help": [
+  "Ja, {answer}! Bra att du fortsatte.",
+  "Rätt! Du klarade det.",
+  "Det är det – {answer}. Bra gjort."
+ ],
+ "right_streak": [
+  "Rätt! Det är {streak} i rad.",
+  "Du är på gång – {streak} i rad!",
+  "{Streak} rätt i rad. Toppen!"
+ ],
+ "safety_danger": [
+  "Om du är i fara just nu, ring {emergency}."
+ ],
+ "safety_grownup": [
+  "Berätta det för en vuxen som du känner dig trygg med. Det kan vara en lärare, en pedagog, någon i din familj eller din mamma eller pappa om du känner dig trygg med dem."
+ ],
+ "safety_heard": [
+  "Tack för att du berättade det för mig. Det var verkligen bra att du sa det. Det är inte ditt fel."
+ ],
+ "safety_helpline": [
+  "Du kan också ringa {name} på {number}. Det är gratis, och de finns där för att lyssna på barn."
+ ],
+ "safety_later": [
+  "Vi slutar lektionen nu. Du kan komma tillbaka till den när du vill."
+ ],
+ "safety_self_harm": [
+  "Tack för att du berättade det för mig. Jag är glad att du sa det. Du är viktig, och du behöver inte bära det här ensam."
+ ],
+ "screen_left_out": [
+  "Jag har ingen skärm att rita på här, så jag hoppar över de delar av {topic} som behöver en."
+ ],
+ "show_intro": [
+  "Först visar jag hur man gör.",
+  "Titta när jag gör den första.",
+  "Jag visar dig en först."
+ ],
+ "source_line": [
+  "Källa: {sources}"
+ ],
+ "staffroom_file": [
+  "lärarrummet"
+ ],
+ "still_there": [
+  "Är du kvar? Här är den en gång till – eller säg ”jag vet inte”, så gör vi det tillsammans."
+ ],
+ "summary": [
+  "Du fick {right} av {total} rätt, {name}.",
+  "{Right} av {total} rätt i dag, {name}."
+ ],
+ "summary_level_up": [
+  "Och du gick upp en nivå i dag!",
+  "Och du kom upp ett steg i dag. Bra gjort!"
+ ],
+ "take_your_time": [
+  "Ta den tid du behöver – det är ingen brådska. Säg ”ledtråd” om du vill ha hjälp.",
+  "Fundera i lugn och ro. Jag väntar."
+ ],
+ "talk_bye": [
+  "Tack för att du pratade med mig, {name}."
+ ],
+ "talk_sources": [
+  "Det jag berättade kommer från {sources}."
+ ],
+ "talk_start": [
+  "Nu pratar vi om {topic}, {name}."
+ ],
+ "together_final": [
+  "Så vad är svaret?",
+  "Så vad får vi?",
+  "Och svaret är?"
+ ],
+ "together_help": [
+  "Det gör inget. Titta:",
+  "Inga problem, vi ser efter:",
+  "Vi tittar på det tillsammans:"
+ ],
+ "together_intro": [
+  "Nu gör vi en tillsammans.",
+  "Nästa gör vi tillsammans.",
+  "Nu hjälper du mig med den här."
+ ],
+ "top_level": [
+  "Wow, {name}, du kan alla nivåer i {topic}!",
+  "Det är den högsta nivån i {topic}. Fantastiskt, {name}!"
+ ],
+ "topic_unknown": [
+  "Det kan jag inte lära ut än. Jag kan lära ut {topics}."
+ ],
+ "try_again": [
+  "Försök igen.",
+  "Vad tror du nu?",
+  "Prova en gång till."
+ ],
+ "welcome_learner": [
+  "Välkommen, {name}! Nu ska vi lära oss något tillsammans.",
+  "Kul att träffas, {name}. Jag blir din lärare."
+ ],
+ "word_and": [
+  "och"
+ ],
+ "word_or": [
+  "eller"
+ ]
+}

@@ -66,6 +66,7 @@ reading go well together.
 | [report.py](ovos_teacher_core/report.py) | What a learner has been through: said in a few sentences, shown on the screen, and as a PDF for the parents – one teacher, or the staff room: every teacher in one PDF ([docs/staffroom.md](docs/staffroom.md)) |
 | [safety.py](ovos_teacher_core/safety.py) | Keeping children safe: when a child tells something serious, every teacher answers calmly, points to a safe grown-up and the country's helpline, stops the lesson and keeps nothing ([docs/safety.md](docs/safety.md)) |
 | Calm mode | Per learner, without a diagnosis: short lines, the same words, the plan said and shown, how many are left, more time – and "I need a break" for everyone ([docs/calm.md](docs/calm.md)) |
+| [pack.py](ovos_teacher_core/pack.py) | `python -m ovos_teacher_core.pack <skill>`: a teacher's dialogs into one `teacher.json` per language – a few hundred files instead of thousands, for Emkay in the browser |
 | [spelling.py](ovos_teacher_core/spelling.py) | Spelling a word letter by letter with the letter names of its language, and hearing a word spelled |
 | [board.py](ovos_teacher_core/board.py) | The board: everything said is written on the screen as it is said – the problem at the top, the working under it |
 | [speech.py](ovos_teacher_core/speech.py) | Dialogs and vocab in OpenVoiceOS' own format; the teacher decides how values are said and answers heard |

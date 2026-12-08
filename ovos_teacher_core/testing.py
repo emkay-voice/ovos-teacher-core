@@ -25,7 +25,7 @@ from typing import Iterable, List, Optional
 
 from . import curriculum as _curriculum
 from .engine import Engine, Problem, Verdict
-from .speech import CORE_LOCALE, find_file, lang_dir
+from .speech import CORE_LOCALE, dialog_lines, find_file, has_dialog, lang_dir, pack, PACK
 
 
 def check_engine(engine: Engine, seeds: int = 200, curriculum: Optional[str] = None) -> List[str]:
@@ -92,6 +92,15 @@ def _fields(text: str) -> set:
 def _dialog_fields(path: str) -> set:
     with open(path, encoding="utf-8") as f:
         lines = [ln.strip() for ln in f if ln.strip() and not ln.startswith("#")]
+    return _lines_fields(lines)
+
+
+def _key_fields(lang_folder: str, key: str) -> set:
+    """The fields dialog ``key`` asks for – from teacher.json or its .dialog."""
+    return _lines_fields(dialog_lines(lang_folder, key))
+
+
+def _lines_fields(lines) -> set:
     fields = set()
     for ln in lines:
         fields |= _fields(ln)
@@ -145,19 +154,17 @@ def check_dialogs(engines: Iterable[Engine], locale_root: str, langs: List[str],
                 if key == "hint_not_it":
                     offered = {*offered, "not_it"}      # the lesson fills it in (Session.hint_for)
                 # a dialog teacher-core ships (hint_not_it …) may come from there
-                where = d if find_file(d, f"{key}.dialog") else core if core and find_file(core, f"{key}.dialog") else None
+                where = d if has_dialog(d, key) else core if core and has_dialog(core, key) else None
                 if not where:
                     out.append(f"{lang}: {key}.dialog is missing ({e.id})")
                     continue
                 for name in (key, "write_" + key):     # and its written form, if it has one
-                    path = find_file(where, f"{name}.dialog")
-                    extra = (_dialog_fields(path) - {f.lower() for f in offered}) if path else set()
+                    extra = (_key_fields(where, name) - {f.lower() for f in offered}) if has_dialog(where, name) else set()
                     if extra:
                         out.append(f"{lang}: {name}.dialog asks for {sorted(extra)} that {e.id} doesn't give")
             for m in sorted(mistakes):
-                path = find_file(d, f"mistake_{m}.dialog")
-                if path:
-                    extra = _dialog_fields(path) - {"given", "answer"} - set().union(
+                if has_dialog(d, f"mistake_{m}"):
+                    extra = _key_fields(d, f"mistake_{m}") - {"given", "answer"} - set().union(
                         *(set(e.generate(lvl.id, 0).data) for lvl in e.levels))
                     if extra:
                         out.append(f"{lang}: mistake_{m}.dialog asks for {sorted(extra)}")
@@ -170,12 +177,19 @@ def check_locale(locale_root: str, langs: List[str]) -> List[str]:
     base = lang_dir(locale_root, langs[0])
     if not base:
         return [f"{langs[0]}: no locale folder"]
-    names = sorted(n for n in listdir(base) if not isdir(join(base, n)))
+    names = sorted(n for n in listdir(base) if not isdir(join(base, n)) and n != PACK)
+    keys = sorted(pack(base))
     for lang in langs[1:]:
         d = lang_dir(locale_root, lang)
         if not d:
             out.append(f"{lang}: no locale folder")
             continue
+        theirs = pack(d)
+        for k in keys:                           # the dialogs in teacher.json, key by key
+            if k not in theirs:
+                out.append(f"{lang}: {k} is missing in {PACK}")
+            elif _key_fields(base, k) != _key_fields(d, k):
+                out.append(f"{lang}: {k} has other fields than {langs[0]}")
         for n in names:
             other = join(d, n)
             try:
