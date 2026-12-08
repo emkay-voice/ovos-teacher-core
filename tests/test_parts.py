@@ -148,6 +148,36 @@ def test_commands():
     assert AnswerReader("en-US", lambda u, p, lang: None).read("hmm") == ("nothing", None)
 
 
+def test_or_next_to_and():
+    r = Renderer("da-DK", [])
+    assert r.join(["Sofie", "Emil", "Ida"]) == "Sofie, Emil og Ida"
+    assert r.join(["lyden", "ordene", "svaret"], "or") == "lyden, ordene eller svaret"
+    assert Renderer("fr-FR", []).join(["a", "b"], "or") == "a ou b"
+
+
+def test_true_and_false_answer_a_yes_no_question():
+    from ovos_teacher_core.engine import Problem
+    p = Problem("is_it", {}, "yes", choices=["yes", "no"])
+    da = AnswerReader("da-DK", lambda u, pr, l: None)
+    assert da.read("rigtigt", p) == ("answer", "yes")
+    assert da.read("det er ikke rigtigt", p) == ("answer", "no")
+    assert da.read("falsk", p) == ("answer", "no")
+    assert da.read("ja", p) == ("answer", "yes")
+    en = AnswerReader("en-US", lambda u, pr, l: None)
+    assert en.read("That's right!", p) == ("answer", "yes")
+    assert en.read("not true", p) == ("answer", "no")
+    assert en.read("let's do it") == ("command", "yes")     # phrases with ' match too
+    # no yes/no question: "rigtigt" is not an answer of its own
+    assert da.read("rigtigt") == ("nothing", None)
+
+
+def test_check_engine_loads_levels_from_the_curriculum():
+    e = Capitals()
+    e.levels = []
+    assert check_engine(e, seeds=5)[0].startswith("capitals: no levels")
+    assert check_engine(e, seeds=5, curriculum=join(EXAMPLE, "curriculum")) == []
+
+
 def test_a_time_said_in_portuguese_is_not_stop():
     # "quinze para as três" is a quarter to three – "para" alone must not end the lesson
     for lang in ("pt-BR", "pt-PT"):

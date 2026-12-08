@@ -21,23 +21,30 @@ import json
 import string
 from os import listdir
 from os.path import isdir, join
-from typing import Iterable, List
+from typing import Iterable, List, Optional
 
 from . import curriculum as _curriculum
 from .engine import Engine, Problem, Verdict
 from .speech import find_file, lang_dir
 
 
-def check_engine(engine: Engine, seeds: int = 200) -> List[str]:
+def check_engine(engine: Engine, seeds: int = 200, curriculum: Optional[str] = None) -> List[str]:
     """Generate every level over many seeds and check the contract holds:
     the same seed gives the same problem, the answer passes its own check,
     typical wrong answers really are wrong and come back as their mistake,
-    "nearly" answers are nearly, and a problem survives a trip through JSON."""
+    "nearly" answers are nearly, and a problem survives a trip through JSON.
+
+    When the levels live in the teacher's YAML (``levels = []`` in the
+    engine), give the curriculum folder: the levels are loaded from
+    ``<curriculum>/levels/<engine id>.yaml`` first, as the skill does."""
+    if curriculum:
+        _curriculum.load_levels(engine, curriculum)
     out = []
     if not engine.id:
         out.append(f"{type(engine).__name__}: no id")
     if not engine.levels:
-        return out + [f"{engine.id}: no levels"]
+        hint = "" if curriculum else " (levels in YAML? give check_engine the curriculum folder)"
+        return out + [f"{engine.id}: no levels{hint}"]
     for lvl in engine.levels:
         for seed in range(seeds):
             where = f"{engine.id}/{lvl.id} seed {seed}"

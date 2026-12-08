@@ -654,7 +654,15 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         # our answer was chosen: say it, then offer to show how
         if message.data.get("skill_id") != self.skill_id:
             return
-        data = message.data.get("callback_data") or {}
+        data = dict(message.data.get("callback_data") or {})
+        # the question, for after_answer: by then "yes" is the newest sentence
+        ctx = getattr(message, "context", None) or {}
+        session = message.data.get("session") or ctx.get("session") or {}
+        for key, value in (("utterance_id", message.data.get("utterance_id") or ctx.get("utterance_id")),
+                           ("utterance", message.data.get("phrase") or message.data.get("utterance")),
+                           ("session_id", session.get("session_id") if isinstance(session, dict) else None)):
+            if value and key not in data:
+                data[key] = value
         if data.get("answer"):
             # not wait=True: on Emkay the wait for the sound to end held up
             # everything else; the offer below is said after it anyway

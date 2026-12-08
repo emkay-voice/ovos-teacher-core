@@ -32,6 +32,12 @@ from typing import Callable, List, Optional
 CORE_LOCALE = join(dirname(__file__), "locale")
 FALLBACK_LANG = "en-us"
 COMMANDS = ("stop", "hint", "repeat", "dont_know", "yes", "no", "next")
+TRUTH = ("true", "false")      # "rigtigt"/"forkert" for a yes/no question
+
+
+def _words(text: str) -> str:
+    """Lower case, no punctuation, single spaces: "That's right!" -> "that s right"."""
+    return re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ", (text or "").lower())).strip()
 
 
 def lang_dir(root: str, lang: str) -> Optional[str]:
@@ -135,12 +141,13 @@ class Renderer:
             out.append(shown)
         return "".join(out)
 
-    def join(self, items: List[str]) -> str:
-        """"Sofie, Emil and Ida" in the language (dialog ``word_and``)."""
+    def join(self, items: List[str], word: str = "and") -> str:
+        """"Sofie, Emil and Ida" in the language (dialog ``word_and``), or
+        with ``word="or"``: "the sound, the words or the answer" (``word_or``)."""
         items = [str(i) for i in items]
         if len(items) < 2:
             return "".join(items)
-        return f'{", ".join(items[:-1])} {self.line("word_and")} {items[-1]}'
+        return f'{", ".join(items[:-1])} {self.line("word_" + word)} {items[-1]}'
 
     def say(self, value, field: str = "") -> str:
         if self.say_value:
@@ -180,20 +187,31 @@ class AnswerReader:
         dirs = [d for d in (lang_dir(r, lang) or lang_dir(r, FALLBACK_LANG)
                             for r in [*locale_roots, CORE_LOCALE]) if d]
         self.vocab = {}
-        for name in COMMANDS:
+        for name in (*COMMANDS, *TRUTH):
             for d in dirs:
                 path = find_file(d, f"{name}.voc")
                 if path:
-                    self.vocab[name] = [ln.lower() for ln in _read_lines(path)]
+                    self.vocab[name] = [_words(ln) for ln in _read_lines(path)]
                     break
 
+    def _says(self, text: str, name: str) -> bool:
+        return any(f" {phrase} " in text for phrase in self.vocab.get(name, []) if phrase)
+
     def command(self, utterance: str) -> Optional[str]:
-        text = " " + re.sub(r"[^\w\s]", " ", (utterance or "").lower()) + " "
-        text = re.sub(r"\s+", " ", text)
+        text = f" {_words(utterance)} "
         for name in COMMANDS:
-            for phrase in self.vocab.get(name, []):
-                if f" {phrase} " in text:
-                    return name
+            if self._says(text, name):
+                return name
+        return None
+
+    def truth(self, utterance: str) -> Optional[str]:
+        """"yes" for "rigtigt", "sandt", "that's right"; "no" for "forkert",
+        "falsk", "not true" – how children answer true-or-false questions."""
+        text = f" {_words(utterance)} "
+        if self._says(text, "false"):      # first: "not true" holds "true"
+            return "no"
+        if self._says(text, "true"):
+            return "yes"
         return None
 
     def read(self, utterance: str, problem=None):
@@ -202,6 +220,11 @@ class AnswerReader:
         A command wins unless the utterance holds digits: Danish "giv mig et
         hint" holds the number word "et", but it asks for a hint.
         """
+        choices = getattr(problem, "choices", None) or []
+        if "yes" in choices and "no" in choices:
+            said = self.truth(utterance)
+            if said:
+                return "answer", said
         cmd = self.command(utterance)
         if cmd in ("yes", "no") and problem is not None and cmd in (getattr(problem, "choices", None) or []):
             return "answer", cmd                      # "is 91 a prime?" – "no" is the answer, not a command

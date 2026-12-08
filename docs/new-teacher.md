@@ -156,7 +156,9 @@ class CapitalsTeacherSkill(TeacherSkill):
   and optionally `offer` – a dialog key asked as yes/no afterwards ("Skal jeg
   sætte det på din gloseliste?"), with `offer_data` – and whatever else
   `after_answer(data)` needs: that is called when the answer to the offer is
-  yes. Keep the dict to plain JSON; it travels on the bus.
+  yes. Keep the dict to plain JSON; it travels on the bus. By then "yes" is
+  the newest sentence, so `data` also gets the question's `utterance_id`,
+  `utterance` and `session_id` (when the message had them).
 
 ### Speaking more than one language
 
@@ -235,6 +237,11 @@ def test_curriculum():
 
 They generate every level over many seeds and check that the answers, mistakes
 and dialogs fit together, in every language.
+
+If an engine's levels live in your YAML (`levels = []` in the engine), give
+`check_engine` the curriculum folder – `check_engine(e, curriculum=CURRICULUM)`
+– so it loads them first, as the skill does in `initialize`. Without it the
+engine has no levels yet.
 
 ## 8. Data with another licence
 

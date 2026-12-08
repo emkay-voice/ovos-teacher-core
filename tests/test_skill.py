@@ -339,6 +339,20 @@ def test_a_teacher_can_answer_its_own_questions_with_an_offer(skill, monkeypatch
     assert skill.said[-1] == "Dog is <lang=de-DE>Hund</lang>." and after == ["dog"]
 
 
+def test_after_answer_knows_the_question(skill, monkeypatch):
+    # the AI Teacher opens x-ray on the question, and by then "yes" is the newest sentence
+    set_lang(skill, monkeypatch, "en-US")
+    after = []
+    monkeypatch.setattr(skill, "after_answer", after.append)
+    monkeypatch.setattr(skill, "ask_yesno", lambda prompt, *a, **k: "yes")
+    msg = Message("question:action", {"skill_id": skill.skill_id, "phrase": "what is dog in german",
+                                      "callback_data": {"answer": "Hund.", "offer": "qa_offer_example"}},
+                  {"utterance_id": "u-17", "session": {"session_id": "kitchen"}})
+    skill.handle_question_action(msg)
+    assert after[0]["utterance_id"] == "u-17" and after[0]["session_id"] == "kitchen"
+    assert after[0]["utterance"] == "what is dog in german"
+
+
 def test_a_topic_that_needs_a_screen_is_not_taught_without_one(skill, monkeypatch):
     set_lang(skill, monkeypatch, "en-US")
     skill.progress.add("emil", "g5")
