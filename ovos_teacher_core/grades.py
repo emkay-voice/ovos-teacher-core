@@ -57,3 +57,24 @@ def grade_for_age(age: int) -> str:
         if age <= age_from:
             return gid
     return "g10"
+
+
+def school_year_in(said: str, lang: str):
+    """The school year said as an ordinal: "første klasse" -> 1, "fourth grade"
+    -> 4, "cuarto de la ESO" -> 10 (``locale/<lang>/grade_ordinals.json``).
+    None when there is none."""
+    import json
+    import os
+    import re
+    from .speech import CORE_LOCALE, lang_dir
+    d = lang_dir(CORE_LOCALE, lang)
+    path = os.path.join(d, "grade_ordinals.json") if d else ""
+    if not os.path.isfile(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        table = json.load(f)
+    words = re.sub(r"[^\w\s]", " ", (said or "").lower()).split()
+    year = next((table["words"][w] for w in words if w in table.get("words", {})), None)
+    if year is None:
+        return None
+    return year + sum(n for w, n in table.get("after", {}).items() if w in words)

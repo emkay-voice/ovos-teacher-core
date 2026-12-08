@@ -1,0 +1,20 @@
+{
+ "_about": "School years said as ordinals ('første klasse') for grade_in(). 'after': words that move the year on ('cuarto de la ESO' is year 4+6).",
+ "words": {
+  "primer": 1,
+  "primera": 1,
+  "segon": 2,
+  "segona": 2,
+  "tercer": 3,
+  "tercera": 3,
+  "quart": 4,
+  "quarta": 4,
+  "cinquè": 5,
+  "cinquena": 5,
+  "sisè": 6,
+  "sisena": 6
+ },
+ "after": {
+  "eso": 6
+ }
+}

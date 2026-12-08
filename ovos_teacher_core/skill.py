@@ -40,7 +40,7 @@ from . import board as _board
 from . import curriculum
 from . import report
 from .engine import Engine, NUMBER
-from .grades import GRADE_IDS, grade_for_age, grade_from_school_year, in_band
+from .grades import GRADE_IDS, grade_for_age, grade_from_school_year, in_band, school_year_in
 from .lesson import Concept, Demo, Homework, Lesson, Quiz, Teacher
 from .progress import Progress
 from .safety import Safety, country_of
@@ -157,7 +157,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             pass
         self.engines = {e.id: e for e in self.make_engines()}
         self.curriculum = curriculum.load(self.curriculum_dir, list(self.engines.values()))
-        self.progress = Progress(self.settings.get("learners_file") or None, owner=self.teacher_id)
+        self.progress = self.make_progress(self.settings.get("learners_file") or None, self.teacher_id)
         for name in TEACHER_INTENTS:
             handler = getattr(self, f"handle_{name}")
             if any(find_file(d, f"{name}.intent") for d in self._lang_dirs(join(self.res_dir, "locale"))):
@@ -388,6 +388,10 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             return "k"
         if self.voc_match_core(said, "grade_a"):
             return "a"
+        if not self.voc_match_core(said, "age"):
+            year = school_year_in(said, self.lang)       # "første klasse", "fourth grade"
+            if year is not None:
+                return grade_from_school_year(year)
         n = default_parse(said, None, self.lang)
         if n is None:
             return None
@@ -684,7 +688,15 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     def after_answer(self, data: dict):
         """Hook: the learner said yes to the offer after an answer – by
         default work the problem through or explain the word with an example,
-        and then offer one like it together."""
+        and then offer one like it together. An answer of the teacher's own
+        (``answer_question``) that names an ``engine`` starts a lesson in that
+        topic instead – unless it says ``"lesson": False``."""
+        eid = data.get("engine")
+        if data.get("kind") == "own" and eid in self.engines and data.get("lesson", True):
+            learner = self._learner()
+            if learner:
+                self.run(Lesson(self._teacher(), learner, eid))
+            return
         self._help([data.get("phrase", "")])
 
     def quick_answer(self, utterance: str) -> Optional[dict]:
@@ -757,11 +769,17 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             self.say(data["answer"], wait=False)
         self.activate()
         r = self._teacher().renderer
+        eid = data.get("engine")
+        lesson = data.get("kind") == "own" and eid in self.engines and data.get("lesson", True)
         offer = data.get("offer") or ("qa_offer_how" if data.get("kind") == "problem" else
-                                      "qa_offer_example" if data.get("kind") == "concept" else None)
+                                      "qa_offer_example" if data.get("kind") == "concept" else
+                                      "qa_offer_lesson" if lesson else None)
         if not offer:
             return
-        yes = self.ask_yesno(r.line(offer, data.get("offer_data")))
+        offer_data = data.get("offer_data")
+        if offer_data is None and lesson:
+            offer_data = {"topic": r.line("topic_" + eid) if r.has("topic_" + eid) else eid}
+        yes = self.ask_yesno(r.line(offer, offer_data))
         if yes == "yes":
             self.after_answer(data)
 
@@ -804,6 +822,11 @@ class TeacherSkill(PatientListening, ConversationalSkill):
 
     def _summary(self, learner) -> dict:
         return report.summary(learner, self.teacher_id, self.engines, self.curriculum)
+
+    def make_progress(self, path, owner) -> Progress:
+        """The learners' progress. A teacher that keeps only which topics were
+        gone through returns ``progress.TopicsProgress(path, owner=owner)``."""
+        return Progress(path, owner=owner)
 
     # ---- the staff room ------------------------------------------------------------
     def section(self, learner) -> dict:

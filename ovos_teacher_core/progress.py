@@ -158,6 +158,10 @@ class Progress:
             st["mistakes"][mistake] = st["mistakes"].get(mistake, 0) + 1
         st["last_seen"] = int(time.time())
 
+    def covered(self, learner, teacher, engine):
+        """A lesson on this engine went all the way through."""
+        self.state(learner, teacher, engine)["covered_at"] = int(time.time())
+
     def talked_about(self, learner, teacher, engine, mistake: str):
         st = self.state(learner, teacher, engine)
         st["mistakes_talked"][mistake] = st["mistakes"].get(mistake, 0)
@@ -192,4 +196,36 @@ class Progress:
 
     def tried(self, learner, teacher, engine) -> int:
         st = learner.get("teachers", {}).get(teacher, {}).get(engine)
+        return sum(lv["tried"] for lv in st["levels"].values()) if st else 0
+
+
+class TopicsProgress(Progress):
+    """Keeps only that a topic has been gone through – never an answer, a
+    score, a level or a mistake. For teachers where what a child answers
+    could say something about them (rights, religion, the body, the brain).
+
+    Within a session the levels move as usual, but that state lives in memory
+    only; the learners file gets ``{"<topic>": {"covered_at": …}}`` and nothing
+    else. A teacher uses it with ``make_progress``::
+
+        def make_progress(self, path, owner):
+            return TopicsProgress(path, owner=owner)
+    """
+
+    def __init__(self, path: Optional[str] = None, owner: Optional[str] = None):
+        super().__init__(path, owner)
+        self._mem = {}
+
+    def state(self, learner: dict, teacher: str, engine: str) -> dict:
+        key = (id(learner), teacher, engine)
+        return self._mem.setdefault(key, {"level": None, "levels": {}, "mistakes": {}, "mistakes_talked": {}})
+
+    def covered(self, learner, teacher, engine):
+        learner.setdefault("teachers", {}).setdefault(teacher, {})[engine] = {"covered_at": int(time.time())}
+
+    def due(self, learner, teacher, now: Optional[float] = None) -> List[Tuple[str, str]]:
+        return []                      # nothing mastered is kept, so nothing is due
+
+    def tried(self, learner, teacher, engine) -> int:
+        st = self._mem.get((id(learner), teacher, engine))
         return sum(lv["tried"] for lv in st["levels"].values()) if st else 0

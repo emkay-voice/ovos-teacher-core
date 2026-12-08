@@ -249,6 +249,9 @@ def section(s: dict, r, teacher: str, title: str = "", learner: Optional[dict] =
             if n >= 3 and r.has(f"mistake_name_{m}"):    # the ones that keep coming back
                 mistakes.append({"title": line(f"mistake_name_{m}"), "topic": line(f"topic_{eid}"), "count": n})
     mistakes.sort(key=lambda m: -m["count"])
+    covered = [line(f"topic_{eid}") for eid, st in sorted(
+        ((learner or {}).get("teachers", {}).get(teacher, {}) or {}).items(),
+        key=lambda kv: -(kv[1] or {}).get("covered_at", 0)) if (st or {}).get("covered_at")]
     return {"teacher": teacher, "title": title, "made": s["made"], "grade": s.get("grade"),
             "mastered": s["mastered"], "tried": s["tried"], "pct": s["pct"],
             "strong": titles(s["strong"]), "weak": titles(s["weak"]), "due": titles(s["due"]),
@@ -258,7 +261,7 @@ def section(s: dict, r, teacher: str, title: str = "", learner: Optional[dict] =
                         "full": t["step"] == t["steps"] and t["mastered"] >= t["steps"]} for t in s["topics"]],
             "goals": [{"title": line(f"goal_{g['id']}") if line.has(f"goal_{g['id']}") else _topics(line, g["engines"]),
                        "state": g["state"]} for g in s["goals"]],
-            "mistakes": mistakes[:5]}
+            "mistakes": mistakes[:5], "covered": covered}
 
 
 def _header(pdf: _Pdf, name: str, grade: Optional[str], made: Optional[int], line):
@@ -292,7 +295,8 @@ def _section_pages(pdf: _Pdf, sec: dict, line, name: str = "", heading: bool = F
         pdf.text(x + 12, pdf.y - 34, label, size=9, grey=True)
     pdf.y -= 74
     for key, items in (("report_pdf_strong", sec.get("strong")), ("report_pdf_weak", sec.get("weak")),
-                       ("report_pdf_due", sec.get("due")), ("report_pdf_week", sec.get("this_week"))):
+                       ("report_pdf_due", sec.get("due")), ("report_pdf_week", sec.get("this_week")),
+                       ("report_pdf_covered", sec.get("covered"))):
         if items:
             pdf.text(L, pdf.y, line(key), size=10, bold=True)
             for part in wrap(line.join(items), 62):
@@ -314,7 +318,7 @@ def _section_pages(pdf: _Pdf, sec: dict, line, name: str = "", heading: bool = F
     if any(t.get("due") for t in topics):
         pdf.box(R - 120, pdf.y + 24, 5, 5, (0.95, 0.65, 0.15))
         pdf.text(R - 110, pdf.y + 22, line("report_pdf_due_dot"), size=8, grey=True)
-    if not topics:
+    if not topics and not sec.get("covered"):
         pdf.text(L, pdf.y, line("progress_none", {"name": name}), size=11, grey=True)
         pdf.y -= 18
     for t in topics:

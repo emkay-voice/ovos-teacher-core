@@ -27,7 +27,7 @@ import random
 import re
 import string
 from os.path import dirname, isdir, isfile, join
-from typing import Callable, List, Optional
+from typing import Callable, Dict, List, Optional, Tuple
 
 CORE_LOCALE = join(dirname(__file__), "locale")
 FALLBACK_LANG = "en-us"
@@ -92,6 +92,7 @@ class Renderer:
         self.say_value = say_value
         self.write_value = write_value
         roots = [*locale_roots, CORE_LOCALE]
+        self.roots = roots
         self.dirs = [d for d in (lang_dir(r, lang) or lang_dir(r, FALLBACK_LANG) for r in roots) if d]
         self._cache = {}
         self._last = {}
@@ -116,6 +117,29 @@ class Renderer:
 
     def has(self, key: str) -> bool:
         return bool(self.variants(key))
+
+    def values(self, name: str) -> Dict[str, str]:
+        """A lookup table from ``<name>.value`` – ``key,value`` lines, the
+        usual OVOS format – in the teacher's language, with en-US for keys the
+        language doesn't have (and the teacher's file before teacher-core's)."""
+        ck = "value:" + name
+        if ck not in self._cache:
+            table: Dict[str, str] = {}
+            fallback = [d for d in (lang_dir(r, FALLBACK_LANG) for r in self.roots) if d]
+            for d in [*fallback[::-1], *self.dirs[::-1]]:      # later wins: own language, own teacher
+                path = find_file(d, f"{name}.value")
+                if not path:
+                    continue
+                for line in _read_lines(path):
+                    if "," in line:
+                        key, value = line.split(",", 1)
+                        table[key.strip()] = value.strip()
+            self._cache[ck] = table
+        return self._cache[ck]
+
+    def value(self, name: str, key: str, default: Optional[str] = None) -> Optional[str]:
+        """One value: ``renderer.value("countries", "dk")`` -> "Danemark"."""
+        return self.values(name).get(key, default)
 
     def line(self, key: str, data: Optional[dict] = None) -> str:
         """One way of saying ``key``, filled in – not the same as last time."""
@@ -187,6 +211,30 @@ class Renderer:
         return str(value)
 
 
+def found(utterance: str, phrases: Dict[str, List[str]]) -> List[Tuple[str, int, str]]:
+    """Every phrase of several vocs in a sentence, overlaps resolved:
+    ``[(name, position, phrase)]`` in the order they were said. Where phrases
+    overlap the longest wins – "free of charge" is ``gratis``, not ``free``;
+    "både gratis og fri" is both. ``phrases``: name -> its phrases."""
+    text = _words(utterance)
+    hits = []
+    for name, options in phrases.items():
+        for phrase in options:
+            p = _words(phrase)
+            if not p:
+                continue
+            for m in re.finditer(r"(?<!\w)" + re.escape(p) + r"(?!\w)", text):
+                hits.append((m.start(), m.end(), name, p))
+    hits.sort(key=lambda h: (-(h[1] - h[0]), h[0]))
+    taken, out = [], []
+    for start, end, name, p in hits:
+        if any(start < e and s < end for s, e in taken):
+            continue
+        taken.append((start, end))
+        out.append((name, start, p))
+    return sorted(out, key=lambda x: x[1])
+
+
 class AnswerReader:
     """Commands from teacher-core's vocab, and answers from the teacher's own
     ``parse_answer(utterance, problem, lang)`` (None when it hears none)."""
@@ -231,6 +279,12 @@ class AnswerReader:
         pause" against its own answer "en lille pause, hvor du rører dig"."""
         text = f" {_words(utterance)} "
         return max((len(p) for p in self.phrases(name, core) if p and f" {p} " in text), default=0)
+
+    def found(self, utterance: str, names: List[str], core: bool = False) -> List[Tuple[str, int, str]]:
+        """``speech.found`` with the phrases of these vocs (the teacher's own
+        first): ``[(name, position, phrase)]``, the longest winning where they
+        overlap – for a multiple-choice ``parse_answer``."""
+        return found(utterance, {n: self.phrases(n, core) for n in names})
 
     def command(self, utterance: str) -> Optional[str]:
         """The command said – the one with the longest phrase, if more match."""

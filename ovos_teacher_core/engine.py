@@ -155,6 +155,7 @@ class Problem:
     hints: List[Step] = field(default_factory=list)     # a small nudge first, nearly the answer last
     mistakes: Dict[Any, str] = field(default_factory=dict)
     nearly: List[Any] = field(default_factory=list)     # answers that are "nearly"
+    explain_after_right: Optional[bool] = None          # say the steps after a right answer too (None: the engine's)
     # filled in by Engine.generate
     engine: str = ""
     level: str = ""
@@ -195,6 +196,8 @@ class Engine:
     voice_fit: str = VOICE
     params: List[Param] = []
     levels: List[Level] = []
+    explain_after_right: bool = False   # say the working after a right answer too (Problem can override)
+    max_hints: Optional[int] = None     # with a hint(problem, given, n) hook: how many it may give
 
     # ---- levels --------------------------------------------------------
     def level(self, level_id: str) -> Level:

@@ -32,7 +32,7 @@ from . import adaptive
 from .board import Board
 from .speech import AnswerReader, _words, in_lang
 from .safety import Safety
-from .engine import Level, Engine, Problem, Verdict
+from .engine import Level, Engine, Problem, Step, Verdict
 
 
 @dataclass
@@ -390,15 +390,26 @@ class Session:
         """One problem on your own. Returns (result, mistake)."""
         q = self.question(p)
         line, hints, tries, mistake = q, 0, 0, None
+        given, taken = None, set()          # the last answer, and choices a hint took away
         self.board.solving = True
+
+        def hint():
+            nonlocal hints
+            step = self.hint_for(engine, p, hints, given, taken)
+            hints += 1
+            if step is None:
+                return False
+            self.say(step.key, step.data)
+            return True
+
         while True:
             kind, value = yield from self.ask(line, p)
             line = q
             if kind == "command" and value == "hint":
-                if hints < len(p.hints):
-                    self.say(p.hints[hints].key, p.hints[hints].data)
-                    hints += 1
-                    line = self.r.pair("ask_again")
+                while hints < self._hint_count(engine, p):
+                    if hint():
+                        line = self.r.pair("ask_again")
+                        break
                 else:
                     self.say("no_more_hints")
                 continue
@@ -410,14 +421,17 @@ class Session:
             if kind != "answer":
                 self.say("didnt_understand")
                 continue
+            given = value
             check = engine.check(p, value)
             if check.right:
                 self.board.step = len(p.steps)
                 if hints or tries:
                     self.say("right_after_help", {"answer": p.answer})
+                    self._explain_right(engine, p)
                     return adaptive.RIGHT_WITH_HELP, mistake
                 self.say("right_streak" if streak >= 2 else "right",
                          {"answer": p.answer, "streak": streak + 1})
+                self._explain_right(engine, p)
                 return adaptive.RIGHT, None
             tries += 1
             mistake = check.mistake or mistake
@@ -426,9 +440,9 @@ class Session:
                 self.say("nearly" if check.verdict == Verdict.NEARLY else "not_quite")
                 if check.mistake and self.r.has("mistake_" + check.mistake):
                     self.say("mistake_" + check.mistake, data)
-                elif hints < len(p.hints):
-                    self.say(p.hints[hints].key, p.hints[hints].data)
-                    hints += 1
+                else:
+                    while hints < self._hint_count(engine, p) and not hint():
+                        pass
                 line = self.r.pair("try_again")
                 continue
             self.say("explain_intro")
@@ -436,6 +450,46 @@ class Session:
             self.answer(p)
             return adaptive.WRONG, mistake
 
+    def _explain_right(self, engine: Engine, p: Problem):
+        """The working after a right answer too, when the engine or the problem
+        asks for it (``explain_after_right``) – "what is in common, and what is
+        different" is worth hearing also when you knew it."""
+        flag = getattr(p, "explain_after_right", None)
+        if flag is None:
+            flag = getattr(engine, "explain_after_right", False)
+        if flag and p.steps:
+            self.steps(p)
+
+    @staticmethod
+    def _hint_count(engine: Engine, p: Problem) -> int:
+        return getattr(engine, "max_hints", None) or len(p.hints)
+
+    def hint_for(self, engine: Engine, p: Problem, n: int, given=None, taken=None) -> Optional[Step]:
+        """The ``n``-th hint, knowing the answer just given.
+
+        An engine may make it itself: ``hint(problem, given, n)`` returning a
+        Step (or None for none). Otherwise it is ``p.hints[n]`` – and a hint
+        with a ``not_it`` field (or the built-in ``Step("hint_not_it")``) on a
+        choice problem gets a wrong choice that isn't the one just said, nor
+        one already taken away: "it isn't Easter"."""
+        own = getattr(engine, "hint", None)
+        if callable(own):
+            step = own(p, given, n)
+            if step is not None or not p.hints:
+                return step
+        if n >= len(p.hints):
+            return None
+        step = p.hints[n]
+        if step.key == "hint_not_it" or "not_it" in (step.data or {}):
+            taken = taken if taken is not None else set()
+            left = [c for c in (p.choices or []) if not _same(c, p.answer)
+                    and not (given is not None and _same(c, given)) and c not in taken]
+            if not left:
+                return None
+            pick = self.rng.choice(left)
+            taken.add(pick)
+            step = Step(step.key, {**(step.data or {}), "not_it": pick})
+        return step
 
 def _same(a, b):
     try:
@@ -581,6 +635,8 @@ class Lesson(Session):
         st["level"] = st.get("level") or self.level
         if self.mode == "review" and self.total:
             t.progress.reviewed(ln, t.id, eid, self.level, passed=self.right >= self.total - 1)
+        if not stopped and self.total:
+            t.progress.covered(ln, t.id, eid)
         pattern = adaptive.mistake_pattern(st)
         t.progress.save()
         if stopped and not self.total:

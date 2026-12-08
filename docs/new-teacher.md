@@ -245,6 +245,48 @@ The microphone opens, `converse` lets that sentence through to the pipeline,
 and the lesson goes on when one of the `until` events comes (default
 `ovos.utterance.handled`). "Stop" said then stops the lesson the usual way.
 
+### The working after a right answer, and hints that know the answer
+
+- `explain_after_right = True` on an engine (or `Problem(..., explain_after_right=True)`
+  for one problem) says the steps after a right answer too – in a lesson, when
+  doing one together, and in the quiz. "What is in common, and what is
+  different" is worth hearing also when you knew it.
+- On a choice problem, `Step("hint_not_it")` (or any hint with a `not_it`
+  field) is filled with a wrong choice that isn't the one just said, nor one
+  already taken away: "It isn't Easter."
+- Or the engine makes its hints itself: `hint(problem, given, n)` returning a
+  `Step` (or None), with `max_hints` saying how many it may give.
+
+### Small helpers
+
+- An answer from `answer_question()` that names an `engine` offers a lesson in
+  that topic ("Shall we practise public domain a bit?") and starts it on yes –
+  no `after_answer` override needed. `"lesson": False` turns it off.
+- `speech.found(utterance, {name: phrases})`, or `self.t.reader.found(utterance,
+  ["opt_gratis", "opt_free"])`, finds every phrase of several vocs with where
+  it was said; where they overlap the longest wins ("free of charge" is gratis,
+  not free). For a multiple-choice `parse_answer`.
+- `renderer.value("countries", "dk")` reads `locale/<lang>/countries.value`
+  (`key,value` lines), with en-US for keys the language lacks.
+- `grade_in()` hears school years said as ordinals – "første klasse", "fourth
+  grade", "cuarto de la ESO" (`grade_ordinals.json`).
+
+### Keeping only what was gone through
+
+A teacher where what a child answers could say something about them (rights,
+religion, the body, the brain) keeps only that a topic was gone through:
+
+```python
+from ovos_teacher_core.progress import TopicsProgress
+
+def make_progress(self, path, owner):
+    return TopicsProgress(path, owner=owner)
+```
+
+Within a session the levels move as usual, in memory only; the learners file
+gets `{"<topic>": {"covered_at": …}}` and nothing else, and the staff room
+lists it as "Gone through".
+
 ### Keeping children safe
 
 Every teacher has the safety layer, and it can't be turned off. When a child
