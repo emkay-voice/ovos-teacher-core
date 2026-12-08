@@ -25,7 +25,7 @@ subject's own, which every teacher has: ``topic_<engine>``,
 ``pattern_<mistake>``.
 """
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
 from . import adaptive
@@ -54,6 +54,8 @@ class Teacher:
     progress: "object"            # progress.Progress
     practice_count: int = 6
     explain: str = "normal"       # "short": skip "I show you" when the level is known
+    screen: bool = True           # False: no screen – levels that need one are left out
+    told: dict = field(default_factory=dict)   # what has been said once already (shared by lessons)
 
 
 class _Stop(Exception):
@@ -327,6 +329,8 @@ class Lesson(Session):
         st = teacher.progress.state(learner, teacher.id, engine_id)
         self.placing = teacher.progress.tried(learner, teacher.id, engine_id) == 0
         self.level = level or st.get("level") or adaptive.start_level(self.engine, learner["grade"])
+        self.left_out = not teacher.screen and len(self.engine.usable_levels(False)) < len(self.engine.levels)
+        self.level = self._usable(self.level)
         self.mode = mode
         self.count = count or {"review": 4, "explain": 3}.get(mode, teacher.practice_count)
         known = st["levels"].get(self.level, {}).get("tried", 0) > 0
@@ -345,12 +349,35 @@ class Lesson(Session):
     def _topic(self):
         return self.r.line("topic_" + self.engine.id)
 
+    def _usable(self, level_id: str, step: int = 0) -> str:
+        """``level_id`` if it can be done here, else the nearest one that can – a
+        lower one first (``step`` -1/+1: only further down/up). Without a screen,
+        levels that need one are left out."""
+        if self.t.screen or not self.engine.needs_screen(level_id):
+            if step == 0:
+                return level_id
+        ids = [lvl.id for lvl in self.engine.levels]
+        i = ids.index(level_id)
+        ok = lambda k: self.t.screen or not self.engine.needs_screen(ids[k])
+        if step:
+            k = i + step
+            while 0 <= k < len(ids) and not ok(k):
+                k += step
+            return ids[k] if 0 <= k < len(ids) else None
+        for k in list(range(i - 1, -1, -1)) + list(range(i + 1, len(ids))):
+            if ok(k):
+                return ids[k]
+        return level_id
+
     def _run(self):
         name = self.learner["name"]
         self.board.clear(self._topic())
         key = {"lesson": "lesson_intro", "explain": "explain_again", "quick": "quick_intro",
                "review": "lesson_review"}[self.mode]
         self.say(key, {"topic": self._topic(), "name": name, "count": self.count})
+        if self.left_out and not self.t.told.get("screen"):
+            self.t.told["screen"] = True          # once: some of this needs a screen
+            self.say("screen_left_out", {"topic": self._topic()})
         if "show" in self.phases:
             if self.r.has("intro_" + self.engine.id):
                 self.say("intro_" + self.engine.id)
@@ -380,20 +407,20 @@ class Lesson(Session):
         if self.mode == "review":
             return
         step = adaptive.move(self.results, self.placing)
-        idx = self.engine.level_index(self.level)
         data = {"topic": self._topic(), "name": ln["name"]}
         if step == "up":
             old = self.level
-            if idx + 1 < len(self.engine.levels):
-                self.level = self.engine.levels[idx + 1].id
+            nxt = self._usable(self.level, +1)
+            if nxt:
+                self.level = nxt
                 self.levels_up += 1
                 self.say("level_up", data)
             else:
                 self.say("top_level", data)
             t.progress.set_level(ln, t.id, eid, self.level, mastered=old)
             self.results = []
-        elif step == "down" and idx > 0:
-            self.level = self.engine.levels[idx - 1].id
+        elif step == "down" and self._usable(self.level, -1):
+            self.level = self._usable(self.level, -1)
             self.placing = False
             t.progress.set_level(ln, t.id, eid, self.level)
             self.say("level_down", data)

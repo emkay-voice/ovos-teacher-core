@@ -265,3 +265,25 @@ def test_punctuation_after_another_language_goes_with_it():
     assert parts("Ja, <lang=de-DE>für</lang>! Godt, at du blev ved.") == [
         ("Ja,", None), ("für!", "de-DE"), ("Godt, at du blev ved.", None)]
     assert parts("<lang=en-US>dog</lang> – <lang=de-DE>Hund</lang>.") == [("dog –", "en-US"), ("Hund.", "de-DE")]
+
+
+def test_without_a_screen_levels_that_need_one_are_left_out(tmp_path):
+    from ovos_teacher_core.lesson import Lesson
+    t = make_teacher(tmp_path)
+    eng = t.engines["capitals"]
+    first, second = eng.levels[0], eng.levels[1]
+    second.screen = True
+    try:
+        learner = t.progress.add("emil", "g5")
+        t.screen = False
+        lesson = Lesson(t, learner, "capitals", level=second.id)
+        assert lesson.level == first.id and lesson.left_out          # the nearest one without a picture
+        lines = lesson.start().lines
+        assert any("skærm" in line for line in lines)                 # said once …
+        again = Lesson(t, learner, "capitals", level=second.id)
+        assert not any("skærm" in line for line in again.start().lines)   # … not every lesson
+        assert lesson._usable(first.id, +1) != second.id
+        t.screen = True
+        assert Lesson(t, learner, "capitals", level=second.id).level == second.id
+    finally:
+        second.screen = False

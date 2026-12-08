@@ -337,3 +337,17 @@ def test_a_teacher_can_answer_its_own_questions_with_an_offer(skill, monkeypatch
     skill.handle_question_action(Message("question:action", {"skill_id": skill.skill_id,
                                                               "callback_data": answer["callback_data"]}))
     assert skill.said[-1] == "Dog is <lang=de-DE>Hund</lang>." and after == ["dog"]
+
+
+def test_a_topic_that_needs_a_screen_is_not_taught_without_one(skill, monkeypatch):
+    set_lang(skill, monkeypatch, "en-US")
+    skill.progress.add("emil", "g5")
+    eng = skill.engines["capitals"]
+    monkeypatch.setattr(type(eng), "voice_fit", "screen")
+    skill.settings["show_board"] = False
+    try:
+        assert not skill.can_teach("capitals")
+        skill.handle_lesson(Message("x", {"utterance": "teach me capitals", "topic": "capitals"}))
+        assert "needs a screen" in skill.said[-1]
+    finally:
+        skill.settings["show_board"] = True

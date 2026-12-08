@@ -71,7 +71,7 @@ def load_levels(engine: Engine, folder: str) -> Engine:
     if isfile(path):
         with open(path, encoding="utf-8") as f:
             data = yaml.safe_load(f) or []
-        engine.levels = [Level(d["id"], d["grade"], d.get("params", {})) for d in data]
+        engine.levels = [Level(d["id"], d["grade"], d.get("params", {}), bool(d.get("screen", False))) for d in data]
     return engine
 
 

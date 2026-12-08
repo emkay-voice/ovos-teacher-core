@@ -141,6 +141,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         self._session = None
         self._board_shown = False
         self._heard = queue.Queue()
+        self._told = {}                     # said once while the skill runs ("some of this needs a screen")
         super().__init__(*args, **kwargs)
 
     def initialize(self):
@@ -193,7 +194,25 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             reader=AnswerReader(lang, self.parse_answer, roots),
             progress=self.progress,
             practice_count=int(self.settings.get("practice_count", self.practice_count)),
-            explain=self.settings.get("explain", "normal"))
+            explain=self.settings.get("explain", "normal"),
+            screen=self.has_screen(), told=self._told)
+
+    def has_screen(self) -> bool:
+        """Is there a screen to draw on? "Write on the screen" in the control
+        panel: off on a device without one, and then the levels that need a
+        picture are left out (said once)."""
+        return bool(self.settings.get("show_board", True))
+
+    def can_teach(self, eid: str) -> bool:
+        """Has the topic anything that can be done here – with or without a screen?"""
+        return bool(self.engines[eid].usable_levels(self.has_screen()))
+
+    def _screen_only(self, eid: str) -> bool:
+        """Say so, if the topic needs a screen this device doesn't have."""
+        if eid and eid in self.engines and not self.can_teach(eid):
+            self._say("needs_screen", {"topic": self._teacher().renderer.line("topic_" + eid)})
+            return True
+        return False
 
     # ---- speaking in more than one language ------------------------------------
     ANSWER_MODES = ("speech", "text", "either")
@@ -367,13 +386,14 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         """(engine_id, level, mode) when the learner asks for no topic:
         a review that is due first, else the topic in their grade they have
         practised least."""
-        due = [d for d in self.progress.due(learner, self.teacher_id) if d[0] in self.engines]
+        due = [d for d in self.progress.due(learner, self.teacher_id) if d[0] in self.engines and self.can_teach(d[0])
+               and (self.has_screen() or not self.engines[d[0]].needs_screen(d[1]))]
         if due:
             return due[0][0], due[0][1], "review"
         grade = learner["grade"]
         mapped = [ref.split("/")[0] for ref in self.curriculum.levels_for(grade)]
-        candidates = [e for e in mapped if e in self.engines] or \
-            [e.id for e in self.engines.values() if in_band(grade, e.grade_from, e.grade_to)] or \
+        candidates = [e for e in mapped if e in self.engines and self.can_teach(e)] or \
+            [e.id for e in self.engines.values() if in_band(grade, e.grade_from, e.grade_to) and self.can_teach(e.id)] or \
             sorted(self.engines, key=lambda eid: abs(GRADE_IDS.index(self.engines[eid].grade_from)
                                                      - GRADE_IDS.index(grade)))[:1]
         eid = min(candidates, key=lambda e: self.progress.tried(learner, self.teacher_id, e))
@@ -491,6 +511,8 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         if not eid:
             eid, level, chosen = self.choose(learner)
             mode = chosen if mode == "lesson" else mode
+        if self._screen_only(eid):
+            return
         if mode == "explain" and self.voc_match_core(utterance, "from_start"):
             level = self.engines[eid].levels[0].id
         self.run(Lesson(self._teacher(), learner, eid, level=level, mode=mode))
@@ -515,6 +537,8 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             return
         utt = message.data.get("utterance", "")
         eid = self.engine_for(message.data.get("topic") or utt, learner) or self.choose(learner)[0]
+        if self._screen_only(eid):
+            return
         count = default_parse(message.data.get("count") or "", None, self.lang) or self.practice_count
         self.run(Lesson(self._teacher(), learner, eid, mode="quick", count=max(1, min(int(count), 30))))
 

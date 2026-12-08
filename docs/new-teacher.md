@@ -69,6 +69,25 @@ g5:
 
 The map is your own reading of the curricula; say so in the README.
 
+**Without a screen.** An engine says how well it works by voice
+(`voice_fit`: `VOICE`, `BOTH` or `SCREEN`). A level that can only be done with
+the picture – reading the biggest slice of a pie chart, finishing half a
+figure – gets `screen: true`:
+
+```yaml
+- id: biggest_slice
+  grade: g3
+  screen: true
+  params: {forms: [biggest]}
+```
+
+When "Write on the screen" is off in the control panel (a device without a
+screen), teacher-core leaves those levels out: a lesson goes to the nearest
+level that works by voice and says so once, levelling up skips them, and a
+topic with nothing left ("SCREEN" or every level marked) is not chosen and is
+answered with "that needs a screen". `engine.usable_levels(screen)` and
+`skill.can_teach(eid)` tell you what is left.
+
 ## 4. The texts, as OpenVoiceOS resource files
 
 In `locale/<lang>/` (for example `en-US`, `da-DK`):

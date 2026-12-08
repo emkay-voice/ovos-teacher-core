@@ -117,6 +117,7 @@ class Level:
     id: str
     grade: str
     params: Dict[str, Any] = field(default_factory=dict)
+    screen: bool = False          # needs the screen (a picture to read off); left out without one
 
 
 @dataclass
@@ -204,6 +205,15 @@ class Engine:
 
     def level_index(self, level_id: str) -> int:
         return [lvl.id for lvl in self.levels].index(level_id)
+
+    def needs_screen(self, level_id: str) -> bool:
+        """Can this level only be done with the screen? The whole engine when its
+        ``voice_fit`` is SCREEN, else the level marked ``screen: true``."""
+        return self.voice_fit == SCREEN or self.level(level_id).screen
+
+    def usable_levels(self, screen: bool = True) -> List[Level]:
+        """The levels that can be done – all of them with a screen."""
+        return [lvl for lvl in self.levels if screen or not self.needs_screen(lvl.id)]
 
     def resolve(self, level: Level) -> Dict[str, Any]:
         """The level's knobs with defaults filled in, checked."""
