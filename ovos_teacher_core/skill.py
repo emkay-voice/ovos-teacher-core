@@ -519,7 +519,9 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             return
         data = message.data.get("callback_data") or {}
         if data.get("answer"):
-            self.speak(data["answer"], wait=True)
+            # not wait=True: on Emkay the wait for the sound to end held up
+            # everything else; the offer below is said after it anyway
+            self.speak(data["answer"])
         self.activate()
         r = self._teacher().renderer
         offer = "qa_offer_how" if data.get("kind") == "problem" else "qa_offer_example"
