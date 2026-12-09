@@ -322,7 +322,7 @@ and nothing about it is kept. Nothing to do for a new teacher; read
 [safety.md](safety.md) before writing a teacher about sensitive subjects.
 
 It is part of what an Emkay teacher is, so say it in the teacher's README
-too: a section "Keeping children safe, and calm mode" before "Settings",
+too: a section "Safe and calm" before "Settings",
 pointing to [safety.md](safety.md) and [calm.md](calm.md) – the maths
 teacher's README has one to copy.
 
