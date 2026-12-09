@@ -1,11 +1,11 @@
 {
  "teacher.learners": "Lernende",
  "teacher.learner.meta": "{topics}",
- "teacher.learners.empty": "Noch keine Lernenden. Sag „Sofie ist dran“ – mit dem Namen des Kindes –, um eins hinzuzufügen.",
+ "teacher.learners.empty": "Noch keine Lernenden. Sag „Sofie ist dran“ – mit deinem Namen oder dem von dem, der lernt –, um jemanden hinzuzufügen.",
  "teacher.practice_count": "Aufgaben pro Stunde",
- "teacher.practice_count.hint": "Wie viele Aufgaben das Kind nach dem Beispiel und der gemeinsamen Aufgabe allein löst.",
+ "teacher.practice_count.hint": "Wie viele Aufgaben man nach dem Beispiel und der gemeinsamen Aufgabe allein löst.",
  "teacher.explain": "Erklären",
- "teacher.explain.hint": "Ob eine Stufe, die das Kind schon kann, mit einer gemeinsamen Aufgabe beginnt.",
+ "teacher.explain.hint": "Ob eine Stufe, die man schon kann, mit einer gemeinsamen Aufgabe beginnt.",
  "teacher.explain.normal": "Erst eine zusammen",
  "teacher.explain.short": "Direkt zum Üben",
  "teacher.show_board": "Auf den Bildschirm schreiben",
@@ -14,7 +14,7 @@
  "teacher.demo_pause": "Pause in der Vorführung (Sekunden)",
  "teacher.demo_pause.hint": "„Zeig mir alle Beispiele“ geht jedes Thema mit einem vorgerechneten Beispiel durch – „zeig mir Beispiele für Prozent“ ein Thema auf jeder Stufe. Das ist die Pause zwischen den Beispielen; sag „stopp“, um aufzuhören.",
  "teacher.answer_seconds": "Bedenkzeit (Sekunden)",
- "teacher.answer_seconds.hint": "Wie lange der Lehrer still auf eine Antwort wartet – und ab und zu wieder zuhört –, bevor er noch einmal fragt. Manche Kinder denken gern lange nach.",
+ "teacher.answer_seconds.hint": "Wie lange der Lehrer still auf eine Antwort wartet – und ab und zu wieder zuhört –, bevor er noch einmal fragt. Manche denken gern lange nach.",
  "teacher.report": "Als PDF herunterladen",
  "teacher.report_all": "Alle Lernenden als PDF",
  "teacher.answer_questions": "Fragen beantworten",
@@ -22,5 +22,5 @@
  "teacher.staffroom": "Alle Lehrer als PDF",
  "teacher.staffroom_all": "Alle Lernenden: alle Lehrer als PDF",
  "teacher.calm": "Ruhiger Modus",
- "teacher.calm.hint": "Ruhigen Modus für dieses Kind ein- oder ausschalten"
+ "teacher.calm.hint": "Ruhigen Modus für diese Person ein- oder ausschalten"
 }

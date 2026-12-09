@@ -1,11 +1,11 @@
 {
- "teacher.learners": "Alumnos",
+ "teacher.learners": "Perfiles",
  "teacher.learner.meta": "{topics}",
- "teacher.learners.empty": "Todavía no hay alumnos. Di «le toca a Sofía», con el nombre del niño, para añadir uno.",
+ "teacher.learners.empty": "Todavía no hay perfiles. Di «le toca a Sofía», con tu nombre o el de quien aprende, para añadir uno.",
  "teacher.practice_count": "Ejercicios por clase",
- "teacher.practice_count.hint": "Cuántos ejercicios hace el alumno solo después del ejemplo y del que se hace juntos.",
+ "teacher.practice_count.hint": "Cuántos ejercicios hace cada uno solo después del ejemplo y del que se hace juntos.",
  "teacher.explain": "Explicación",
- "teacher.explain.hint": "Si un nivel que el alumno ya conoce empieza con uno hecho juntos.",
+ "teacher.explain.hint": "Si un nivel que ya se conoce empieza con uno hecho juntos.",
  "teacher.explain.normal": "Primero uno juntos",
  "teacher.explain.short": "Directo a practicar",
  "teacher.show_board": "Escribir en la pantalla",
@@ -14,13 +14,13 @@
  "teacher.demo_pause": "Pausa en la demostración (segundos)",
  "teacher.demo_pause.hint": "«Enséñame todos los ejemplos» recorre cada tema con un ejemplo resuelto; «enséñame ejemplos de porcentajes», un tema en cada nivel. Esta es la pausa entre ejemplos; di «para» para terminar.",
  "teacher.answer_seconds": "Tiempo para pensar (segundos)",
- "teacher.answer_seconds.hint": "Cuánto espera el profesor en silencio una respuesta, volviendo a escuchar de vez en cuando, antes de preguntar otra vez. A algunos niños les gusta pensar mucho rato.",
+ "teacher.answer_seconds.hint": "Cuánto espera el profesor en silencio una respuesta, volviendo a escuchar de vez en cuando, antes de preguntar otra vez. A algunas personas les gusta pensar mucho rato.",
  "teacher.report": "Descargar en PDF",
- "teacher.report_all": "Todos los alumnos en PDF",
+ "teacher.report_all": "Todos los perfiles en PDF",
  "teacher.answer_questions": "Responder preguntas",
  "teacher.answer_questions.hint": "Responder a las preguntas sobre la materia que se le hacen al asistente («¿qué es un denominador?», «¿cuánto es 47 por 23?») antes que Wikipedia o la calculadora, y ofrecer enseñar cómo se hace.",
  "teacher.staffroom": "Todos los profesores en PDF",
- "teacher.staffroom_all": "Todos los alumnos: todos los profesores en PDF",
+ "teacher.staffroom_all": "Todos los perfiles: todos los profesores en PDF",
  "teacher.calm": "Modo tranquilo",
- "teacher.calm.hint": "Modo tranquilo sí o no para este alumno"
+ "teacher.calm.hint": "Modo tranquilo sí o no para este perfil"
 }

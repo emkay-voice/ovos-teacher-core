@@ -1,11 +1,11 @@
 {
- "teacher.learners": "Allievi",
+ "teacher.learners": "Profili",
  "teacher.learner.meta": "{topics}",
- "teacher.learners.empty": "Ancora nessun allievo. Di' «tocca a Sofia», con il nome del bambino, per aggiungerne uno.",
+ "teacher.learners.empty": "Ancora nessun profilo. Di' «tocca a Sofia», con il tuo nome o quello di chi impara, per aggiungerne uno.",
  "teacher.practice_count": "Esercizi per lezione",
- "teacher.practice_count.hint": "Quanti esercizi fa l'allievo da solo dopo l'esempio e quello fatto insieme.",
+ "teacher.practice_count.hint": "Quanti esercizi si fanno da soli dopo l'esempio e quello fatto insieme.",
  "teacher.explain": "Spiegazione",
- "teacher.explain.hint": "Se un livello che l'allievo conosce già comincia con un esercizio fatto insieme.",
+ "teacher.explain.hint": "Se un livello già conosciuto comincia con un esercizio fatto insieme.",
  "teacher.explain.normal": "Prima uno insieme",
  "teacher.explain.short": "Subito all'esercizio",
  "teacher.show_board": "Scrivi sullo schermo",
@@ -14,13 +14,13 @@
  "teacher.demo_pause": "Pausa nella dimostrazione (secondi)",
  "teacher.demo_pause.hint": "«Fammi vedere tutti gli esempi» passa ogni argomento con un esempio svolto; «fammi vedere esempi di percentuali» un argomento a ogni livello. Questa è la pausa tra gli esempi; di' «stop» per finire.",
  "teacher.answer_seconds": "Tempo per pensare (secondi)",
- "teacher.answer_seconds.hint": "Quanto aspetta in silenzio l'insegnante una risposta, riascoltando ogni tanto, prima di chiedere di nuovo. Ad alcuni bambini piace pensarci a lungo.",
+ "teacher.answer_seconds.hint": "Quanto aspetta in silenzio l'insegnante una risposta, riascoltando ogni tanto, prima di chiedere di nuovo. Ad alcuni piace pensarci a lungo.",
  "teacher.report": "Scarica in PDF",
- "teacher.report_all": "Tutti gli allievi in PDF",
+ "teacher.report_all": "Tutti i profili in PDF",
  "teacher.answer_questions": "Rispondi alle domande",
  "teacher.answer_questions.hint": "Rispondi alle domande sulla materia fatte all'assistente («che cos'è un denominatore?», «quanto fa 47 per 23?») prima di Wikipedia o della calcolatrice, e offri di mostrare come si fa.",
  "teacher.staffroom": "Tutti gli insegnanti in PDF",
- "teacher.staffroom_all": "Tutti gli alunni: tutti gli insegnanti in PDF",
+ "teacher.staffroom_all": "Tutti i profili: tutti gli insegnanti in PDF",
  "teacher.calm": "Modalità calma",
- "teacher.calm.hint": "Modalità calma sì o no per questo alunno"
+ "teacher.calm.hint": "Modalità calma sì o no per questo profilo"
 }

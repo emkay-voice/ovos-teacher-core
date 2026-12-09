@@ -1,11 +1,11 @@
 {
- "teacher.learners": "Alunos",
+ "teacher.learners": "Perfis",
  "teacher.learner.meta": "{topics}",
- "teacher.learners.empty": "Ainda não há alunos. Diga «é a vez da Sofia», com o nome da criança, para adicionar um.",
+ "teacher.learners.empty": "Ainda não há perfis. Diga «é a vez da Sofia», com o seu nome ou o de quem aprende, para adicionar um.",
  "teacher.practice_count": "Exercícios por aula",
- "teacher.practice_count.hint": "Quantos exercícios o aluno faz sozinho depois do exemplo e do que é feito junto.",
+ "teacher.practice_count.hint": "Quantos exercícios cada um faz sozinho depois do exemplo e do que é feito junto.",
  "teacher.explain": "Explicação",
- "teacher.explain.hint": "Se um nível que o aluno já conhece começa com um feito junto.",
+ "teacher.explain.hint": "Se um nível já conhecido começa com um feito junto.",
  "teacher.explain.normal": "Primeiro um junto",
  "teacher.explain.short": "Direto para a prática",
  "teacher.show_board": "Escrever na tela",
@@ -14,13 +14,13 @@
  "teacher.demo_pause": "Pausa na demonstração (segundos)",
  "teacher.demo_pause.hint": "«Me mostra todos os exemplos» passa por cada tema com um exemplo resolvido; «me mostra exemplos de porcentagem», um tema em cada nível. Essa é a pausa entre exemplos; diga «para» para terminar.",
  "teacher.answer_seconds": "Tempo para pensar (segundos)",
- "teacher.answer_seconds.hint": "Quanto tempo o professor espera em silêncio por uma resposta, voltando a ouvir de vez em quando, antes de perguntar de novo. Algumas crianças gostam de pensar bastante.",
+ "teacher.answer_seconds.hint": "Quanto tempo o professor espera em silêncio por uma resposta, voltando a ouvir de vez em quando, antes de perguntar de novo. Algumas pessoas gostam de pensar bastante.",
  "teacher.report": "Baixar em PDF",
- "teacher.report_all": "Todos os alunos em PDF",
+ "teacher.report_all": "Todos os perfis em PDF",
  "teacher.answer_questions": "Responder perguntas",
  "teacher.answer_questions.hint": "Responder às perguntas sobre a matéria feitas ao assistente («o que é um denominador?», «quanto é 47 vezes 23?») antes da Wikipédia ou da calculadora, e oferecer mostrar como se faz.",
  "teacher.staffroom": "Todos os professores em PDF",
- "teacher.staffroom_all": "Todos os alunos: todos os professores em PDF",
+ "teacher.staffroom_all": "Todos os perfis: todos os professores em PDF",
  "teacher.calm": "Modo calmo",
- "teacher.calm.hint": "Modo calmo ligado ou desligado para este aluno"
+ "teacher.calm.hint": "Modo calmo ligado ou desligado para este perfil"
 }

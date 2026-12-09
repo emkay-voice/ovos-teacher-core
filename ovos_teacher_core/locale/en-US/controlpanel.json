@@ -1,7 +1,7 @@
 {
  "teacher.learners": "Learners",
  "teacher.learner.meta": "{topics}",
- "teacher.learners.empty": "No learners yet. Say \"it's Sofie's turn\" – with the child's own name – to add one.",
+ "teacher.learners.empty": "No learners yet. Say \"it's Sofie's turn\" – with your own name, or the name of whoever is learning – to add one.",
  "teacher.practice_count": "Problems per lesson",
  "teacher.practice_count.hint": "How many the learner does on their own after the example and the one done together.",
  "teacher.explain": "Explaining",
@@ -14,7 +14,7 @@
  "teacher.demo_pause": "Pause in the demo (seconds)",
  "teacher.demo_pause.hint": "\"Show me all the examples\" goes through every topic with one worked example – \"show me examples of percentages\" one topic at every level. This is the pause between examples; say \"stop\" to end it.",
  "teacher.answer_seconds": "Time to think (seconds)",
- "teacher.answer_seconds.hint": "How long the teacher waits quietly for an answer – listening again now and then – before asking once more. Some children like a long think.",
+ "teacher.answer_seconds.hint": "How long the teacher waits quietly for an answer – listening again now and then – before asking once more. Some people like a long think.",
  "teacher.report": "Download as PDF",
  "teacher.report_all": "All learners as PDF",
  "teacher.answer_questions": "Answer questions",

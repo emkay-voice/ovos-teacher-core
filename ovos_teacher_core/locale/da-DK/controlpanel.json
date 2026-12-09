@@ -1,11 +1,11 @@
 {
- "teacher.learners": "Elever",
+ "teacher.learners": "Profiler",
  "teacher.learner.meta": "{topics}",
- "teacher.learners.empty": "Ingen elever endnu. Sig \"det er Sofies tur\" – med barnets eget navn – for at tilføje en.",
+ "teacher.learners.empty": "Ingen profiler endnu. Sig \"det er Sofies tur\" – med dit eget navn eller navnet på den, der skal lære – for at tilføje en.",
  "teacher.practice_count": "Opgaver pr. lektion",
- "teacher.practice_count.hint": "Hvor mange eleven laver selv efter eksemplet og den, I tager sammen.",
+ "teacher.practice_count.hint": "Hvor mange man laver selv efter eksemplet og den, I tager sammen.",
  "teacher.explain": "Forklaring",
- "teacher.explain.hint": "Om et trin, eleven allerede kender, starter med én, I tager sammen.",
+ "teacher.explain.hint": "Om et trin, man allerede kender, starter med én, I tager sammen.",
  "teacher.explain.normal": "Én sammen først",
  "teacher.explain.short": "Direkte til øvelserne",
  "teacher.show_board": "Skriv på skærmen",
@@ -14,13 +14,13 @@
  "teacher.demo_pause": "Pause i gennemgangen (sekunder)",
  "teacher.demo_pause.hint": "»Vis mig alle eksempler« gennemgår alle emner med ét eksempel hver – »vis mig eksempler på procent« ét emne på alle niveauer. Det her er pausen mellem eksemplerne; sig »stop« for at slutte.",
  "teacher.answer_seconds": "Betænkningstid (sekunder)",
- "teacher.answer_seconds.hint": "Hvor længe læreren venter stille på et svar – og lytter igen undervejs – før den spørger igen. Nogle børn tænker længe, og det er helt fint.",
+ "teacher.answer_seconds.hint": "Hvor længe læreren venter stille på et svar – og lytter igen undervejs – før den spørger igen. Nogle tænker længe, og det er helt fint.",
  "teacher.report": "Hent som PDF",
- "teacher.report_all": "Alle elever som PDF",
+ "teacher.report_all": "Alle profiler som PDF",
  "teacher.answer_questions": "Svar på spørgsmål",
  "teacher.answer_questions.hint": "Svar på spørgsmål om faget, som assistenten får – \"hvad er en nævner?\", \"hvad er 47 gange 23?\" – før Wikipedia eller lommeregneren, og tilbyd at vise hvordan.",
  "teacher.staffroom": "Alle lærere som PDF",
- "teacher.staffroom_all": "Alle elever: alle lærere som PDF",
+ "teacher.staffroom_all": "Alle profiler: alle lærere som PDF",
  "teacher.calm": "Rolig tilstand",
- "teacher.calm.hint": "Rolig tilstand til eller fra for denne elev"
+ "teacher.calm.hint": "Rolig tilstand til eller fra for denne profil"
 }

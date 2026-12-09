@@ -363,7 +363,7 @@
   "En quiz i {topic} for {names}. {Rounds} runder – hver på sit eget niveau."
  ],
  "quiz_needs_two": [
-  "En quiz kræver mindst to elever. Fortæl mig, hvem der er med, ved at sige \"det er Sofies tur\"."
+  "En quiz kræver mindst to deltagere. Fortæl mig, hvem der er med, ved at sige \"det er Sofies tur\"."
  ],
  "quiz_score": [
   "{Name}: {points} point.",

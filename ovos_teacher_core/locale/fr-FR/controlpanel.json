@@ -1,11 +1,11 @@
 {
- "teacher.learners": "Élèves",
+ "teacher.learners": "Profils",
  "teacher.learner.meta": "{topics}",
- "teacher.learners.empty": "Pas encore d'élèves. Dites « c'est au tour de Sofie » – avec le prénom de l'enfant – pour en ajouter un.",
+ "teacher.learners.empty": "Pas encore de profils. Dites « c'est au tour de Sofie » – avec votre prénom ou celui de la personne qui apprend – pour en ajouter un.",
  "teacher.practice_count": "Exercices par leçon",
- "teacher.practice_count.hint": "Combien d'exercices l'élève fait seul après l'exemple et celui fait ensemble.",
+ "teacher.practice_count.hint": "Combien d'exercices on fait seul après l'exemple et celui fait ensemble.",
  "teacher.explain": "Explications",
- "teacher.explain.hint": "Si un niveau que l'élève connaît déjà commence par un exercice fait ensemble.",
+ "teacher.explain.hint": "Si un niveau déjà connu commence par un exercice fait ensemble.",
  "teacher.explain.normal": "D'abord un ensemble",
  "teacher.explain.short": "Directement à l'entraînement",
  "teacher.show_board": "Écrire à l'écran",
@@ -14,13 +14,13 @@
  "teacher.demo_pause": "Pause dans la démonstration (secondes)",
  "teacher.demo_pause.hint": "« Montre-moi tous les exemples » parcourt chaque thème avec un exemple résolu – « montre-moi des exemples de pourcentages » un thème à chaque niveau. C'est la pause entre les exemples ; dites « stop » pour arrêter.",
  "teacher.answer_seconds": "Temps de réflexion (secondes)",
- "teacher.answer_seconds.hint": "Combien de temps le professeur attend une réponse en silence – en réécoutant de temps en temps – avant de reposer la question. Certains enfants aiment réfléchir longtemps.",
+ "teacher.answer_seconds.hint": "Combien de temps le professeur attend une réponse en silence – en réécoutant de temps en temps – avant de reposer la question. Certains aiment réfléchir longtemps.",
  "teacher.report": "Télécharger en PDF",
- "teacher.report_all": "Tous les élèves en PDF",
+ "teacher.report_all": "Tous les profils en PDF",
  "teacher.answer_questions": "Répondre aux questions",
  "teacher.answer_questions.hint": "Répondre aux questions sur la matière posées à l'assistant – « c'est quoi un dénominateur ? », « combien font 47 fois 23 ? » – avant Wikipédia ou la calculatrice, et proposer de montrer comment faire.",
  "teacher.staffroom": "Tous les professeurs en PDF",
- "teacher.staffroom_all": "Tous les élèves : tous les professeurs en PDF",
+ "teacher.staffroom_all": "Tous les profils : tous les professeurs en PDF",
  "teacher.calm": "Mode calme",
- "teacher.calm.hint": "Mode calme activé ou désactivé pour cet élève"
+ "teacher.calm.hint": "Mode calme activé ou désactivé pour ce profil"
 }

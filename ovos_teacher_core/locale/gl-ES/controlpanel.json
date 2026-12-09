@@ -1,11 +1,11 @@
 {
- "teacher.learners": "Alumnos",
+ "teacher.learners": "Perfís",
  "teacher.learner.meta": "{topics}",
- "teacher.learners.empty": "Aínda non hai alumnos. Di «tócalle a Sofía», co nome do neno, para engadir un.",
+ "teacher.learners.empty": "Aínda non hai perfís. Di «tócalle a Sofía», co teu nome ou o de quen aprende, para engadir un.",
  "teacher.practice_count": "Exercicios por clase",
- "teacher.practice_count.hint": "Cantos exercicios fai o alumno só despois do exemplo e do que se fai xuntos.",
+ "teacher.practice_count.hint": "Cantos exercicios fai cada quen só despois do exemplo e do que se fai xuntos.",
  "teacher.explain": "Explicación",
- "teacher.explain.hint": "Se un nivel que o alumno xa coñece comeza cun feito xuntos.",
+ "teacher.explain.hint": "Se un nivel que xa se coñece comeza cun feito xuntos.",
  "teacher.explain.normal": "Primeiro un xuntos",
  "teacher.explain.short": "Directo a practicar",
  "teacher.show_board": "Escribir na pantalla",
@@ -14,13 +14,13 @@
  "teacher.demo_pause": "Pausa na demostración (segundos)",
  "teacher.demo_pause.hint": "«Ensíname todos os exemplos» percorre cada tema cun exemplo resolto; «ensíname exemplos de porcentaxes», un tema en cada nivel. Esta é a pausa entre exemplos; di «para» para rematar.",
  "teacher.answer_seconds": "Tempo para pensar (segundos)",
- "teacher.answer_seconds.hint": "Canto agarda o mestre en silencio unha resposta, volvendo escoitar de cando en vez, antes de preguntar outra vez. A algúns nenos gústalles pensar moito.",
+ "teacher.answer_seconds.hint": "Canto agarda o mestre en silencio unha resposta, volvendo escoitar de cando en vez, antes de preguntar outra vez. A algunhas persoas gústalles pensar moito.",
  "teacher.report": "Descargar en PDF",
- "teacher.report_all": "Todos os alumnos en PDF",
+ "teacher.report_all": "Todos os perfís en PDF",
  "teacher.answer_questions": "Responder preguntas",
  "teacher.answer_questions.hint": "Responder ás preguntas sobre a materia que se lle fan ao asistente («que é un denominador?», «canto é 47 por 23?») antes ca Wikipedia ou a calculadora, e ofrecer ensinar como se fai.",
  "teacher.staffroom": "Todos os mestres en PDF",
- "teacher.staffroom_all": "Todo o alumnado: todos os mestres en PDF",
+ "teacher.staffroom_all": "Todos os perfís: todos os mestres en PDF",
  "teacher.calm": "Modo tranquilo",
- "teacher.calm.hint": "Modo tranquilo si ou non para este alumno"
+ "teacher.calm.hint": "Modo tranquilo si ou non para este perfil"
 }

@@ -363,7 +363,7 @@
   "A quiz in {topic} for {names}. {rounds} rounds – each at your own level."
  ],
  "quiz_needs_two": [
-  "A quiz needs at least two learners. Tell me who's playing by saying \"it's Sofie's turn\"."
+  "A quiz needs at least two players. Tell me who's playing by saying \"it's Sofie's turn\"."
  ],
  "quiz_score": [
   "{Name}: {points} points.",
