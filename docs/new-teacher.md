@@ -93,6 +93,10 @@ answered with "that needs a screen". `engine.usable_levels(screen)` and
 
 In `locale/<lang>/` (for example `en-US`, `da-DK`):
 
+Write them for whoever is there – a child, a grown-up or a family – by
+[words.md](words.md): talk to "you", say "learner" when you must, and
+"child" only where it is true.
+
 | File | What |
 |---|---|
 | `lesson.intent` | "teach me {topic}", "teach me capitals" … – also `explain.intent` ("explain {topic} to me again"), `quick.intent`, `quiz.intent`, `homework.intent`, `homework_help.intent` ("help me with my homework" – the teacher asks what the problem is), `concept.intent` ("what does {concept} mean"), `progress.intent` if you want them |

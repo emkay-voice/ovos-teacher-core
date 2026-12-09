@@ -151,6 +151,10 @@ fit. "School time" makes a plan across all the teachers. See
 [examples/capitals](https://github.com/emkay-voice/ovos-teacher-core/blob/main/examples/capitals) – a whole, small teacher of European
 capitals – to copy.
 
+The teachers talk to whoever is there – a child, a grown-up or a family – and
+[docs/words.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/words.md)
+says which words they use for it.
+
 ## Learners and privacy
 
 Learners and their progress are kept in one JSON file on the device
@@ -199,7 +203,7 @@ credits. See [docs/DATA.md](https://github.com/emkay-voice/ovos-teacher-core/blo
 **Education**
 
 ## Tags
-#education #teacher #learning #kids
+#education #teacher #learning #family
 
 ## License
 
