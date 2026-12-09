@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#1E2735' width='50' height='50' style='vertical-align:bottom'/> ovos-teacher-core
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-teacher-core/main/icon.png' card_color='#1E2735' width='50' height='50' style='vertical-align:bottom'/> ovos-teacher-core
 
 > **Concept** – an idea being tried out: built, but not yet used day to day.
 > It may change a lot, or be dropped. Not in the Emkay store yet.
@@ -84,7 +84,7 @@ assistant gets the same answer, before anything else answers.
 room, the PDFs for parents, logs or anything synced later. The grown-up it is
 about can be a parent, and parents can see the progress.
 
-The helplines are in [helplines.json](ovos_teacher_core/helplines.json)
+The helplines are in [helplines.json](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/helplines.json)
 (Denmark, Sweden, Norway, Germany, the Netherlands, France, Spain, Italy,
 Portugal, Brazil, the UK and the US), each with its source and the date it was
 checked. Other countries get 112 and "tell a grown-up you feel safe with".
@@ -97,7 +97,7 @@ checked. Other countries get 112 and "tell a grown-up you feel safe with".
 > go into a store before that.
 
 All of it, and how a serious sentence is recognised, is in
-[docs/safety.md](docs/safety.md).
+[docs/safety.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/safety.md).
 
 ## Calm mode, and a break for everyone
 
@@ -111,7 +111,7 @@ time to answer. It is stored as `"calm": true` and nothing else – no label,
 no reason, no diagnosis.
 
 **"I need a break"** works for every child, calm mode or not: the lesson
-waits quietly and goes on where it stopped. See [docs/calm.md](docs/calm.md).
+waits quietly and goes on where it stopped. See [docs/calm.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/calm.md).
 
 ## Which teacher answers "teach me …"
 
@@ -119,36 +119,36 @@ With many teachers on one device, teacher-core's **teacher pipeline** decides
 who gets "teach me fractions", "shall we do some times tables" and "school
 time", in every language – the teacher of that topic, or a question when two
 fit. "School time" makes a plan across all the teachers. See
-[docs/pipeline.md](docs/pipeline.md).
+[docs/pipeline.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/pipeline.md).
 
 ## What is in it
 
 | Part | What |
 |---|---|
-| [engine.py](ovos_teacher_core/engine.py) | The engine contract: an engine makes one kind of problem – with its knobs, its levels, worked steps, hints and typical mistakes – and checks an answer: right, wrong or nearly |
-| [grades.py](ovos_teacher_core/grades.py) | One grade ladder for every country, by age: pre-school (3) to grade 10 (16), and a step for adults |
-| [curriculum.py](ovos_teacher_core/curriculum.py) | Levels and curriculum maps in YAML: grade → goals → levels, with practical and oral goals marked |
-| [lesson.py](ovos_teacher_core/lesson.py) | The lesson, quick practice, review, homework help, the quiz, the demo, and a talk where nobody is right or wrong ([docs/talk.md](docs/talk.md)) – text in, text out |
-| [adaptive.py](ovos_teacher_core/adaptive.py) | Placement, up and down the levels, mastery, review after 1, 3, 7 and 21 days, mistake patterns |
-| [progress.py](ovos_teacher_core/progress.py) | Learners on the device, shared by all teachers ("it's Sofie's turn") |
-| [report.py](ovos_teacher_core/report.py) | What a learner has been through: said in a few sentences, shown on the screen, and as a PDF for the parents – one teacher, or the staff room: every teacher in one PDF ([docs/staffroom.md](docs/staffroom.md)) |
-| [safety.py](ovos_teacher_core/safety.py) | Keeping children safe: when a child tells something serious, every teacher answers calmly, points to a safe grown-up and the country's helpline, stops the lesson and keeps nothing ([docs/safety.md](docs/safety.md)) |
-| Calm mode | Per learner, without a diagnosis: short lines, the same words, the plan said and shown, how many are left, more time – and "I need a break" for everyone ([docs/calm.md](docs/calm.md)) |
-| [pipeline.py](ovos_teacher_core/pipeline.py) | The teacher pipeline: one place that decides which teacher gets "teach me fractions", "shall we do some times tables", "school time" – in every language, before Padatious ([docs/pipeline.md](docs/pipeline.md)) |
-| [examples.py](ovos_teacher_core/examples.py) | `python -m ovos_teacher_core.examples <skill>`: the examples in a teacher's `skill.json`, from what the pipeline understands |
-| [pack.py](ovos_teacher_core/pack.py) | `python -m ovos_teacher_core.pack <skill>`: a teacher's dialogs into one `teacher.json` per language – a few hundred files instead of thousands, for Emkay in the browser |
-| [spelling.py](ovos_teacher_core/spelling.py) | Spelling a word letter by letter with the letter names of its language, and hearing a word spelled |
-| [board.py](ovos_teacher_core/board.py) | The board: everything said is written on the screen as it is said – the problem at the top, the working under it |
-| [speech.py](ovos_teacher_core/speech.py) | Dialogs and vocab in OpenVoiceOS' own format; the teacher decides how values are said and answers heard |
-| [skill.py](ovos_teacher_core/skill.py) | `TeacherSkill`, the OpenVoiceOS skill a teacher builds on |
-| [controlpanel.py](ovos_teacher_core/controlpanel.py) | The shared control-panel page (learners, stop, settings), put together with the teacher's own |
-| [testing.py](ovos_teacher_core/testing.py) | Test helpers: engines over many seeds, dialogs in every language, curriculum maps |
-| [data.py](ovos_teacher_core/data.py) | Finding data packages that have their own licence |
+| [engine.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/engine.py) | The engine contract: an engine makes one kind of problem – with its knobs, its levels, worked steps, hints and typical mistakes – and checks an answer: right, wrong or nearly |
+| [grades.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/grades.py) | One grade ladder for every country, by age: pre-school (3) to grade 10 (16), and a step for adults |
+| [curriculum.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/curriculum.py) | Levels and curriculum maps in YAML: grade → goals → levels, with practical and oral goals marked |
+| [lesson.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/lesson.py) | The lesson, quick practice, review, homework help, the quiz, the demo, and a talk where nobody is right or wrong ([docs/talk.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/talk.md)) – text in, text out |
+| [adaptive.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/adaptive.py) | Placement, up and down the levels, mastery, review after 1, 3, 7 and 21 days, mistake patterns |
+| [progress.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/progress.py) | Learners on the device, shared by all teachers ("it's Sofie's turn") |
+| [report.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/report.py) | What a learner has been through: said in a few sentences, shown on the screen, and as a PDF for the parents – one teacher, or the staff room: every teacher in one PDF ([docs/staffroom.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/staffroom.md)) |
+| [safety.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/safety.py) | Keeping children safe: when a child tells something serious, every teacher answers calmly, points to a safe grown-up and the country's helpline, stops the lesson and keeps nothing ([docs/safety.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/safety.md)) |
+| Calm mode | Per learner, without a diagnosis: short lines, the same words, the plan said and shown, how many are left, more time – and "I need a break" for everyone ([docs/calm.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/calm.md)) |
+| [pipeline.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/pipeline.py) | The teacher pipeline: one place that decides which teacher gets "teach me fractions", "shall we do some times tables", "school time" – in every language, before Padatious ([docs/pipeline.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/pipeline.md)) |
+| [examples.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/examples.py) | `python -m ovos_teacher_core.examples <skill>`: the examples in a teacher's `skill.json`, from what the pipeline understands |
+| [pack.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/pack.py) | `python -m ovos_teacher_core.pack <skill>`: a teacher's dialogs into one `teacher.json` per language – a few hundred files instead of thousands, for Emkay in the browser |
+| [spelling.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/spelling.py) | Spelling a word letter by letter with the letter names of its language, and hearing a word spelled |
+| [board.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/board.py) | The board: everything said is written on the screen as it is said – the problem at the top, the working under it |
+| [speech.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/speech.py) | Dialogs and vocab in OpenVoiceOS' own format; the teacher decides how values are said and answers heard |
+| [skill.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/skill.py) | `TeacherSkill`, the OpenVoiceOS skill a teacher builds on |
+| [controlpanel.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/controlpanel.py) | The shared control-panel page (learners, stop, settings), put together with the teacher's own |
+| [testing.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/testing.py) | Test helpers: engines over many seeds, dialogs in every language, curriculum maps |
+| [data.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/data.py) | Finding data packages that have their own licence |
 
 ## Make a teacher
 
-[docs/new-teacher.md](docs/new-teacher.md) walks through it, with
-[examples/capitals](examples/capitals) – a whole, small teacher of European
+[docs/new-teacher.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/new-teacher.md) walks through it, with
+[examples/capitals](https://github.com/emkay-voice/ovos-teacher-core/blob/main/examples/capitals) – a whole, small teacher of European
 capitals – to copy.
 
 ## Learners and privacy
@@ -159,7 +159,7 @@ a child is the same child in maths and in spelling. Nothing is sent anywhere.
 The format is plain, so My Emkay can sync it between a family's devices later.
 Each teacher also leaves its part of the overview there – the staff room – and
 a teacher that is no skill (Code Teacher in Emkay Blocks) can hand its part
-over on the bus ([docs/staffroom.md](docs/staffroom.md)).
+over on the bus ([docs/staffroom.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/staffroom.md)).
 
 **Questions asked of the assistant** – "what is a denominator?", "what is 47
 times 23?" – are answered by the teacher through OVOS' common query, beside
@@ -178,7 +178,7 @@ teacher-core itself, so nothing needs installing, and it is made on the device.
 ## Languages
 
 The shared texts (praise, correction, hints, switching learner, the safety
-layer, calm mode) are in [locale/](ovos_teacher_core/locale): what is said in
+layer, calm mode) are in [locale/](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/locale): what is said in
 one `teacher.json` per language, and what is heard as OpenVoiceOS `.voc` and
 `.intent` files, plus the teacher pipeline's ways of asking in `pipeline.json`.
 They are in every Emkay language: English and Danish written by hand, and
@@ -193,7 +193,7 @@ live in the teacher, and come first.
 The code is Apache-2.0. Data under other licences (CC BY or CC BY-SA – Tatoeba
 sentences, Universal Dependencies treebanks, Open Trivia DB questions) never
 goes into it: it lives in separate data packages with their own licence and
-credits. See [docs/DATA.md](docs/DATA.md).
+credits. See [docs/DATA.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/DATA.md).
 
 ## Category
 **Education**
