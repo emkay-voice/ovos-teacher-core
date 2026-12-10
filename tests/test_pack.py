@@ -52,3 +52,23 @@ def test_check_locale_sees_a_missing_or_different_key(tmp_path):
     problems = check_locale(str(skill / "locale"), ["en-US", "da-DK"])
     assert "da-DK: right is missing in teacher.json" in problems
     assert "da-DK: carry_explain has other fields than en-US" in problems
+
+
+def test_a_written_form_may_use_fewer_fields_never_more(tmp_path):
+    """#49: the board doesn't need every field that is said."""
+    skill = make(tmp_path)
+    pack_skill(str(skill))
+    for lang, spoken, written in (("en-US", "{a} on Mars with {mass}: {g}", "{a} on Mars: {g}"),
+                                  ("da-DK", "{a} på Mars med {mass}: {g}", "{a} auf dem Mars: {g}")):
+        p = skill / "locale" / lang / PACK
+        table = json.load(open(p))
+        table["step_pw"] = [spoken]
+        table["write_step_pw"] = [written]
+        json.dump(table, open(p, "w"))
+    assert check_locale(str(skill / "locale"), ["en-US", "da-DK"]) == []
+    p = skill / "locale" / "da-DK" / PACK
+    table = json.load(open(p))
+    table["write_step_pw"] = ["{a}: {g} ({planet})"]
+    json.dump(table, open(p, "w"))
+    assert check_locale(str(skill / "locale"), ["en-US", "da-DK"]) == \
+        ["da-DK: write_step_pw uses a field step_pw doesn't have"]

@@ -171,14 +171,34 @@ def check_dialogs(engines: Iterable[Engine], locale_root: str, langs: List[str],
     return out
 
 
+def _written(key: str) -> Optional[str]:
+    """The spoken key a written form belongs to: write_x -> x, write_calm_x -> calm_x."""
+    return key[len("write_"):] if key.startswith("write_") else None
+
+
+def _written_fields_ok(folder: str, key: str, fields: set) -> bool:
+    """A written form may leave out fields of its spoken line, never add one."""
+    spoken = _written(key)
+    if spoken is None:
+        return False
+    return fields <= _key_fields(folder, spoken)
+
+
 def check_locale(locale_root: str, langs: List[str]) -> List[str]:
-    """Every language has the same files as the first, with the same fields."""
+    """Every language has the same files as the first, with the same fields.
+
+    A written form (``write_<key>``) may use fewer fields than its spoken
+    line – the board doesn't need everything that is said – but never a field
+    the spoken line doesn't have."""
     out = []
     base = lang_dir(locale_root, langs[0])
     if not base:
         return [f"{langs[0]}: no locale folder"]
     names = sorted(n for n in listdir(base) if not isdir(join(base, n)) and n != PACK)
     keys = sorted(pack(base))
+    for k in keys:
+        if _written(k) and not _written_fields_ok(base, k, _key_fields(base, k)):
+            out.append(f"{langs[0]}: {k} uses a field {_written(k)} doesn't have")
     for lang in langs[1:]:
         d = lang_dir(locale_root, lang)
         if not d:
@@ -188,12 +208,18 @@ def check_locale(locale_root: str, langs: List[str]) -> List[str]:
         for k in keys:                           # the dialogs in teacher.json, key by key
             if k not in theirs:
                 out.append(f"{lang}: {k} is missing in {PACK}")
+            elif _written(k):
+                if not _written_fields_ok(d, k, _key_fields(d, k)):
+                    out.append(f"{lang}: {k} uses a field {_written(k)} doesn't have")
             elif _key_fields(base, k) != _key_fields(d, k):
                 out.append(f"{lang}: {k} has other fields than {langs[0]}")
         for n in names:
             other = join(d, n)
             try:
-                if n.endswith((".dialog", ".intent")) and _dialog_fields(join(base, n)) != _dialog_fields(other):
+                if n.endswith(".dialog") and _written(n[:-7]):
+                    if not _dialog_fields(other) <= _key_fields(d, _written(n[:-7])):
+                        out.append(f"{lang}: {n} uses a field {_written(n[:-7])} doesn't have")
+                elif n.endswith((".dialog", ".intent")) and _dialog_fields(join(base, n)) != _dialog_fields(other):
                     out.append(f"{lang}: {n} has other fields than {langs[0]}")
             except FileNotFoundError:
                 out.append(f"{lang}: {n} is missing")
