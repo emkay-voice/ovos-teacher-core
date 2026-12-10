@@ -17,6 +17,9 @@ from os import listdir
 from os.path import dirname, isdir, isfile, join
 
 CORE = dirname(__file__)
+#: the shared blocks every teacher's page gets ({"type": "teacher-core"}); teacher-core's
+#: own controlpanel.json is its own page, for the teacher pipeline
+SHARED = "controlpanel.shared.json"
 
 
 def _load(path, default=None):
@@ -41,7 +44,7 @@ def build(teacher_dir: str):
     page = _load(join(teacher_dir, "controlpanel.teacher.json"))
     if page is None:
         raise FileNotFoundError(f"{teacher_dir}: no controlpanel.teacher.json")
-    shared = _fill_bus(_load(join(CORE, "controlpanel.json"))["blocks"], page["bus"])
+    shared = _fill_bus(_load(join(CORE, SHARED))["blocks"], page["bus"])
     blocks = []
     for b in page["blocks"]:
         blocks += shared if b.get("type") == "teacher-core" else [b]

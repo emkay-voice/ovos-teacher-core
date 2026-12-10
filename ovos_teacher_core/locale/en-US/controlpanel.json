@@ -22,5 +22,12 @@
  "teacher.staffroom": "All teachers as PDF",
  "teacher.staffroom_all": "Everyone: all teachers as PDF",
  "teacher.calm": "Calm mode",
- "teacher.calm.hint": "Calm mode on or off for this learner"
+ "teacher.calm.hint": "Calm mode on or off for this learner",
+ "teachers.title": "Teachers",
+ "teachers.intro": "Which teacher answers \"teach me …\" – and the teachers that aren't on this device yet, which can be fetched when one of them knows what you asked.",
+ "teachers.settings": "Settings",
+ "teachers.suggest": "Offer a teacher after other answers",
+ "teachers.suggest.hint": "When Wikipedia or another skill has answered a question a teacher knows more about, offer that teacher – at most once a day per topic.",
+ "teachers.catalog": "Know the teachers that aren't installed",
+ "teachers.catalog.hint": "When only a teacher that isn't installed knows what you asked, say so and offer to fetch it. Off: only the installed teachers answer."
 }

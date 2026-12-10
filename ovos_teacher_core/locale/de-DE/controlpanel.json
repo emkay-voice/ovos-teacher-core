@@ -22,5 +22,12 @@
  "teacher.staffroom": "Alle Lehrer als PDF",
  "teacher.staffroom_all": "Alle Lernenden: alle Lehrer als PDF",
  "teacher.calm": "Ruhiger Modus",
- "teacher.calm.hint": "Ruhigen Modus für diese Person ein- oder ausschalten"
+ "teacher.calm.hint": "Ruhigen Modus für diese Person ein- oder ausschalten",
+ "teachers.title": "Die Lehrer",
+ "teachers.intro": "Welcher Lehrer auf \"bring mir … bei\" antwortet – und die Lehrer, die noch nicht auf dem Gerät sind und geholt werden können, wenn einer von ihnen weiß, was du gefragt hast.",
+ "teachers.settings": "Einstellungen",
+ "teachers.suggest": "Nach anderen Antworten einen Lehrer anbieten",
+ "teachers.suggest.hint": "Wenn Wikipedia oder ein anderer Skill etwas beantwortet hat, wozu ein Lehrer mehr weiß, wird dieser Lehrer angeboten – höchstens einmal am Tag pro Thema.",
+ "teachers.catalog": "Die nicht installierten Lehrer kennen",
+ "teachers.catalog.hint": "Wenn nur ein nicht installierter Lehrer weiß, was du gefragt hast, wird es gesagt und angeboten, ihn zu holen. Aus: nur die installierten Lehrer antworten."
 }

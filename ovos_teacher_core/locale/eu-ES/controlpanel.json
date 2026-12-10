@@ -22,5 +22,12 @@
  "teacher.staffroom": "Irakasle guztiak PDFan",
  "teacher.staffroom_all": "Profil guztiak: irakasle guztiak PDFan",
  "teacher.calm": "Modu lasaia",
- "teacher.calm.hint": "Modu lasaia piztu edo itzali profil honentzat"
+ "teacher.calm.hint": "Modu lasaia piztu edo itzali profil honentzat",
+ "teachers.title": "Irakasleak",
+ "teachers.intro": "Zein irakaslek erantzuten dion «irakatsi iezadazu …» galderari – eta oraindik gailuan ez dauden irakasleak, galdetu duzuna dakienean deskarga daitezkeenak.",
+ "teachers.settings": "Ezarpenak",
+ "teachers.suggest": "Eskaini irakasle bat beste erantzun batzuen ondoren",
+ "teachers.suggest.hint": "Wikipediak edo beste skill batek irakasle batek hobeto dakien zerbait erantzun duenean, irakasle hori eskaintzen da – gehienez egunean behin gai bakoitzeko.",
+ "teachers.catalog": "Instalatu gabeko irakasleak ezagutu",
+ "teachers.catalog.hint": "Instalatu gabeko irakasle batek bakarrik dakienean galdetu duzuna, hala esaten da eta deskargatzea eskaintzen da. Desaktibatuta: instalatutako irakasleek bakarrik erantzuten dute."
 }

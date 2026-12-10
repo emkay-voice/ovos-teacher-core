@@ -22,5 +22,12 @@
  "teacher.staffroom": "Tots els mestres en PDF",
  "teacher.staffroom_all": "Tots els perfils: tots els mestres en PDF",
  "teacher.calm": "Mode tranquil",
- "teacher.calm.hint": "Mode tranquil sí o no per a aquest perfil"
+ "teacher.calm.hint": "Mode tranquil sí o no per a aquest perfil",
+ "teachers.title": "Els professors",
+ "teachers.intro": "Quin professor respon a «ensenya'm …» – i els professors que encara no són al dispositiu, que es poden baixar quan un d'ells sap el que has preguntat.",
+ "teachers.settings": "Configuració",
+ "teachers.suggest": "Oferir un professor després d'altres respostes",
+ "teachers.suggest.hint": "Quan la Viquipèdia o una altra skill ha respost alguna cosa que un professor coneix millor, s'ofereix aquest professor – com a molt un cop al dia per tema.",
+ "teachers.catalog": "Conèixer els professors no instal·lats",
+ "teachers.catalog.hint": "Quan només un professor no instal·lat sap el que has preguntat, es diu i s'ofereix baixar-lo. Desactivat: només responen els professors instal·lats."
 }

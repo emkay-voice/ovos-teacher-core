@@ -22,5 +22,12 @@
  "teacher.staffroom": "Alle leraren als pdf",
  "teacher.staffroom_all": "Alle profielen: alle leraren als pdf",
  "teacher.calm": "Rustige stand",
- "teacher.calm.hint": "Rustige stand aan of uit voor dit profiel"
+ "teacher.calm.hint": "Rustige stand aan of uit voor dit profiel",
+ "teachers.title": "De leraren",
+ "teachers.intro": "Welke leraar antwoordt op \"leer me …\" – en de leraren die nog niet op het apparaat staan, die opgehaald kunnen worden als een van hen weet wat je vroeg.",
+ "teachers.settings": "Instellingen",
+ "teachers.suggest": "Na andere antwoorden een leraar aanbieden",
+ "teachers.suggest.hint": "Als Wikipedia of een andere skill iets heeft beantwoord waar een leraar meer van weet, wordt die leraar aangeboden – hooguit één keer per dag per onderwerp.",
+ "teachers.catalog": "De leraren kennen die niet geïnstalleerd zijn",
+ "teachers.catalog.hint": "Als alleen een leraar die niet geïnstalleerd is weet wat je vroeg, wordt dat gezegd en wordt aangeboden hem op te halen. Uit: alleen de geïnstalleerde leraren antwoorden."
 }

@@ -22,5 +22,12 @@
  "teacher.staffroom": "Tous les professeurs en PDF",
  "teacher.staffroom_all": "Tous les profils : tous les professeurs en PDF",
  "teacher.calm": "Mode calme",
- "teacher.calm.hint": "Mode calme activé ou désactivé pour ce profil"
+ "teacher.calm.hint": "Mode calme activé ou désactivé pour ce profil",
+ "teachers.title": "Les professeurs",
+ "teachers.intro": "Quel professeur répond à « apprends-moi … » – et les professeurs qui ne sont pas encore sur l'appareil, qu'on peut télécharger quand l'un d'eux sait ce que tu as demandé.",
+ "teachers.settings": "Réglages",
+ "teachers.suggest": "Proposer un professeur après d'autres réponses",
+ "teachers.suggest.hint": "Quand Wikipédia ou une autre skill a répondu à quelque chose qu'un professeur connaît mieux, ce professeur est proposé – au plus une fois par jour et par sujet.",
+ "teachers.catalog": "Connaître les professeurs non installés",
+ "teachers.catalog.hint": "Quand seul un professeur non installé sait ce que tu as demandé, c'est dit, et il est proposé de le télécharger. Désactivé : seuls les professeurs installés répondent."
 }

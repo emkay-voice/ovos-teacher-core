@@ -22,5 +22,12 @@
  "teacher.staffroom": "Alle lærere som PDF",
  "teacher.staffroom_all": "Alle profiler: alle lærere som PDF",
  "teacher.calm": "Rolig modus",
- "teacher.calm.hint": "Rolig modus av eller på for denne profilen"
+ "teacher.calm.hint": "Rolig modus av eller på for denne profilen",
+ "teachers.title": "Lærerne",
+ "teachers.intro": "Hvilken lærer som svarer på \"lær meg …\" – og lærerne som ikke er på enheten ennå, som kan hentes når en av dem vet det du spurte om.",
+ "teachers.settings": "Innstillinger",
+ "teachers.suggest": "Tilby en lærer etter andre svar",
+ "teachers.suggest.hint": "Når Wikipedia eller en annen skill har svart på noe en lærer vet mer om, tilbys den læreren – høyst én gang om dagen per emne.",
+ "teachers.catalog": "Kjenn lærerne som ikke er installert",
+ "teachers.catalog.hint": "Når bare en lærer som ikke er installert vet det du spurte om, sies det, og den tilbys hentet. Av: bare de installerte lærerne svarer."
 }

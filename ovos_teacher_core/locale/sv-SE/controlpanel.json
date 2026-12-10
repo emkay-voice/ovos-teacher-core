@@ -22,5 +22,12 @@
  "teacher.staffroom": "Alla lärare som PDF",
  "teacher.staffroom_all": "Alla profiler: alla lärare som PDF",
  "teacher.calm": "Lugnt läge",
- "teacher.calm.hint": "Lugnt läge på eller av för den här profilen"
+ "teacher.calm.hint": "Lugnt läge på eller av för den här profilen",
+ "teachers.title": "Lärarna",
+ "teachers.intro": "Vilken lärare som svarar på \"lär mig …\" – och lärarna som inte finns på enheten än, som kan hämtas när en av dem vet det du frågade om.",
+ "teachers.settings": "Inställningar",
+ "teachers.suggest": "Erbjud en lärare efter andra svar",
+ "teachers.suggest.hint": "När Wikipedia eller en annan skill har svarat på något en lärare vet mer om erbjuds den läraren – högst en gång om dagen per ämne.",
+ "teachers.catalog": "Känn till lärarna som inte är installerade",
+ "teachers.catalog.hint": "När bara en lärare som inte är installerad vet det du frågade om sägs det, och den erbjuds att hämtas. Av: bara de installerade lärarna svarar."
 }

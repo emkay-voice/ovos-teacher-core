@@ -22,5 +22,12 @@
  "teacher.staffroom": "Todos os professores em PDF",
  "teacher.staffroom_all": "Todos os perfis: todos os professores em PDF",
  "teacher.calm": "Modo calmo",
- "teacher.calm.hint": "Modo calmo ligado ou desligado para este perfil"
+ "teacher.calm.hint": "Modo calmo ligado ou desligado para este perfil",
+ "teachers.title": "Os professores",
+ "teachers.intro": "Qual professor responde a \"me ensina …\" – e os professores que ainda não estão no dispositivo, que podem ser baixados quando um deles sabe o que você perguntou.",
+ "teachers.settings": "Configurações",
+ "teachers.suggest": "Oferecer um professor depois de outras respostas",
+ "teachers.suggest.hint": "Quando a Wikipédia ou outra skill respondeu algo que um professor conhece melhor, esse professor é oferecido – no máximo uma vez por dia por tema.",
+ "teachers.catalog": "Conhecer os professores não instalados",
+ "teachers.catalog.hint": "Quando só um professor não instalado sabe o que você perguntou, isso é dito e oferece-se baixá-lo. Desligado: só os professores instalados respondem."
 }

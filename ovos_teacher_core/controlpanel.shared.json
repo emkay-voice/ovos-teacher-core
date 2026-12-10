@@ -1,0 +1,139 @@
+{
+ "blocks": [
+  {
+   "type": "list",
+   "query": "{bus}learners",
+   "key": "name",
+   "title": "{name}",
+   "text": "{grade} · {totals}",
+   "meta": "teacher.learner.meta",
+   "empty": "teacher.learners.empty",
+   "heading": "teacher.learners",
+   "refresh": 30,
+   "actions": [
+    {
+     "label": "teacher.report",
+     "download": "{bus}report",
+     "file": {
+      "data": "pdf",
+      "name": "{file}.pdf",
+      "type": "application/pdf"
+     }
+    },
+    {
+     "label": "teacher.staffroom",
+     "download": "{bus}staffroom",
+     "file": {
+      "data": "pdf",
+      "name": "{file}.pdf",
+      "type": "application/pdf"
+     }
+    },
+    {
+     "label": "teacher.calm",
+     "send": "{bus}calm"
+    }
+   ]
+  },
+  {
+   "type": "actions",
+   "actions": [
+    {
+     "label": "teacher.report_all",
+     "download": "{bus}report",
+     "file": {
+      "data": "pdf",
+      "name": "{file}.pdf",
+      "type": "application/pdf"
+     }
+    },
+    {
+     "label": "teacher.staffroom_all",
+     "download": "{bus}staffroom",
+     "file": {
+      "data": "pdf",
+      "name": "{file}.pdf",
+      "type": "application/pdf"
+     }
+    },
+    {
+     "label": "teacher.demo",
+     "send": "{bus}demo"
+    },
+    {
+     "label": "common.stop",
+     "send": "{bus}stop"
+    }
+   ]
+  },
+  {
+   "type": "form",
+   "save": {
+    "settings": true
+   },
+   "fields": [
+    {
+     "name": "practice_count",
+     "label": "teacher.practice_count",
+     "hint": "teacher.practice_count.hint",
+     "type": "number",
+     "default": 6,
+     "min": 3,
+     "max": 20,
+     "step": 1
+    },
+    {
+     "name": "explain",
+     "label": "teacher.explain",
+     "hint": "teacher.explain.hint",
+     "type": "select",
+     "default": "normal",
+     "options": [
+      {
+       "value": "normal",
+       "label": "teacher.explain.normal"
+      },
+      {
+       "value": "short",
+       "label": "teacher.explain.short"
+      }
+     ]
+    },
+    {
+     "name": "answer_seconds",
+     "label": "teacher.answer_seconds",
+     "hint": "teacher.answer_seconds.hint",
+     "type": "number",
+     "default": 60,
+     "min": 20,
+     "max": 300,
+     "step": 10
+    },
+    {
+     "name": "answer_questions",
+     "label": "teacher.answer_questions",
+     "hint": "teacher.answer_questions.hint",
+     "type": "checkbox",
+     "default": true
+    },
+    {
+     "name": "show_board",
+     "label": "teacher.show_board",
+     "hint": "teacher.show_board.hint",
+     "type": "checkbox",
+     "default": true
+    },
+    {
+     "name": "demo_pause",
+     "label": "teacher.demo_pause",
+     "hint": "teacher.demo_pause.hint",
+     "type": "number",
+     "default": 2,
+     "min": 0,
+     "max": 30,
+     "step": 1
+    }
+   ]
+  }
+ ]
+}

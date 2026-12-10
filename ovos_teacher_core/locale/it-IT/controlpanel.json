@@ -22,5 +22,12 @@
  "teacher.staffroom": "Tutti gli insegnanti in PDF",
  "teacher.staffroom_all": "Tutti i profili: tutti gli insegnanti in PDF",
  "teacher.calm": "Modalità calma",
- "teacher.calm.hint": "Modalità calma sì o no per questo profilo"
+ "teacher.calm.hint": "Modalità calma sì o no per questo profilo",
+ "teachers.title": "Gli insegnanti",
+ "teachers.intro": "Quale insegnante risponde a \"insegnami …\" – e gli insegnanti non ancora sul dispositivo, che si possono scaricare quando uno di loro sa ciò che hai chiesto.",
+ "teachers.settings": "Impostazioni",
+ "teachers.suggest": "Proponi un insegnante dopo altre risposte",
+ "teachers.suggest.hint": "Quando Wikipedia o un'altra skill ha risposto a qualcosa che un insegnante conosce meglio, viene proposto quell'insegnante – al massimo una volta al giorno per argomento.",
+ "teachers.catalog": "Conosci gli insegnanti non installati",
+ "teachers.catalog.hint": "Quando solo un insegnante non installato sa ciò che hai chiesto, viene detto e viene proposto di scaricarlo. Disattivato: rispondono solo gli insegnanti installati."
 }

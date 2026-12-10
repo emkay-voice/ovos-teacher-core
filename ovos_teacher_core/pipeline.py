@@ -348,7 +348,17 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
             self.bus.on(DECLINE, self.handle_decline)
             self.bus.on("ovos.intent.matched", self.handle_matched)
             self.bus.on("ovos.utterance.handled", self.handle_handled)
+            # teacher-core's control-panel page saved intents.ovos-teacher-pipeline
+            self.bus.on("ovos.teacher.pipeline.config", self.handle_config)
             self.ping()
+
+    def handle_config(self, message):
+        """The settings as the control panel saved them – in use at once."""
+        conf = (message.data or {}).get("config") or {}
+        if "suggest" in conf:
+            self.suggest = bool(conf["suggest"])
+        if "catalog" in conf:
+            self.use_catalog = bool(conf["catalog"])
 
     # ---- the teachers tell what they teach ---------------------------------
     def ping(self, _=None):

@@ -115,11 +115,17 @@ So it doesn't nag:
   healthy food" doesn't bring the cooking teacher in on "food"
 - golden questions both ways in `tests/test_catalog.py`
 
-Turned off with `"suggest": false` in the pipeline's config.
+Turned off on teacher-core's own page in the control panel (**Teachers**, under
+Learning), or with `"suggest": false` in the pipeline's config.
 
 ## Settings
 
-In the pipeline's config (`intents.ovos-teacher-pipeline`):
+In the pipeline's config (`intents.ovos-teacher-pipeline`). teacher-core's own
+control-panel page, **Teachers** (`ovos_teacher_core/controlpanel.json`),
+saves `suggest` and `catalog` there and sends `ovos.teacher.pipeline.config`,
+so they are in use at once. The panel finds the page because teacher-core
+brings a pipeline plugin (ovos-control-panel 0.0.1a111 or later); the
+shared blocks for a teacher's own page are in `controlpanel.shared.json`.
 
 | Key | Default | |
 |---|---|---|

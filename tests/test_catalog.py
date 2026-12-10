@@ -336,3 +336,26 @@ def test_golden_no_teacher_for(utterance, lang):
 ])
 def test_golden_teacher_for(utterance, lang, tid):
     assert Device().p.teacher_for(utterance, lang)[0] == tid
+
+
+# ---- teacher-core's own control-panel page ------------------------------------
+def test_the_page_saves_in_the_pipelines_own_place_and_is_used_at_once():
+    import ovos_teacher_core
+    root = os.path.dirname(ovos_teacher_core.__file__)
+    page = json.load(open(os.path.join(root, "controlpanel.json"), encoding="utf-8"))
+    form = next(b for b in page["blocks"] if b["type"] == "form")
+    assert form["save"]["config"] == "intents.ovos-teacher-pipeline"
+    d = Device()
+    d.bus.emit(Message(form["save"]["reload"], {"config": {"suggest": False, "catalog": False}}))
+    assert d.p.suggest is False and d.p.use_catalog is False
+    # every label on it is there in every language
+    labels = {"teachers.title", "teachers.intro", "teachers.settings"} | \
+        {f[k] for f in form["fields"] for k in ("label", "hint")}
+    for lang in os.listdir(CORE_LOCALE):
+        texts = json.load(open(os.path.join(CORE_LOCALE, lang, "controlpanel.json"), encoding="utf-8"))
+        assert labels <= set(texts), lang
+
+
+def test_the_shared_blocks_for_a_teachers_page_are_still_there():
+    from ovos_teacher_core.controlpanel import CORE, SHARED
+    assert os.path.isfile(os.path.join(CORE, SHARED))
