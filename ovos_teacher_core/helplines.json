@@ -1,5 +1,5 @@
 {
- "_about": "Helplines for children and emergency numbers per country (ISO code from mycroft.conf location). Each line has a source and the date it was checked. A country without an entry gets the default emergency number and 'find a grown-up you feel safe with'. Corrections welcome – check the source first.",
+ "_about": "Helplines for children, for grown-ups (adults, adults_self_harm) and about eating (eating), and emergency numbers per country (ISO code from mycroft.conf location). Each line has a source and the date it was checked. A country without an entry gets the default emergency number and 'find a grown-up you feel safe with'. Corrections welcome – check the source first.",
  "countries": {
   "DK": {
    "emergency": "112",
@@ -9,7 +9,32 @@
     "hours": "24/7",
     "source": "https://bornsvilkar.dk",
     "checked": "2026-12-08"
-   }
+   },
+   "adults": {
+    "name": "Sct. Nicolai Tjenesten (Kirkens Korshær)",
+    "number": "70 12 01 10",
+    "hours": "Mon–Sat 09–02, Sun 13–02",
+    "free": "unknown",
+    "source": "https://kirkenskorshaer.dk/sociale-tilbud/sct-nicolai-tjenesten/",
+    "checked": "2026-12-10"
+   },
+   "adults_self_harm": {
+    "name": "Livslinien",
+    "number": "70 201 201",
+    "hours": "Daily 09–05",
+    "free": "unknown",
+    "source": "https://www.livslinien.dk/",
+    "checked": "2026-12-10"
+   },
+   "eating": {
+    "name": "Somenta – Telefonrådgivning (formerly LMS, Landsforeningen mod spiseforstyrrelser og selvskade)",
+    "number": "70 10 18 18",
+    "hours": "Mon & Thu 09–19, Tue & Wed 16–19",
+    "free": true,
+    "source": "https://somenta.dk/raadgivning/telefonraadgivning/",
+    "checked": "2026-12-10"
+   },
+   "notes_adults_eating": "No 24/7 adult line verified. Livslinien is anonymous, cost not stated. Somenta says counselling is 'anonym og gratis' and for everyone affected by eating disorders or self-harm (incl. relatives). As 70-numbers, calls may still cost the normal call rate. The old domain lms.dk now belongs to an unrelated organisation (Levende Musik i Skolen): do not use it."
   },
   "SE": {
    "emergency": "112",
@@ -19,7 +44,32 @@
     "hours": "24/7",
     "source": "https://bris.se",
     "checked": "2026-12-08"
-   }
+   },
+   "adults": {
+    "name": "Jourhavande medmänniska",
+    "number": "08-702 16 80",
+    "hours": "Nightly 21–06",
+    "free": "unknown",
+    "source": "https://www.jourhavande-medmanniska.se/",
+    "checked": "2026-12-10"
+   },
+   "adults_self_harm": {
+    "name": "Mind Självmordslinjen",
+    "number": "90101",
+    "hours": "24/7",
+    "free": true,
+    "source": "https://mind.se/hitta-hjalp/sjalvmordslinjen/",
+    "checked": "2026-12-10"
+   },
+   "eating": {
+    "name": "Frisk & Fri – Ätstörningslinjen",
+    "number": "020-20 80 18",
+    "hours": "Mon 19–20, Tue 13–14 & 19–20, Wed 13–14 & 19–20, Thu 19–20, Sun 19–20 (closed 24–26 Dec; 31 Dec 13–14)",
+    "free": true,
+    "source": "https://www.friskfri.se/fa-stod/telefonlinjer/",
+    "checked": "2026-12-10"
+   },
+   "notes_adults_eating": "mind.se blocks scripted access, so it was read through a fetch tool. It says calls are free (an operator connection fee may apply) and open around the clock. Frisk & Fri: calls are free apart from the operator's connection fee. A separate line for relatives (Närståendelinjen) is 0200-125 085; its hours were not checked. Jourhavande medmänniska is phone only at night, and cost is not stated."
   },
   "NO": {
    "emergency": "112",
@@ -29,7 +79,24 @@
     "hours": "24/7",
     "source": "https://www.116111.no",
     "checked": "2026-12-08"
-   }
+   },
+   "adults": {
+    "name": "Mental Helse – Hjelpetelefonen",
+    "number": "116 123",
+    "hours": "24/7",
+    "free": true,
+    "source": "https://mentalhelse.no/fa-hjelp/hjelpetelefonen/",
+    "checked": "2026-12-10"
+   },
+   "eating": {
+    "name": "ROS – Rådgivning om spiseforstyrrelser",
+    "number": "948 17 818",
+    "hours": "Mostly Mon–Thu 09–15; hours vary by regional centre (menu choice 2–6), e.g. Vestland Mon–Tue 09–20",
+    "free": "unknown",
+    "source": "https://nettros.no/om-ros/kontakt-oss/",
+    "checked": "2026-12-10"
+   },
+   "notes_adults_eating": "No separate suicide line was verified. Kirkens SOS, 22 40 00 40, is open 24/7 for people in 'livskrise' (verified on https://www.kirkens-sos.no/). Its homepage does not call it a suicide line, so it is not listed as adults_self_harm. ROS's national counselling is mainly chat (Mon–Fri 10–16, Mon–Thu 17–21). The phone number reaches regional centres through a menu, and the line cannot receive SMS."
   },
   "DE": {
    "emergency": "112",
@@ -46,7 +113,24 @@
     "hours": "24/7",
     "source": "https://gesund.bund.de",
     "checked": "2026-12-08"
-   }
+   },
+   "adults": {
+    "name": "TelefonSeelsorge",
+    "number": "0800 1110111",
+    "hours": "24/7",
+    "free": true,
+    "source": "https://www.telefonseelsorge.de/",
+    "checked": "2026-12-10"
+   },
+   "eating": {
+    "name": "BIÖG (formerly BZgA) Beratungstelefon Essstörungen",
+    "number": "0221 892031",
+    "hours": "Mon–Thu 10–22, Fri–Sun 10–18",
+    "free": false,
+    "source": "https://essstoerungen.bioeg.de/",
+    "checked": "2026-12-10"
+   },
+   "notes_adults_eating": "TelefonSeelsorge alternatives: 0800 1110222 and 116 123. All are free ('Ihr Anruf ist kostenfrei') and reachable day and night. TelefonSeelsorge also covers suicide prevention, so there is no separate adults_self_harm entry. BIÖG calls cost the provider's rate for calls to the Köln local network. The old URL bzga-essstoerungen.de redirects to essstoerungen.bioeg.de."
   },
   "NL": {
    "emergency": "112",
@@ -63,7 +147,24 @@
     "hours": "24/7",
     "source": "https://www.nji.nl",
     "checked": "2026-12-08"
-   }
+   },
+   "adults": {
+    "name": "De Luisterlijn",
+    "number": "088 0767 000",
+    "hours": "24/7",
+    "free": "unknown",
+    "source": "https://www.deluisterlijn.nl/",
+    "checked": "2026-12-10"
+   },
+   "adults_self_harm": {
+    "name": "113 Zelfmoordpreventie",
+    "number": "113",
+    "hours": "24/7",
+    "free": true,
+    "source": "https://www.113.nl/heb-je-nu-hulp-nodig/hulplijn",
+    "checked": "2026-12-10"
+   },
+   "notes_adults_eating": "No national eating-disorder phone line was found on an official site. 0800-0113 was not seen on the 113 pages fetched, so only 113 is listed. De Luisterlijn does not state the call cost (088 numbers are normally charged)."
   },
   "FR": {
    "emergency": "112",
@@ -80,7 +181,32 @@
     "hours": "24/7",
     "source": "https://www.sante.fr",
     "checked": "2026-12-08"
-   }
+   },
+   "adults": {
+    "name": "SOS Amitié",
+    "number": "09 72 39 40 50",
+    "hours": "24/7",
+    "free": true,
+    "source": "https://www.sante.fr/trouver-aide-sante-mentale/selon-votre-profil/lignes-ecoute",
+    "checked": "2026-12-10"
+   },
+   "adults_self_harm": {
+    "name": "3114 – Numéro national de prévention du suicide",
+    "number": "3114",
+    "hours": "24/7",
+    "free": true,
+    "source": "https://3114.fr/",
+    "checked": "2026-12-10"
+   },
+   "eating": {
+    "name": "Anorexie Boulimie Info Écoute (FFAB)",
+    "number": "09 69 325 900",
+    "hours": "Mon, Tue, Thu, Fri 16–18",
+    "free": true,
+    "source": "https://www.sante.fr/trouver-aide-sante-mentale/selon-votre-profil/lignes-ecoute",
+    "checked": "2026-12-10"
+   },
+   "notes_adults_eating": "sos-amitie.com could not be reached, so SOS Amitié and the FFAB line were checked on the government site sante.fr. That site calls both services 'anonyme et gratuit', which refers to the service and not explicitly to the call cost. The FFAB line serves patients, relatives and professionals. SOS Amitié also has an English line, 01 46 21 46 46 (daily 15–23)."
   },
   "ES": {
    "emergency": "112",
@@ -97,7 +223,24 @@
     "hours": "24/7",
     "source": "https://www.sanidad.gob.es/linea024",
     "checked": "2026-12-08"
-   }
+   },
+   "adults": {
+    "name": "Teléfono de la Esperanza",
+    "number": "717 003 717",
+    "hours": "unknown",
+    "free": false,
+    "source": "https://pnsd.sanidad.gob.es/profesionales/sistemasInformacion/sistemaInformacion/pdf/2024_FolletoInformacionAdiccionesSuicidio.pdf",
+    "checked": "2026-12-10"
+   },
+   "adults_self_harm": {
+    "name": "024 – Línea de atención a la conducta suicida",
+    "number": "024",
+    "hours": "24/7",
+    "free": true,
+    "source": "https://www.sanidad.gob.es/linea024/home.htm",
+    "checked": "2026-12-10"
+   },
+   "notes_adults_eating": "Teléfono de la Esperanza was verified only through a 2024 Ministry of Health (PNSD) leaflet, because its own site needs JavaScript. The leaflet gives no hours and says calls cost the caller's operator rate. The alternative number 914590055 is also listed there. No national eating-disorder phone line was found on an official site."
   },
   "IT": {
    "emergency": "112",
@@ -107,7 +250,16 @@
     "hours": "24/7",
     "source": "https://azzurro.it",
     "checked": "2026-12-08"
-   }
+   },
+   "adults": {
+    "name": "Telefono Amico Italia",
+    "number": "02 2327 2327",
+    "hours": "24/7",
+    "free": "unknown",
+    "source": "https://www.telefonoamico.it/",
+    "checked": "2026-12-10"
+   },
+   "notes_adults_eating": "Telefono Amico calls its service 'completamente gratuito', but 02 is a Milan geographic number, so normal call charges may apply. Samaritans Onlus (samaritansonlus.org) could not be reached, so no separate suicide line is listed. SOS Disturbi Alimentari (800 180 969) appears in press articles, but it was not found on salute.gov.it, iss.it or piattaformadisturbialimentari.iss.it, so it is not included."
   },
   "PT": {
    "emergency": "112",
@@ -117,7 +269,24 @@
     "hours": "",
     "source": "https://iacrianca.pt",
     "checked": "2026-12-08"
-   }
+   },
+   "adults": {
+    "name": "SOS Voz Amiga",
+    "number": "213 544 545",
+    "hours": "Daily 15:30–00:30",
+    "free": "unknown",
+    "source": "https://www.gov.pt/guias/linhas-de-apoio-e-outros-contactos-uteis",
+    "checked": "2026-12-10"
+   },
+   "adults_self_harm": {
+    "name": "Linha Nacional de Prevenção do Suicídio e Apoio Psicológico (SNS 24)",
+    "number": "1411",
+    "hours": "unknown",
+    "free": "unknown",
+    "source": "https://portugal.gov.pt/gc25/comunicacao/noticias/nova-linha-de-prevencao-do-suicidio-entra-em-funcionamento",
+    "checked": "2026-12-10"
+   },
+   "notes_adults_eating": "gov.pt also lists SOS Voz Amiga numbers 912 802 669 and 963 524 660. gov.pt is rendered with JavaScript and was read through a fetch tool. The official 1411 page gives neither hours nor cost. DECO Proteste (not official) says it is free and 24/7. SNS 24, 808 24 24 24, includes psychological counselling (gov.pt). No national eating-disorder line was found."
   },
   "BR": {
    "emergency": "190",
@@ -134,7 +303,16 @@
     "hours": "24/7",
     "source": "https://cvv.org.br",
     "checked": "2026-12-08"
-   }
+   },
+   "adults": {
+    "name": "CVV – Centro de Valorização da Vida",
+    "number": "188",
+    "hours": "24/7",
+    "free": true,
+    "source": "https://cvv.org.br/",
+    "checked": "2026-12-10"
+   },
+   "notes_adults_eating": "CVV also covers suicide prevention, so there is no separate entry. No national eating-disorder phone line was found."
   },
   "GB": {
    "emergency": "999",
@@ -144,7 +322,24 @@
     "hours": "24/7",
     "source": "https://www.childline.org.uk",
     "checked": "2026-12-08"
-   }
+   },
+   "adults": {
+    "name": "Samaritans",
+    "number": "116 123",
+    "hours": "24/7",
+    "free": true,
+    "source": "https://www.samaritans.org/",
+    "checked": "2026-12-10"
+   },
+   "eating": {
+    "name": "Beat Helpline (England)",
+    "number": "0808 801 0677",
+    "hours": "Mon–Fri 15–20",
+    "free": true,
+    "source": "https://www.beateatingdisorders.org.uk/get-information-and-support/get-help-for-myself/support-now/",
+    "checked": "2026-12-10"
+   },
+   "notes_adults_eating": "Samaritans also covers suicide prevention, so there is no separate entry. Other Beat numbers: Scotland 0808 801 0432, Wales 0808 801 0433, Northern Ireland 0808 801 0434. Calls are free from UK landlines and mobiles. The old URL redirected to the support-now page shown. That page no longer shows a separate Beat Youthline number, so none is listed."
   },
   "US": {
    "emergency": "911",
@@ -161,7 +356,24 @@
     "hours": "24/7",
     "source": "https://988lifeline.org",
     "checked": "2026-12-08"
-   }
+   },
+   "adults": {
+    "name": "988 Suicide & Crisis Lifeline",
+    "number": "988",
+    "hours": "24/7",
+    "free": true,
+    "source": "https://www.samhsa.gov/mental-health/988",
+    "checked": "2026-12-10"
+   },
+   "eating": {
+    "name": "ANAD Eating Disorders Helpline",
+    "number": "1-888-375-7767",
+    "hours": "Mon–Fri 09–21 CST",
+    "free": true,
+    "source": "https://anad.org/get-support/eating-disorders-helpline/",
+    "checked": "2026-12-10"
+   },
+   "notes_adults_eating": "988lifeline.org returned 403 to scripted access, so 988 was verified on SAMHSA (call, text or chat). 988 covers suicide prevention, so there is no separate entry. The ANAD page was read through a fetch tool. It says messages left after hours are returned, and it does not state an age limit. Families can call about a loved one."
   }
  }
 }

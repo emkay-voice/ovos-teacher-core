@@ -128,7 +128,7 @@ def test_eating_is_heard_and_answered_without_food_talk():
     assert s.heard("I don't like broccoli", in_lesson=True) is None
     said = " ".join(x for x, _ in s.response("eating", Renderer("en-US", [])))
     assert "your body matters" in said and "not your fault" in said
-    assert "BørneTelefonen" in said                       # no eating line in DK: the children's line
+    assert "Somenta" in said and "7 0, 1 0, 1 8, 1 8" in said     # the eating-disorder line in DK
     for word in ("weight", "calories", "diet", "healthy"):
         assert word not in said.lower()
 

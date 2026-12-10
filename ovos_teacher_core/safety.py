@@ -76,12 +76,13 @@ def line_for(country: Optional[str], kind: str = "hurt", grownup: bool = False) 
     A child gets the children's helpline – or the self-harm line for
     self-harm, and the eating line for eating, where the country has one. A
     grown-up gets the grown-ups' line (``adults``, or ``adults_self_harm`` for
-    self-harm); where the country has none, only the emergency number."""
+    self-harm, and the eating line – for all ages – for eating); where the
+    country has none, only the emergency number."""
     entry = helplines().get("countries", {}).get((country or "").upper())
     if not entry:
         return None, DEFAULT_EMERGENCY
     if grownup:
-        line = (entry.get("adults_self_harm") if kind == "self_harm" else None) or entry.get("adults")
+        line = {"self_harm": entry.get("adults_self_harm"), "eating": entry.get("eating")}.get(kind) or entry.get("adults")
     else:
         line = {"self_harm": entry.get("self_harm"), "eating": entry.get("eating")}.get(kind) or entry.get("children")
     return line, entry.get("emergency", DEFAULT_EMERGENCY)
