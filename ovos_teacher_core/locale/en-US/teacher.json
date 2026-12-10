@@ -155,10 +155,25 @@
   "Okay, {name} – let me explain {topic} again, from the beginning.",
   "Of course. Let's go through {topic} again together, {name}."
  ],
+ "explain_back": [
+  "Right – back to what we were doing."
+ ],
  "explain_intro": [
   "Let's look at it together.",
   "I'll show you how it goes.",
   "Here's how it works."
+ ],
+ "explain_no_more_technical": [
+  "That was the most technical explanation I have."
+ ],
+ "explain_no_simpler": [
+  "That was the simplest explanation I have. Do ask about the part that was hard."
+ ],
+ "explain_tip": [
+  "Say \"explain it simpler\" or \"more technical\" if you'd like to hear it another way."
+ ],
+ "explain_which": [
+  "What shall I explain?"
  ],
  "grade_a": [
   "adult"

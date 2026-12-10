@@ -155,10 +155,25 @@
   "D'accord, {name} – je t'explique encore {topic}, depuis le début.",
   "Bien sûr. Reprenons {topic} ensemble, {name}."
  ],
+ "explain_back": [
+  "Bon – revenons à ce qu'on faisait."
+ ],
  "explain_intro": [
   "Regardons ça ensemble.",
   "Je vais te montrer comment ça marche.",
   "Voilà comment ça fonctionne."
+ ],
+ "explain_no_more_technical": [
+  "C'était l'explication la plus technique que j'aie."
+ ],
+ "explain_no_simpler": [
+  "C'était l'explication la plus simple que j'aie. N'hésite pas à demander ce qui était difficile."
+ ],
+ "explain_tip": [
+  "Dis « explique plus simplement » ou « plus technique » si tu veux l'entendre autrement."
+ ],
+ "explain_which": [
+  "Qu'est-ce que je dois expliquer ?"
  ],
  "grade_a": [
   "adulte"

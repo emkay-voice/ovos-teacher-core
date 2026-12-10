@@ -155,10 +155,25 @@
   "Ados, {name}. Gaia berriro azalduko dizut hasieratik: {topic}.",
   "Noski. Errepasa dezagun berriro elkarrekin, {name}: {topic}."
  ],
+ "explain_back": [
+  "Ondo, itzul gaitezen egiten ari ginenera."
+ ],
  "explain_intro": [
   "Ikus dezagun elkarrekin.",
   "Nola egiten den erakutsiko dizut.",
   "Honela funtzionatzen du."
+ ],
+ "explain_no_more_technical": [
+  "Hori zen daukadan azalpenik teknikoena."
+ ],
+ "explain_no_simpler": [
+  "Hori zen daukadan azalpenik errazena. Galdetu zer egin zaizun zaila."
+ ],
+ "explain_tip": [
+  "Esan «azaldu errazago» edo «teknikoago» beste modu batera entzun nahi baduzu."
+ ],
+ "explain_which": [
+  "Zer azaldu dizut?"
  ],
  "grade_a": [
   "heldua"

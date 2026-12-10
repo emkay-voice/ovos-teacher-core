@@ -19,7 +19,7 @@ means all is well.
 """
 import json
 import string
-from os import listdir
+from os import walk, listdir
 from os.path import isdir, join
 from typing import Iterable, List, Optional
 
@@ -192,6 +192,28 @@ def check_choices(engines: Iterable[Engine], locale_root: str, langs: List[str],
         for c in sorted(names):
             if not d or not find_file(d, f"opt_{c}.voc"):
                 out.append(f"{lang}: opt_{c}.voc is missing")
+    return out
+
+
+def check_concepts(locale_root: str, langs: List[str]) -> List[str]:
+    """Every concept a teacher explains has all three levels
+    (``concept_<name>_simple/_normal/_technical``) in every language."""
+    from .explain import LEVELS
+    out = []
+    for lang in langs:
+        d = lang_dir(locale_root, lang)
+        if not d:
+            out.append(f"{lang}: no locale folder")
+            continue
+        keys = set(pack(d))
+        for root, _, files in walk(d):
+            keys |= {n[:-7] for n in files if n.endswith(".dialog")}
+        names = {k[len("concept_"):].rsplit("_", 1)[0] for k in keys
+                 if k.startswith("concept_") and k.rsplit("_", 1)[-1] in LEVELS}
+        for name in sorted(names):
+            for level in LEVELS:
+                if f"concept_{name}_{level}" not in keys:
+                    out.append(f"{lang}: concept_{name}_{level} is missing")
     return out
 
 

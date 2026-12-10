@@ -155,10 +155,25 @@
   "Está bem, {name}: vou explicar {topic} outra vez, desde o início.",
   "Claro. Vamos rever {topic} outra vez juntos, {name}."
  ],
+ "explain_back": [
+  "Bem, voltemos ao que estávamos a fazer."
+ ],
  "explain_intro": [
   "Vamos ver isto juntos.",
   "Vou mostrar-te como se faz.",
   "É assim que funciona."
+ ],
+ "explain_no_more_technical": [
+  "Essa era a explicação mais técnica que tenho."
+ ],
+ "explain_no_simpler": [
+  "Essa era a explicação mais simples que tenho. Pergunta o que achaste difícil."
+ ],
+ "explain_tip": [
+  "Diz «explica de forma mais simples» ou «mais técnico» se quiseres ouvir de outra maneira."
+ ],
+ "explain_which": [
+  "O que é que te explico?"
  ],
  "grade_a": [
   "adulto"

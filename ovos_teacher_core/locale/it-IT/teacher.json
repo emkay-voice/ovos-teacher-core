@@ -155,10 +155,25 @@
   "Va bene, {name}: ti rispiego {topic}, dall'inizio.",
   "Certo. Ripassiamo {topic} insieme, {name}."
  ],
+ "explain_back": [
+  "Bene, torniamo a quello che stavamo facendo."
+ ],
  "explain_intro": [
   "Guardiamolo insieme.",
   "Ti faccio vedere come si fa.",
   "Ecco come funziona."
+ ],
+ "explain_no_more_technical": [
+  "Questa era la spiegazione più tecnica che ho."
+ ],
+ "explain_no_simpler": [
+  "Questa era la spiegazione più semplice che ho. Chiedi pure quello che ti è sembrato difficile."
+ ],
+ "explain_tip": [
+  "Di' «spiegalo più semplice» o «più tecnico» se vuoi sentirlo in un altro modo."
+ ],
+ "explain_which": [
+  "Che cosa ti spiego?"
  ],
  "grade_a": [
   "adulto"

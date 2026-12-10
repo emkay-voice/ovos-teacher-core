@@ -155,10 +155,25 @@
   "Okej, {name} – jag förklarar {topic} igen, från början.",
   "Självklart. Vi går igenom {topic} igen tillsammans, {name}."
  ],
+ "explain_back": [
+  "Så – tillbaka till det vi höll på med."
+ ],
  "explain_intro": [
   "Vi tittar på det tillsammans.",
   "Jag visar dig hur det går till.",
   "Så här fungerar det."
+ ],
+ "explain_no_more_technical": [
+  "Det var den mest tekniska förklaringen jag har."
+ ],
+ "explain_no_simpler": [
+  "Det var den enklaste förklaringen jag har. Fråga gärna om det som var svårt."
+ ],
+ "explain_tip": [
+  "Säg ”förklara enklare” eller ”mer tekniskt” om du vill höra det på ett annat sätt."
+ ],
+ "explain_which": [
+  "Vad ska jag förklara?"
  ],
  "grade_a": [
   "vuxen"

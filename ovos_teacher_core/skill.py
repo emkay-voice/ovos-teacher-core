@@ -148,6 +148,9 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         # before OVOSSkill's own setup: OVOS may ask can_converse early
         self._session = None
         self._last_session = None          # the last session run (school time asks if it was stopped)
+        self._asking = None                # (line, board, answer_lang, answer_mode) – the question now asked
+        self._explained = None             # (concept, level) – what "explain it simpler" is about
+        self._level_pref = None            # the explanation level asked for last, for this conversation
         self._board_shown = False
         self._heard = queue.Queue()
         self._passing = None           # a list while a live step lets sentences through
@@ -172,6 +175,9 @@ class TeacherSkill(PatientListening, ConversationalSkill):
                 self.register_intent_file(f"{name}.intent", handler)
         for name in CORE_INTENTS:
             self._register_core_intent(name, getattr(self, f"handle_{name}"))
+        if self.explain_levels:                 # "explain it simpler" / "more technical"
+            for name in ("explain_simpler", "explain_technical"):
+                self._register_core_intent(name, getattr(self, f"handle_{name}"))
         bus = f"ovos.teacher.{self.teacher_id}."
         self.add_event(bus + "learners", self.handle_panel_learners)
         self.add_event(bus + "stop", lambda _: self.stop())
@@ -501,6 +507,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
                     self.show_board(board)
                     last = k == len(lines) - 1
                     if asking and last:
+                        self._asking = (line, board, turn.answer_lang, turn.answer_mode)
                         self.say(line, expect_response=True, answer_lang=turn.answer_lang,
                                  answer_mode=turn.answer_mode)
                     else:
@@ -579,8 +586,67 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             if not self._passing:
                 self._passing.append(utterances[0])
             return False
-        self._heard.put(utterances[0])
+        utterance = utterances[0]
+        # the teacher's own commands ("explain it simpler") – core's own
+        # (hint, say it again, stop …) win when they are all that was said,
+        # and over a teacher's phrase that is no longer than theirs
+        if not self.core_command_only(utterance):
+            try:
+                if self.session_command(utterance):
+                    return True                 # used up: the session waits where it was
+            except Exception as e:              # noqa: BLE001 – a teacher's hook must not end the lesson
+                self.log.warning(f"session_command: {e}")
+        self._heard.put(utterance)
         return True
+
+    # ---- a teacher's own commands during a session -------------------------------
+    def core_command(self, utterance: str):
+        """(name, length) of teacher-core's own command in ``utterance`` –
+        "hint", "stop", "explain it" (I don't know) … – or (None, 0)."""
+        from .speech import _words
+        reader = self._teacher().reader
+        name = reader.command(utterance)
+        return (name, reader.said(utterance, name, core=True)) if name else (None, 0)
+
+    def core_command_only(self, utterance: str) -> bool:
+        """True when the whole sentence is one of teacher-core's commands ("stop")."""
+        from .speech import _words
+        name, length = self.core_command(utterance)
+        return bool(name) and length >= len(_words(utterance))
+
+    def session_command(self, utterance: str) -> bool:
+        """Hook: a teacher's own command in the middle of a session – "explain
+        it simpler", "say it slower", "spell it". Return True when
+        ``utterance`` was one: it is used up, and the session waits where it
+        was. Say what you like (``self.say``, ``self.show_board``) and end with
+        ``self.resume()`` to get back to the question. teacher-core's own
+        commands (hint, say it again, stop …) come first when they are all that
+        was said; when your phrase only contains one ("explain it simpler"
+        holds "explain it"), let it win only when it is longer –
+        ``self.core_command(utterance)`` gives its length. By default: "explain
+        it simpler" / "more technical" when ``explain_levels`` is on."""
+        if self.explain_levels:
+            way = self.explain_way(utterance)
+            reader = self._teacher().reader
+            longest = max(reader.said(utterance, "explain_simpler", core=True),
+                          reader.said(utterance, "explain_technical", core=True))
+            if way and longest > self.core_command(utterance)[1]:
+                self.explain_again(way, utterance, in_session=True)
+                return True
+        return False
+
+    def resume(self, back: Optional[str] = "explain_back"):
+        """Back to the question the session asked: "now, back to what we were
+        doing" (dialog ``back``, if there is one) and the question again, with
+        its board."""
+        r = self._teacher().renderer
+        if back and r.has(back):
+            self.say(r.line(back))
+        if self._asking:
+            line, board, answer_lang, answer_mode = self._asking
+            self.show_board(board)
+            self.say(line, expect_response=True, answer_lang=answer_lang, answer_mode=answer_mode)
+        self.keep_listening()
 
     def _live_step(self, live: dict) -> Optional[dict]:
         """A live step (``Session.live``): open the microphone, let the next
@@ -682,6 +748,104 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         said = [message.data.get("utterance"), message.data.get("concept")]
         if not self._help([x for x in said if x]):
             self._guided_homework(first=False)
+
+    # ---- explaining at three levels (explain.py) -----------------------------
+    explain_levels: bool = False       # "explain it simpler" / "more technical" for this teacher
+    concept_for_engine: dict = {}      # engine id -> the concept its lessons are about
+    concept_drawings: dict = {}        # concept -> a drawing for the board while it is explained
+
+    def concepts(self) -> List[str]:
+        """The concepts the teacher explains: every ``concept_<name>_normal``
+        it has, in its teacher.json or as .dialog files."""
+        from .speech import pack
+        d = lang_dir(join(self.res_dir, "locale"), self.lang)
+        if not d:
+            return []
+        keys = set(pack(d))
+        for root, _, names in os.walk(d):
+            keys |= {n[:-7] for n in names if n.endswith(".dialog")}
+        return sorted(k[len("concept_"):-len("_normal")] for k in keys
+                      if k.startswith("concept_") and k.endswith("_normal"))
+
+    def explain_level(self) -> str:
+        """The level to explain at: the one asked for last in this
+        conversation, else the learner's grade's."""
+        from . import explain
+        if self._level_pref:
+            return self._level_pref
+        learner = self.progress.learner() if getattr(self, "progress", None) else None
+        return explain.start_level((learner or {}).get("grade"))
+
+    def explain_way(self, utterance: str) -> int:
+        """-1 for "explain it simpler", +1 for "more technical", 0 for neither."""
+        reader = self._teacher().reader
+        simpler = reader.said(utterance, "explain_simpler", core=True)
+        technical = reader.said(utterance, "explain_technical", core=True)
+        if simpler > technical:
+            return -1
+        return 1 if technical else 0
+
+    def remember_explained(self, concept: str, level: str):
+        self._explained = (concept, level)
+
+    def explain_concept(self, concept: str, level: Optional[str] = None):
+        """Explain a concept at the learner's level – a session of its own."""
+        from .explain import Explain
+        self.run(Explain(self._teacher(), concept, level or self.explain_level(),
+                         drawing=self.concept_drawings.get(concept), on_explained=self.remember_explained))
+
+    def now_explained(self):
+        """(concept, level) "simpler" is about now: the explanation running,
+        the concept of the lesson's topic, or the last one explained."""
+        from .explain import Explain
+        s, last = self._session, self._explained
+        if isinstance(s, Explain):
+            return s.concept, last[1] if last and last[0] == s.concept else s.level
+        engine = getattr(s, "engine", None)
+        if engine is not None and engine.id in self.concept_for_engine:
+            concept = self.concept_for_engine[engine.id]
+            return concept, last[1] if last and last[0] == concept else self.explain_level()
+        return last or (None, None)
+
+    def explain_again(self, way: int, utterance: str = "", in_session: bool = False):
+        """One level simpler or more technical – of the concept named, or the
+        one being explained. In a session it is said now, and then back to
+        the question; on its own it is an explanation of its own."""
+        from . import explain
+        r = self._teacher().renderer
+        named = explain.find(utterance, self.concepts(), self._teacher().reader.phrases)
+        concept, level = (named, self.explain_level()) if named else self.now_explained()
+        if not concept:
+            self.say(r.line("explain_which"))
+            if in_session:
+                self.resume(back=None)
+            return
+        new = explain.move(level or "normal", way)
+        if new is None:
+            self.say(r.line("explain_no_simpler" if way < 0 else "explain_no_more_technical"))
+            if in_session:
+                self.resume(back=None)
+            return
+        self._level_pref = new
+        self.remember_explained(concept, new)
+        if not in_session:
+            self.explain_concept(concept, new)
+            return
+        title = r.pair("concept_title_" + concept)[1] if r.has("concept_title_" + concept) else ""
+        lines = []
+        for sentence in explain.sentences(r.line(explain.key(concept, new))):
+            lines.append(sentence)
+            self.show_board({"title": title, "lines": lines[-6:], "asking": False, "current": sentence,
+                             "drawing": self.concept_drawings.get(concept),
+                             "step": -1, "ask_step": None, "solving": False})
+            self.say(sentence)
+        self.resume()
+
+    def handle_explain_simpler(self, message):
+        self.explain_again(-1, message.data.get("utterance", ""))
+
+    def handle_explain_technical(self, message):
+        self.explain_again(1, message.data.get("utterance", ""))
 
     # ---- the teacher pipeline ------------------------------------------------
     #

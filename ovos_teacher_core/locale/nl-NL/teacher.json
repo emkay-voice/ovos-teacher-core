@@ -155,10 +155,25 @@
   "Oké, {name} – ik leg {topic} nog een keer uit, vanaf het begin.",
   "Natuurlijk. We gaan {topic} nog een keer samen door, {name}."
  ],
+ "explain_back": [
+  "Zo – terug naar waar we mee bezig waren."
+ ],
  "explain_intro": [
   "Laten we er samen naar kijken.",
   "Ik laat je zien hoe het gaat.",
   "Zo werkt het."
+ ],
+ "explain_no_more_technical": [
+  "Dat was de meest technische uitleg die ik heb."
+ ],
+ "explain_no_simpler": [
+  "Dat was de eenvoudigste uitleg die ik heb. Vraag gerust naar wat moeilijk was."
+ ],
+ "explain_tip": [
+  "Zeg „leg het eenvoudiger uit” of „technischer” als je het op een andere manier wilt horen."
+ ],
+ "explain_which": [
+  "Wat zal ik uitleggen?"
  ],
  "grade_a": [
   "volwassene"

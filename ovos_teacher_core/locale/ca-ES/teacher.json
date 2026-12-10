@@ -155,10 +155,25 @@
   "D'acord, {name}: t'explico {topic} una altra vegada, des del principi.",
   "És clar. Repassem {topic} junts una altra vegada, {name}."
  ],
+ "explain_back": [
+  "Bé, tornem al que estàvem fent."
+ ],
  "explain_intro": [
   "Mirem-ho junts.",
   "T'ensenyo com es fa.",
   "Funciona així."
+ ],
+ "explain_no_more_technical": [
+  "Aquesta era l'explicació més tècnica que tinc."
+ ],
+ "explain_no_simpler": [
+  "Aquesta era l'explicació més senzilla que tinc. Pregunta el que t'ha costat."
+ ],
+ "explain_tip": [
+  "Digues «explica-ho més fàcil» o «més tècnic» si vols sentir-ho d'una altra manera."
+ ],
+ "explain_which": [
+  "Què t'explico?"
  ],
  "grade_a": [
   "adult"

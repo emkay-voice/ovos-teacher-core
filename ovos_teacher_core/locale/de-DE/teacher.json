@@ -155,10 +155,25 @@
   "Okay, {name} – ich erkläre dir {topic} noch einmal von vorn.",
   "Natürlich. Gehen wir {topic} noch einmal zusammen durch, {name}."
  ],
+ "explain_back": [
+  "So – zurück zu dem, was wir gerade gemacht haben."
+ ],
  "explain_intro": [
   "Schauen wir es uns zusammen an.",
   "Ich zeige dir, wie es geht.",
   "So funktioniert es."
+ ],
+ "explain_no_more_technical": [
+  "Das war die technischste Erklärung, die ich habe."
+ ],
+ "explain_no_simpler": [
+  "Das war die einfachste Erklärung, die ich habe. Frag gern nach dem, was schwer war."
+ ],
+ "explain_tip": [
+  "Sag „erklär es einfacher“ oder „technischer“, wenn du es anders hören möchtest."
+ ],
+ "explain_which": [
+  "Was soll ich erklären?"
  ],
  "grade_a": [
   "Erwachsene"

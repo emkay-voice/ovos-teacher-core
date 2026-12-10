@@ -312,6 +312,14 @@ Within a session the levels move as usual, in memory only; the learners file
 gets `{"<topic>": {"covered_at": …}}` and nothing else, and the staff room
 lists it as "Gone through".
 
+### Explaining at three levels, and your own commands in a lesson
+
+Set `explain_levels = True` and give each concept `concept_<name>_simple`,
+`_normal` and `_technical`: the explanation starts at the learner's grade,
+and "explain it simpler" / "more technical" work everywhere, also in the
+middle of a lesson. A teacher's own command in a lesson ("say it slower")
+goes in `session_command(utterance)`. See [explain.md](explain.md).
+
 ### Named choices
 
 A `CHOICE` problem with named choices ("does the pepper jump, do both jump,
