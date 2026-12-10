@@ -161,6 +161,13 @@
  "chose_unsure": [
   "Está ben. Cóntocho."
  ],
+ "clock_am": "",
+ "clock_hours": "24",
+ "clock_pm": "",
+ "clock_said": "{hour}:{mm}{ampm}",
+ "clock_said_hour": "{hour}:00{ampm}",
+ "clock_said_low": "{hour}:0{m}{ampm}",
+ "clock_written": "{hour}:{mm}{ampm}",
  "concept_example": [
   "Aquí tes un."
  ],
@@ -168,6 +175,25 @@
   "Ensínoche un exemplo?",
   "Queres ver un exemplo?"
  ],
+ "date": "o {weekday} {day} de {month}",
+ "date_month_1": "xaneiro",
+ "date_month_10": "outubro",
+ "date_month_11": "novembro",
+ "date_month_12": "decembro",
+ "date_month_2": "febreiro",
+ "date_month_3": "marzo",
+ "date_month_4": "abril",
+ "date_month_5": "maio",
+ "date_month_6": "xuño",
+ "date_month_7": "xullo",
+ "date_month_8": "agosto",
+ "date_month_9": "setembro",
+ "date_said": "o {weekday} {day} de {month}",
+ "date_today": "hoxe",
+ "date_tomorrow": "mañá",
+ "date_year": "o {weekday} {day} de {month} de {year}",
+ "date_year_said": "o {weekday} {day} de {month} de {year}",
+ "day_ordinals": "",
  "demo_done": [
   "Esa foi toda a demostración."
  ],
@@ -191,6 +217,10 @@
   "Non o entendín de todo. Di a túa resposta, ou di «pista».",
   "Como? Di a túa resposta, ou pide unha pista."
  ],
+ "dur_hour": "{n} hora",
+ "dur_hours": "{n} horas",
+ "dur_minute": "{n} minuto",
+ "dur_minutes": "{n} minutos",
  "explain_again": [
   "Vale, {name}: explícoche {topic} outra vez, dende o principio.",
   "Claro. Repasemos {topic} xuntos outra vez, {name}."
@@ -369,6 +399,9 @@
   "Non de todo.",
   "Non é de todo correcto.",
   "Mmm, ese non."
+ ],
+ "place_unknown": [
+  "Non sei onde estás, así que non podo responder iso para o teu lugar. Pon a túa cidade no panel de control, en Localización."
  ],
  "poison_emergency": [
   "Se alguén se atopa mal ou non esperta, chama ao {emergency} agora."
@@ -676,6 +709,13 @@
   "Que pensas agora?",
   "Proba unha vez máis."
  ],
+ "weekday_0": "luns",
+ "weekday_1": "martes",
+ "weekday_2": "mércores",
+ "weekday_3": "xoves",
+ "weekday_4": "venres",
+ "weekday_5": "sábado",
+ "weekday_6": "domingo",
  "welcome_learner": [
   "Benvido, {name}! Imos aprender algo xuntos.",
   "Encantado de coñecerte, {name}. Serei o teu mestre."

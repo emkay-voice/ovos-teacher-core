@@ -42,6 +42,7 @@ from . import curriculum
 from . import report
 from .engine import Engine, NUMBER
 from .grades import GRADE_IDS, grade_for_age, grade_from_school_year, in_band, school_year_in
+from .answer import Answer
 from .lesson import Concept, Demo, Homework, Lesson, Quiz, Teacher
 from .progress import Progress
 from .safety import Safety, country_of
@@ -248,6 +249,14 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             return where(self.location)
         except Exception:  # noqa: BLE001 – no location: the default emergency number
             return None, None
+
+    def place(self, need_coordinates: bool = False):
+        """The device's place (place.py) – None when nobody chose one."""
+        from .place import place_of
+        try:
+            return place_of(self.location, need_coordinates)
+        except Exception:  # noqa: BLE001
+            return None
 
     def care_lines(self) -> dict:
         """Where to call about health here: the emergency number for illness,
@@ -1070,9 +1079,11 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         self.bus.emit(message.reply("ovos.common_query.pong", {"skill_id": self.skill_id, "is_classic_cq": True},
                                     {"skill_id": self.skill_id}))
 
-    def answer_question(self, utterance: str) -> Optional[dict]:
+    def answer_question(self, utterance: str):
         """Hook: the teacher's own answer to a question asked of the whole
-        assistant, or None to leave it to others. A dict with
+        assistant, or None to leave it to others. An :class:`answer.Answer`
+        (said line by line with its board, and its offer), or a dict with
+        ``board`` (shown while it is said),
         ``answer`` (said; may mix languages, see say), ``conf`` (0–1: only
         high when the teacher really knows), and optionally ``offer`` (a dialog
         key asked as yes/no afterwards: "Skal jeg sætte det på din
@@ -1086,6 +1097,9 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         and then offer one like it together. An answer of the teacher's own
         (``answer_question``) that names an ``engine`` starts a lesson in that
         topic instead – unless it says ``"lesson": False``."""
+        if data.get("then"):
+            self.follow_up(data["then"], data)
+            return
         eid = data.get("engine")
         if data.get("kind") == "own" and eid in self.engines and data.get("lesson", True):
             learner = self._learner()
@@ -1094,6 +1108,84 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             return
         self._help([data.get("phrase", "")])
 
+    # ---- answers: a teacher that mostly answers (answer.py) ----------------------
+    def say_answer(self, a: Answer, offer: bool = True):
+        """Say an answer line by line, the board showing each as it is said,
+        then ask its offer ("shall I show it on the star map?"); "yes" calls
+        ``then_<name>(data)``. The same from an intent and from common query.
+        No learner is needed."""
+        for i, (said, _) in enumerate(a.lines):
+            self.show_board(a.board(i))
+            self.say(said)
+        if offer and a.offer:
+            r = self._teacher().renderer
+            if self.ask_yesno(r.line(a.offer, a.offer_data)) == "yes":
+                self.after_answer(a.to_data())
+
+    def follow_up(self, then: str, data: dict):
+        """Hook: "yes" to an answer's offer – calls the teacher's ``then_<then>(data)``."""
+        handler = getattr(self, f"then_{then}", None)
+        if callable(handler):
+            handler(data)
+
+    # ---- around a talk, and a screen that repeats ----------------------------------
+    def before_talk(self, topic: str):
+        """Hook: before a talk about ``topic`` – a picture on the screen and a
+        sentence about it, a map, a recipe's photo."""
+
+    def after_talk(self, topic: str):
+        """Hook: after a talk that went all the way through."""
+
+    def start_talk(self, learner: dict, topic: str, **kwargs):
+        """A talk about ``topic`` (lesson.Talk) with the hooks around it.
+        ``covered`` defaults to keeping that the topic was gone through."""
+        from .lesson import Talk
+
+        def covered(ln, t):
+            self.progress.covered(ln, self.teacher_id, t)
+            self.progress.save()
+        kwargs.setdefault("covered", covered)
+        self.before_talk(topic)
+        self.run(Talk(self._teacher(), learner, topic, **kwargs))
+        if self._last_session is not None and not getattr(self._last_session, "stopped", False):
+            self.after_talk(topic)
+
+    def show_repeating(self, make_board, every: float = 300, for_at_most: float = 3 * 3600,
+                       name: str = "teacher_repeating"):
+        """A screen drawn now and again every ``every`` seconds, for at most
+        ``for_at_most`` – the turning starry sky, a clock – until "stop".
+        ``make_board()`` gives the board each time (None ends it)."""
+        self.stop_repeating()
+        board = make_board()
+        if board is None:
+            return
+        self.show_board(board)
+        self._repeating = {"make": make_board, "left": max(1, int(for_at_most // every)), "name": name}
+        self.schedule_repeating_event(self._repeat_tick, None, every, name=name)
+
+    def _repeat_tick(self, message=None):
+        rep = getattr(self, "_repeating", None)
+        if not rep:
+            return
+        rep["left"] -= 1
+        board = rep["make"]() if rep["left"] > 0 else None
+        if board is None:
+            self.stop_repeating()
+            return
+        self.show_board(board)
+
+    def stop_repeating(self) -> bool:
+        """End a repeating screen; True when there was one."""
+        rep = getattr(self, "_repeating", None)
+        self._repeating = None
+        if not rep:
+            return False
+        try:
+            self.cancel_scheduled_event(rep["name"])
+        except Exception:  # noqa: BLE001 – not scheduled (tests)
+            pass
+        return True
+
     def quick_answer(self, utterance: str) -> Optional[dict]:
         """A short answer to a question about one of the teacher's topics, or None:
         {"answer": what is said, "kind": "problem"|"concept"|…, "engine", …}. The
@@ -1101,6 +1193,8 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         if not self.settings.get("answer_questions", True):
             return None
         own = self.answer_question(utterance)
+        if isinstance(own, Answer):
+            own = own.to_data() if own.lines else None
         if own and own.get("answer"):
             return {"kind": "own", **own}
         r = self._teacher().renderer
@@ -1158,9 +1252,13 @@ class TeacherSkill(PatientListening, ConversationalSkill):
                            ("session_id", session.get("session_id") if isinstance(session, dict) else None)):
             if value and key not in data:
                 data[key] = value
-        if data.get("answer"):
+        if data.get("lines"):
+            # an Answer: said line by line, the board following along
+            self.say_answer(Answer.from_data(data), offer=False)
+        elif data.get("answer"):
             # not wait=True: on Emkay the wait for the sound to end held up
             # everything else; the offer below is said after it anyway
+            self.show_board(data.get("board"))       # an answer's board, while it is said
             self.say(data["answer"], wait=False)
         self.activate()
         r = self._teacher().renderer
@@ -1354,9 +1452,10 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         self.bus.emit(message.response({"items": rows}))
 
     def stop(self):
+        repeating = self.stop_repeating()
         session, self._session = self._session, None
         if session is not None:
             session.stop()
             self._heard.put(None)          # wake the lesson that waits for an answer
             return True
-        return False
+        return repeating

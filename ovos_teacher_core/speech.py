@@ -214,6 +214,8 @@ class Renderer:
             if name is None:
                 continue
             value = data.get(name, data.get(name.lower(), ""))
+            if not isinstance(value, (str, int, float, Said)) and value is not None:
+                value = time_value(self, value) or value          # datetimes, dates, durations
             if isinstance(value, Said):
                 shown = value.written if written else value.said
             else:
@@ -222,6 +224,13 @@ class Renderer:
                 shown = shown[:1].upper() + shown[1:]
             out.append(shown)
         return "".join(out)
+
+    def today(self):
+        """Today, for "today" and "tomorrow" – a teacher with a place sets
+        ``renderer.clock`` to a function giving its own date."""
+        import datetime as dt
+        clock = getattr(self, "clock", None)
+        return clock() if clock else dt.date.today()
 
     def join(self, items: List[str], word: str = "and") -> str:
         """"Sofie, Emil and Ida" in the language (dialog ``word_and``), or
@@ -279,6 +288,118 @@ class Said:
 
     def __repr__(self):
         return f"Said({self.said!r}, {self.written!r})"
+
+
+class FullDate:
+    """A date always said in full ("Monday the 14th of December"), never as
+    "today" or "tomorrow" – a night of shooting stars, a birthday."""
+
+    def __init__(self, day):
+        self.day = day
+
+
+# ---- times, dates and durations, said and written in the language's way ---------
+#
+# A datetime field is a clock time ("15 35" said and "15.35" written in Danish,
+# "3:35 PM" in English), a date field "today", "tomorrow", a weekday this week
+# or "Monday the 14th of December" (said with ordinals where the language has
+# them, written short), a timedelta "7 hours and 10 minutes". The words are
+# teacher-core's own (clock_*, date_*, day_ordinals, weekday_N, date_month_N,
+# dur_*), so a teacher only passes datetimes, dates and timedeltas.
+
+def clock_words(r: "Renderer", when) -> Said:
+    import datetime as dt
+    when = when + dt.timedelta(seconds=30)          # to the nearest minute
+    h, m = when.hour, when.minute
+    twelve = r.has("clock_hours") and r.line("clock_hours").strip() == "12"
+    data = {"hour": ((h % 12) or 12) if twelve else h, "mm": f"{m:02d}", "m": m,
+            "ampm": r.line("clock_am" if h < 12 else "clock_pm") if r.has("clock_am") else ""}
+    if m == 0 and r.has("clock_said_hour"):
+        said = r.line("clock_said_hour", data)
+    elif m < 10 and r.has("clock_said_low"):
+        said = r.line("clock_said_low", data)
+    else:
+        said = r.line("clock_said", data)
+    return Said(said.strip(), r.line("clock_written", data).strip())
+
+
+def date_words(r: "Renderer", day, today=None, relative: bool = True) -> Said:
+    import datetime as dt
+    today = today or r.today()
+    if relative:
+        if day == today:
+            return Said(r.line("date_today"))
+        if day == today + dt.timedelta(days=1):
+            return Said(r.line("date_tomorrow"))
+        if today < day < today + dt.timedelta(days=7):
+            return Said(r.line(f"weekday_{day.weekday()}"))      # a weekday this week
+    ordinals = [o.strip() for o in r.line("day_ordinals").split(",")] if r.has("day_ordinals") else []
+    ordinals = ordinals if len(ordinals) == 31 and all(ordinals) else []
+    month = f"date_month_{day.month}" if r.has(f"date_month_{day.month}") else f"month_{day.month}"
+    data = {"weekday": r.line(f"weekday_{day.weekday()}"), "month": r.line(month),
+            "day": day.day, "year": day.year}
+    key = "date" if day.year == today.year else "date_year"
+    written = r.line(key, data)
+    if ordinals:
+        data["day"] = ordinals[day.day - 1]
+        return Said(r.line(key + "_said" if r.has(key + "_said") else key, data), written)
+    return Said(written)
+
+
+def duration_words(r: "Renderer", length) -> str:
+    minutes = int(round(length.total_seconds() / 60))
+    h, m = divmod(minutes, 60)
+    parts = []
+    if h:
+        parts.append(r.line("dur_hour" if h == 1 else "dur_hours", {"n": h}))
+    if m:
+        parts.append(r.line("dur_minute" if m == 1 else "dur_minutes", {"n": m}))
+    return r.join(parts) or r.line("dur_minutes", {"n": 0})
+
+
+def _date_parser(r: "Renderer", value):
+    """A language teacher-core has no words for: OpenVoiceOS' own
+    ovos-date-parser, when it is installed (it covers many more languages)."""
+    import datetime as dt
+    try:
+        import ovos_date_parser as dp
+    except Exception:  # noqa: BLE001 – not installed, or not importable with this ovos-number-parser
+        return None
+    try:
+        if isinstance(value, dt.datetime):
+            return Said(dp.nice_time(value, lang=r.lang, speech=True),
+                        dp.nice_time(value, lang=r.lang, speech=False))
+        if isinstance(value, FullDate):
+            return Said(dp.nice_date(dt.datetime.combine(value.day, dt.time()), lang=r.lang))
+        if isinstance(value, dt.date):
+            now = dt.datetime.combine(r.today(), dt.time())
+            return Said(dp.nice_date(dt.datetime.combine(value, dt.time()), lang=r.lang, now=now))
+        if isinstance(value, dt.timedelta):
+            return Said(dp.nice_duration(value, lang=r.lang))
+    except Exception:  # noqa: BLE001 – a language it doesn't have either
+        return None
+    return None
+
+
+def time_value(r: "Renderer", value):
+    """A Said for a datetime, date or timedelta (or FullDate) – None for anything else.
+
+    teacher-core's own words where it has them (the 14 Emkay languages, the
+    clock_*/date_*/dur_* texts); otherwise ovos-date-parser, if installed."""
+    import datetime as dt
+    if not r.has("clock_said"):
+        got = _date_parser(r, value)
+        if got is not None:
+            return got
+    if isinstance(value, dt.datetime):
+        return clock_words(r, value)
+    if isinstance(value, dt.date):
+        return date_words(r, value)
+    if isinstance(value, FullDate):
+        return date_words(r, value.day, relative=False)
+    if isinstance(value, dt.timedelta):
+        return Said(duration_words(r, value))
+    return None
 
 
 def found(utterance: str, phrases: Dict[str, List[str]]) -> List[Tuple[str, int, str]]:

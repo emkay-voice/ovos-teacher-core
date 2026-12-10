@@ -163,6 +163,13 @@
  "chose_unsure": [
   "That's fine. Let me tell you."
  ],
+ "clock_am": "AM",
+ "clock_hours": "12",
+ "clock_pm": "PM",
+ "clock_said": "{hour}:{mm} {ampm}",
+ "clock_said_hour": "{hour} {ampm}",
+ "clock_said_low": "{hour}:0{m} {ampm}",
+ "clock_written": "{hour}:{mm} {ampm}",
  "concept_example": [
   "Here's one."
  ],
@@ -170,6 +177,25 @@
   "Shall I show you an example?",
   "Would you like to see an example?"
  ],
+ "date": "{weekday}, {month} {day}",
+ "date_month_1": "January",
+ "date_month_10": "October",
+ "date_month_11": "November",
+ "date_month_12": "December",
+ "date_month_2": "February",
+ "date_month_3": "March",
+ "date_month_4": "April",
+ "date_month_5": "May",
+ "date_month_6": "June",
+ "date_month_7": "July",
+ "date_month_8": "August",
+ "date_month_9": "September",
+ "date_said": "{weekday}, {month} {day}",
+ "date_today": "today",
+ "date_tomorrow": "tomorrow",
+ "date_year": "{weekday}, {month} {day}, {year}",
+ "date_year_said": "{weekday}, {month} {day}, {year}",
+ "day_ordinals": "first,second,third,fourth,fifth,sixth,seventh,eighth,ninth,tenth,eleventh,twelfth,thirteenth,fourteenth,fifteenth,sixteenth,seventeenth,eighteenth,nineteenth,twentieth,twenty-first,twenty-second,twenty-third,twenty-fourth,twenty-fifth,twenty-sixth,twenty-seventh,twenty-eighth,twenty-ninth,thirtieth,thirty-first",
  "demo_done": [
   "That was the whole demo."
  ],
@@ -193,6 +219,10 @@
   "I didn't quite get that. Just say your answer, or say \"hint\".",
   "Sorry? Say your answer, or ask for a hint."
  ],
+ "dur_hour": "{n} hour",
+ "dur_hours": "{n} hours",
+ "dur_minute": "{n} minute",
+ "dur_minutes": "{n} minutes",
  "explain_again": [
   "Okay, {name} – let me explain {topic} again, from the beginning.",
   "Of course. Let's go through {topic} again together, {name}."
@@ -371,6 +401,9 @@
   "Not quite.",
   "That's not quite right.",
   "Hmm, not that one."
+ ],
+ "place_unknown": [
+  "I don't know where you are, so I can't answer that for your place. Set your town in the control panel under Location."
  ],
  "poison_emergency": [
   "If someone feels poorly, or won't wake up, call {emergency} now."
@@ -678,6 +711,13 @@
   "What do you think now?",
   "Try once more."
  ],
+ "weekday_0": "Monday",
+ "weekday_1": "Tuesday",
+ "weekday_2": "Wednesday",
+ "weekday_3": "Thursday",
+ "weekday_4": "Friday",
+ "weekday_5": "Saturday",
+ "weekday_6": "Sunday",
  "welcome_learner": [
   "Welcome, {name}! Let's learn something together.",
   "Nice to meet you, {name}. I'll be your teacher."

@@ -161,6 +161,13 @@
  "chose_unsure": [
   "Det är helt okej. Jag berättar."
  ],
+ "clock_am": "",
+ "clock_hours": "24",
+ "clock_pm": "",
+ "clock_said": "{hour} {mm}{ampm}",
+ "clock_said_hour": "{hour}{ampm}",
+ "clock_said_low": "{hour} noll {m}{ampm}",
+ "clock_written": "{hour}.{mm}{ampm}",
  "concept_example": [
   "Här är ett."
  ],
@@ -168,6 +175,25 @@
   "Ska jag visa dig ett exempel?",
   "Vill du se ett exempel?"
  ],
+ "date": "{weekday} den {day} {month}",
+ "date_month_1": "januari",
+ "date_month_10": "oktober",
+ "date_month_11": "november",
+ "date_month_12": "december",
+ "date_month_2": "februari",
+ "date_month_3": "mars",
+ "date_month_4": "april",
+ "date_month_5": "maj",
+ "date_month_6": "juni",
+ "date_month_7": "juli",
+ "date_month_8": "augusti",
+ "date_month_9": "september",
+ "date_said": "{weekday} den {day} {month}",
+ "date_today": "i dag",
+ "date_tomorrow": "i morgon",
+ "date_year": "{weekday} den {day} {month} {year}",
+ "date_year_said": "{weekday} den {day} {month} {year}",
+ "day_ordinals": "",
  "demo_done": [
   "Det var hela visningen."
  ],
@@ -191,6 +217,10 @@
   "Det förstod jag inte riktigt. Säg bara ditt svar, eller säg ”ledtråd”.",
   "Förlåt? Säg ditt svar, eller be om en ledtråd."
  ],
+ "dur_hour": "{n} timme",
+ "dur_hours": "{n} timmar",
+ "dur_minute": "{n} minut",
+ "dur_minutes": "{n} minuter",
  "explain_again": [
   "Okej, {name} – jag förklarar {topic} igen, från början.",
   "Självklart. Vi går igenom {topic} igen tillsammans, {name}."
@@ -369,6 +399,9 @@
   "Inte riktigt.",
   "Det stämmer inte riktigt.",
   "Hm, inte den."
+ ],
+ "place_unknown": [
+  "Jag vet inte var du är, så det kan jag inte svara på för din plats. Ställ in din stad i kontrollpanelen under Plats."
  ],
  "poison_emergency": [
   "Mår någon dåligt, eller går inte att väcka, ring {emergency} nu."
@@ -676,6 +709,13 @@
   "Vad tror du nu?",
   "Prova en gång till."
  ],
+ "weekday_0": "måndag",
+ "weekday_1": "tisdag",
+ "weekday_2": "onsdag",
+ "weekday_3": "torsdag",
+ "weekday_4": "fredag",
+ "weekday_5": "lördag",
+ "weekday_6": "söndag",
  "welcome_learner": [
   "Välkommen, {name}! Nu ska vi lära oss något tillsammans.",
   "Kul att träffas, {name}. Jag blir din lärare."

@@ -161,6 +161,13 @@
  "chose_unsure": [
   "Dat is prima. Ik vertel het je."
  ],
+ "clock_am": "",
+ "clock_hours": "24",
+ "clock_pm": "",
+ "clock_said": "{hour} uur {mm}{ampm}",
+ "clock_said_hour": "{hour} uur{ampm}",
+ "clock_said_low": "{hour} uur {m}{ampm}",
+ "clock_written": "{hour}:{mm}{ampm}",
  "concept_example": [
   "Hier is er een."
  ],
@@ -168,6 +175,25 @@
   "Zal ik je een voorbeeld laten zien?",
   "Wil je een voorbeeld zien?"
  ],
+ "date": "{weekday} {day} {month}",
+ "date_month_1": "januari",
+ "date_month_10": "oktober",
+ "date_month_11": "november",
+ "date_month_12": "december",
+ "date_month_2": "februari",
+ "date_month_3": "maart",
+ "date_month_4": "april",
+ "date_month_5": "mei",
+ "date_month_6": "juni",
+ "date_month_7": "juli",
+ "date_month_8": "augustus",
+ "date_month_9": "september",
+ "date_said": "{weekday} {day} {month}",
+ "date_today": "vandaag",
+ "date_tomorrow": "morgen",
+ "date_year": "{weekday} {day} {month} {year}",
+ "date_year_said": "{weekday} {day} {month} {year}",
+ "day_ordinals": "",
  "demo_done": [
   "Dat was de hele demo."
  ],
@@ -191,6 +217,10 @@
   "Dat begreep ik niet helemaal. Zeg gewoon je antwoord, of zeg „hint”.",
   "Sorry? Zeg je antwoord, of vraag om een hint."
  ],
+ "dur_hour": "{n} uur",
+ "dur_hours": "{n} uur",
+ "dur_minute": "{n} minuut",
+ "dur_minutes": "{n} minuten",
  "explain_again": [
   "Oké, {name} – ik leg {topic} nog een keer uit, vanaf het begin.",
   "Natuurlijk. We gaan {topic} nog een keer samen door, {name}."
@@ -369,6 +399,9 @@
   "Niet helemaal.",
   "Dat klopt niet helemaal.",
   "Hm, die niet."
+ ],
+ "place_unknown": [
+  "Ik weet niet waar je bent, dus ik kan dat niet voor jouw plek beantwoorden. Stel je woonplaats in het bedieningspaneel in onder Locatie."
  ],
  "poison_emergency": [
   "Voelt iemand zich slecht, of wordt hij niet wakker, bel nu {emergency}."
@@ -676,6 +709,13 @@
   "Wat denk je nu?",
   "Nog een keer proberen."
  ],
+ "weekday_0": "maandag",
+ "weekday_1": "dinsdag",
+ "weekday_2": "woensdag",
+ "weekday_3": "donderdag",
+ "weekday_4": "vrijdag",
+ "weekday_5": "zaterdag",
+ "weekday_6": "zondag",
  "welcome_learner": [
   "Welkom, {name}! Laten we samen iets leren.",
   "Leuk je te ontmoeten, {name}. Ik word je leraar."

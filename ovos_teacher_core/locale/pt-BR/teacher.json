@@ -161,6 +161,13 @@
  "chose_unsure": [
   "Tudo bem. Eu te conto."
  ],
+ "clock_am": "",
+ "clock_hours": "24",
+ "clock_pm": "",
+ "clock_said": "{hour}:{mm}{ampm}",
+ "clock_said_hour": "{hour}:00{ampm}",
+ "clock_said_low": "{hour}:0{m}{ampm}",
+ "clock_written": "{hour}:{mm}{ampm}",
  "concept_example": [
   "Aqui está um."
  ],
@@ -168,6 +175,25 @@
   "Quer que eu mostre um exemplo?",
   "Você gostaria de ver um exemplo?"
  ],
+ "date": "{weekday}, {day} de {month}",
+ "date_month_1": "janeiro",
+ "date_month_10": "outubro",
+ "date_month_11": "novembro",
+ "date_month_12": "dezembro",
+ "date_month_2": "fevereiro",
+ "date_month_3": "março",
+ "date_month_4": "abril",
+ "date_month_5": "maio",
+ "date_month_6": "junho",
+ "date_month_7": "julho",
+ "date_month_8": "agosto",
+ "date_month_9": "setembro",
+ "date_said": "{weekday}, {day} de {month}",
+ "date_today": "hoje",
+ "date_tomorrow": "amanhã",
+ "date_year": "{weekday}, {day} de {month} de {year}",
+ "date_year_said": "{weekday}, {day} de {month} de {year}",
+ "day_ordinals": "",
  "demo_done": [
   "Essa foi a demonstração inteira."
  ],
@@ -191,6 +217,10 @@
   "Não entendi direito. Diga só a sua resposta, ou diga «dica».",
   "Como? Diga a sua resposta, ou peça uma dica."
  ],
+ "dur_hour": "{n} hora",
+ "dur_hours": "{n} horas",
+ "dur_minute": "{n} minuto",
+ "dur_minutes": "{n} minutos",
  "explain_again": [
   "Tudo bem, {name}: vou explicar {topic} de novo, desde o começo.",
   "Claro. Vamos rever {topic} juntos de novo, {name}."
@@ -369,6 +399,9 @@
   "Não é bem isso.",
   "Não está bem certo.",
   "Hum, esse não."
+ ],
+ "place_unknown": [
+  "Não sei onde você está, então não posso responder isso para o seu lugar. Coloque sua cidade no painel de controle, em Localização."
  ],
  "poison_emergency": [
   "Se alguém está passando mal ou não acorda, ligue {emergency} agora."
@@ -676,6 +709,13 @@
   "O que você acha agora?",
   "Tente mais uma vez."
  ],
+ "weekday_0": "segunda-feira",
+ "weekday_1": "terça-feira",
+ "weekday_2": "quarta-feira",
+ "weekday_3": "quinta-feira",
+ "weekday_4": "sexta-feira",
+ "weekday_5": "sábado",
+ "weekday_6": "domingo",
  "welcome_learner": [
   "Bem-vindo, {name}! Vamos aprender alguma coisa juntos.",
   "Prazer em conhecer você, {name}. Vou ser seu professor."

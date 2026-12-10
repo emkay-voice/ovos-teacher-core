@@ -26,6 +26,8 @@ from functools import lru_cache
 from os.path import dirname, join
 from typing import Optional, Tuple
 
+from .place import is_ovos_default  # noqa: F401 – kept here for teachers that import it from care
+
 CARE = join(dirname(__file__), "care.json")
 DEFAULT_EMERGENCY = "112"        # works from most mobile phones, also outside Europe
 
@@ -36,30 +38,13 @@ def care() -> dict:
         return json.load(f)
 
 
-def is_ovos_default(location: Optional[dict]) -> bool:
-    """True for OpenVoiceOS' default location (Lawrence, KS) – nobody chose it."""
-    try:
-        city = location["city"]
-        return city["name"] == "Lawrence" and city["state"]["code"] == "KS"
-    except (KeyError, TypeError):
-        return False
-
-
 def where(location: Optional[dict]) -> Tuple[Optional[str], Optional[str]]:
     """("DK", "84") from mycroft.conf's location: the country code and the
     region (state) code – (None, None) when there is none, or when it is
-    OpenVoiceOS' default that nobody chose."""
-    if not location or is_ovos_default(location):
-        return None, None
-    try:
-        country = location["city"]["state"]["country"]["code"].upper()
-    except (KeyError, TypeError, AttributeError):
-        country = None
-    try:
-        region = str(location["city"]["state"]["code"])
-    except (KeyError, TypeError):
-        region = None
-    return country, region
+    OpenVoiceOS' default that nobody chose (place.py)."""
+    from .place import place_of
+    p = place_of(location)
+    return (p.country, p.region) if p else (None, None)
 
 
 def lines(country: Optional[str], region: Optional[str] = None) -> dict:

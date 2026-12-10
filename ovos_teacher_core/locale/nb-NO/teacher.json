@@ -161,6 +161,13 @@
  "chose_unsure": [
   "Det er helt greit. Jeg forteller deg det."
  ],
+ "clock_am": "",
+ "clock_hours": "24",
+ "clock_pm": "",
+ "clock_said": "{hour} {mm}{ampm}",
+ "clock_said_hour": "{hour}{ampm}",
+ "clock_said_low": "{hour} null {m}{ampm}",
+ "clock_written": "{hour}.{mm}{ampm}",
  "concept_example": [
   "Her er et."
  ],
@@ -168,6 +175,25 @@
   "Skal jeg vise deg et eksempel?",
   "Vil du se et eksempel?"
  ],
+ "date": "{weekday} {day}. {month}",
+ "date_month_1": "januar",
+ "date_month_10": "oktober",
+ "date_month_11": "november",
+ "date_month_12": "desember",
+ "date_month_2": "februar",
+ "date_month_3": "mars",
+ "date_month_4": "april",
+ "date_month_5": "mai",
+ "date_month_6": "juni",
+ "date_month_7": "juli",
+ "date_month_8": "august",
+ "date_month_9": "september",
+ "date_said": "{weekday} den {day} {month}",
+ "date_today": "i dag",
+ "date_tomorrow": "i morgen",
+ "date_year": "{weekday} {day}. {month} {year}",
+ "date_year_said": "{weekday} den {day} {month} {year}",
+ "day_ordinals": "første,andre,tredje,fjerde,femte,sjette,sjuende,åttende,niende,tiende,ellevte,tolvte,trettende,fjortende,femtende,sekstende,syttende,attende,nittende,tjuende,tjueførste,tjueandre,tjuetredje,tjuefjerde,tjuefemte,tjuesjette,tjuesjuende,tjueåttende,tjueniende,trettiende,trettiførste",
  "demo_done": [
   "Det var hele visningen."
  ],
@@ -191,6 +217,10 @@
   "Det skjønte jeg ikke helt. Bare si svaret ditt, eller si «hint».",
   "Unnskyld? Si svaret ditt, eller be om et hint."
  ],
+ "dur_hour": "{n} time",
+ "dur_hours": "{n} timer",
+ "dur_minute": "{n} minutt",
+ "dur_minutes": "{n} minutter",
  "explain_again": [
   "Ok, {name} – jeg forklarer {topic} igjen, fra begynnelsen.",
   "Selvfølgelig. Vi går gjennom {topic} igjen sammen, {name}."
@@ -369,6 +399,9 @@
   "Ikke helt.",
   "Det stemmer ikke helt.",
   "Hm, ikke den."
+ ],
+ "place_unknown": [
+  "Jeg vet ikke hvor du er, så det kan jeg ikke svare på for stedet ditt. Sett byen din i kontrollpanelet under Plassering."
  ],
  "poison_emergency": [
   "Har noen det dårlig, eller går de ikke an å vekke, ring {emergency} nå."
@@ -676,6 +709,13 @@
   "Hva tror du nå?",
   "Prøv en gang til."
  ],
+ "weekday_0": "mandag",
+ "weekday_1": "tirsdag",
+ "weekday_2": "onsdag",
+ "weekday_3": "torsdag",
+ "weekday_4": "fredag",
+ "weekday_5": "lørdag",
+ "weekday_6": "søndag",
  "welcome_learner": [
   "Velkommen, {name}! Nå skal vi lære noe sammen.",
   "Hyggelig å møte deg, {name}. Jeg blir læreren din."

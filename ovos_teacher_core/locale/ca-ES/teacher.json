@@ -161,6 +161,13 @@
  "chose_unsure": [
   "Està bé. T'ho explico."
  ],
+ "clock_am": "",
+ "clock_hours": "24",
+ "clock_pm": "",
+ "clock_said": "{hour}:{mm}{ampm}",
+ "clock_said_hour": "{hour}:00{ampm}",
+ "clock_said_low": "{hour}:0{m}{ampm}",
+ "clock_written": "{hour}:{mm}{ampm}",
  "concept_example": [
   "Aquí en tens un."
  ],
@@ -168,6 +175,25 @@
   "Vols que t'ensenyi un exemple?",
   "Vols veure un exemple?"
  ],
+ "date": "el {weekday} {day} {month}",
+ "date_month_1": "de gener",
+ "date_month_10": "d'octubre",
+ "date_month_11": "de novembre",
+ "date_month_12": "de desembre",
+ "date_month_2": "de febrer",
+ "date_month_3": "de març",
+ "date_month_4": "d'abril",
+ "date_month_5": "de maig",
+ "date_month_6": "de juny",
+ "date_month_7": "de juliol",
+ "date_month_8": "d'agost",
+ "date_month_9": "de setembre",
+ "date_said": "el {weekday} {day} {month}",
+ "date_today": "avui",
+ "date_tomorrow": "demà",
+ "date_year": "el {weekday} {day} {month} de {year}",
+ "date_year_said": "el {weekday} {day} {month} de {year}",
+ "day_ordinals": "",
  "demo_done": [
   "Aquesta ha estat tota la demostració."
  ],
@@ -191,6 +217,10 @@
   "No ho he entès del tot. Digues la teva resposta, o digues «pista».",
   "Com? Digues la teva resposta, o demana una pista."
  ],
+ "dur_hour": "{n} hora",
+ "dur_hours": "{n} hores",
+ "dur_minute": "{n} minut",
+ "dur_minutes": "{n} minuts",
  "explain_again": [
   "D'acord, {name}: t'explico {topic} una altra vegada, des del principi.",
   "És clar. Repassem {topic} junts una altra vegada, {name}."
@@ -369,6 +399,9 @@
   "No del tot.",
   "No és ben bé correcte.",
   "Mmm, aquest no."
+ ],
+ "place_unknown": [
+  "No sé on ets, així que no puc respondre això per al teu lloc. Posa la teva ciutat al tauler de control, a Ubicació."
  ],
  "poison_emergency": [
   "Si algú es troba malament o no es desperta, truca al {emergency} ara."
@@ -676,6 +709,13 @@
   "Què en penses ara?",
   "Prova-ho un cop més."
  ],
+ "weekday_0": "dilluns",
+ "weekday_1": "dimarts",
+ "weekday_2": "dimecres",
+ "weekday_3": "dijous",
+ "weekday_4": "divendres",
+ "weekday_5": "dissabte",
+ "weekday_6": "diumenge",
  "welcome_learner": [
   "Benvingut, {name}! Aprenguem alguna cosa junts.",
   "Encantat de conèixer-te, {name}. Seré el teu mestre."

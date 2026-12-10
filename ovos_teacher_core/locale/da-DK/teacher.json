@@ -163,6 +163,13 @@
  "chose_unsure": [
   "Det er helt fint. Jeg fortæller dig det."
  ],
+ "clock_am": "",
+ "clock_hours": "24",
+ "clock_pm": "",
+ "clock_said": "{hour} {mm}{ampm}",
+ "clock_said_hour": "{hour}{ampm}",
+ "clock_said_low": "{hour} nul {m}{ampm}",
+ "clock_written": "{hour}.{mm}{ampm}",
  "concept_example": [
   "Her er et."
  ],
@@ -170,6 +177,25 @@
   "Skal jeg vise dig et eksempel?",
   "Vil du se et eksempel?"
  ],
+ "date": "{weekday} den {day}. {month}",
+ "date_month_1": "januar",
+ "date_month_10": "oktober",
+ "date_month_11": "november",
+ "date_month_12": "december",
+ "date_month_2": "februar",
+ "date_month_3": "marts",
+ "date_month_4": "april",
+ "date_month_5": "maj",
+ "date_month_6": "juni",
+ "date_month_7": "juli",
+ "date_month_8": "august",
+ "date_month_9": "september",
+ "date_said": "{weekday} den {day} {month}",
+ "date_today": "i dag",
+ "date_tomorrow": "i morgen",
+ "date_year": "{weekday} den {day}. {month} {year}",
+ "date_year_said": "{weekday} den {day} {month} {year}",
+ "day_ordinals": "første,anden,tredje,fjerde,femte,sjette,syvende,ottende,niende,tiende,ellevte,tolvte,trettende,fjortende,femtende,sekstende,syttende,attende,nittende,tyvende,enogtyvende,toogtyvende,treogtyvende,fireogtyvende,femogtyvende,seksogtyvende,syvogtyvende,otteogtyvende,niogtyvende,tredivte,enogtredivte",
  "demo_done": [
   "Det var hele gennemgangen."
  ],
@@ -193,6 +219,10 @@
   "Det forstod jeg ikke helt. Sig bare dit svar, eller sig \"hjælp\".",
   "Hvad sagde du? Sig dit svar, eller bed om et tip."
  ],
+ "dur_hour": "{n} time",
+ "dur_hours": "{n} timer",
+ "dur_minute": "{n} minut",
+ "dur_minutes": "{n} minutter",
  "explain_again": [
   "Okay, {name} – jeg forklarer {topic} igen, helt fra start.",
   "Selvfølgelig. Lad os gå {topic} igennem igen sammen, {name}."
@@ -371,6 +401,9 @@
   "Ikke helt.",
   "Det er ikke helt rigtigt.",
   "Hmm, ikke den."
+ ],
+ "place_unknown": [
+  "Jeg ved ikke, hvor du er, så det kan jeg ikke svare på for dit sted. Sæt din by i kontrolpanelet under Placering."
  ],
  "poison_emergency": [
   "Har nogen det dårligt, eller kan de ikke vågne, så ring {emergency} nu."
@@ -678,6 +711,13 @@
   "Hvad tror du så?",
   "Giv den et forsøg mere."
  ],
+ "weekday_0": "mandag",
+ "weekday_1": "tirsdag",
+ "weekday_2": "onsdag",
+ "weekday_3": "torsdag",
+ "weekday_4": "fredag",
+ "weekday_5": "lørdag",
+ "weekday_6": "søndag",
  "welcome_learner": [
   "Velkommen, {name}! Lad os lære noget sammen.",
   "Hyggeligt at møde dig, {name}. Jeg er din lærer."

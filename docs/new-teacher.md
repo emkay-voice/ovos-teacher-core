@@ -320,6 +320,15 @@ and "explain it simpler" / "more technical" work everywhere, also in the
 middle of a lesson. A teacher's own command in a lesson ("say it slower")
 goes in `session_command(utterance)`. See [explain.md](explain.md).
 
+### A teacher that mostly answers
+
+If most people will only ask your teacher things ("what can I see in the
+sky tonight?"), build the replies as `answer.Answer`s and return them from
+`answer_question` too: said line by line with the board, the same from an
+intent and common query, with a follow-up. Times, dates and durations are
+said the language's way when you pass datetimes, dates and timedeltas;
+`self.place()` is the device's place, or None. See [answers.md](answers.md).
+
 ### Named choices
 
 A `CHOICE` problem with named choices ("does the pepper jump, do both jump,

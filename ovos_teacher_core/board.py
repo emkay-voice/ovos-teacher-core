@@ -76,13 +76,70 @@ class Board:
         return snap
 
 
+PANEL = 0.4         # the share of the width a drawing or picture beside the text takes
+MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
+        ".gif": "image/gif", ".svg": "image/svg+xml"}
+
+
+def _data_uri(data: bytes, mime: str) -> str:
+    import base64
+    return f"data:{mime};base64,{base64.b64encode(data).decode('ascii')}"
+
+
+def _image(href: str, x: float, y: float, w: float, h: float) -> str:
+    return (f'<image x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" '
+            f'preserveAspectRatio="xMidYMid meet" href="{href}"/>')
+
+
+def side(drawing: Optional[dict], x: float, y: float, w: float, h: float) -> Optional[str]:
+    """A drawing or picture in the box beside the text – None when there is
+    nothing to draw there.
+
+    - ``{"kind": "picture", "path": ..., "credit": "Picture: NASA"}`` – a
+      picture from the teacher's own folder, fitted, its credit under it. No
+      credit, no picture: the credit must always be shown.
+    - ``{"kind": "svg", "svg": "<svg …>"}`` – the teacher's own drawing (the
+      Moon, a chart)."""
+    import os
+    kind = (drawing or {}).get("kind")
+    font = 'font-family="DejaVu Sans, Arial, sans-serif"'
+    if kind == "svg" and drawing.get("svg"):
+        return _image(_data_uri(drawing["svg"].encode("utf-8"), "image/svg+xml"), x, y, w, h)
+    if kind == "picture" and drawing.get("path") and drawing.get("credit"):
+        path = drawing["path"]
+        mime = MIME.get(os.path.splitext(path)[1].lower())
+        if not mime or not os.path.isfile(path):
+            return None
+        with open(path, "rb") as f:
+            href = _data_uri(f.read(), mime)
+        return (_image(href, x, y, w, h - 30) +
+                f'<text x="{x + w / 2:.0f}" y="{y + h - 6:.0f}" {font} font-size="18" fill="{DIM}" '
+                f'text-anchor="middle">{escape(drawing["credit"])}</text>')
+    return None
+
+
 def svg(board: dict, width: int = 960, height: int = 600) -> str:
-    """The board as an SVG picture: the title big, the working under it."""
+    """The board as an SVG picture: the title big, the working under it – and
+    a drawing or picture beside it (``drawing``, see :func:`side`), or a
+    drawing on the whole screen (``{"kind": "full", "svg": ...}``: a calm
+    screen, no text)."""
+    drawing = board.get("drawing") or {}
+    if drawing.get("kind") == "full" and drawing.get("svg"):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}">'
+                f'<rect width="{width}" height="{height}" fill="#000"/>'
+                f'{_image(_data_uri(drawing["svg"].encode("utf-8"), "image/svg+xml"), 0, 0, width, height)}</svg>')
     pad, title_size, size = 40, 72, 34
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}">',
-           f'<rect width="{width}" height="{height}" fill="{BACKGROUND}"/>',
-           f'<rect x="16" y="16" width="{width - 32}" height="{height - 32}" rx="28" fill="{CARD}" '
+    beside = side(drawing, width * (1 - PANEL), pad + 20, width * PANEL - pad - 10, height - 2 * pad - 40) \
+        if drawing.get("kind") in ("picture", "svg") else None
+    full_width = width
+    if beside:
+        width = int(width * (1 - PANEL))          # the text keeps to the left
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {full_width} {height}">',
+           f'<rect width="{full_width}" height="{height}" fill="{BACKGROUND}"/>',
+           f'<rect x="16" y="16" width="{full_width - 32}" height="{height - 32}" rx="28" fill="{CARD}" '
            f'stroke="{LINE}" stroke-width="3"/>']
+    if beside:
+        out.append(beside)
     font = 'font-family="DejaVu Sans, Arial, sans-serif"'
     if board.get("note"):
         # a note that stays on the screen, small at the top

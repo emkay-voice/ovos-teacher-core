@@ -161,6 +161,13 @@
  "chose_unsure": [
   "Ondo dago. Kontatuko dizut."
  ],
+ "clock_am": "",
+ "clock_hours": "24",
+ "clock_pm": "",
+ "clock_said": "{hour}:{mm}{ampm}",
+ "clock_said_hour": "{hour}:00{ampm}",
+ "clock_said_low": "{hour}:0{m}{ampm}",
+ "clock_written": "{hour}:{mm}{ampm}",
  "concept_example": [
   "Hona hemen bat."
  ],
@@ -168,6 +175,25 @@
   "Adibide bat erakutsiko dizut?",
   "Adibide bat ikusi nahi duzu?"
  ],
+ "date": "{weekday}, {month} {day}a",
+ "date_month_1": "urtarrilaren",
+ "date_month_10": "urriaren",
+ "date_month_11": "azaroaren",
+ "date_month_12": "abenduaren",
+ "date_month_2": "otsailaren",
+ "date_month_3": "martxoaren",
+ "date_month_4": "apirilaren",
+ "date_month_5": "maiatzaren",
+ "date_month_6": "ekainaren",
+ "date_month_7": "uztailaren",
+ "date_month_8": "abuztuaren",
+ "date_month_9": "irailaren",
+ "date_said": "{weekday}, {month} {day}a",
+ "date_today": "gaur",
+ "date_tomorrow": "bihar",
+ "date_year": "{year}ko {month} {day}a, {weekday}",
+ "date_year_said": "{year}ko {month} {day}a, {weekday}",
+ "day_ordinals": "",
  "demo_done": [
   "Hori izan da erakustaldi osoa."
  ],
@@ -191,6 +217,10 @@
   "Ez dut ondo ulertu. Esan zure erantzuna, edo esan «pista».",
   "Barkatu? Esan zure erantzuna, edo eskatu pista bat."
  ],
+ "dur_hour": "ordu {n}",
+ "dur_hours": "{n} ordu",
+ "dur_minute": "minutu {n}",
+ "dur_minutes": "{n} minutu",
  "explain_again": [
   "Ados, {name}. Gaia berriro azalduko dizut hasieratik: {topic}.",
   "Noski. Errepasa dezagun berriro elkarrekin, {name}: {topic}."
@@ -369,6 +399,9 @@
   "Ez guztiz.",
   "Hori ez da guztiz zuzena.",
   "Hmm, hori ez."
+ ],
+ "place_unknown": [
+  "Ez dakit non zauden, beraz, ezin dizut hori zure lekurako erantzun. Ezarri zure herria kontrol-panelean, Kokapena atalean."
  ],
  "poison_emergency": [
   "Norbait gaizki badago edo esnatzen ez bada, deitu {emergency} zenbakira orain."
@@ -676,6 +709,13 @@
   "Zer uste duzu orain?",
   "Probatu beste behin."
  ],
+ "weekday_0": "astelehena",
+ "weekday_1": "asteartea",
+ "weekday_2": "asteazkena",
+ "weekday_3": "osteguna",
+ "weekday_4": "ostirala",
+ "weekday_5": "larunbata",
+ "weekday_6": "igandea",
  "welcome_learner": [
   "Ongi etorri, {name}! Ikas dezagun zerbait elkarrekin.",
   "Pozten naiz zu ezagutzeaz, {name}. Zure irakaslea izango naiz."
