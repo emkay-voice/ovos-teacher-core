@@ -129,12 +129,15 @@ def dialogs_used(engine: Engine, seeds: int = 30):
     return used
 
 
-def check_dialogs(engines: Iterable[Engine], locale_root: str, langs: List[str], seeds: int = 30) -> List[str]:
+def check_dialogs(engines: Iterable[Engine], locale_root: str, langs: List[str], seeds: int = 30,
+                  fields: Iterable[str] = ()) -> List[str]:
     """Every dialog the engines' problems need exists in every language, and
     asks only for fields the problems give – its written form
     (``write_<key>``) too. ``mistake_<m>`` dialogs are
     optional (the lesson gives a hint instead), but if one exists it is
-    checked too."""
+    checked too. ``fields``: fields every text has besides the problem's own
+    (a Talk's ``fill``, such as ``emergency``)."""
+    always = {f.lower() for f in fields}
     out = []
     for e in engines:
         used = dialogs_used(e, seeds)
@@ -159,7 +162,8 @@ def check_dialogs(engines: Iterable[Engine], locale_root: str, langs: List[str],
                     out.append(f"{lang}: {key}.dialog is missing ({e.id})")
                     continue
                 for name in (key, "write_" + key):     # and its written form, if it has one
-                    extra = (_key_fields(where, name) - {f.lower() for f in offered}) if has_dialog(where, name) else set()
+                    extra = (_key_fields(where, name) - {f.lower() for f in offered} - always) \
+                        if has_dialog(where, name) else set()
                     if extra:
                         out.append(f"{lang}: {name}.dialog asks for {sorted(extra)} that {e.id} doesn't give")
             for m in sorted(mistakes):

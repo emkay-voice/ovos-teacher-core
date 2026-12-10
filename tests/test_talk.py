@@ -149,3 +149,63 @@ def test_a_note_stays_on_the_board():
     snap = b.snapshot()
     assert snap["note"] == "Not reviewed yet" and "Not reviewed yet" not in snap["lines"]
     assert "Not reviewed yet" in svg(snap)
+
+
+class Listed(Engine):
+    """A talk-teacher's engine: one level listing all its questions (#46)."""
+    id = "secrets"
+    levels = [Level("all", "g2", {"questions": ["sad_secret", "party"]})]
+
+    def problem(self, question, rng=None):
+        return {p.question: p for p in questions()}[question]
+
+
+def test_a_talk_asks_every_question_of_the_topic_by_default(words, tmp_path):
+    progress = Progress(str(tmp_path / "l.json"), owner="rights")
+    learner = progress.add("sofie", "g2")
+    t = Teacher("rights", {"secrets": Listed()}, Renderer("en-US", [words]),
+                AnswerReader("en-US", None, [words]), progress)
+    ts = Talk(t, learner, "secrets")
+    assert sorted(p.question for p in ts.questions) == ["party", "sad_secret"]
+    ts = Talk(t, learner, "secrets", questions=questions()[:1])        # questions= still decides
+    assert [p.question for p in ts.questions] == ["sad_secret"]
+
+
+def test_fields_every_text_of_a_talk_can_use(words, tmp_path):
+    """#45: the country's emergency number in a text, said digit by digit and written as a number."""
+    from ovos_teacher_core.speech import Said
+    d = os.path.join(words, "en-US")
+    with open(os.path.join(d, "talk_secrets_2.dialog"), "w") as f:
+        f.write("If someone is in danger, call {emergency}.\n")
+    with open(os.path.join(d, "q_party.dialog"), "w") as f:
+        f.write("A surprise for mum – or call {emergency}?\n")
+    progress = Progress(str(tmp_path / "l.json"), owner="rights")
+    t = Teacher("rights", {"secrets": Secrets()}, Renderer("en-US", [words]),
+                AnswerReader("en-US", None, [words]), progress)
+    ts = Talk(t, progress.add("sofie", "g2"), "secrets", questions=questions(),
+              fill={"emergency": Said.number("112")})
+    turns, said = run(ts, [])
+    assert "If someone is in danger, call 1 1 2." in said
+    assert "A surprise for mum – or call 1 1 2?" in said
+    written = [line for tn in turns for b in tn.boards if b for line in b["lines"]]
+    assert any("call 112" in line for line in written)
+
+
+def test_check_dialogs_knows_the_fields_every_text_has(tmp_path):
+    from ovos_teacher_core.testing import check_dialogs
+
+    class Burns(Engine):
+        id = "burns"
+        levels = [Level("one", "g2", {})]
+
+        def make(self, params, rng):
+            return Problem("burn", {}, "call", kind=CHOICE, choices=["call", "wait"])
+
+    d = tmp_path / "locale" / "en-US"
+    os.makedirs(d)
+    (d / "q_burn.dialog").write_text("A big burn – call {emergency}?\n")
+    (d / "topic_burns.voc").write_text("burns\n")
+    (d / "topic_burns.dialog").write_text("burns\n")
+    assert check_dialogs([Burns()], str(tmp_path / "locale"), ["en-US"]) == \
+        ["en-US: q_burn.dialog asks for ['emergency'] that burns doesn't give"]
+    assert check_dialogs([Burns()], str(tmp_path / "locale"), ["en-US"], fields=["emergency"]) == []

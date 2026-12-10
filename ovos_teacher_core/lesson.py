@@ -886,15 +886,15 @@ class Talk(Session):
     way, paused, or ended by the safety layer is never counted. Calm mode, the
     plan and "how many are left" work as in a lesson.
 
-    ``questions``: the problems to ask (default: one from each of the engine's
-    levels). ``sources``: ``key -> [{"name", "title", "url", "checked"}]`` for
+    ``questions``: the problems to ask (default: every question of the topic,
+    once each – see ``all_questions``). ``sources``: ``key -> [{"name", "title", "url", "checked"}]`` for
     lines that say where they come from."""
 
     def __init__(self, teacher: Teacher, learner: dict, engine_id: str,
                  covered: Optional[Callable[[dict, str], None]] = None,
                  questions: Optional[List[Problem]] = None,
                  sources: Optional[Callable[[str], Optional[List[dict]]]] = None,
-                 seed: Optional[int] = None):
+                 seed: Optional[int] = None, fill: Optional[dict] = None):
         r = teacher.reader
         reader = TalkReader(r.lang, r.parse_answer, getattr(r, "locale_roots", []))
         super().__init__(replace(teacher, reader=reader), seed)
@@ -904,10 +904,29 @@ class Talk(Session):
         self.sources = sources
         self.used: List[dict] = []
         self.finished_talk = False
+        self.fill = dict(fill or {})     # fields every text can use: {"emergency": Said.number("112")}
         if questions is None:
-            questions = [self.engine.generate(lvl.id, self.rng.randrange(2 ** 31)) for lvl in self.engine.levels]
+            questions = self.all_questions()
         self.questions = list(questions)
         self.rng.shuffle(self.questions)
+
+    def all_questions(self) -> List[Problem]:
+        """Every question of the topic, once each: when the engine has
+        ``problem(item, rng)`` and its levels list the items (``questions``,
+        ``situations`` – one list param), one problem per item; otherwise one
+        problem from each level."""
+        make_one = getattr(self.engine, "problem", None)
+        out, seen = [], set()
+        for lvl in self.engine.levels:
+            lists = [v for v in (lvl.params or {}).values() if isinstance(v, (list, tuple))]
+            if callable(make_one) and len(lists) == 1:
+                for item in lists[0]:
+                    if item not in seen:
+                        seen.add(item)
+                        out.append(make_one(item, self.rng))
+            else:
+                out.append(self.engine.generate(lvl.id, self.rng.randrange(2 ** 31)))
+        return out
 
     def _topic(self):
         key = "topic_" + self.engine.id
@@ -918,7 +937,10 @@ class Talk(Session):
         for x in found or []:
             if x not in self.used:
                 self.used.append(x)
-        self.say_sourced(key, data, found)
+        self.say_sourced(key, {**self.fill, **(data or {})}, found)
+
+    def question(self, p: Problem):
+        return self.r.pair("q_" + p.question, {**self.fill, **(p.data or {})})
 
     def numbered(self, prefix: str):
         """``prefix_1``, ``prefix_2`` … as long as they exist."""

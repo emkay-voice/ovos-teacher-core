@@ -214,7 +214,10 @@ class Renderer:
             if name is None:
                 continue
             value = data.get(name, data.get(name.lower(), ""))
-            shown = self.write(value, name.lower()) if written else self.say(value, name.lower())
+            if isinstance(value, Said):
+                shown = value.written if written else value.said
+            else:
+                shown = self.write(value, name.lower()) if written else self.say(value, name.lower())
             if name[:1].isupper():
                 shown = shown[:1].upper() + shown[1:]
             out.append(shown)
@@ -253,6 +256,29 @@ class Renderer:
             if said is not None:
                 return said
         return str(value)
+
+
+class Said:
+    """A value said one way and written another – a field every text can use
+    (Talk's ``fill``): ``Said.number("112")`` is said "1 1 2" and written "112"."""
+
+    def __init__(self, said: str, written: Optional[str] = None):
+        self.said, self.written = str(said), str(written if written is not None else said)
+
+    @classmethod
+    def number(cls, number: str) -> "Said":
+        """A phone number said digit by digit: "116 111" -> "1 1 6, 1 1 1"."""
+        groups = [g for g in str(number).replace("-", " ").split() if g]
+        return cls(", ".join(" ".join(g) if g.isdigit() else g for g in groups), str(number))
+
+    def __str__(self):
+        return self.written
+
+    def __eq__(self, other):
+        return isinstance(other, Said) and (self.said, self.written) == (other.said, other.written)
+
+    def __repr__(self):
+        return f"Said({self.said!r}, {self.written!r})"
 
 
 def found(utterance: str, phrases: Dict[str, List[str]]) -> List[Tuple[str, int, str]]:

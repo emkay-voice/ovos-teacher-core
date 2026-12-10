@@ -35,7 +35,26 @@ teacher-core has kind default texts for `talk_start`, `questions_intro`,
 languages. A teacher can use its own.
 
 `questions` are the problems to ask, usually `CHOICE` problems. By default
-the talk takes one from each of the engine's levels.
+the talk asks **every question of the topic once**, shuffled: when the engine
+has `problem(item, rng)` and its level lists the items in one list param
+(`questions: [...]`, `situations: [...]`), one problem per item; otherwise
+one problem from each level. Pass `questions=` to choose them yourself.
+
+## Fields every text can use
+
+A text may need something the engine doesn't know – the country's emergency
+number in "for a big burn, call {emergency}". Give it to the talk once:
+
+```python
+from ovos_teacher_core.speech import Said
+Talk(teacher, learner, "burns", fill={"emergency": Said.number("112")})
+```
+
+Every text of the talk – its lines, questions and explanations – can use
+`{emergency}`. A `Said` is said one way and written another:
+`Said.number("112")` is said "1 1 2" and shown "112". Tell `check_dialogs`
+about the fields with `check_dialogs(engines, locale, langs,
+fields=["emergency"])`, so the engines need no placeholders.
 
 ## How a choice is heard (`TalkReader`)
 
