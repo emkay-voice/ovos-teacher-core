@@ -300,3 +300,12 @@ def test_a_teacher_switched_off_takes_no_requests_and_is_gone(skill, monkeypatch
 def test_only_the_topics_turned_on_are_announced(skill, monkeypatch):
     monkeypatch.setattr(type(skill), "announced_engines", lambda self: [])
     assert "capitals" not in skill.announcement()["langs"]["en-US"]["topics"]
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_the_store_examples_fit_every_teacher_not_only_maths(lang):
+    """"Shall we do some sums in buildings?" – the examples say exercises, not sums (#42)."""
+    with open(join(CORE_LOCALE, lang, "pipeline.json"), encoding="utf-8") as f:
+        examples = " ".join(json.load(f)["examples"]).lower()
+    for word in ("räkna", "sommen", "regne", "rechnen", "sums", "calculs", "cuentas", "contas", "conti"):
+        assert f" {word} " not in f" {examples} ", (lang, word)
