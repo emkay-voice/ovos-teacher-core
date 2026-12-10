@@ -195,3 +195,26 @@ def test_a_teacher_here_but_turned_off_says_so():
     d = Device(load="loaded")
     d.run(d.p.match_high(["lær mig brøker"], "da-DK"))
     assert d.keys() == ["catalog_off"] and d.sent == []
+
+
+@pytest.mark.parametrize("utterance,lang", [
+    ("hvordan virker hjertet", "da-DK"),          # a question: Wikipedia answers it
+    ("lad os lave mad", "da-DK"),                 # the recipe helper's, not a lesson
+    ("kan vi have lidt matematik", "da-DK"),      # a loose lesson phrase, no learning word
+    ("how does the heart work", "en-US"),
+    ("time for fractions", "en-US"),
+    ("i need help with fractions", "en-US"),
+])
+def test_only_a_sentence_surely_about_learning_brings_in_a_missing_teacher(utterance, lang):
+    assert Device().p.match_high([utterance], lang) is None
+
+
+@pytest.mark.parametrize("utterance,lang,tid", [
+    ("lær mig om kunstig intelligens", "da-DK", "ai"),
+    ("forhør mig i tabeller", "da-DK", "math"),    # practice is learning by its phrase
+    ("teach me fractions", "en-US", "math"),
+    ("test me on fractions", "en-US", "math"),
+])
+def test_a_learning_sentence_does(utterance, lang, tid):
+    m = Device().p.match_high([utterance], lang)
+    assert m and m.match_type == MISSING and m.match_data["teacher_id"] == tid

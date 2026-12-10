@@ -382,7 +382,7 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
             return self._match(lead, "school", utterance, lang, teachers=teachers,
                                names={t: reg.subject_name(t, lang) for t in teachers})
         tids, subject_only, score = reg.find_scored(topic, lang)
-        if catalog:
+        if catalog and self._clearly_learning(kind, utterance, lang):
             # a teacher that isn't here knows it better (a longer phrase): offer that one
             missing = self.missing(topic, lang)
             if missing and missing[1] > score:
@@ -458,6 +458,20 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
             from .catalog import load
             self._catalog[lang] = load(lang)
         return self._catalog[lang]
+
+    def _clearly_learning(self, kind: str, utterance: str, lang: str) -> bool:
+        """Only a sentence that is surely about learning brings in a teacher
+        that isn't here – offering to fetch one is more than routing to one
+        that is. "How does the heart work?" (explain) is left to Wikipedia,
+        and the loose lesson phrases ("let's make food", "time for bed") need
+        a learning word ("learn", "teach", "lesson"); practice, a quiz and a
+        review are learning by their phrases ("test me on …")."""
+        if kind in ("quick", "quiz", "review"):
+            return True
+        if kind != "lesson":
+            return False
+        phrases = self.phrases(lang)
+        return bool(phrases and phrases.kind_word(utterance))
 
     def missing(self, text: str, lang: str) -> Optional[Tuple[str, int]]:
         """The catalogue's teacher that isn't here and knows ``text`` best,

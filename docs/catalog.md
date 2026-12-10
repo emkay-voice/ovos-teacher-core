@@ -44,6 +44,13 @@ Only at the pipeline's **high** level, and only when a teacher that isn't here
 has a *longer* topic phrase than any teacher that is. A teacher that has
 announced itself always wins a tie.
 
+Offering to fetch a teacher is more than sending a question to one that is
+here, so only a sentence that is surely about learning brings one in: practice,
+a quiz or a review ("test me on fractions"), or a lesson phrase with a learning
+word in it ("teach me", "learn", "lesson"). Not an explanation – "how does the
+heart work?" is left to Wikipedia – and not the loose lesson phrases on their
+own ("let's make food", "time for fractions").
+
 The pipeline handles it itself (`ovos-teacher-pipeline.missing`):
 
 1. **Guarded** – it says where the teacher is turned on: *"There is a teacher
