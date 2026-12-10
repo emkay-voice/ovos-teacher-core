@@ -1,0 +1,1241 @@
+{
+ "teachers": {
+  "ai": {
+   "guarded": false,
+   "package": "ovos-skill-ai-teacher",
+   "skill_id": "ovos-skill-ai-teacher.emkay-voice",
+   "subject": [
+    "künstliche intelligenz",
+    "ki",
+    "privatsphäre",
+    "datenschutz"
+   ],
+   "topics": {
+    "architecture": [
+     "wie ovos funktioniert",
+     "die architektur",
+     "den messagebus"
+    ],
+    "by_design": [
+     "privacy by design",
+     "datenschutz von anfang an",
+     "datensparsamkeit"
+    ],
+    "checking": [
+     "quellen prüfen",
+     "die quelle finden",
+     "die quelle"
+    ],
+    "click": [
+     "würdest du klicken",
+     "klicken",
+     "betrug",
+     "phishing"
+    ],
+    "evaluation": [
+     "einen sprachassistenten testen",
+     "testen",
+     "golden utterances"
+    ],
+    "fact_checking": [
+     "faktencheck",
+     "fakten prüfen"
+    ],
+    "family_safety": [
+     "sicherheit der familie im netz",
+     "der familie im netz helfen"
+    ],
+    "footprint": [
+     "meine digitalen spuren",
+     "digitale spuren",
+     "kostenlose apps"
+    ],
+    "guessing": [
+     "raten",
+     "rät",
+     "lebendig"
+    ],
+    "in_the_browser": [
+     "emkay im browser",
+     "pyodide",
+     "webassembly"
+    ],
+    "language_models": [
+     "sprachmodelle",
+     "sprachmodell",
+     "chatbots"
+    ],
+    "learning": [
+     "wie maschinen lernen",
+     "wie eine maschine lernt",
+     "lernen"
+    ],
+    "listening": [
+     "das aktivierungswort",
+     "aktivierungswort",
+     "zuhören"
+    ],
+    "misinformation": [
+     "desinformation",
+     "deepfakes",
+     "falschmeldungen"
+    ],
+    "next_word": [
+     "das nächste wort",
+     "nächstes wort",
+     "sprachmodelle"
+    ],
+    "passwords": [
+     "passwörter",
+     "passwort"
+    ],
+    "pipeline_order": [
+     "die pipeline",
+     "die reihenfolge der schritte"
+    ],
+    "predict": [
+     "raten was emkay tut",
+     "rate was emkay tut",
+     "was emkay versteht"
+    ],
+    "profiling": [
+     "tracking und profiling",
+     "tracking",
+     "filterblasen"
+    ],
+    "rights": [
+     "meine rechte",
+     "meine daten",
+     "dsgvo"
+    ],
+    "secrets": [
+     "geheimnisse",
+     "geheimnis"
+    ],
+    "share_online": [
+     "was man teilen darf",
+     "teilen im internet",
+     "privat"
+    ],
+    "similar": [
+     "embeddings",
+     "sätze die dasselbe bedeuten",
+     "bedeutung"
+    ],
+    "source_kind": [
+     "werbung und nachrichten",
+     "werbung meinung oder nachricht",
+     "werbung"
+    ],
+    "sources": [
+     "quellen prüfen",
+     "quellen",
+     "wahr",
+     "fake news"
+    ],
+    "steps": [
+     "die vier schritte",
+     "vier schritte",
+     "schritte"
+    ],
+    "strangers": [
+     "fremde im internet",
+     "fremde",
+     "die andere seite"
+    ],
+    "talking_about_it": [
+     "über falschnachrichten reden",
+     "mit der familie über falschnachrichten reden"
+    ],
+    "threat_models": [
+     "bedrohungsmodelle",
+     "sicherheit zu hause"
+    ],
+    "under_the_hood": [
+     "unter der haube",
+     "neuronale netze",
+     "wie es innen funktioniert"
+    ]
+   }
+  },
+  "body": {
+   "guarded": true,
+   "package": "ovos-skill-body-teacher",
+   "skill_id": "ovos-skill-body-teacher.emkay-voice",
+   "subject": [
+    "den körper",
+    "der körper",
+    "meinen körper",
+    "körper"
+   ],
+   "topics": {
+    "adult_talk": [
+     "mit kindern über den körper reden",
+     "mit meinem kind reden",
+     "für erwachsene"
+    ],
+    "babies": [
+     "woher babys kommen",
+     "woher kommen babys",
+     "babys"
+    ],
+    "body_parts": [
+     "körperteile",
+     "teile des körpers",
+     "die namen des körpers"
+    ],
+    "boundaries": [
+     "grenzen",
+     "einvernehmen im alltag"
+    ],
+    "consent": [
+     "einvernehmen",
+     "das schutzalter"
+    ],
+    "families": [
+     "familien",
+     "verschiedene familien"
+    ],
+    "feelings": [
+     "verliebtsein",
+     "verliebt sein",
+     "freundschaft"
+    ],
+    "identity": [
+     "sexualität",
+     "geschlecht und sexualität",
+     "geschlechtsidentität"
+    ],
+    "images": [
+     "nacktbilder",
+     "nudes",
+     "sextortion"
+    ],
+    "my_body": [
+     "mein körper gehört mir",
+     "mein körper",
+     "nein sagen"
+    ],
+    "online": [
+     "internet",
+     "das internet",
+     "sicher im internet"
+    ],
+    "periods": [
+     "periode",
+     "die periode",
+     "menstruation",
+     "hygiene"
+    ],
+    "porn": [
+     "pornos",
+     "pornos und wirklichkeit"
+    ],
+    "protection": [
+     "verhütung",
+     "geschlechtskrankheiten",
+     "kondome"
+    ],
+    "puberty": [
+     "pubertät",
+     "die pubertät",
+     "der körper verändert sich"
+    ],
+    "relationships": [
+     "beziehungen",
+     "gute beziehungen"
+    ]
+   }
+  },
+  "brain": {
+   "guarded": true,
+   "package": "ovos-skill-brain-teacher",
+   "skill_id": "ovos-skill-brain-teacher.emkay-voice",
+   "subject": [
+    "mein gehirn",
+    "das gehirn",
+    "ich und mein gehirn"
+   ],
+   "topics": {
+    "adhd": [
+     "adhs",
+     "ads",
+     "adhd"
+    ],
+    "autism": [
+     "autismus",
+     "autist",
+     "autistisch"
+    ],
+    "brain": [
+     "was das gehirn macht",
+     "was mein gehirn macht",
+     "die aufgaben des gehirns"
+    ],
+    "breaks": [
+     "pausen und bewegung",
+     "pausen",
+     "bewegung"
+    ],
+    "different": [
+     "alle gehirne sind verschieden",
+     "verschiedene gehirne",
+     "gehirne sind verschieden"
+    ],
+    "feelings": [
+     "gefühle",
+     "gefühl",
+     "große gefühle"
+    ],
+    "friends": [
+     "ein guter freund sein",
+     "ein guter freund",
+     "freunde",
+     "geschwister",
+     "mein bruder",
+     "meine schwester"
+    ],
+    "group_different": [
+     "wenn das gehirn etwas anders funktioniert",
+     "wenn das gehirn anders funktioniert",
+     "anderes gehirn"
+    ],
+    "group_teen": [
+     "für jugendliche",
+     "jugendliche",
+     "teenager"
+    ],
+    "helps": [
+     "was hilft",
+     "stärken",
+     "meine stärken"
+    ],
+    "sleep": [
+     "schlaf",
+     "schlafen"
+    ],
+    "teen_brain": [
+     "das gehirn in der pubertät",
+     "pubertät",
+     "das teenagergehirn"
+    ],
+    "teen_diagnoses": [
+     "autismus und adhs für jugendliche",
+     "jugendliche mit adhs",
+     "jugendliche mit autismus"
+    ],
+    "teen_help": [
+     "abklärung und hilfe",
+     "abklärung",
+     "diagnostik"
+    ]
+   }
+  },
+  "code": {
+   "guarded": false,
+   "package": "ovos-skill-code-teacher",
+   "skill_id": "ovos-skill-code-teacher.emkay-voice",
+   "subject": [
+    "programmieren",
+    "das programmieren",
+    "coden"
+   ],
+   "topics": {
+    "bugs": [
+     "bugs",
+     "ein bug",
+     "fehler in programmen"
+    ],
+    "conditions": [
+     "wenn",
+     "wenn und sonst",
+     "auswählen",
+     "bedingungen"
+    ],
+    "events": [
+     "ereignisse",
+     "wenn etwas passiert"
+    ],
+    "functions": [
+     "funktionen",
+     "meine eigenen blöcke",
+     "eigene blöcke"
+    ],
+    "lists": [
+     "listen",
+     "eine liste"
+    ],
+    "loops": [
+     "schleifen",
+     "eine schleife",
+     "wiederholen",
+     "wiederholung"
+    ],
+    "read_code": [
+     "code lesen",
+     "python",
+     "echten code"
+    ],
+    "steps": [
+     "schritte",
+     "programme",
+     "was ein programm ist"
+    ],
+    "variables": [
+     "variablen",
+     "eine variable"
+    ]
+   }
+  },
+  "cooking": {
+   "guarded": false,
+   "package": "ovos-skill-cooking-teacher",
+   "skill_id": "ovos-skill-cooking-teacher.emkay-voice",
+   "subject": [
+    "kochen",
+    "essen",
+    "kochen und essen",
+    "die küche"
+   ],
+   "topics": {
+    "compare": [
+     "was im essen steckt",
+     "nährstoffe",
+     "vitamine",
+     "eiweiß und zucker"
+    ],
+    "food_group": [
+     "lebensmittelgruppen",
+     "die lebensmittelgruppen",
+     "der teller"
+    ],
+    "measure": [
+     "messen",
+     "maße",
+     "messen in der küche",
+     "küchenmaße"
+    ],
+    "plate": [
+     "eine abwechslungsreiche mahlzeit",
+     "abwechslungsreiche mahlzeiten",
+     "eine ausgewogene mahlzeit"
+    ],
+    "safe_or_not": [
+     "sicherheit in der küche",
+     "küchensicherheit",
+     "hygiene",
+     "küchenhygiene",
+     "sicherheit und hygiene in der küche"
+    ]
+   }
+  },
+  "copyright": {
+   "guarded": false,
+   "package": "ovos-skill-copyright-teacher",
+   "skill_id": "ovos-skill-copyright-teacher.emkay-voice",
+   "subject": [
+    "urheberrecht",
+    "lizenzen",
+    "copyright",
+    "freie software"
+   ],
+   "topics": {
+    "borrow_copy_share": [
+     "ausleihen kopieren oder teilen",
+     "ausleihen kopieren teilen",
+     "ausleihen",
+     "kopieren"
+    ],
+    "cc_marks": [
+     "creative commons",
+     "die creative commons zeichen",
+     "cc zeichen",
+     "die zeichen"
+    ],
+    "compatibility": [
+     "kompatibilität",
+     "lizenzkompatibilität"
+    ],
+    "copyleft": [
+     "copyleft",
+     "copyleft oder freizügig",
+     "freizügige lizenzen"
+    ],
+    "copyright_basics": [
+     "urheberrecht",
+     "wem gehört was"
+    ],
+    "data_models": [
+     "daten und modelle",
+     "ki modelle",
+     "open source ki"
+    ],
+    "four_freedoms": [
+     "die vier freiheiten",
+     "vier freiheiten",
+     "freiheiten"
+    ],
+    "free_or_gratis": [
+     "kostenlos oder frei",
+     "frei oder kostenlos",
+     "freie software"
+    ],
+    "history": [
+     "geschichte",
+     "die geschichte der freien software",
+     "gnu"
+    ],
+    "how_long": [
+     "gemeinfrei",
+     "public domain",
+     "wie lange gilt das urheberrecht"
+    ],
+    "ip_kind": [
+     "marke",
+     "patent",
+     "urheberrecht marke oder patent"
+    ],
+    "may_i": [
+     "darf ich",
+     "darf ich es verwenden",
+     "lizenzen"
+    ],
+    "mine": [
+     "wem gehört es",
+     "wem gehört eine zeichnung",
+     "meine zeichnung",
+     "zuerst fragen"
+    ],
+    "practice": [
+     "lizenzen in der praxis",
+     "agpl",
+     "lizenzwechsel",
+     "cla"
+    ],
+    "where_in_world": [
+     "wo auf der welt",
+     "andere länder"
+    ],
+    "world": [
+     "urheberrecht in der welt",
+     "fair use",
+     "ki und urheberrecht"
+    ]
+   }
+  },
+  "math": {
+   "guarded": false,
+   "package": "ovos-skill-math-teacher",
+   "skill_id": "ovos-skill-math-teacher.emkay-voice",
+   "subject": [
+    "mathe",
+    "mathematik",
+    "rechnen"
+   ],
+   "topics": {
+    "addition_facts": [
+     "plus im kopf",
+     "kopfrechnen",
+     "im kopf rechnen",
+     "im kopf addieren",
+     "im kopf"
+    ],
+    "angles": [
+     "winkel",
+     "winkelarten",
+     "fehlende winkel",
+     "winkel im dreieck",
+     "grad"
+    ],
+    "area_perimeter": [
+     "umfang und flächeninhalt",
+     "flächeninhalt",
+     "umfang",
+     "fläche",
+     "der flächeninhalt eines rechtecks",
+     "der flächeninhalt eines dreiecks"
+    ],
+    "arrays": [
+     "punkte in reihen",
+     "reihen mit punkten",
+     "punktfelder"
+    ],
+    "averages": [
+     "mittelwerte",
+     "durchschnitt",
+     "mittelwert",
+     "median",
+     "modalwert",
+     "spannweite",
+     "statistik"
+    ],
+    "calendar": [
+     "der kalender",
+     "kalender",
+     "wochentage",
+     "monate",
+     "die monate"
+    ],
+    "charts": [
+     "säulendiagramme",
+     "diagramme",
+     "diagramme lesen",
+     "balkendiagramme",
+     "schaubilder"
+    ],
+    "clock_reading": [
+     "die uhr lesen",
+     "uhr lesen",
+     "uhrzeit",
+     "wie spät ist es",
+     "das zifferblatt",
+     "die uhr"
+    ],
+    "clock_time": [
+     "wie lange",
+     "wie lange es dauert",
+     "minuten und stunden",
+     "zeitspannen",
+     "zeit rechnen"
+    ],
+    "column_addition": [
+     "schriftliches addieren",
+     "schriftlich plus",
+     "untereinander addieren",
+     "schriftliche addition",
+     "plus untereinander"
+    ],
+    "column_subtraction": [
+     "schriftliches subtrahieren",
+     "schriftlich minus",
+     "untereinander subtrahieren",
+     "minus untereinander",
+     "schriftliche subtraktion",
+     "borgen"
+    ],
+    "comparing": [
+     "zahlen vergleichen",
+     "vergleichen",
+     "was ist größer",
+     "größer oder kleiner",
+     "größer als"
+    ],
+    "counting": [
+     "zählen",
+     "punkte zählen",
+     "zehnerfeld",
+     "zehnerfelder"
+    ],
+    "decimals": [
+     "dezimalzahlen",
+     "kommazahlen",
+     "das komma",
+     "zehntel und hundertstel"
+    ],
+    "division_facts": [
+     "teilen",
+     "geteilt",
+     "division",
+     "dividieren",
+     "geteilt durch",
+     "verteilen"
+    ],
+    "doubles_halves": [
+     "verdoppeln",
+     "halbieren",
+     "das doppelte",
+     "die hälfte",
+     "verdoppeln und halbieren"
+    ],
+    "estimating": [
+     "überschlagen",
+     "schätzen",
+     "überschlag",
+     "ungefähr",
+     "überschlagsrechnung"
+    ],
+    "fraction_ops": [
+     "rechnen mit brüchen",
+     "brüche addieren",
+     "brüche erweitern",
+     "brüche kürzen",
+     "bruchrechnung"
+    ],
+    "fraction_shapes": [
+     "brüche an figuren",
+     "bruchteile von figuren",
+     "gefärbte bruchteile",
+     "wie viel ist gefärbt"
+    ],
+    "fractions_of_amounts": [
+     "bruchteile von",
+     "bruchteile von zahlen",
+     "bruchteile von mengen",
+     "ein drittel von",
+     "ein viertel von"
+    ],
+    "group_fractions": [
+     "brüche",
+     "bruch",
+     "bruchrechnung"
+    ],
+    "group_minus": [
+     "minus",
+     "abziehen",
+     "subtraktion",
+     "subtrahieren",
+     "minusaufgaben",
+     "minus rechnen"
+    ],
+    "group_plus": [
+     "plus",
+     "plusaufgaben",
+     "addieren",
+     "addition",
+     "plus rechnen"
+    ],
+    "linear_equations": [
+     "gleichungen",
+     "gleichung",
+     "nach x auflösen",
+     "algebra"
+    ],
+    "long_multiplication": [
+     "schriftliches multiplizieren",
+     "schriftlich mal",
+     "schriftliche multiplikation",
+     "mal untereinander"
+    ],
+    "missing_numbers": [
+     "fehlende zahlen",
+     "fehlende zahl",
+     "was fehlt",
+     "die fehlende zahl finden",
+     "platzhalter"
+    ],
+    "money": [
+     "geld",
+     "wechselgeld",
+     "rückgeld",
+     "einkaufen",
+     "bezahlen"
+    ],
+    "negatives": [
+     "negative zahlen",
+     "minuszahlen",
+     "unter null",
+     "temperatur"
+    ],
+    "number_bonds": [
+     "zahlenpaare",
+     "zerlegen",
+     "zahlzerlegung",
+     "paare die zehn ergeben",
+     "verliebte zahlen"
+    ],
+    "number_line": [
+     "zahlenstrahl",
+     "der zahlenstrahl",
+     "zahlenstrahlen",
+     "in der mitte zwischen"
+    ],
+    "number_patterns": [
+     "zahlenfolgen",
+     "zahlenmuster",
+     "folgen",
+     "fehlende zahlen in einer reihe",
+     "in schritten zählen"
+    ],
+    "odd_even": [
+     "gerade und ungerade",
+     "gerade oder ungerade",
+     "gerade zahlen",
+     "ungerade zahlen"
+    ],
+    "order_of_operations": [
+     "rechenreihenfolge",
+     "klammern",
+     "punkt vor strich",
+     "was kommt zuerst"
+    ],
+    "ordering": [
+     "zahlen ordnen",
+     "ordnen",
+     "der größe nach",
+     "die kleinste zuerst",
+     "die größte zuerst"
+    ],
+    "percent_conversions": [
+     "brüche dezimalzahlen und prozent",
+     "brüche in prozent",
+     "prozent in brüche",
+     "dezimalzahlen in prozent",
+     "wie viel prozent"
+    ],
+    "percentages": [
+     "prozentrechnung",
+     "prozent",
+     "prozente",
+     "prozentsatz"
+    ],
+    "pie_charts": [
+     "kreisdiagramme",
+     "kreisdiagramm",
+     "tortendiagramme"
+    ],
+    "place_value": [
+     "stellenwert",
+     "einer und zehner",
+     "einer zehner und hunderter",
+     "einer",
+     "zehner",
+     "hunderter",
+     "stellen",
+     "ziffern"
+    ],
+    "powers_roots": [
+     "potenzen und wurzeln",
+     "potenzen",
+     "quadratzahlen",
+     "quadratwurzeln",
+     "hoch zwei",
+     "hoch",
+     "kubikwurzeln"
+    ],
+    "primes": [
+     "primzahlen",
+     "primzahl"
+    ],
+    "probability": [
+     "wahrscheinlichkeit",
+     "chance",
+     "die chance auf",
+     "würfel",
+     "wahrscheinlich"
+    ],
+    "rates": [
+     "geschwindigkeit",
+     "stückpreis",
+     "preis pro stück",
+     "geschwindigkeit und strecke",
+     "dreisatz"
+    ],
+    "ratios": [
+     "verhältnisse",
+     "verhältnis",
+     "im verhältnis aufteilen",
+     "rezepte",
+     "proportionen"
+    ],
+    "rounding": [
+     "runden",
+     "aufrunden",
+     "abrunden",
+     "auf zehner runden",
+     "auf hunderter runden"
+    ],
+    "rounding_decimals": [
+     "dezimalzahlen runden",
+     "kommazahlen runden",
+     "nachkommastellen",
+     "auf eine stelle runden"
+    ],
+    "scale": [
+     "maßstab",
+     "kartenmaßstab",
+     "maßstabszeichnungen"
+    ],
+    "shapes": [
+     "figuren",
+     "flächen",
+     "körper",
+     "geometrische körper",
+     "geometrie",
+     "formen"
+    ],
+    "short_division": [
+     "schriftliches dividieren",
+     "schriftlich teilen",
+     "schriftliche division",
+     "geteilt untereinander"
+    ],
+    "subtraction_facts": [
+     "minus im kopf",
+     "im kopf abziehen",
+     "im kopf subtrahieren",
+     "kopfrechnen minus"
+    ],
+    "symmetry": [
+     "symmetrie",
+     "symmetrieachsen",
+     "spiegelbilder",
+     "spiegeln"
+    ],
+    "times_tables": [
+     "einmaleins",
+     "das einmaleins",
+     "malreihen",
+     "mal",
+     "multiplikation",
+     "malnehmen"
+    ],
+    "units": [
+     "maßeinheiten",
+     "einheiten",
+     "meter und zentimeter",
+     "einheiten umrechnen",
+     "messen",
+     "kilo und gramm",
+     "liter"
+    ],
+    "venn": [
+     "venn-diagramme",
+     "venndiagramme",
+     "venn-diagramm",
+     "venn",
+     "mengendiagramme"
+    ],
+    "volume": [
+     "volumen",
+     "rauminhalt",
+     "würfel",
+     "kubikzentimeter",
+     "wie viel in eine kiste passt",
+     "liter"
+    ],
+    "word_problems": [
+     "textaufgaben",
+     "sachaufgaben",
+     "rechengeschichten",
+     "geschichten"
+    ]
+   }
+  },
+  "reading": {
+   "guarded": false,
+   "package": "ovos-skill-reading-teacher",
+   "skill_id": "ovos-skill-reading-teacher.emkay-voice",
+   "subject": [
+    "lesen",
+    "das lesen"
+   ],
+   "topics": {
+    "blending": [
+     "lautieren",
+     "laute zusammenziehen",
+     "zusammenschleifen",
+     "laute verbinden"
+    ],
+    "common_words": [
+     "häufige wörter",
+     "merkwörter",
+     "lernwörter",
+     "die häufigsten wörter"
+    ],
+    "comprehension": [
+     "leseverständnis",
+     "textverständnis",
+     "eine geschichte lesen",
+     "geschichten lesen"
+    ],
+    "dictation": [
+     "diktat",
+     "wörter schreiben",
+     "schreiben",
+     "buchstabieren"
+    ],
+    "letters": [
+     "buchstaben",
+     "die buchstaben",
+     "buchstabe",
+     "buchstabenspiel",
+     "das alphabet",
+     "alphabet",
+     "abc"
+    ],
+    "listening": [
+     "geschichten",
+     "eine geschichte hören",
+     "geschichte",
+     "zuhörspiel",
+     "märchenquiz",
+     "frag mich zu einem märchen"
+    ],
+    "read_sentence": [
+     "sätze",
+     "sätze lesen",
+     "den satz lesen",
+     "einen satz lesen",
+     "satz"
+    ],
+    "read_word": [
+     "wörter lesen",
+     "das wort lesen",
+     "ein wort lesen"
+    ],
+    "rhyme": [
+     "reim",
+     "reime",
+     "reimen",
+     "reimwörter",
+     "reimspiel",
+     "reimquiz"
+    ],
+    "segmenting": [
+     "wörter zerlegen",
+     "laute im wort",
+     "wie viele laute",
+     "der laut in der mitte",
+     "mittellaut"
+    ],
+    "sounds": [
+     "anlaut",
+     "anlaute",
+     "endlaut",
+     "endlaute",
+     "der erste laut",
+     "der letzte laut",
+     "buchstabenlaute"
+    ],
+    "spelling": [
+     "rechtschreibregeln",
+     "rechtschreibregel",
+     "rechtschreibung",
+     "schwierige wörter"
+    ],
+    "syllables": [
+     "silben",
+     "silbe",
+     "wörter klatschen",
+     "silben klatschen",
+     "silbenspiel"
+    ]
+   }
+  },
+  "religion": {
+   "guarded": false,
+   "package": "ovos-skill-religion-teacher",
+   "skill_id": "ovos-skill-religion-teacher.emkay-voice",
+   "subject": [
+    "religion",
+    "religionsunterricht",
+    "religionen",
+    "weltanschauungen",
+    "glaube",
+    "ethik"
+   ],
+   "topics": {
+    "branches": [
+     "richtungen",
+     "richtung",
+     "sunniten und schiiten",
+     "katholiken und protestanten",
+     "konfessionen"
+    ],
+    "buildings": [
+     "gebäude",
+     "kirchen und moscheen",
+     "heilige gebäude",
+     "gotteshäuser"
+    ],
+    "coming_of_age": [
+     "erwachsen werden",
+     "im glauben erwachsen werden",
+     "konfirmation",
+     "übergangsriten"
+    ],
+    "critique": [
+     "kritik",
+     "religionskritik",
+     "kritik an religion"
+    ],
+    "dialogue": [
+     "dialog",
+     "interreligiöser dialog",
+     "dialog der religionen"
+    ],
+    "extremism": [
+     "extremismus",
+     "konflikte",
+     "religiöse konflikte",
+     "terror"
+    ],
+    "fasting": [
+     "fasten",
+     "fastenzeiten",
+     "fastentage"
+    ],
+    "festivals": [
+     "feste",
+     "fest",
+     "feiertage",
+     "heilige tage",
+     "religiöse feste"
+    ],
+    "founders": [
+     "gründer",
+     "religionsstifter",
+     "propheten",
+     "prophet",
+     "die gründer der religionen"
+    ],
+    "freedom": [
+     "religionsfreiheit",
+     "glaubensfreiheit"
+    ],
+    "gods": [
+     "gott götter oder keiner",
+     "götter",
+     "gott",
+     "was menschen glauben",
+     "glaube an gott"
+    ],
+    "methods": [
+     "religionswissenschaftler",
+     "religionswissenschaft",
+     "quellenkritik",
+     "wie religionswissenschaftler arbeiten"
+    ],
+    "phenomena": [
+     "mythos ritual und heilige orte",
+     "religionsphänomenologie",
+     "mythen",
+     "rituale",
+     "heilige orte"
+    ],
+    "same_or_different": [
+     "gemeinsam oder verschieden",
+     "gleich oder verschieden",
+     "gemeinsamkeiten und unterschiede",
+     "was sie gemeinsam haben"
+    ],
+    "scriptures": [
+     "heilige schriften",
+     "heilige bücher",
+     "heiliges buch",
+     "schriften"
+    ],
+    "spread": [
+     "wo auf der welt",
+     "die religionen der welt",
+     "die weltkarte der religionen"
+    ],
+    "states": [
+     "staat und religion",
+     "staatskirche",
+     "religion und gesellschaft",
+     "säkularismus"
+    ],
+    "stories": [
+     "geschichten",
+     "geschichte",
+     "erzählungen",
+     "dieselbe geschichte",
+     "noah",
+     "abraham",
+     "mose"
+    ],
+    "symbols": [
+     "symbole",
+     "symbol",
+     "zeichen",
+     "religiöse zeichen",
+     "religiöse symbole"
+    ],
+    "timeline": [
+     "geschichte der religionen",
+     "religionsgeschichte",
+     "was kam zuerst",
+     "zeitleiste"
+    ]
+   }
+  },
+  "rights": {
+   "guarded": true,
+   "package": "ovos-skill-rights-teacher",
+   "skill_id": "ovos-skill-rights-teacher.emkay-voice",
+   "subject": [
+    "kinderrechte",
+    "meine rechte",
+    "die kinderrechtskonvention"
+   ],
+   "topics": {
+    "adults_may": [
+     "was erwachsene dürfen und nicht dürfen",
+     "was erwachsene dürfen",
+     "was erwachsene nicht dürfen"
+    ],
+    "bullying": [
+     "mobbing",
+     "gemobbt",
+     "cybermobbing",
+     "mobbing im internet"
+    ],
+    "convention_works": [
+     "wie die kinderrechtskonvention funktioniert",
+     "die kinderrechtskonvention",
+     "kinderrechtskonvention",
+     "die konvention"
+    ],
+    "getting_help": [
+     "wo man hilfe bekommt",
+     "wo ich hilfe bekomme",
+     "hilfetelefone",
+     "das hilfetelefon",
+     "wen ich anrufen kann"
+    ],
+    "if_a_child_tells": [
+     "wenn ein kind mir etwas erzählt",
+     "wenn ein kind etwas erzählt",
+     "ein kind hat mir erzählt",
+     "kind erzählt etwas ernstes"
+    ],
+    "my_body": [
+     "mein körper gehört mir",
+     "mein körper",
+     "der körper",
+     "nein sagen",
+     "private stellen"
+    ],
+    "my_rights": [
+     "welche rechte ich habe",
+     "die rechte in der konvention",
+     "rechte in der kinderrechtskonvention",
+     "meine rechte in der konvention"
+    ],
+    "safe_grownups": [
+     "sichere erwachsene",
+     "erwachsene bei denen ich mich sicher fühle",
+     "vertrauenspersonen",
+     "wem ich es sagen kann"
+    ],
+    "secrets": [
+     "gute und schlechte geheimnisse",
+     "geheimnisse",
+     "geheimnis",
+     "gute geheimnisse",
+     "schlechte geheimnisse"
+    ],
+    "talking_with_children": [
+     "mit kindern über grenzen reden",
+     "mit meinem kind über grenzen reden",
+     "kinder und grenzen",
+     "rede ich mit kindern über grenzen"
+    ],
+    "world": [
+     "kinderrechte in der welt",
+     "kinder in der welt",
+     "kinderarbeit",
+     "kinder im krieg"
+    ],
+    "youth_rights": [
+     "rechte von jugendlichen",
+     "jugendrechte",
+     "strafmündigkeit",
+     "nebenjob",
+     "regeln für jugendliche"
+    ]
+   }
+  }
+ }
+}

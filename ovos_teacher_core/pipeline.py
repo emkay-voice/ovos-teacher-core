@@ -35,10 +35,18 @@ with ``{"mode", "topic", "utterance", "count", …}``; TeacherSkill handles it
   subject somewhere in the sentence ("I'd like some fractions to practise").
 - low: a whole sentence in the shared phrases with a topic nobody teaches
   ("teach me to juggle") – a teacher says what can be learned instead.
+
+The catalogue (catalog.py, docs/catalog.md): at high, when the topic is known
+better by a teacher that hasn't announced itself, the pipeline handles it
+itself – loading it (the device answers ``ovos.teacher.load``), offering to
+fetch it (``ovos.pip.install``, going online for a moment if the device is
+local only), or, for a guarded teacher, saying where it is turned on – and
+asks the question again when that teacher announces itself.
 """
 import itertools
 import json
 import re
+import time
 from os.path import dirname, isfile, join
 from typing import Dict, List, Optional, Tuple
 
@@ -64,6 +72,15 @@ PHRASES = "pipeline.json"
 PIPELINE_ID = "ovos-teacher-pipeline"
 KINDS = ("school", "quiz", "review", "explain", "quick", "lesson")   # the order a tie between kinds is settled in
 MAX_VARIANTS = 400                                    # per template, a guard against typos like ((((
+
+# the catalogue (catalog.py, docs/catalog.md): a teacher that knows it but isn't here
+MISSING = f"{PIPELINE_ID}.missing"                    # the pipeline's own handlers
+FETCH = f"{PIPELINE_ID}.fetch"
+DECLINE = f"{PIPELINE_ID}.decline"
+WAIT_REPLY = 1.0          # s: how long the device has to answer ovos.teacher.load / ovos.local_only.status
+OFFER_TIME = 60           # s: how long "shall I fetch it?" waits for yes or no
+ASK_AGAIN_TIME = 5 * 60   # s: a question is asked again if its teacher is ready within this
+INSTALL_TIME = 4 * 60     # s: how long fetching a teacher may take
 
 
 # ---- the phrases -------------------------------------------------------------
@@ -266,27 +283,39 @@ class Registry:
         The longest phrase wins; teachers whose phrases are equally long are
         all returned (a tie). ``subject_only``: only a subject was named
         ("maths"), no topic of it."""
-        from .speech import found
-        text = normalize(text)
-        if not text:
-            return [], False
-        best: Dict[str, Tuple[int, bool]] = {}
-        for tid in self.in_lang(lang):
-            table = self._lang(self.teachers[tid], lang)
-            phrases = {f"t:{eid}": ps for eid, ps in (table.get("topics") or {}).items()}
-            phrases["s:"] = table.get("subject") or []
-            for name, _, phrase in found(text, phrases):
-                score = len(phrase)
-                subject = name == "s:"
-                old = best.get(tid)
-                # a topic beats the subject at the same length
-                if not old or score > old[0] or (score == old[0] and old[1] and not subject):
-                    best[tid] = (score, subject)
-        if not best:
-            return [], False
-        top = max(s for s, _ in best.values())
-        tids = [t for t in self.in_lang(lang) if t in best and best[t][0] == top]
-        return tids, all(best[t][1] for t in tids)
+        tids, subject_only, _ = self.find_scored(text, lang)
+        return tids, subject_only
+
+    def find_scored(self, text: str, lang: str) -> Tuple[List[str], bool, int]:
+        """``find`` and the length of the phrase that won (0: none)."""
+        tables = {t: self._lang(self.teachers[t], lang) for t in self.in_lang(lang)}
+        return best_of(text, tables, self.in_lang(lang))
+
+
+def best_of(text: str, tables: Dict[str, dict], order: List[str]) -> Tuple[List[str], bool, int]:
+    """The teachers among ``tables`` (teacher_id -> ``{"subject", "topics"}``)
+    whose phrase in ``text`` is longest: ``([teacher_id, …], subject_only, length)``."""
+    from .speech import found
+    text = normalize(text)
+    if not text:
+        return [], False, 0
+    best: Dict[str, Tuple[int, bool]] = {}
+    for tid in order:
+        table = tables.get(tid) or {}
+        phrases = {f"t:{eid}": ps for eid, ps in (table.get("topics") or {}).items()}
+        phrases["s:"] = table.get("subject") or []
+        for name, _, phrase in found(text, phrases):
+            score = len(phrase)
+            subject = name == "s:"
+            old = best.get(tid)
+            # a topic beats the subject at the same length
+            if not old or score > old[0] or (score == old[0] and old[1] and not subject):
+                best[tid] = (score, subject)
+    if not best:
+        return [], False, 0
+    top = max(s for s, _ in best.values())
+    tids = [t for t in order if t in best and best[t][0] == top]
+    return tids, all(best[t][1] for t in tids), top
 
 
 # ---- the plugin --------------------------------------------------------------
@@ -297,10 +326,19 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
         super().__init__(bus=bus, config=config)
         self.registry = Registry()
         self._phrases: Dict[str, Optional[Phrases]] = {}
+        self._catalog: Dict[str, Dict[str, dict]] = {}     # lang -> the catalogue's teachers
+        self._yesno: Dict[str, Dict[str, List[str]]] = {}  # lang -> core's yes.voc / no.voc
+        self.offers: Dict[str, dict] = {}                  # session -> a teacher offered, waiting for yes/no
+        self.waiting: Dict[str, List[Tuple[float, object]]] = {}  # teacher_id -> questions to ask again
+        self.wait_reply = float(self.config.get("wait_reply", WAIT_REPLY))
+        self.use_catalog = bool(self.config.get("catalog", True))
         if self.bus is not None and hasattr(self.bus, "on"):
             self.bus.on("ovos.teacher.announce", self.handle_announce)
             self.bus.on("ovos.teacher.gone", self.handle_gone)
             self.bus.on("mycroft.ready", self.ping)
+            self.bus.on(MISSING, self.handle_missing)
+            self.bus.on(FETCH, self.handle_fetch)
+            self.bus.on(DECLINE, self.handle_decline)
             self.ping()
 
     # ---- the teachers tell what they teach ---------------------------------
@@ -310,6 +348,12 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
 
     def handle_announce(self, message):
         self.registry.announce(message.data)
+        # a teacher that was being loaded or fetched: ask its questions again
+        tid = message.data.get("teacher_id")
+        now = time.time()
+        for t, asked in self.waiting.pop(tid, []):
+            if now - t <= ASK_AGAIN_TIME and Message is not None:
+                self.bus.emit(Message("recognizer_loop:utterance", dict(asked.data), dict(asked.context or {})))
 
     def handle_gone(self, message):
         self.registry.forget(message.data.get("teacher_id", ""))
@@ -327,16 +371,22 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
         return IntentHandlerMatch(match_type=f"ovos.teacher.{tid}.request", match_data=payload,
                                   skill_id=t.get("skill_id"), utterance=utterance)
 
-    def _route(self, kind: str, topic: str, count, utterance: str, lang: str) -> Optional[IntentHandlerMatch]:
+    def _route(self, kind: str, topic: str, count, utterance: str, lang: str,
+               catalog: bool = False) -> Optional[IntentHandlerMatch]:
         reg = self.registry
         teachers = reg.in_lang(lang)
-        if not teachers:
-            return None
         if kind == "school":
+            if not teachers:
+                return None
             lead = teachers[0]
             return self._match(lead, "school", utterance, lang, teachers=teachers,
                                names={t: reg.subject_name(t, lang) for t in teachers})
-        tids, subject_only = reg.find(topic, lang)
+        tids, subject_only, score = reg.find_scored(topic, lang)
+        if catalog:
+            # a teacher that isn't here knows it better (a longer phrase): offer that one
+            missing = self.missing(topic, lang)
+            if missing and missing[1] > score:
+                return self._missing_match(missing[0], kind, topic, utterance, lang)
         if not tids:
             return None
         topic = "" if subject_only else topic
@@ -346,6 +396,9 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
         return self._match(tids[0], kind, utterance, lang, topic=topic, count=count)
 
     def match_high(self, utterances: List[str], lang: str, message=None) -> Optional[IntentHandlerMatch]:
+        answer = self._offer_answer(utterances, lang, message)
+        if answer:
+            return answer
         phrases = self.phrases(lang)
         if not phrases:
             return None
@@ -354,7 +407,7 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
             if not said:
                 continue
             kind, topic, count = said
-            m = self._route(kind, topic, count, utt, lang)
+            m = self._route(kind, topic, count, utt, lang, catalog=self.use_catalog)
             if m:
                 return m
         return None
@@ -388,3 +441,187 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
                 return self._match(teachers[0], "unknown", utt, lang, topic=said[1], teachers=teachers,
                                    names={t: self.registry.subject_name(t, lang) for t in teachers})
         return None
+
+    # ---- the catalogue: who knows it, when that teacher isn't here ---------
+    #
+    # A topic only a teacher in the catalogue (catalog.py) knows goes to the
+    # pipeline's own handlers (docs/catalog.md):
+    #   - installed but not loaded yet (Emkay loads teachers when first needed):
+    #     the device answers ovos.teacher.load with "loading"; say it takes a
+    #     moment, and ask the question again when the teacher has announced
+    #   - not installed: offer to fetch it (ovos.pip.install); local only:
+    #     ask to go online for a moment first, and go offline again after
+    #   - guarded (body, brain, rights): never fetched by voice – say where
+    #     it is turned on
+    def catalog(self, lang: str) -> Dict[str, dict]:
+        if lang not in self._catalog:
+            from .catalog import load
+            self._catalog[lang] = load(lang)
+        return self._catalog[lang]
+
+    def missing(self, text: str, lang: str) -> Optional[Tuple[str, int]]:
+        """The catalogue's teacher that isn't here and knows ``text`` best,
+        and the length of its phrase – or None."""
+        tables = {t: e for t, e in self.catalog(lang).items() if t not in self.registry.teachers}
+        if not tables:
+            return None
+        tids, _, score = best_of(text, tables, sorted(tables))
+        return (tids[0], score) if tids else None
+
+    def _missing_match(self, tid: str, kind: str, topic: str, utterance: str, lang: str) -> IntentHandlerMatch:
+        return IntentHandlerMatch(match_type=MISSING, skill_id=PIPELINE_ID, utterance=utterance,
+                                  match_data={"teacher_id": tid, "mode": kind, "topic": topic,
+                                              "utterance": utterance, "lang": lang})
+
+    @staticmethod
+    def _session(message) -> str:
+        ctx = getattr(message, "context", None) or {}
+        sess = ctx.get("session") or {}
+        return sess.get("session_id", "default") if isinstance(sess, dict) else "default"
+
+    def _yes_no(self, utterance: str, lang: str) -> Optional[str]:
+        """"yes", "no" or None, from teacher-core's own yes.voc and no.voc."""
+        if lang not in self._yesno:
+            from .catalog import _voc
+            from .speech import lang_dir
+            d = lang_dir(CORE_LOCALE, lang)
+            self._yesno[lang] = {k: _voc(d, k) for k in ("yes", "no")} if d else {}
+        from .speech import found
+        hits = found(utterance, self._yesno[lang])
+        if not hits:
+            return None
+        # the longest phrase decides: "nej tak" is no, even with a yes in it somewhere
+        names = {n for n, _, _ in hits}
+        if len(names) == 1:
+            return names.pop()
+        return max(hits, key=lambda h: len(h[2]))[0]
+
+    def _offer_answer(self, utterances: List[str], lang: str, message) -> Optional[IntentHandlerMatch]:
+        """The answer to "shall I fetch it?", while that question is open."""
+        if not self.offers:
+            return None
+        sid = self._session(message)
+        offer = self.offers.pop(sid, None)
+        if not offer or time.time() - offer["t"] > OFFER_TIME:
+            return None
+        for utt in utterances:
+            said = self._yes_no(utt, lang)
+            if said:
+                return IntentHandlerMatch(match_type=FETCH if said == "yes" else DECLINE,
+                                          skill_id=PIPELINE_ID, utterance=utt,
+                                          match_data=dict(offer["data"], answer=utt))
+        return None          # something else was said: the offer is dropped
+
+    # ---- the handlers ---------------------------------------------------------
+    def _ask(self, msg_type: str, data: dict, message, timeout: Optional[float] = None) -> Optional[dict]:
+        """Ask the device; its answer's data, or None when nothing answers."""
+        if Message is None or not hasattr(self.bus, "wait_for_response"):
+            return None
+        reply = self.bus.wait_for_response(Message(msg_type, data, dict(getattr(message, "context", None) or {})),
+                                           f"{msg_type}.response", timeout=timeout or self.wait_reply)
+        return reply.data if reply else None
+
+    def _wait_any(self, send, msg_types: List[str], timeout: float) -> Optional[object]:
+        """Emit ``send`` and wait for the first of ``msg_types``."""
+        import threading
+        got, done = [], threading.Event()
+
+        def heard(m):
+            got.append(m)
+            done.set()
+        for t in msg_types:
+            self.bus.on(t, heard)
+        try:
+            self.bus.emit(send)
+            done.wait(timeout)
+        finally:
+            for t in msg_types:
+                self.bus.remove(t, heard)
+        return got[0] if got else None
+
+    def _say(self, message, key: str, data: dict, lang: str, expect_response: bool = False):
+        from .speech import Renderer
+        text = Renderer(lang).line(key, data)
+        ctx = dict(getattr(message, "context", None) or {}, skill_id=PIPELINE_ID)
+        self.bus.emit(Message("speak", {"utterance": text, "expect_response": expect_response, "lang": lang,
+                                        "meta": {"dialog": key, "skill": PIPELINE_ID}}, ctx))
+
+    def _done(self, message):
+        """The handler's done-signal, so OVOS ends the utterance (ovos.utterance.handled)."""
+        ctx = dict(getattr(message, "context", None) or {}, skill_id=PIPELINE_ID)
+        self.bus.emit(Message("mycroft.skill.handler.complete", {"name": message.msg_type}, ctx))
+
+    def _asked(self, data: dict, message):
+        """The question as it was asked, to ask again when its teacher is here."""
+        return Message("recognizer_loop:utterance", {"utterances": [data.get("utterance", "")],
+                                                     "lang": data.get("lang")},
+                       dict(getattr(message, "context", None) or {}))
+
+    def _wait_for(self, tid: str, data: dict, message):
+        self.waiting.setdefault(tid, []).append((time.time(), self._asked(data, message)))
+
+    def _entry(self, data: dict) -> Tuple[str, dict, dict]:
+        tid = data.get("teacher_id", "")
+        entry = self.catalog(data.get("lang", "")).get(tid, {})
+        names = entry.get("subject") or [tid]
+        return tid, entry, {"subject": names[0]}
+
+    def handle_missing(self, message):
+        """A teacher in the catalogue knows it, and it hasn't announced itself."""
+        data = dict(message.data)
+        lang = data.get("lang", "")
+        tid, entry, said = self._entry(data)
+        try:
+            if entry.get("guarded"):
+                # set up and turned on in the control panel, never fetched by voice;
+                # the one asking may be a grown-up, so no "ask a grown-up" (docs/words.md)
+                return self._say(message, "catalog_guarded", said, lang)
+            state = self._ask("ovos.teacher.load", {"teacher_id": tid, "skill_id": entry.get("skill_id"),
+                                                    "package": entry.get("package")}, message) or {}
+            if state.get("status") == "loading":
+                # installed, loading now: the first answer takes a while – say so
+                self._wait_for(tid, data, message)
+                return self._say(message, "catalog_loading", said, lang)
+            if state.get("status") == "loaded":
+                # it's here, but takes no requests (turned off)
+                return self._say(message, "catalog_off", said, lang)
+            local = self._ask("ovos.local_only.status", {}, message) or {}
+            offline = bool(local.get("enabled"))
+            self.offers[self._session(message)] = {"t": time.time(), "data": dict(data, local_only=offline)}
+            self._say(message, "catalog_offer_offline" if offline else "catalog_offer", said, lang,
+                      expect_response=True)
+        finally:
+            self._done(message)
+
+    def handle_decline(self, message):
+        try:
+            self._say(message, "catalog_declined", {}, message.data.get("lang", ""))
+        finally:
+            self._done(message)
+
+    def handle_fetch(self, message):
+        """Yes to "shall I fetch it?": install it the OVOS way (ovos.pip.install);
+        the question is asked again when the teacher has announced itself."""
+        data = dict(message.data)
+        lang = data.get("lang", "")
+        tid, entry, said = self._entry(data)
+        online_for_now = False
+        try:
+            if data.get("local_only"):
+                state = self._ask("ovos.local_only", {"enabled": False}, message)
+                if not state or state.get("enabled"):
+                    return self._say(message, "catalog_cant_go_online", said, lang)
+                online_for_now = True
+            self._say(message, "catalog_fetching", said, lang)
+            self._wait_for(tid, data, message)
+            ctx = dict(message.context or {}, skill_id=PIPELINE_ID)
+            reply = self._wait_any(Message("ovos.pip.install", {"packages": [entry.get("package") or tid]}, ctx),
+                                   ["ovos.pip.install.complete", "ovos.pip.install.failed"], INSTALL_TIME)
+            if reply is None or reply.msg_type.endswith(".failed"):
+                self.waiting.pop(tid, None)
+                self._say(message, "catalog_fetch_failed", said, lang)
+        finally:
+            if online_for_now:
+                self._ask("ovos.local_only", {"enabled": True}, message)
+                self._say(message, "catalog_offline_again", said, lang)
+            self._done(message)

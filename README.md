@@ -129,6 +129,15 @@ time", in every language – the teacher of that topic, or a question when two
 fit. "School time" makes a plan across all the teachers. See
 [docs/pipeline.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/pipeline.md).
 
+The pipeline also knows the teachers that **aren't** on the device, from a
+catalogue that comes with teacher-core. When only such a teacher knows the
+topic, it says so: a teacher that is installed but not loaded yet takes a
+moment ("the first time takes a little while"), one that isn't installed is
+offered and fetched on yes – asking to go online first if the device is local
+only – and the question is asked again when the teacher is ready. Teachers
+about the body, the brain and children's rights are never fetched by voice.
+See [docs/catalog.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/catalog.md).
+
 ## What is in it
 
 | Part | What |
@@ -144,6 +153,7 @@ fit. "School time" makes a plan across all the teachers. See
 | Calm mode | Per learner, without a diagnosis: short lines, the same words, the plan said and shown, how many are left, more time – and "I need a break" for everyone ([docs/calm.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/calm.md)) |
 | [explain.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/explain.py) | A concept explained at three levels – simple, normal, technical – starting at the learner's grade, and "explain it simpler" / "more technical" in every language, also in the middle of a lesson ([docs/explain.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/explain.md)) |
 | [pipeline.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/pipeline.py) | The teacher pipeline: one place that decides which teacher gets "teach me fractions", "shall we do some times tables", "school time" – in every language, before Padatious ([docs/pipeline.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/pipeline.md)) |
+| [catalog.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/catalog.py) | The catalogue of released teachers – subject and topics per language, written from their own locale with `python -m ovos_teacher_core.catalog ../ovos-skill-*-teacher` – so the pipeline knows who knows what isn't on the device ([docs/catalog.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/catalog.md)) |
 | [examples.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/examples.py) | `python -m ovos_teacher_core.examples <skill>`: the examples in a teacher's `skill.json`, from what the pipeline understands |
 | [pack.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/pack.py) | `python -m ovos_teacher_core.pack <skill>`: a teacher's dialogs into one `teacher.json` per language – a few hundred files instead of thousands, for Emkay in the browser |
 | [spelling.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/spelling.py) | Spelling a word letter by letter with the letter names of its language, and hearing a word spelled |

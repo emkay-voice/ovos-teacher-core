@@ -188,6 +188,8 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         # the teacher pipeline (pipeline.py): what this teacher teaches, and its requests
         self.add_event(bus + "request", self.handle_teacher_request)
         self.add_event("ovos.teacher.pipeline.ping", self.announce)
+        # the pipeline asks whether a teacher in the catalogue is here (docs/catalog.md)
+        self.add_event("ovos.teacher.load", self.handle_teacher_load)
         self.announce()
         # the staff room: every teacher's section of a learner, and teachers that
         # are no skill (Code Teacher in Emkay Blocks) hand theirs over here
@@ -930,6 +932,12 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             self.bus.emit(Message("ovos.teacher.gone", {"teacher_id": self.teacher_id}))
             return
         self.bus.emit(Message("ovos.teacher.announce", self.announcement(), {"skill_id": self.skill_id}))
+
+    def handle_teacher_load(self, message):
+        """``ovos.teacher.load`` for this teacher: it's loaded already. It
+        hasn't announced itself, so it is turned off – the pipeline says so."""
+        if message.data.get("teacher_id") == self.teacher_id:
+            self.bus.emit(message.response({"status": "loaded", "teacher_id": self.teacher_id}))
 
     def handle_teacher_request(self, message):
         """The pipeline's request: ``mode`` lesson, explain, review, quick,

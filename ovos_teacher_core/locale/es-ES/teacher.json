@@ -112,6 +112,37 @@
  "calm_two_left": [
   "Dos más. Luego paramos."
  ],
+ "catalog_cant_go_online": [
+  "No he podido conectarme, así que ahora no puedo descargarlo."
+ ],
+ "catalog_declined": [
+  "De acuerdo.",
+  "Vale, lo dejamos."
+ ],
+ "catalog_fetch_failed": [
+  "No he podido descargar al profesor – {subject}. Quizá no hay conexión a internet. Inténtalo más tarde."
+ ],
+ "catalog_fetching": [
+  "Estoy descargando al profesor – {subject}. Tarda un poco. Respondo en cuanto esté listo."
+ ],
+ "catalog_guarded": [
+  "Para eso tengo un profesor – {subject}. Se configura y se activa en el panel de control – los niños deberían hacerlo con un adulto."
+ ],
+ "catalog_loading": [
+  "Un momento – preparo al profesor: {subject}. La primera vez tarda un poco."
+ ],
+ "catalog_off": [
+  "Para eso tengo un profesor – {subject} – pero está desactivado. Se activa en el panel de control."
+ ],
+ "catalog_offer": [
+  "Para eso tengo un profesor – {subject} – pero aún no está descargado. ¿Lo descargo?"
+ ],
+ "catalog_offer_offline": [
+  "Para eso tengo un profesor – {subject}. Hay que descargarlo de internet, y ahora estoy en modo solo local. ¿Puedo conectarme un momento para descargarlo?"
+ ],
+ "catalog_offline_again": [
+  "Ya vuelvo a estar en modo solo local."
+ ],
  "chose_other": [
   "Es una buena idea. Esto es lo que sabemos."
  ],

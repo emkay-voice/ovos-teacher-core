@@ -89,6 +89,10 @@ sentences a store shows (see below).
 - **low** – the whole sentence is a way of asking, but nobody teaches the
   topic ("teach me to juggle"): a teacher says so and names what can be
   learned instead.
+- **A teacher that isn't here** – at high, when a teacher in teacher-core's
+  catalogue that hasn't announced itself knows the topic better, the pipeline
+  loads it, offers to fetch it, or says where it's turned on, and asks the
+  question again when the teacher is ready. See [catalog.md](catalog.md).
 - **Two teachers equally good** ("teach me tables" – maths, or the reading
   teacher's tables?): the first asks "Do you mean maths or Danish?" and hands it
   to the one chosen.

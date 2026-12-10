@@ -112,6 +112,37 @@
  "calm_two_left": [
   "Två till. Sedan slutar vi."
  ],
+ "catalog_cant_go_online": [
+  "Jag kunde inte gå online, så jag kan inte hämta den just nu."
+ ],
+ "catalog_declined": [
+  "Det är okej.",
+  "Okej, då låter vi det vara."
+ ],
+ "catalog_fetch_failed": [
+  "Jag kunde inte hämta läraren – {subject}. Kanske finns det ingen internetanslutning. Försök igen senare."
+ ],
+ "catalog_fetching": [
+  "Jag hämtar läraren – {subject}. Det tar en liten stund. Jag svarar så snart den är klar."
+ ],
+ "catalog_guarded": [
+  "Det har jag en lärare för – {subject}. Den ställs in och slås på i kontrollpanelen – barn bör göra det tillsammans med en vuxen."
+ ],
+ "catalog_loading": [
+  "Ett ögonblick – jag tar fram läraren: {subject}. Första gången tar det en liten stund."
+ ],
+ "catalog_off": [
+  "Det har jag en lärare för – {subject} – men den är avstängd. Den slås på i kontrollpanelen."
+ ],
+ "catalog_offer": [
+  "Det har jag en lärare för – {subject} – men den är inte hämtad än. Ska jag hämta den?"
+ ],
+ "catalog_offer_offline": [
+  "Det har jag en lärare för – {subject}. Den måste hämtas från internet, och jag är inställd på bara lokalt just nu. Får jag gå online en stund och hämta den?"
+ ],
+ "catalog_offline_again": [
+  "Nu är jag bara lokal igen."
+ ],
  "chose_other": [
   "Det är en bra tanke. Så här vet vi."
  ],

@@ -1,0 +1,1274 @@
+{
+ "teachers": {
+  "ai": {
+   "guarded": false,
+   "package": "ovos-skill-ai-teacher",
+   "skill_id": "ovos-skill-ai-teacher.emkay-voice",
+   "subject": [
+    "om kunstig intelligens",
+    "kunstig intelligens",
+    "ki",
+    "ai",
+    "personvern"
+   ],
+   "topics": {
+    "architecture": [
+     "hvordan ovos virker",
+     "arkitekturen",
+     "meldingsbussen"
+    ],
+    "by_design": [
+     "privacy by design",
+     "personvern fra starten",
+     "dataminimering"
+    ],
+    "checking": [
+     "å sjekke kilder",
+     "finn kilden",
+     "kilden"
+    ],
+    "click": [
+     "ville du klikket",
+     "å klikke",
+     "svindel",
+     "phishing"
+    ],
+    "evaluation": [
+     "å teste en stemmeassistent",
+     "testing",
+     "golden utterances"
+    ],
+    "fact_checking": [
+     "faktasjekk",
+     "å sjekke fakta"
+    ],
+    "family_safety": [
+     "familiens sikkerhet på nett",
+     "å hjelpe familien på nett"
+    ],
+    "footprint": [
+     "mine digitale fotspor",
+     "digitale fotspor",
+     "gratisapper"
+    ],
+    "guessing": [
+     "gjetter",
+     "gjette",
+     "levende"
+    ],
+    "in_the_browser": [
+     "emkay i nettleseren",
+     "pyodide",
+     "webassembly"
+    ],
+    "language_models": [
+     "språkmodeller",
+     "språkmodell",
+     "chatboter"
+    ],
+    "learning": [
+     "hvordan maskiner lærer",
+     "hvordan en maskin lærer",
+     "å lære"
+    ],
+    "listening": [
+     "vekkeordet",
+     "vekkeord",
+     "lytter"
+    ],
+    "misinformation": [
+     "feilinformasjon",
+     "deepfakes",
+     "falske nyheter"
+    ],
+    "next_word": [
+     "det neste ordet",
+     "neste ord",
+     "språkmodeller"
+    ],
+    "passwords": [
+     "passord"
+    ],
+    "pipeline_order": [
+     "pipelinen",
+     "rekkefølgen på stegene"
+    ],
+    "predict": [
+     "gjett hva emkay gjør",
+     "gjett hva emkay forstår"
+    ],
+    "profiling": [
+     "sporing og profilering",
+     "sporing",
+     "filterbobler"
+    ],
+    "rights": [
+     "rettighetene mine",
+     "dataene mine",
+     "gdpr"
+    ],
+    "secrets": [
+     "hemmeligheter",
+     "hemmelighet"
+    ],
+    "share_online": [
+     "hva man kan dele",
+     "dele på nettet",
+     "privat"
+    ],
+    "similar": [
+     "embeddings",
+     "setninger som betyr det samme",
+     "betydning"
+    ],
+    "source_kind": [
+     "reklame og nyheter",
+     "reklame mening eller nyhet",
+     "reklame"
+    ],
+    "sources": [
+     "kildekritikk",
+     "kilder",
+     "sant",
+     "falske nyheter"
+    ],
+    "steps": [
+     "de fire stegene",
+     "fire steg",
+     "stegene"
+    ],
+    "strangers": [
+     "fremmede på nettet",
+     "fremmede",
+     "den andre siden"
+    ],
+    "talking_about_it": [
+     "å snakke om falske nyheter",
+     "å snakke med familien om falske nyheter"
+    ],
+    "threat_models": [
+     "trusselmodeller",
+     "sikkerhet hjemme"
+    ],
+    "under_the_hood": [
+     "under panseret",
+     "nevrale nett",
+     "hvordan det virker inni"
+    ]
+   }
+  },
+  "body": {
+   "guarded": true,
+   "package": "ovos-skill-body-teacher",
+   "skill_id": "ovos-skill-body-teacher.emkay-voice",
+   "subject": [
+    "om kroppen",
+    "kroppen",
+    "kroppen min",
+    "kropp"
+   ],
+   "topics": {
+    "adult_talk": [
+     "snakke med barn om kroppen",
+     "snakke med barnet mitt",
+     "for voksne"
+    ],
+    "babies": [
+     "hvor babyer kommer fra",
+     "hvor kommer babyer fra",
+     "babyer"
+    ],
+    "body_parts": [
+     "kroppens deler",
+     "kroppens navn",
+     "deler av kroppen"
+    ],
+    "boundaries": [
+     "grenser",
+     "samtykke i hverdagen"
+    ],
+    "consent": [
+     "samtykke",
+     "lavalder",
+     "den seksuelle lavalderen"
+    ],
+    "families": [
+     "familier",
+     "forskjellige familier"
+    ],
+    "feelings": [
+     "forelskelse",
+     "å være forelsket",
+     "vennskap"
+    ],
+    "identity": [
+     "seksualitet",
+     "kjønn og seksualitet",
+     "kjønnsidentitet"
+    ],
+    "images": [
+     "nakenbilder",
+     "nudes",
+     "utpressing"
+    ],
+    "my_body": [
+     "kroppen min er min",
+     "kroppen min",
+     "å si nei"
+    ],
+    "online": [
+     "nettet",
+     "internett",
+     "trygg på nettet"
+    ],
+    "periods": [
+     "mens",
+     "menstruasjon",
+     "hygiene"
+    ],
+    "porn": [
+     "porno",
+     "porno og virkelighet"
+    ],
+    "protection": [
+     "prevensjon",
+     "kjønnssykdommer",
+     "kondom"
+    ],
+    "puberty": [
+     "puberteten",
+     "pubertet",
+     "kroppen forandrer seg"
+    ],
+    "relationships": [
+     "kjæresteforhold",
+     "gode forhold",
+     "usunne forhold"
+    ]
+   }
+  },
+  "brain": {
+   "guarded": true,
+   "package": "ovos-skill-brain-teacher",
+   "skill_id": "ovos-skill-brain-teacher.emkay-voice",
+   "subject": [
+    "om hjernen min",
+    "hjernen min",
+    "hjernen",
+    "meg og hjernen min"
+   ],
+   "topics": {
+    "adhd": [
+     "adhd",
+     "add"
+    ],
+    "autism": [
+     "autisme",
+     "autist"
+    ],
+    "brain": [
+     "hva hjernen gjør",
+     "hva hjernen min gjør",
+     "hjernens oppgaver"
+    ],
+    "breaks": [
+     "pauser og bevegelse",
+     "pauser",
+     "bevegelse"
+    ],
+    "different": [
+     "alle hjerner er forskjellige",
+     "forskjellige hjerner",
+     "hjerner er forskjellige"
+    ],
+    "feelings": [
+     "følelser",
+     "følelse",
+     "store følelser"
+    ],
+    "friends": [
+     "å være en god venn",
+     "en god venn",
+     "venner",
+     "søsken",
+     "broren min",
+     "søsteren min"
+    ],
+    "group_different": [
+     "når hjernen virker litt annerledes",
+     "når hjernen virker annerledes",
+     "annerledes hjerne"
+    ],
+    "group_teen": [
+     "for unge",
+     "unge",
+     "tenåringer"
+    ],
+    "helps": [
+     "hva som hjelper",
+     "styrker",
+     "styrkene mine"
+    ],
+    "sleep": [
+     "søvn",
+     "å sove",
+     "sove"
+    ],
+    "teen_brain": [
+     "hjernen i puberteten",
+     "puberteten",
+     "tenåringshjernen"
+    ],
+    "teen_diagnoses": [
+     "autisme og adhd for unge",
+     "unge med adhd",
+     "unge med autisme"
+    ],
+    "teen_help": [
+     "utredning og hjelp",
+     "utredning"
+    ]
+   }
+  },
+  "code": {
+   "guarded": false,
+   "package": "ovos-skill-code-teacher",
+   "skill_id": "ovos-skill-code-teacher.emkay-voice",
+   "subject": [
+    "programmering",
+    "å programmere",
+    "koding",
+    "å kode"
+   ],
+   "topics": {
+    "bugs": [
+     "bugs",
+     "en bug",
+     "feil i programmer"
+    ],
+    "conditions": [
+     "hvis",
+     "hvis og ellers",
+     "å velge",
+     "betingelser"
+    ],
+    "events": [
+     "hendelser",
+     "når noe skjer"
+    ],
+    "functions": [
+     "funksjoner",
+     "mine egne blokker",
+     "egne blokker"
+    ],
+    "lists": [
+     "lister",
+     "en liste"
+    ],
+    "loops": [
+     "løkker",
+     "en løkke",
+     "gjenta",
+     "gjentakelse"
+    ],
+    "read_code": [
+     "lese kode",
+     "python",
+     "ekte kode"
+    ],
+    "steps": [
+     "steg",
+     "programmer",
+     "hva et program er"
+    ],
+    "variables": [
+     "variabler",
+     "en variabel"
+    ]
+   }
+  },
+  "cooking": {
+   "guarded": false,
+   "package": "ovos-skill-cooking-teacher",
+   "skill_id": "ovos-skill-cooking-teacher.emkay-voice",
+   "subject": [
+    "matlaging",
+    "mat",
+    "matlaging og mat",
+    "kjøkkenet"
+   ],
+   "topics": {
+    "compare": [
+     "hva som er i maten",
+     "næring",
+     "vitaminer",
+     "protein og sukker"
+    ],
+    "food_group": [
+     "matvaregrupper",
+     "matvaregruppene",
+     "tallerkenen"
+    ],
+    "measure": [
+     "mål",
+     "måle",
+     "mål på kjøkkenet",
+     "kjøkkenmål"
+    ],
+    "plate": [
+     "et variert måltid",
+     "varierte måltider",
+     "et balansert måltid"
+    ],
+    "safe_or_not": [
+     "sikkerhet på kjøkkenet",
+     "kjøkkensikkerhet",
+     "hygiene",
+     "hygiene på kjøkkenet",
+     "sikkerhet og hygiene på kjøkkenet"
+    ]
+   }
+  },
+  "copyright": {
+   "guarded": false,
+   "package": "ovos-skill-copyright-teacher",
+   "skill_id": "ovos-skill-copyright-teacher.emkay-voice",
+   "subject": [
+    "opphavsrett",
+    "lisenser",
+    "copyright",
+    "fri programvare"
+   ],
+   "topics": {
+    "borrow_copy_share": [
+     "låne kopiere eller dele",
+     "låne kopiere dele",
+     "å låne",
+     "å kopiere"
+    ],
+    "cc_marks": [
+     "creative commons",
+     "creative commons merkene",
+     "cc merkene",
+     "merkene"
+    ],
+    "compatibility": [
+     "kompatibilitet",
+     "lisenskompatibilitet"
+    ],
+    "copyleft": [
+     "copyleft",
+     "copyleft eller tillatende",
+     "tillatende lisenser"
+    ],
+    "copyright_basics": [
+     "opphavsrett",
+     "opphavsretten"
+    ],
+    "data_models": [
+     "data og modeller",
+     "ki modeller",
+     "åpen kildekode ki"
+    ],
+    "four_freedoms": [
+     "de fire frihetene",
+     "fire friheter",
+     "friheter"
+    ],
+    "free_or_gratis": [
+     "gratis eller fri",
+     "fri eller gratis",
+     "fri programvare"
+    ],
+    "history": [
+     "historie",
+     "fri programvares historie",
+     "gnu"
+    ],
+    "how_long": [
+     "public domain",
+     "hvor lenge varer opphavsretten"
+    ],
+    "ip_kind": [
+     "varemerke",
+     "patent",
+     "opphavsrett varemerke eller patent"
+    ],
+    "may_i": [
+     "får jeg",
+     "får jeg bruke det",
+     "lisenser"
+    ],
+    "mine": [
+     "hvem eier det",
+     "hvem eier en tegning",
+     "min tegning",
+     "spør først"
+    ],
+    "practice": [
+     "lisenser i praksis",
+     "agpl",
+     "lisensbytte",
+     "cla"
+    ],
+    "where_in_world": [
+     "hvor i verden",
+     "andre land"
+    ],
+    "world": [
+     "opphavsrett i verden",
+     "fair use",
+     "ki og opphavsrett"
+    ]
+   }
+  },
+  "math": {
+   "guarded": false,
+   "package": "ovos-skill-math-teacher",
+   "skill_id": "ovos-skill-math-teacher.emkay-voice",
+   "subject": [
+    "matte",
+    "matematikk",
+    "regning"
+   ],
+   "topics": {
+    "addition_facts": [
+     "hoderegning",
+     "hoderegning med pluss",
+     "pluss i hodet",
+     "regne i hodet",
+     "legge sammen i hodet",
+     "i hodet"
+    ],
+    "angles": [
+     "vinkler",
+     "vinkel",
+     "vinkelsummer",
+     "vinkler i en trekant",
+     "spisse og stumpe vinkler",
+     "grader"
+    ],
+    "area_perimeter": [
+     "omkrets og areal",
+     "areal",
+     "omkrets",
+     "areal og omkrets",
+     "arealet av et rektangel",
+     "arealet av en trekant"
+    ],
+    "arrays": [
+     "prikker i rader",
+     "rader med prikker",
+     "prikkbilder",
+     "rutemønstre"
+    ],
+    "averages": [
+     "gjennomsnitt",
+     "snitt",
+     "median",
+     "medianen",
+     "typetall",
+     "variasjonsbredde",
+     "statistikk"
+    ],
+    "calendar": [
+     "kalenderen",
+     "kalender",
+     "ukedager",
+     "ukedagene",
+     "måneder",
+     "månedene"
+    ],
+    "charts": [
+     "søylediagrammer",
+     "søylediagram",
+     "diagrammer",
+     "lese av diagrammer",
+     "diagram",
+     "stolpediagram",
+     "grafer"
+    ],
+    "clock_reading": [
+     "lese av klokka",
+     "lese klokka",
+     "klokka",
+     "klokken",
+     "hva er klokka",
+     "urskiven",
+     "analog klokke"
+    ],
+    "clock_time": [
+     "hvor lang tid",
+     "tidsregning",
+     "minutter og timer",
+     "hvor lenge",
+     "tid"
+    ],
+    "column_addition": [
+     "pluss i oppstilling",
+     "oppstilling",
+     "oppstillinger",
+     "sette opp",
+     "sett opp",
+     "kolonner",
+     "skriftlig pluss",
+     "addisjon med oppstilling"
+    ],
+    "column_subtraction": [
+     "minus i oppstilling",
+     "oppstilling med minus",
+     "låne",
+     "låning",
+     "veksling",
+     "skriftlig minus",
+     "subtraksjon med oppstilling"
+    ],
+    "comparing": [
+     "sammenligne tall",
+     "sammenligne",
+     "hva er størst",
+     "størst eller minst",
+     "større enn",
+     "mindre enn"
+    ],
+    "counting": [
+     "å telle",
+     "telle",
+     "telling",
+     "telle prikker",
+     "tierrammer"
+    ],
+    "decimals": [
+     "desimaltall",
+     "desimaler",
+     "kommatall",
+     "tall med komma",
+     "tideler og hundredeler"
+    ],
+    "division_facts": [
+     "deling",
+     "divisjon",
+     "dele",
+     "delt på",
+     "dividere"
+    ],
+    "doubles_halves": [
+     "dobbelt",
+     "det dobbelte",
+     "halvparten",
+     "halvt",
+     "doble",
+     "halvere",
+     "dobling",
+     "halvering",
+     "dobling og halvering"
+    ],
+    "estimating": [
+     "overslag",
+     "overslagsregning",
+     "omtrent",
+     "regne omtrent",
+     "anslå"
+    ],
+    "fraction_ops": [
+     "brøkregning",
+     "regne med brøker",
+     "utvide brøker",
+     "forkorte brøker",
+     "pluss med brøker",
+     "legge sammen brøker"
+    ],
+    "fraction_shapes": [
+     "brøker i figurer",
+     "brøkfigurer",
+     "hvor mye er fargelagt",
+     "brøker som figurer"
+    ],
+    "fractions_of_amounts": [
+     "brøkdeler",
+     "brøkdel",
+     "brøkdel av tall",
+     "brøkdeler av tall",
+     "en fjerdedel av",
+     "en tredjedel av"
+    ],
+    "group_fractions": [
+     "brøker",
+     "brøk",
+     "brøkregning"
+    ],
+    "group_minus": [
+     "minus",
+     "minusstykker",
+     "trekke fra",
+     "subtraksjon",
+     "minusoppgaver"
+    ],
+    "group_plus": [
+     "pluss",
+     "plusstykker",
+     "legge sammen",
+     "addisjon",
+     "plussoppgaver"
+    ],
+    "linear_equations": [
+     "likninger",
+     "likning",
+     "ligninger",
+     "ligning",
+     "algebra",
+     "løse likninger"
+    ],
+    "long_multiplication": [
+     "gange i oppstilling",
+     "gangestykker i oppstilling",
+     "sett opp gange",
+     "skriftlig gange",
+     "multiplikasjon med oppstilling",
+     "lange gangestykker"
+    ],
+    "missing_numbers": [
+     "tall som mangler",
+     "manglende tall",
+     "hva mangler",
+     "finn tallet som mangler"
+    ],
+    "money": [
+     "penger",
+     "vekslepenger",
+     "butikk",
+     "handle",
+     "betale"
+    ],
+    "negatives": [
+     "negative tall",
+     "tall under null",
+     "minustall",
+     "under null",
+     "temperatur",
+     "minusgrader"
+    ],
+    "number_bonds": [
+     "tallvenner",
+     "tiervenner",
+     "venner",
+     "tall venner",
+     "tallpar"
+    ],
+    "number_line": [
+     "tallinje",
+     "tallinjen",
+     "tallinjer",
+     "midt mellom"
+    ],
+    "number_patterns": [
+     "tallmønstre",
+     "tallmønster",
+     "tallfølger",
+     "tallfølge",
+     "mønstre",
+     "telle i hopp"
+    ],
+    "odd_even": [
+     "partall og oddetall",
+     "partall eller oddetall",
+     "oddetall",
+     "partall"
+    ],
+    "order_of_operations": [
+     "regnerekkefølgen",
+     "regnerekkefølge",
+     "parenteser",
+     "hva kommer først",
+     "regneartenes rekkefølge"
+    ],
+    "ordering": [
+     "rekkefølge",
+     "tall i rekkefølge",
+     "sortere tall",
+     "minste først",
+     "største først"
+    ],
+    "percent_conversions": [
+     "brøk desimaltall og prosent",
+     "brøker til prosent",
+     "prosent til brøk",
+     "desimaltall til prosent",
+     "hvor mange prosent"
+    ],
+    "percentages": [
+     "prosent",
+     "prosenter",
+     "prosentregning"
+    ],
+    "pie_charts": [
+     "sektordiagrammer",
+     "sektordiagram",
+     "kakediagram",
+     "kakediagrammer",
+     "sirkeldiagram"
+    ],
+    "place_value": [
+     "plassverdi",
+     "plassverdisystemet",
+     "posisjonssystemet",
+     "enere og tiere",
+     "enere tiere og hundrere",
+     "enere",
+     "tiere",
+     "hundrere",
+     "plasser",
+     "sifre"
+    ],
+    "powers_roots": [
+     "potenser og røtter",
+     "potenser",
+     "kvadrattall",
+     "kvadratrøtter",
+     "kvadratrot",
+     "i andre",
+     "opphøyd i",
+     "røtter",
+     "kubikkrøtter"
+    ],
+    "primes": [
+     "primtall",
+     "primtallene"
+    ],
+    "probability": [
+     "sannsynlighet",
+     "sannsynligheten",
+     "sjanse",
+     "sjansen",
+     "terning",
+     "terninger"
+    ],
+    "rates": [
+     "fart",
+     "hastighet",
+     "stykkpris",
+     "pris per stykk",
+     "fart og avstand",
+     "fart og strekning"
+    ],
+    "ratios": [
+     "forhold",
+     "forholdet",
+     "dele i forhold",
+     "oppskrifter",
+     "proporsjoner"
+    ],
+    "rounding": [
+     "avrunding",
+     "avrunde",
+     "runde av",
+     "nærmeste tier",
+     "nærmeste hundrer"
+    ],
+    "rounding_decimals": [
+     "avrunding av desimaltall",
+     "avrunde desimaltall",
+     "desimaler",
+     "avrunde til én desimal",
+     "avrunde til en desimal"
+    ],
+    "scale": [
+     "målestokk",
+     "målestokken",
+     "kartets målestokk",
+     "målestokktegning"
+    ],
+    "shapes": [
+     "figurer",
+     "flate figurer",
+     "romfigurer",
+     "geometri",
+     "former",
+     "geometriske figurer"
+    ],
+    "short_division": [
+     "deling i oppstilling",
+     "divisjon i oppstilling",
+     "sett opp deling",
+     "skriftlig deling",
+     "lange delestykker",
+     "kort divisjon"
+    ],
+    "subtraction_facts": [
+     "hoderegning med minus",
+     "minus i hodet",
+     "trekke fra i hodet"
+    ],
+    "symmetry": [
+     "symmetri",
+     "symmetrilinjer",
+     "symmetriakser",
+     "speiling",
+     "speilbilder"
+    ],
+    "times_tables": [
+     "gangetabellen",
+     "gangetabell",
+     "gangetabeller",
+     "den lille gangetabellen",
+     "gange",
+     "gangestykker",
+     "multiplikasjon"
+    ],
+    "units": [
+     "måleenheter",
+     "enheter",
+     "meter og centimeter",
+     "omgjøring",
+     "gjøre om enheter",
+     "måling",
+     "kilo og gram",
+     "liter"
+    ],
+    "venn": [
+     "venndiagrammer",
+     "venn-diagrammer",
+     "venndiagram",
+     "venn-diagram",
+     "venn"
+    ],
+    "volume": [
+     "volum",
+     "volumet",
+     "kubikkcentimeter",
+     "hvor mye en boks rommer",
+     "kuber i en boks"
+    ],
+    "word_problems": [
+     "tekstoppgaver",
+     "tekstoppgave",
+     "regnefortellinger",
+     "fortellinger",
+     "historier"
+    ]
+   }
+  },
+  "reading": {
+   "guarded": false,
+   "package": "ovos-skill-reading-teacher",
+   "skill_id": "ovos-skill-reading-teacher.emkay-voice",
+   "subject": [
+    "å lese",
+    "lesing",
+    "lese",
+    "norsk"
+   ],
+   "topics": {
+    "blending": [
+     "lydering",
+     "trekke sammen lyder",
+     "lydere",
+     "sette sammen lyder"
+    ],
+    "common_words": [
+     "vanlige ord",
+     "ordbilder",
+     "de vanligste ordene"
+    ],
+    "comprehension": [
+     "leseforståelse",
+     "forståelse",
+     "lese en fortelling",
+     "lese fortellinger"
+    ],
+    "dictation": [
+     "diktat",
+     "skrive ord",
+     "staving",
+     "stave ord"
+    ],
+    "letters": [
+     "bokstaver",
+     "bokstavene",
+     "bokstav",
+     "bokstavleken",
+     "alfabetet"
+    ],
+    "listening": [
+     "fortellinger",
+     "lytte til en fortelling",
+     "fortelling",
+     "lytteleken",
+     "eventyrquiz",
+     "spør meg om et eventyr"
+    ],
+    "read_sentence": [
+     "setninger",
+     "lese setninger",
+     "lese setningen",
+     "lese en setning",
+     "setning"
+    ],
+    "read_word": [
+     "lese ord",
+     "lese ordet",
+     "lese et ord"
+    ],
+    "rhyme": [
+     "rim",
+     "rime",
+     "rimord",
+     "rimleken",
+     "rimquiz"
+    ],
+    "segmenting": [
+     "dele opp ord",
+     "lydene i et ord",
+     "hvor mange lyder",
+     "lyden i midten",
+     "midtlyd"
+    ],
+    "sounds": [
+     "første lyd",
+     "den første lyden",
+     "siste lyd",
+     "den siste lyden",
+     "bokstavlyder"
+    ],
+    "spelling": [
+     "rettskrivingsregler",
+     "rettskrivingsregel",
+     "staveregler",
+     "vanskelige ord å stave"
+    ],
+    "syllables": [
+     "stavelser",
+     "stavelse",
+     "klappe ord",
+     "klappe stavelser",
+     "stavelsesleken"
+    ]
+   }
+  },
+  "religion": {
+   "guarded": false,
+   "package": "ovos-skill-religion-teacher",
+   "skill_id": "ovos-skill-religion-teacher.emkay-voice",
+   "subject": [
+    "religion",
+    "krle",
+    "religioner",
+    "livssyn",
+    "tro"
+   ],
+   "topics": {
+    "branches": [
+     "retninger",
+     "retning",
+     "sunni og sjia",
+     "katolikker og protestanter",
+     "religionenes retninger"
+    ],
+    "buildings": [
+     "bygninger",
+     "bygning",
+     "kirker og moskeer",
+     "hellige bygninger",
+     "gudshus"
+    ],
+    "coming_of_age": [
+     "å bli voksen",
+     "å bli voksen i troen",
+     "konfirmasjon",
+     "overgangsriter"
+    ],
+    "critique": [
+     "kritikk",
+     "religionskritikk",
+     "kritikk av religion"
+    ],
+    "dialogue": [
+     "dialog",
+     "interreligiøs dialog",
+     "religionsdialog"
+    ],
+    "extremism": [
+     "ekstremisme",
+     "konflikter",
+     "religiøse konflikter",
+     "terror"
+    ],
+    "fasting": [
+     "faste",
+     "fastetider",
+     "fastedager",
+     "å faste"
+    ],
+    "festivals": [
+     "høytider",
+     "høytid",
+     "helligdager",
+     "hellige dager",
+     "religiøse høytider"
+    ],
+    "founders": [
+     "grunnleggere",
+     "grunnlegger",
+     "profeter",
+     "profet",
+     "religionenes grunnleggere"
+    ],
+    "freedom": [
+     "religionsfrihet",
+     "frihet til å tro"
+    ],
+    "gods": [
+     "gud guder eller ingen",
+     "guder",
+     "gud",
+     "hva folk tror",
+     "tro på gud"
+    ],
+    "methods": [
+     "religionsforskere",
+     "religionsvitenskap",
+     "kildekritikk",
+     "hvordan religionsforskere arbeider"
+    ],
+    "phenomena": [
+     "myte ritual og hellige steder",
+     "religionsfenomenologi",
+     "myter",
+     "ritualer",
+     "hellige steder"
+    ],
+    "same_or_different": [
+     "felles eller forskjellig",
+     "likt eller ulikt",
+     "likheter og forskjeller",
+     "hva de har felles"
+    ],
+    "scriptures": [
+     "hellige skrifter",
+     "hellige bøker",
+     "hellig bok",
+     "skrifter"
+    ],
+    "spread": [
+     "hvor i verden",
+     "verdens religioner",
+     "religionenes verdenskart"
+    ],
+    "states": [
+     "stat og religion",
+     "statskirke",
+     "religion og samfunn",
+     "sekularisering"
+    ],
+    "stories": [
+     "fortellinger",
+     "fortelling",
+     "samme fortelling",
+     "noah",
+     "abraham",
+     "moses"
+    ],
+    "symbols": [
+     "symboler",
+     "symbol",
+     "tegn",
+     "religiøse tegn",
+     "religiøse symboler"
+    ],
+    "timeline": [
+     "historie",
+     "religionenes historie",
+     "hva kom først",
+     "tidslinje"
+    ]
+   }
+  },
+  "rights": {
+   "guarded": true,
+   "package": "ovos-skill-rights-teacher",
+   "skill_id": "ovos-skill-rights-teacher.emkay-voice",
+   "subject": [
+    "om barns rettigheter",
+    "barns rettigheter",
+    "barnerettigheter",
+    "mine rettigheter",
+    "barnekonvensjonen"
+   ],
+   "topics": {
+    "adults_may": [
+     "hva voksne får og ikke får",
+     "hva voksne får",
+     "hva voksne ikke får"
+    ],
+    "bullying": [
+     "mobbing",
+     "mobbet",
+     "nettmobbing",
+     "digital mobbing"
+    ],
+    "convention_works": [
+     "hvordan barnekonvensjonen virker",
+     "barnekonvensjonen",
+     "konvensjonen"
+    ],
+    "getting_help": [
+     "hvor man får hjelp",
+     "hvor jeg får hjelp",
+     "hjelpetelefoner",
+     "hjelpetelefonen",
+     "hvem jeg kan ringe"
+    ],
+    "if_a_child_tells": [
+     "hvis et barn forteller meg noe",
+     "når et barn forteller",
+     "et barn har fortalt",
+     "barn forteller noe alvorlig"
+    ],
+    "my_body": [
+     "kroppen min er min",
+     "kroppen min",
+     "kroppen",
+     "si nei",
+     "private steder"
+    ],
+    "my_rights": [
+     "hvilke rettigheter jeg har",
+     "rettighetene i konvensjonen",
+     "rettigheter i barnekonvensjonen",
+     "rettighetene mine i konvensjonen"
+    ],
+    "safe_grownups": [
+     "trygge voksne",
+     "voksne jeg er trygg på",
+     "hvem jeg kan fortelle det til"
+    ],
+    "secrets": [
+     "gode og dårlige hemmeligheter",
+     "hemmeligheter",
+     "hemmelighet",
+     "gode hemmeligheter",
+     "dårlige hemmeligheter"
+    ],
+    "talking_with_children": [
+     "snakke med barn om grenser",
+     "snakke med barnet mitt om grenser",
+     "barn og grenser",
+     "snakker jeg med barn om grenser"
+    ],
+    "world": [
+     "barns rettigheter i verden",
+     "barn i verden",
+     "barnearbeid",
+     "barn i krig"
+    ],
+    "youth_rights": [
+     "unges rettigheter",
+     "ungdoms rettigheter",
+     "kriminell lavalder",
+     "ekstrajobb",
+     "regler for unge"
+    ]
+   }
+  }
+ }
+}

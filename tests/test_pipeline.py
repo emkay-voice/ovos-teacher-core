@@ -135,16 +135,21 @@ def test_a_topic_nobody_teaches_is_a_low_match():
 
 
 def test_nothing_without_teachers_or_learning():
-    assert _match(TeacherPipeline(bus=None), "lær mig brøker") is None
+    assert _match(TeacherPipeline(bus=None, config={"catalog": False}), "lær mig brøker") is None
     assert _match(_pipeline(), "hvad er klokken") is None
     assert _match(_pipeline(), "spil noget musik") is None
 
 
 def test_a_teacher_that_goes_is_forgotten():
     p = _pipeline()
+    p.use_catalog = False
     p.handle_gone(Message("ovos.teacher.gone", {"teacher_id": "math"}))
     assert p.match_high(["lær mig brøker"], "da-DK") is None
     assert p.match_low(["lær mig brøker"], "da-DK").match_data["mode"] == "unknown"   # reading says what it has
+    # with the catalogue, the teacher that went is still the one who knows it
+    p.use_catalog = True
+    m = p.match_high(["lær mig brøker"], "da-DK")
+    assert m.match_type == "ovos-teacher-pipeline.missing" and m.match_data["teacher_id"] == "math"
 
 
 # ---- the teacher's side -----------------------------------------------------
@@ -309,3 +314,12 @@ def test_the_store_examples_fit_every_teacher_not_only_maths(lang):
         examples = " ".join(json.load(f)["examples"]).lower()
     for word in ("räkna", "sommen", "regne", "rechnen", "sums", "calculs", "cuentas", "contas", "conti"):
         assert f" {word} " not in f" {examples} ", (lang, word)
+
+
+def test_a_loaded_teacher_answers_that_it_is_here(skill):
+    replies = []
+    skill.bus.on("ovos.teacher.load.response", lambda m: replies.append(m.data))
+    skill.bus.emit(Message("ovos.teacher.load", {"teacher_id": skill.teacher_id}))
+    skill.bus.emit(Message("ovos.teacher.load", {"teacher_id": "someone-else"}))
+    # (the fixture initializes the skill twice, so it may answer twice)
+    assert replies and all(r == {"status": "loaded", "teacher_id": skill.teacher_id} for r in replies)

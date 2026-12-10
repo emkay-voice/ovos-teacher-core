@@ -1,0 +1,1256 @@
+{
+ "teachers": {
+  "ai": {
+   "guarded": false,
+   "package": "ovos-skill-ai-teacher",
+   "skill_id": "ovos-skill-ai-teacher.emkay-voice",
+   "subject": [
+    "over kunstmatige intelligentie",
+    "kunstmatige intelligentie",
+    "ai",
+    "privacy"
+   ],
+   "topics": {
+    "architecture": [
+     "hoe ovos werkt",
+     "de architectuur",
+     "de messagebus"
+    ],
+    "by_design": [
+     "privacy by design",
+     "privacy vanaf het begin",
+     "dataminimalisatie"
+    ],
+    "checking": [
+     "bronnen controleren",
+     "de bron vinden",
+     "de bron"
+    ],
+    "click": [
+     "zou je klikken",
+     "klikken",
+     "oplichting",
+     "phishing"
+    ],
+    "evaluation": [
+     "een spraakassistent testen",
+     "testen",
+     "golden utterances"
+    ],
+    "fact_checking": [
+     "factchecken",
+     "feiten controleren"
+    ],
+    "family_safety": [
+     "veiligheid van de familie online",
+     "de familie online helpen"
+    ],
+    "footprint": [
+     "mijn digitale voetafdruk",
+     "digitale voetafdruk",
+     "gratis apps"
+    ],
+    "guessing": [
+     "raden",
+     "gokken",
+     "levend"
+    ],
+    "in_the_browser": [
+     "emkay in de browser",
+     "pyodide",
+     "webassembly"
+    ],
+    "language_models": [
+     "taalmodellen",
+     "taalmodel",
+     "chatbots"
+    ],
+    "learning": [
+     "hoe machines leren",
+     "hoe een machine leert",
+     "leren"
+    ],
+    "listening": [
+     "het wekwoord",
+     "wekwoord",
+     "luisteren"
+    ],
+    "misinformation": [
+     "desinformatie",
+     "deepfakes",
+     "nepnieuws"
+    ],
+    "next_word": [
+     "het volgende woord",
+     "volgende woord",
+     "taalmodellen"
+    ],
+    "passwords": [
+     "wachtwoorden",
+     "wachtwoord"
+    ],
+    "pipeline_order": [
+     "de pipeline",
+     "de volgorde van de stappen"
+    ],
+    "predict": [
+     "raad wat emkay doet",
+     "raad wat emkay begrijpt"
+    ],
+    "profiling": [
+     "tracking en profilering",
+     "tracking",
+     "filterbubbels"
+    ],
+    "rights": [
+     "mijn rechten",
+     "mijn gegevens",
+     "avg"
+    ],
+    "secrets": [
+     "geheimen",
+     "geheim"
+    ],
+    "share_online": [
+     "wat je mag delen",
+     "online delen",
+     "privé"
+    ],
+    "similar": [
+     "embeddings",
+     "zinnen die hetzelfde betekenen",
+     "betekenis"
+    ],
+    "source_kind": [
+     "reclame en nieuws",
+     "reclame mening of nieuws",
+     "reclame"
+    ],
+    "sources": [
+     "bronnen",
+     "bronnenkritiek",
+     "waar",
+     "nepnieuws"
+    ],
+    "steps": [
+     "de vier stappen",
+     "vier stappen",
+     "de stappen"
+    ],
+    "strangers": [
+     "vreemden online",
+     "vreemden",
+     "de andere kant"
+    ],
+    "talking_about_it": [
+     "praten over nepnieuws",
+     "met de familie praten over nepnieuws"
+    ],
+    "threat_models": [
+     "dreigingsmodellen",
+     "veiligheid thuis"
+    ],
+    "under_the_hood": [
+     "onder de motorkap",
+     "neurale netwerken",
+     "hoe het vanbinnen werkt"
+    ]
+   }
+  },
+  "body": {
+   "guarded": true,
+   "package": "ovos-skill-body-teacher",
+   "skill_id": "ovos-skill-body-teacher.emkay-voice",
+   "subject": [
+    "over het lichaam",
+    "het lichaam",
+    "mijn lichaam",
+    "lichaam"
+   ],
+   "topics": {
+    "adult_talk": [
+     "met kinderen praten over het lichaam",
+     "met mijn kind praten",
+     "voor volwassenen"
+    ],
+    "babies": [
+     "waar baby's vandaan komen",
+     "waar komen baby's vandaan",
+     "baby's"
+    ],
+    "body_parts": [
+     "de delen van het lichaam",
+     "namen van het lichaam",
+     "lichaamsdelen"
+    ],
+    "boundaries": [
+     "grenzen",
+     "toestemming in het dagelijks leven"
+    ],
+    "consent": [
+     "toestemming",
+     "leeftijdsgrens",
+     "de leeftijdsgrens voor seks"
+    ],
+    "families": [
+     "gezinnen",
+     "verschillende gezinnen"
+    ],
+    "feelings": [
+     "verliefdheid",
+     "verliefd zijn",
+     "vriendschap"
+    ],
+    "identity": [
+     "seksualiteit",
+     "gender en seksualiteit",
+     "genderidentiteit"
+    ],
+    "images": [
+     "naaktfoto's",
+     "nudes",
+     "afpersing"
+    ],
+    "my_body": [
+     "mijn lichaam is van mij",
+     "mijn lichaam",
+     "nee zeggen"
+    ],
+    "online": [
+     "online",
+     "internet",
+     "veilig online"
+    ],
+    "periods": [
+     "ongesteld zijn",
+     "menstruatie",
+     "hygiëne"
+    ],
+    "porn": [
+     "porno",
+     "porno en werkelijkheid"
+    ],
+    "protection": [
+     "anticonceptie",
+     "soa's",
+     "condoom"
+    ],
+    "puberty": [
+     "de puberteit",
+     "puberteit",
+     "je lichaam verandert"
+    ],
+    "relationships": [
+     "relaties",
+     "gezonde relaties",
+     "ongezonde relaties"
+    ]
+   }
+  },
+  "brain": {
+   "guarded": true,
+   "package": "ovos-skill-brain-teacher",
+   "skill_id": "ovos-skill-brain-teacher.emkay-voice",
+   "subject": [
+    "over mijn hersenen",
+    "mijn hersenen",
+    "de hersenen",
+    "het brein",
+    "ik en mijn hersenen"
+   ],
+   "topics": {
+    "adhd": [
+     "adhd",
+     "add"
+    ],
+    "autism": [
+     "autisme",
+     "autist",
+     "autistisch"
+    ],
+    "brain": [
+     "wat de hersenen doen",
+     "wat mijn hersenen doen",
+     "wat het brein doet"
+    ],
+    "breaks": [
+     "pauzes en bewegen",
+     "pauzes",
+     "bewegen"
+    ],
+    "different": [
+     "alle hersenen zijn verschillend",
+     "verschillende hersenen",
+     "hersenen zijn verschillend"
+    ],
+    "feelings": [
+     "gevoelens",
+     "gevoel",
+     "grote gevoelens"
+    ],
+    "friends": [
+     "een goede vriend zijn",
+     "een goede vriend",
+     "vrienden",
+     "broers en zussen",
+     "mijn broer",
+     "mijn zus"
+    ],
+    "group_different": [
+     "als de hersenen een beetje anders werken",
+     "als de hersenen anders werken",
+     "anders brein"
+    ],
+    "group_teen": [
+     "voor jongeren",
+     "jongeren",
+     "tieners"
+    ],
+    "helps": [
+     "wat helpt",
+     "sterke kanten",
+     "mijn sterke kanten"
+    ],
+    "sleep": [
+     "slaap",
+     "slapen"
+    ],
+    "teen_brain": [
+     "de hersenen in de puberteit",
+     "puberteit",
+     "het puberbrein"
+    ],
+    "teen_diagnoses": [
+     "autisme en adhd voor jongeren",
+     "jongeren met adhd",
+     "jongeren met autisme"
+    ],
+    "teen_help": [
+     "onderzoek en hulp",
+     "onderzoek",
+     "diagnostiek"
+    ]
+   }
+  },
+  "code": {
+   "guarded": false,
+   "package": "ovos-skill-code-teacher",
+   "skill_id": "ovos-skill-code-teacher.emkay-voice",
+   "subject": [
+    "programmeren",
+    "het programmeren",
+    "coderen"
+   ],
+   "topics": {
+    "bugs": [
+     "bugs",
+     "een bug",
+     "fouten in programma's"
+    ],
+    "conditions": [
+     "als",
+     "als en anders",
+     "kiezen",
+     "voorwaarden"
+    ],
+    "events": [
+     "gebeurtenissen",
+     "als er iets gebeurt"
+    ],
+    "functions": [
+     "functies",
+     "mijn eigen blokken",
+     "eigen blokken"
+    ],
+    "lists": [
+     "lijsten",
+     "een lijst"
+    ],
+    "loops": [
+     "lussen",
+     "een lus",
+     "herhalen",
+     "herhaling"
+    ],
+    "read_code": [
+     "code lezen",
+     "python",
+     "echte code"
+    ],
+    "steps": [
+     "stappen",
+     "programma's",
+     "wat een programma is"
+    ],
+    "variables": [
+     "variabelen",
+     "een variabele"
+    ]
+   }
+  },
+  "cooking": {
+   "guarded": false,
+   "package": "ovos-skill-cooking-teacher",
+   "skill_id": "ovos-skill-cooking-teacher.emkay-voice",
+   "subject": [
+    "koken",
+    "eten",
+    "koken en eten",
+    "de keuken"
+   ],
+   "topics": {
+    "compare": [
+     "wat er in het eten zit",
+     "voeding",
+     "vitamines",
+     "eiwit en suiker"
+    ],
+    "food_group": [
+     "voedselgroepen",
+     "de voedselgroepen",
+     "het bord"
+    ],
+    "measure": [
+     "afmeten",
+     "maten",
+     "afmeten in de keuken",
+     "keukenmaten"
+    ],
+    "plate": [
+     "een gevarieerde maaltijd",
+     "gevarieerde maaltijden",
+     "een gezonde maaltijd"
+    ],
+    "safe_or_not": [
+     "veiligheid in de keuken",
+     "keukenveiligheid",
+     "hygiëne",
+     "keukenhygiëne",
+     "veiligheid en hygiëne in de keuken"
+    ]
+   }
+  },
+  "copyright": {
+   "guarded": false,
+   "package": "ovos-skill-copyright-teacher",
+   "skill_id": "ovos-skill-copyright-teacher.emkay-voice",
+   "subject": [
+    "auteursrecht",
+    "licenties",
+    "copyright"
+   ],
+   "topics": {
+    "borrow_copy_share": [
+     "lenen kopiëren of delen",
+     "lenen kopiëren delen",
+     "lenen",
+     "kopiëren"
+    ],
+    "cc_marks": [
+     "creative commons",
+     "de creative commons tekens",
+     "cc tekens",
+     "de tekens"
+    ],
+    "compatibility": [
+     "compatibiliteit",
+     "licentiecompatibiliteit"
+    ],
+    "copyleft": [
+     "copyleft",
+     "copyleft of permissief",
+     "permissieve licenties"
+    ],
+    "copyright_basics": [
+     "auteursrecht",
+     "het auteursrecht"
+    ],
+    "data_models": [
+     "data en modellen",
+     "ai modellen",
+     "open source ai"
+    ],
+    "four_freedoms": [
+     "de vier vrijheden",
+     "vier vrijheden",
+     "vrijheden"
+    ],
+    "free_or_gratis": [
+     "gratis of vrij",
+     "vrij of gratis",
+     "vrije software"
+    ],
+    "history": [
+     "geschiedenis",
+     "de geschiedenis van vrije software",
+     "gnu"
+    ],
+    "how_long": [
+     "publiek domein",
+     "public domain",
+     "hoe lang duurt het auteursrecht"
+    ],
+    "ip_kind": [
+     "merk",
+     "octrooi",
+     "auteursrecht merk of octrooi"
+    ],
+    "may_i": [
+     "mag ik",
+     "mag ik het gebruiken",
+     "licenties"
+    ],
+    "mine": [
+     "van wie is het",
+     "van wie is een tekening",
+     "mijn tekening",
+     "eerst vragen"
+    ],
+    "practice": [
+     "licenties in de praktijk",
+     "agpl",
+     "licentiewissel",
+     "cla"
+    ],
+    "where_in_world": [
+     "waar ter wereld",
+     "andere landen"
+    ],
+    "world": [
+     "auteursrecht in de wereld",
+     "fair use",
+     "ai en auteursrecht"
+    ]
+   }
+  },
+  "math": {
+   "guarded": false,
+   "package": "ovos-skill-math-teacher",
+   "skill_id": "ovos-skill-math-teacher.emkay-voice",
+   "subject": [
+    "rekenen",
+    "wiskunde"
+   ],
+   "topics": {
+    "addition_facts": [
+     "optellen uit mijn hoofd",
+     "optellen uit je hoofd",
+     "hoofdrekenen",
+     "uit mijn hoofd",
+     "plussen uit mijn hoofd",
+     "plussommen",
+     "optellen tot twintig"
+    ],
+    "angles": [
+     "hoeken",
+     "hoek",
+     "soorten hoeken",
+     "ontbrekende hoeken",
+     "hoeken in een driehoek",
+     "graden"
+    ],
+    "area_perimeter": [
+     "omtrek en oppervlakte",
+     "oppervlakte",
+     "omtrek",
+     "oppervlakte en omtrek",
+     "de oppervlakte van een rechthoek",
+     "de oppervlakte van een driehoek"
+    ],
+    "arrays": [
+     "stippen in rijen",
+     "rijen stippen",
+     "rijen met stippen",
+     "roosters"
+    ],
+    "averages": [
+     "gemiddelden",
+     "het gemiddelde",
+     "gemiddelde",
+     "mediaan",
+     "modus",
+     "bereik",
+     "statistiek"
+    ],
+    "calendar": [
+     "de kalender",
+     "kalender",
+     "dagen van de week",
+     "maanden",
+     "de maanden"
+    ],
+    "charts": [
+     "staafdiagrammen",
+     "staafdiagram",
+     "diagrammen aflezen",
+     "grafieken",
+     "staafgrafieken",
+     "diagrammen"
+    ],
+    "clock_reading": [
+     "klokkijken",
+     "klok kijken",
+     "de klok lezen",
+     "de klok aflezen",
+     "hoe laat is het",
+     "de klok"
+    ],
+    "clock_time": [
+     "hoe lang",
+     "hoe lang het duurt",
+     "minuten en uren",
+     "tijd ertussen",
+     "rekenen met tijd",
+     "tijdsduur"
+    ],
+    "column_addition": [
+     "cijferend optellen",
+     "onder elkaar optellen",
+     "optellen onder elkaar",
+     "onder elkaar",
+     "cijferen",
+     "kolomsgewijs optellen"
+    ],
+    "column_subtraction": [
+     "cijferend aftrekken",
+     "onder elkaar aftrekken",
+     "aftrekken onder elkaar",
+     "lenen",
+     "minnen onder elkaar",
+     "kolomsgewijs aftrekken"
+    ],
+    "comparing": [
+     "getallen vergelijken",
+     "vergelijken",
+     "welke is groter",
+     "groter of kleiner",
+     "groter dan"
+    ],
+    "counting": [
+     "tellen",
+     "stippen tellen",
+     "tienvelden",
+     "tellen tot tien"
+    ],
+    "decimals": [
+     "kommagetallen",
+     "decimale getallen",
+     "decimalen",
+     "komma",
+     "tienden en honderdsten"
+    ],
+    "division_facts": [
+     "delen",
+     "deelsommen",
+     "gedeeld door",
+     "verdelen",
+     "de deeltafels"
+    ],
+    "doubles_halves": [
+     "verdubbelen",
+     "halveren",
+     "dubbelen",
+     "het dubbele",
+     "de helft",
+     "helften",
+     "verdubbelen en halveren"
+    ],
+    "estimating": [
+     "schatten",
+     "schatting",
+     "schattingen",
+     "ongeveer",
+     "afronden om te schatten"
+    ],
+    "fraction_ops": [
+     "rekenen met breuken",
+     "breuken optellen",
+     "gelijkwaardige breuken",
+     "gelijknamig maken",
+     "breuken vereenvoudigen",
+     "breuksommen"
+    ],
+    "fraction_shapes": [
+     "breuken in figuren",
+     "breuken van figuren",
+     "gekleurde breuken",
+     "hoeveel is gekleurd"
+    ],
+    "fractions_of_amounts": [
+     "breuk van",
+     "breuken van hoeveelheden",
+     "breuken van getallen",
+     "een derde van",
+     "een kwart van"
+    ],
+    "group_fractions": [
+     "breuken",
+     "breuk"
+    ],
+    "group_minus": [
+     "min",
+     "eraf",
+     "eraf halen",
+     "aftrekken",
+     "minsommen",
+     "minnen"
+    ],
+    "group_plus": [
+     "plus",
+     "plussommen",
+     "erbij",
+     "optellen",
+     "plussen"
+    ],
+    "linear_equations": [
+     "vergelijkingen",
+     "vergelijking",
+     "x oplossen",
+     "algebra"
+    ],
+    "long_multiplication": [
+     "cijferend vermenigvuldigen",
+     "onder elkaar vermenigvuldigen",
+     "vermenigvuldigen onder elkaar",
+     "keersommen onder elkaar",
+     "grote keersommen"
+    ],
+    "missing_numbers": [
+     "ontbrekende getallen",
+     "ontbrekend getal",
+     "wat ontbreekt",
+     "vind het ontbrekende getal"
+    ],
+    "money": [
+     "geld",
+     "wisselgeld",
+     "wisselgeld teruggeven",
+     "winkeltje",
+     "betalen",
+     "rekenen met geld"
+    ],
+    "negatives": [
+     "negatieve getallen",
+     "negatief",
+     "onder nul",
+     "min getallen",
+     "temperatuur"
+    ],
+    "number_bonds": [
+     "splitsen",
+     "splitsingen",
+     "splitsommen",
+     "getallenparen",
+     "vriendjes van tien",
+     "verliefde harten"
+    ],
+    "number_line": [
+     "getallenlijn",
+     "de getallenlijn",
+     "getallenlijnen",
+     "precies in het midden"
+    ],
+    "number_patterns": [
+     "getallenrijen",
+     "rijen",
+     "patronen",
+     "ontbrekende getallen in een rij",
+     "tellen met sprongen",
+     "sprongen"
+    ],
+    "odd_even": [
+     "even en oneven",
+     "even of oneven",
+     "oneven",
+     "even",
+     "even getallen",
+     "oneven getallen"
+    ],
+    "order_of_operations": [
+     "volgorde van bewerkingen",
+     "rekenvolgorde",
+     "haakjes",
+     "wat gaat eerst",
+     "meneer van dale"
+    ],
+    "ordering": [
+     "getallen ordenen",
+     "ordenen",
+     "getallen op volgorde zetten",
+     "op volgorde",
+     "kleinste eerst",
+     "grootste eerst"
+    ],
+    "percent_conversions": [
+     "breuken kommagetallen en procenten",
+     "breuken naar procenten",
+     "procenten naar breuken",
+     "kommagetallen naar procenten",
+     "hoeveel procent"
+    ],
+    "percentages": [
+     "procenten",
+     "procent",
+     "percentages",
+     "percentage"
+    ],
+    "pie_charts": [
+     "cirkeldiagrammen",
+     "cirkeldiagram",
+     "taartdiagrammen",
+     "taartdiagram"
+    ],
+    "place_value": [
+     "plaatswaarde",
+     "eenheden en tientallen",
+     "eenheden tientallen en honderdtallen",
+     "eenheden",
+     "tientallen",
+     "honderdtallen",
+     "getalwaarde",
+     "cijfers"
+    ],
+    "powers_roots": [
+     "machten en wortels",
+     "machten",
+     "kwadraten",
+     "kwadraatgetallen",
+     "wortels",
+     "in het kwadraat",
+     "tot de macht",
+     "derdemachtswortels"
+    ],
+    "primes": [
+     "priemgetallen",
+     "priemgetal",
+     "priem"
+    ],
+    "probability": [
+     "kans",
+     "kansen",
+     "de kans op",
+     "dobbelstenen",
+     "kansrekenen",
+     "waarschijnlijk"
+    ],
+    "rates": [
+     "snelheid",
+     "prijs per stuk",
+     "stukprijs",
+     "snelheid en afstand",
+     "kilometer per uur"
+    ],
+    "ratios": [
+     "verhoudingen",
+     "verhouding",
+     "verdelen in een verhouding",
+     "recepten",
+     "verhoudingstabel"
+    ],
+    "rounding": [
+     "afronden",
+     "ronden",
+     "afronden op tientallen",
+     "afronden op honderdtallen",
+     "afronden op tien",
+     "afronden op honderd"
+    ],
+    "rounding_decimals": [
+     "kommagetallen afronden",
+     "decimalen afronden",
+     "cijfers achter de komma",
+     "afronden op één decimaal"
+    ],
+    "scale": [
+     "schaal",
+     "kaartschaal",
+     "schaaltekeningen",
+     "op schaal"
+    ],
+    "shapes": [
+     "figuren",
+     "vormen",
+     "platte figuren",
+     "ruimtefiguren",
+     "meetkunde",
+     "vlakke figuren"
+    ],
+    "short_division": [
+     "cijferend delen",
+     "onder elkaar delen",
+     "staartdeling",
+     "staartdelingen",
+     "delen onder elkaar"
+    ],
+    "subtraction_facts": [
+     "aftrekken uit mijn hoofd",
+     "aftrekken uit je hoofd",
+     "minnen uit mijn hoofd",
+     "minsommen",
+     "eraf halen uit mijn hoofd"
+    ],
+    "symmetry": [
+     "symmetrie",
+     "symmetrieassen",
+     "spiegelbeelden",
+     "spiegelen"
+    ],
+    "times_tables": [
+     "de tafels",
+     "tafels",
+     "tafeltjes",
+     "keersommen",
+     "vermenigvuldigen",
+     "keer"
+    ],
+    "units": [
+     "eenheden",
+     "maten",
+     "maten en eenheden",
+     "meters en centimeters",
+     "omrekenen",
+     "meten",
+     "kilo en gram",
+     "liters"
+    ],
+    "venn": [
+     "venndiagrammen",
+     "venndiagram",
+     "venn"
+    ],
+    "volume": [
+     "inhoud",
+     "volume",
+     "kubusjes",
+     "kubieke centimeters",
+     "hoeveel er in een doos past"
+    ],
+    "word_problems": [
+     "verhaaltjessommen",
+     "verhaaltjessom",
+     "redactiesommen",
+     "contextsommen",
+     "verhaaltjes"
+    ]
+   }
+  },
+  "reading": {
+   "guarded": false,
+   "package": "ovos-skill-reading-teacher",
+   "skill_id": "ovos-skill-reading-teacher.emkay-voice",
+   "subject": [
+    "lezen",
+    "het lezen"
+   ],
+   "topics": {
+    "blending": [
+     "klanken samenvoegen",
+     "samenvoegen",
+     "zoemen",
+     "klanken plakken"
+    ],
+    "common_words": [
+     "gewone woorden",
+     "vaak gebruikte woorden",
+     "flitswoorden"
+    ],
+    "comprehension": [
+     "begrijpend lezen",
+     "een verhaal lezen",
+     "verhalen lezen"
+    ],
+    "dictation": [
+     "dictee",
+     "woorden schrijven",
+     "spelling",
+     "woorden spellen"
+    ],
+    "letters": [
+     "letters",
+     "de letters",
+     "letter",
+     "letterspel",
+     "het alfabet",
+     "alfabet"
+    ],
+    "listening": [
+     "verhalen",
+     "naar een verhaal luisteren",
+     "verhaal",
+     "luisterspel",
+     "sprookjesquiz",
+     "vraag me over een sprookje"
+    ],
+    "read_sentence": [
+     "zinnen",
+     "zinnen lezen",
+     "de zin lezen",
+     "een zin lezen",
+     "zin"
+    ],
+    "read_word": [
+     "woorden lezen",
+     "het woord lezen",
+     "een woord lezen"
+    ],
+    "rhyme": [
+     "rijm",
+     "rijmen",
+     "rijmwoorden",
+     "rijmspel",
+     "rijmquiz"
+    ],
+    "segmenting": [
+     "hakken",
+     "woorden hakken",
+     "klanken in een woord",
+     "hoeveel klanken",
+     "middelste klank"
+    ],
+    "sounds": [
+     "beginklank",
+     "beginklanken",
+     "eindklank",
+     "eindklanken",
+     "letterklanken"
+    ],
+    "spelling": [
+     "spellingregels",
+     "spellingregel",
+     "moeilijke woorden"
+    ],
+    "syllables": [
+     "lettergrepen",
+     "lettergreep",
+     "woorden klappen",
+     "lettergrepen klappen",
+     "lettergrepenspel"
+    ]
+   }
+  },
+  "religion": {
+   "guarded": false,
+   "package": "ovos-skill-religion-teacher",
+   "skill_id": "ovos-skill-religion-teacher.emkay-voice",
+   "subject": [
+    "godsdienst",
+    "levensbeschouwing",
+    "religie",
+    "religies",
+    "geloof"
+   ],
+   "topics": {
+    "branches": [
+     "stromingen",
+     "stroming",
+     "soennieten en sjiieten",
+     "katholieken en protestanten",
+     "stromingen in religies"
+    ],
+    "buildings": [
+     "gebouwen",
+     "gebouw",
+     "kerken en moskeeën",
+     "heilige gebouwen",
+     "gebedshuizen"
+    ],
+    "coming_of_age": [
+     "volwassen worden",
+     "volwassen worden in het geloof",
+     "belijdenis",
+     "vormsel",
+     "overgangsrituelen"
+    ],
+    "critique": [
+     "kritiek",
+     "religiekritiek",
+     "kritiek op religie"
+    ],
+    "dialogue": [
+     "dialoog",
+     "interreligieuze dialoog"
+    ],
+    "extremism": [
+     "extremisme",
+     "conflicten",
+     "religieuze conflicten",
+     "terreur"
+    ],
+    "fasting": [
+     "vasten",
+     "vastentijden",
+     "vastendagen"
+    ],
+    "festivals": [
+     "feesten",
+     "feest",
+     "feestdagen",
+     "heilige dagen",
+     "religieuze feesten"
+    ],
+    "founders": [
+     "stichters",
+     "stichter",
+     "profeten",
+     "profeet",
+     "de stichters van religies"
+    ],
+    "freedom": [
+     "godsdienstvrijheid",
+     "vrijheid van godsdienst",
+     "vrijheid om te geloven"
+    ],
+    "gods": [
+     "god goden of geen",
+     "goden",
+     "god",
+     "wat mensen geloven",
+     "geloof in god"
+    ],
+    "methods": [
+     "godsdienstwetenschappers",
+     "religiewetenschap",
+     "bronnenkritiek",
+     "hoe godsdienstwetenschappers werken"
+    ],
+    "phenomena": [
+     "mythe ritueel en heilige plekken",
+     "godsdienstfenomenologie",
+     "mythen",
+     "rituelen",
+     "heilige plekken"
+    ],
+    "same_or_different": [
+     "gemeenschappelijk of verschillend",
+     "hetzelfde of anders",
+     "overeenkomsten en verschillen",
+     "wat ze gemeen hebben"
+    ],
+    "scriptures": [
+     "heilige teksten",
+     "heilige boeken",
+     "heilig boek",
+     "geschriften"
+    ],
+    "spread": [
+     "waar in de wereld",
+     "de religies van de wereld",
+     "de wereldkaart van de religies"
+    ],
+    "states": [
+     "staat en religie",
+     "staatskerk",
+     "religie en samenleving",
+     "secularisme"
+    ],
+    "stories": [
+     "verhalen",
+     "verhaal",
+     "hetzelfde verhaal",
+     "noach",
+     "abraham",
+     "mozes"
+    ],
+    "symbols": [
+     "symbolen",
+     "symbool",
+     "tekens",
+     "religieuze tekens",
+     "religieuze symbolen"
+    ],
+    "timeline": [
+     "geschiedenis",
+     "de geschiedenis van de religies",
+     "wat kwam eerst",
+     "tijdlijn"
+    ]
+   }
+  },
+  "rights": {
+   "guarded": true,
+   "package": "ovos-skill-rights-teacher",
+   "skill_id": "ovos-skill-rights-teacher.emkay-voice",
+   "subject": [
+    "over kinderrechten",
+    "kinderrechten",
+    "mijn rechten"
+   ],
+   "topics": {
+    "adults_may": [
+     "wat volwassenen wel en niet mogen",
+     "wat volwassenen mogen",
+     "wat volwassenen niet mogen"
+    ],
+    "bullying": [
+     "pesten",
+     "gepest",
+     "cyberpesten",
+     "online pesten"
+    ],
+    "convention_works": [
+     "hoe het kinderrechtenverdrag werkt",
+     "het kinderrechtenverdrag",
+     "kinderrechtenverdrag",
+     "het verdrag"
+    ],
+    "getting_help": [
+     "waar je hulp krijgt",
+     "waar ik hulp krijg",
+     "hulplijnen",
+     "de hulplijn",
+     "wie ik kan bellen"
+    ],
+    "if_a_child_tells": [
+     "als een kind me iets vertelt",
+     "als een kind iets vertelt",
+     "een kind heeft me verteld",
+     "kind vertelt iets ernstigs"
+    ],
+    "my_body": [
+     "mijn lijf is van mij",
+     "mijn lijf",
+     "het lijf",
+     "nee zeggen",
+     "privé-plekken"
+    ],
+    "my_rights": [
+     "welke rechten ik heb",
+     "de rechten in het verdrag",
+     "rechten in het kinderrechtenverdrag",
+     "mijn rechten in het verdrag"
+    ],
+    "safe_grownups": [
+     "veilige volwassenen",
+     "volwassenen bij wie ik me veilig voel",
+     "aan wie ik het kan vertellen"
+    ],
+    "secrets": [
+     "goede en slechte geheimen",
+     "geheimen",
+     "geheim",
+     "goede geheimen",
+     "slechte geheimen"
+    ],
+    "talking_with_children": [
+     "met kinderen praten over grenzen",
+     "met mijn kind praten over grenzen",
+     "kinderen en grenzen",
+     "praat ik met kinderen over grenzen"
+    ],
+    "world": [
+     "kinderrechten in de wereld",
+     "kinderen in de wereld",
+     "kinderarbeid",
+     "kinderen in oorlog"
+    ],
+    "youth_rights": [
+     "rechten van jongeren",
+     "jongerenrechten",
+     "strafrechtelijke leeftijd",
+     "bijbaantje",
+     "regels voor jongeren"
+    ]
+   }
+  }
+ }
+}

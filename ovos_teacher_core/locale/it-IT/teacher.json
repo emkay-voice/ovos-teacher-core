@@ -112,6 +112,37 @@
  "calm_two_left": [
   "Altri due. Poi ci fermiamo."
  ],
+ "catalog_cant_go_online": [
+  "Non sono riuscito ad andare online, quindi ora non posso scaricarlo."
+ ],
+ "catalog_declined": [
+  "Va bene.",
+  "D'accordo, lasciamo stare."
+ ],
+ "catalog_fetch_failed": [
+  "Non sono riuscito a scaricare l'insegnante – {subject}. Forse manca la connessione a internet. Riprova più tardi."
+ ],
+ "catalog_fetching": [
+  "Sto scaricando l'insegnante – {subject}. Ci vuole un po'. Rispondo appena è pronto."
+ ],
+ "catalog_guarded": [
+  "Per questo ho un insegnante – {subject}. Si configura e si attiva nel pannello di controllo – i bambini dovrebbero farlo insieme a un adulto."
+ ],
+ "catalog_loading": [
+  "Un attimo – preparo l'insegnante: {subject}. La prima volta ci vuole un po'."
+ ],
+ "catalog_off": [
+  "Per questo ho un insegnante – {subject} – ma è disattivato. Si attiva nel pannello di controllo."
+ ],
+ "catalog_offer": [
+  "Per questo ho un insegnante – {subject} – ma non è ancora scaricato. Lo scarico?"
+ ],
+ "catalog_offer_offline": [
+  "Per questo ho un insegnante – {subject}. Va scaricato da internet, e ora sono impostato su solo locale. Posso andare online un momento per scaricarlo?"
+ ],
+ "catalog_offline_again": [
+  "Ora sono di nuovo solo locale."
+ ],
  "chose_other": [
   "È un buon pensiero. Ecco cosa sappiamo."
  ],

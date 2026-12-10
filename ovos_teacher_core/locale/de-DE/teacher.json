@@ -112,6 +112,37 @@
  "calm_two_left": [
   "Noch zwei. Dann hören wir auf."
  ],
+ "catalog_cant_go_online": [
+  "Ich konnte nicht online gehen, deshalb kann ich ihn gerade nicht holen."
+ ],
+ "catalog_declined": [
+  "In Ordnung.",
+  "Okay, dann lassen wir das."
+ ],
+ "catalog_fetch_failed": [
+  "Ich konnte den Lehrer nicht holen – {subject}. Vielleicht gibt es keine Internetverbindung. Versuch es später noch einmal."
+ ],
+ "catalog_fetching": [
+  "Ich hole den Lehrer – {subject}. Das dauert ein bisschen. Ich antworte, sobald er bereit ist."
+ ],
+ "catalog_guarded": [
+  "Dafür habe ich einen Lehrer – {subject}. Er wird in der Systemsteuerung eingerichtet und eingeschaltet – Kinder sollten das zusammen mit einem Erwachsenen machen."
+ ],
+ "catalog_loading": [
+  "Einen Moment – ich hole den Lehrer: {subject}. Beim ersten Mal dauert es etwas."
+ ],
+ "catalog_off": [
+  "Dafür habe ich einen Lehrer – {subject} – aber er ist ausgeschaltet. Er wird in der Systemsteuerung eingeschaltet."
+ ],
+ "catalog_offer": [
+  "Dafür habe ich einen Lehrer – {subject} – aber er ist noch nicht geladen. Soll ich ihn holen?"
+ ],
+ "catalog_offer_offline": [
+  "Dafür habe ich einen Lehrer – {subject}. Er muss aus dem Internet geholt werden, und ich bin gerade auf nur lokal gestellt. Darf ich kurz online gehen und ihn holen?"
+ ],
+ "catalog_offline_again": [
+  "Jetzt bin ich wieder nur lokal."
+ ],
  "chose_other": [
   "Das ist ein guter Gedanke. Das wissen wir darüber."
  ],

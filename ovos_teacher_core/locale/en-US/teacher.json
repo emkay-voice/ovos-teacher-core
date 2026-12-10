@@ -112,6 +112,39 @@
  "calm_two_left": [
   "Two more. Then we stop."
  ],
+ "catalog_cant_go_online": [
+  "I couldn't go online, so I can't fetch it right now."
+ ],
+ "catalog_declined": [
+  "All right.",
+  "Okay, then we'll leave it."
+ ],
+ "catalog_fetch_failed": [
+  "I couldn't fetch the teacher – {subject}. Maybe there's no internet connection. Try again later."
+ ],
+ "catalog_fetching": [
+  "I'm fetching the teacher – {subject}. It takes a little while. I'll answer as soon as it's ready."
+ ],
+ "catalog_guarded": [
+  "There is a teacher for that – {subject}. It's set up and turned on in the control panel – children should do that together with a grown-up."
+ ],
+ "catalog_loading": [
+  "One moment – I'm getting the teacher ready: {subject}. The first time takes a little while.",
+  "Just a moment, I'm fetching my teacher for that – {subject}. The first answer takes a bit longer."
+ ],
+ "catalog_off": [
+  "There is a teacher for that – {subject} – but it's turned off. It's turned on in the control panel."
+ ],
+ "catalog_offer": [
+  "I have a teacher for that – {subject} – but it isn't fetched yet. Shall I fetch it?",
+  "There's a teacher who knows that – {subject}. It has to be fetched first. Shall I fetch it?"
+ ],
+ "catalog_offer_offline": [
+  "I have a teacher for that – {subject}. It has to be fetched from the internet, and I'm set to local only right now. May I go online for a moment and fetch it?"
+ ],
+ "catalog_offline_again": [
+  "Now I'm local only again."
+ ],
  "chose_other": [
   "That's a good thought. Here's what we know."
  ],

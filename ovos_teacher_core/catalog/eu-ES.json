@@ -1,0 +1,1232 @@
+{
+ "teachers": {
+  "ai": {
+   "guarded": false,
+   "package": "ovos-skill-ai-teacher",
+   "skill_id": "ovos-skill-ai-teacher.emkay-voice",
+   "subject": [
+    "adimen artifiziala",
+    "aa",
+    "pribatutasuna"
+   ],
+   "topics": {
+    "architecture": [
+     "nola dabilen ovos",
+     "arkitektura",
+     "mezu busa"
+    ],
+    "by_design": [
+     "pribatutasuna diseinutik",
+     "privacy by design",
+     "datuen minimizazioa"
+    ],
+    "checking": [
+     "iturriak egiaztatzea",
+     "iturria aurkitu",
+     "iturria"
+    ],
+    "click": [
+     "klik egingo zenuke",
+     "klik egitea",
+     "iruzurrak",
+     "phishing"
+    ],
+    "evaluation": [
+     "ahots laguntzaile bat probatzea",
+     "probak",
+     "golden utterances"
+    ],
+    "fact_checking": [
+     "egiaztatzea",
+     "datuak egiaztatzea"
+    ],
+    "family_safety": [
+     "familiaren segurtasuna sarean",
+     "familiari sarean laguntzea"
+    ],
+    "footprint": [
+     "nire aztarna digitala",
+     "aztarna digitala",
+     "doako aplikazioak"
+    ],
+    "guessing": [
+     "asmatu",
+     "asmatzen",
+     "bizirik"
+    ],
+    "in_the_browser": [
+     "emkay nabigatzailean",
+     "pyodide",
+     "webassembly"
+    ],
+    "language_models": [
+     "hizkuntza ereduak",
+     "hizkuntza eredua",
+     "txatbotak"
+    ],
+    "learning": [
+     "nola ikasten duten makinek",
+     "nola ikasten duen makina batek",
+     "ikastea"
+    ],
+    "listening": [
+     "esnatze hitza",
+     "esnatze hitz",
+     "entzun"
+    ],
+    "misinformation": [
+     "desinformazioa",
+     "deepfakeak",
+     "albiste faltsuak"
+    ],
+    "next_word": [
+     "hurrengo hitza",
+     "hurrengo hitz",
+     "hizkuntza ereduak"
+    ],
+    "passwords": [
+     "pasahitzak",
+     "pasahitza"
+    ],
+    "pipeline_order": [
+     "pipelinea",
+     "urratsen ordena"
+    ],
+    "predict": [
+     "asmatu zer egiten duen emkayk",
+     "zer ulertzen duen emkayk"
+    ],
+    "profiling": [
+     "jarraipena eta profilak",
+     "jarraipena",
+     "iragazki burbuilak"
+    ],
+    "rights": [
+     "nire eskubideak",
+     "nire datuak",
+     "dbeo"
+    ],
+    "secrets": [
+     "sekretuak",
+     "sekretu"
+    ],
+    "share_online": [
+     "zer partekatu daitekeen",
+     "interneten partekatu",
+     "pribatua"
+    ],
+    "similar": [
+     "embeddingak",
+     "gauza bera esan nahi duten esaldiak",
+     "esanahia"
+    ],
+    "source_kind": [
+     "iragarkiak eta albisteak",
+     "iragarkia iritzia ala albistea",
+     "iragarkiak"
+    ],
+    "sources": [
+     "iturriak",
+     "iturri",
+     "egia",
+     "albiste faltsuak"
+    ],
+    "steps": [
+     "lau urratsak",
+     "lau urrats",
+     "urratsak"
+    ],
+    "strangers": [
+     "interneteko ezezagunak",
+     "ezezagunak",
+     "beste aldean"
+    ],
+    "talking_about_it": [
+     "albiste faltsuei buruz hitz egitea",
+     "familiarekin albiste faltsuei buruz hitz egitea"
+    ],
+    "threat_models": [
+     "mehatxu ereduak",
+     "segurtasuna etxean"
+    ],
+    "under_the_hood": [
+     "kapotaren azpian",
+     "sare neuronalak",
+     "nola dabilen barrutik"
+    ]
+   }
+  },
+  "body": {
+   "guarded": true,
+   "package": "ovos-skill-body-teacher",
+   "skill_id": "ovos-skill-body-teacher.emkay-voice",
+   "subject": [
+    "gorputza",
+    "nire gorputza"
+   ],
+   "topics": {
+    "adult_talk": [
+     "haurrekin gorputzari buruz hitz egitea",
+     "nire seme-alabarekin hitz egitea",
+     "helduentzat"
+    ],
+    "babies": [
+     "nondik datoz haurtxoak",
+     "haurtxoak"
+    ],
+    "body_parts": [
+     "gorputz-atalak",
+     "gorputzaren izenak",
+     "gorputzaren atalak"
+    ],
+    "boundaries": [
+     "mugak",
+     "eguneroko adostasuna"
+    ],
+    "consent": [
+     "adostasuna",
+     "adostasunaren adina",
+     "sexu-adostasunaren adina"
+    ],
+    "families": [
+     "familiak",
+     "familia desberdinak"
+    ],
+    "feelings": [
+     "maitemintzea",
+     "maiteminduta egotea",
+     "adiskidetasuna"
+    ],
+    "identity": [
+     "sexualitatea",
+     "generoa eta sexualitatea",
+     "genero-identitatea"
+    ],
+    "images": [
+     "argazki intimoak",
+     "nudes",
+     "xantaia"
+    ],
+    "my_body": [
+     "nire gorputza nirea da",
+     "nire gorputza",
+     "ezetz esatea"
+    ],
+    "online": [
+     "internet",
+     "sarean",
+     "segurtasuna interneten"
+    ],
+    "periods": [
+     "hilekoa",
+     "menstruazioa",
+     "higienea"
+    ],
+    "porn": [
+     "pornoa",
+     "pornoa eta errealitatea"
+    ],
+    "protection": [
+     "antisorgailuak",
+     "sexu-transmisiozko infekzioak",
+     "preserbatiboa"
+    ],
+    "puberty": [
+     "nerabezaroa",
+     "pubertaroa",
+     "gorputza aldatzen da"
+    ],
+    "relationships": [
+     "harremanak",
+     "harreman osasungarriak",
+     "harreman toxikoak"
+    ]
+   }
+  },
+  "brain": {
+   "guarded": true,
+   "package": "ovos-skill-brain-teacher",
+   "skill_id": "ovos-skill-brain-teacher.emkay-voice",
+   "subject": [
+    "nire garuna",
+    "garuna",
+    "ni eta nire garuna"
+   ],
+   "topics": {
+    "adhd": [
+     "aghn",
+     "tdah",
+     "adhd",
+     "hiperaktibitatea"
+    ],
+    "autism": [
+     "autismoa",
+     "autismo",
+     "autista"
+    ],
+    "brain": [
+     "garunak zer egiten duen",
+     "nire garunak zer egiten duen",
+     "garunaren lanak"
+    ],
+    "breaks": [
+     "atsedenaldiak eta mugimendua",
+     "atsedenaldiak",
+     "mugimendua",
+     "mugitu"
+    ],
+    "different": [
+     "garun guztiak desberdinak dira",
+     "garun desberdinak",
+     "garunak desberdinak dira"
+    ],
+    "feelings": [
+     "emozioak",
+     "sentimenduak",
+     "emozio"
+    ],
+    "friends": [
+     "lagun ona izatea",
+     "lagun ona",
+     "lagunak",
+     "anai-arrebak",
+     "nire anaia",
+     "nire arreba"
+    ],
+    "group_different": [
+     "garunak modu apur bat desberdinean funtzionatzen duenean",
+     "garunak desberdin funtzionatzen duenean",
+     "garun desberdina"
+    ],
+    "group_teen": [
+     "gazteentzat",
+     "gazteak",
+     "nerabeak"
+    ],
+    "helps": [
+     "zerk laguntzen duen",
+     "indarguneak",
+     "nire indarguneak"
+    ],
+    "sleep": [
+     "loa",
+     "lo",
+     "lo egin"
+    ],
+    "teen_brain": [
+     "garuna nerabezaroan",
+     "nerabezaroa",
+     "nerabeen garuna"
+    ],
+    "teen_diagnoses": [
+     "autismoa eta aghn gazteentzat",
+     "aghn duten gazteak",
+     "gazte autistak"
+    ],
+    "teen_help": [
+     "ebaluazioa eta laguntza",
+     "ebaluazioa",
+     "diagnostikoa"
+    ]
+   }
+  },
+  "code": {
+   "guarded": false,
+   "package": "ovos-skill-code-teacher",
+   "skill_id": "ovos-skill-code-teacher.emkay-voice",
+   "subject": [
+    "programazioa",
+    "programatzen"
+   ],
+   "topics": {
+    "bugs": [
+     "bugak",
+     "bug bat",
+     "programetako akatsak"
+    ],
+    "conditions": [
+     "baldin",
+     "baldin eta bestela",
+     "aukeratu",
+     "baldintzak"
+    ],
+    "events": [
+     "gertaerak",
+     "zerbait gertatzen denean"
+    ],
+    "functions": [
+     "funtzioak",
+     "nire bloke propioak",
+     "bloke propioak"
+    ],
+    "lists": [
+     "zerrendak",
+     "zerrenda bat"
+    ],
+    "loops": [
+     "begiztak",
+     "begizta bat",
+     "errepikatu",
+     "errepikapena"
+    ],
+    "read_code": [
+     "kodea irakurri",
+     "python",
+     "benetako kodea"
+    ],
+    "steps": [
+     "urratsak",
+     "programak",
+     "zer den programa bat"
+    ],
+    "variables": [
+     "aldagaiak",
+     "aldagai bat"
+    ]
+   }
+  },
+  "cooking": {
+   "guarded": false,
+   "package": "ovos-skill-cooking-teacher",
+   "skill_id": "ovos-skill-cooking-teacher.emkay-voice",
+   "subject": [
+    "sukaldaritza",
+    "sukaldea",
+    "janaria",
+    "sukaldaritza eta janaria"
+   ],
+   "topics": {
+    "compare": [
+     "janarian dagoena",
+     "nutrizioa",
+     "bitaminak",
+     "proteina eta azukrea"
+    ],
+    "food_group": [
+     "elikagai-taldeak",
+     "elikagai taldeak",
+     "platera"
+    ],
+    "measure": [
+     "neurriak",
+     "neurtu",
+     "neurriak sukaldean",
+     "sukaldeko neurriak"
+    ],
+    "plate": [
+     "otordu askotarikoa",
+     "otordu askotarikoak",
+     "otordu orekatua"
+    ],
+    "safe_or_not": [
+     "segurtasuna sukaldean",
+     "higienea",
+     "higienea sukaldean",
+     "segurtasuna eta higienea sukaldean"
+    ]
+   }
+  },
+  "copyright": {
+   "guarded": false,
+   "package": "ovos-skill-copyright-teacher",
+   "skill_id": "ovos-skill-copyright-teacher.emkay-voice",
+   "subject": [
+    "egile eskubideak",
+    "lizentziak",
+    "copyright"
+   ],
+   "topics": {
+    "borrow_copy_share": [
+     "maileguan hartu kopiatu ala partekatu",
+     "mailegatu kopiatu partekatu",
+     "maileguan hartu",
+     "kopiatu"
+    ],
+    "cc_marks": [
+     "creative commons",
+     "creative commons ikurrak",
+     "cc ikurrak",
+     "ikurrak"
+    ],
+    "compatibility": [
+     "bateragarritasuna",
+     "lizentzien bateragarritasuna"
+    ],
+    "copyleft": [
+     "copyleft",
+     "copyleft ala permisiboa",
+     "lizentzia permisiboak"
+    ],
+    "copyright_basics": [
+     "egile eskubideak",
+     "egile eskubidea",
+     "copyright"
+    ],
+    "data_models": [
+     "datuak eta ereduak",
+     "adimen artifizialeko ereduak",
+     "kode irekiko adimen artifiziala"
+    ],
+    "four_freedoms": [
+     "lau askatasunak",
+     "lau askatasun",
+     "askatasunak"
+    ],
+    "free_or_gratis": [
+     "doakoa ala librea",
+     "librea ala doakoa",
+     "software librea"
+    ],
+    "history": [
+     "historia",
+     "software librearen historia",
+     "gnu"
+    ],
+    "how_long": [
+     "domeinu publikoa",
+     "zenbat irauten dute egile eskubideek"
+    ],
+    "ip_kind": [
+     "marka",
+     "patentea",
+     "egile eskubideak marka ala patentea"
+    ],
+    "may_i": [
+     "erabil dezaket",
+     "zilegi al da",
+     "lizentziak"
+    ],
+    "mine": [
+     "norena den",
+     "norena da marrazki bat",
+     "nire marrazkia",
+     "lehenik galdetu"
+    ],
+    "practice": [
+     "lizentziak praktikan",
+     "agpl",
+     "lizentzia aldaketa",
+     "cla"
+    ],
+    "where_in_world": [
+     "munduko zein tokitan",
+     "beste herrialdeak"
+    ],
+    "world": [
+     "egile eskubideak munduan",
+     "fair use",
+     "adimen artifiziala eta egile eskubideak"
+    ]
+   }
+  },
+  "math": {
+   "guarded": false,
+   "package": "ovos-skill-math-teacher",
+   "skill_id": "ovos-skill-math-teacher.emkay-voice",
+   "subject": [
+    "matematika",
+    "matematikak"
+   ],
+   "topics": {
+    "addition_facts": [
+     "buruz batu",
+     "buruz batzea",
+     "buruzko batuketak",
+     "kalkulu mentala",
+     "buruzko kalkulua",
+     "buruz",
+     "buruz gehitu"
+    ],
+    "angles": [
+     "angeluak",
+     "angelua",
+     "angelu motak",
+     "falta diren angeluak",
+     "triangeluaren angeluak",
+     "graduak"
+    ],
+    "area_perimeter": [
+     "perimetroa eta azalera",
+     "azalera",
+     "perimetroa",
+     "azalera eta perimetroa",
+     "laukizuzenaren azalera",
+     "triangeluaren azalera"
+    ],
+    "arrays": [
+     "errenkadetako puntuak",
+     "puntuak errenkadetan",
+     "puntu-errenkadak",
+     "errenkadak"
+    ],
+    "averages": [
+     "batez bestekoak",
+     "batez bestekoa",
+     "media",
+     "mediana",
+     "moda",
+     "heina",
+     "estatistika"
+    ],
+    "calendar": [
+     "egutegia",
+     "asteko egunak",
+     "hilabeteak",
+     "urteko hilabeteak"
+    ],
+    "charts": [
+     "barra-diagramak",
+     "barra diagramak",
+     "diagramak",
+     "grafikoak",
+     "diagramak irakurri",
+     "barra-grafikoak"
+    ],
+    "clock_reading": [
+     "ordua irakurtzea",
+     "ordua irakurri",
+     "erlojua irakurri",
+     "erlojua",
+     "zer ordu da",
+     "orduak"
+    ],
+    "clock_time": [
+     "zenbat irauten duen",
+     "zenbat denbora",
+     "minutuak eta orduak",
+     "denbora-tarteak",
+     "denbora kalkulatu"
+    ],
+    "column_addition": [
+     "zutabekako batuketa",
+     "zutabeka batu",
+     "zutabeak",
+     "zutabeka",
+     "batuketa idatzia",
+     "eramanekin batu"
+    ],
+    "column_subtraction": [
+     "zutabekako kenketa",
+     "zutabeka kendu",
+     "maileguan hartzea",
+     "kenketa idatzia",
+     "eramanekin kendu"
+    ],
+    "comparing": [
+     "zenbakiak alderatzea",
+     "alderatu",
+     "zein da handiagoa",
+     "handiagoa ala txikiagoa",
+     "handiagoa baino"
+    ],
+    "counting": [
+     "zenbatzea",
+     "zenbatu",
+     "puntuak zenbatu",
+     "hamarreko markoak"
+    ],
+    "decimals": [
+     "hamartarrak",
+     "zenbaki hamartarrak",
+     "koma",
+     "hamarrenak eta ehunenak"
+    ],
+    "division_facts": [
+     "zatiketa",
+     "zatiketak",
+     "zatitu",
+     "zati",
+     "banatu"
+    ],
+    "doubles_halves": [
+     "bikoitzak",
+     "erdiak",
+     "bikoitza",
+     "erdia",
+     "bikoiztu",
+     "erdibitu",
+     "bikoitzak eta erdiak"
+    ],
+    "estimating": [
+     "estimazioa",
+     "estimatu",
+     "estimazioak",
+     "gutxi gorabehera",
+     "biribildu estimatzeko"
+    ],
+    "fraction_ops": [
+     "zatikiekin lan egin",
+     "zatikiak batu",
+     "zatiki baliokideak",
+     "zatikiak sinplifikatu",
+     "zatikien eragiketak"
+    ],
+    "fraction_shapes": [
+     "irudien zatikiak",
+     "zatikiak irudietan",
+     "koloreztatutako zatikiak",
+     "zenbat dago koloreztatuta"
+    ],
+    "fractions_of_amounts": [
+     "kopuruen zatikiak",
+     "zenbaki baten zatikia",
+     "zenbakien zatikiak",
+     "heren bat",
+     "laurden bat"
+    ],
+    "group_fractions": [
+     "zatikiak",
+     "zatikia",
+     "zatikiekin"
+    ],
+    "group_minus": [
+     "ken",
+     "kenketa",
+     "kenketak",
+     "kendu",
+     "kentzea",
+     "kenketa-eragiketak"
+    ],
+    "group_plus": [
+     "gehi",
+     "batuketa",
+     "batuketak",
+     "batu",
+     "batzea",
+     "batuketa-eragiketak"
+    ],
+    "linear_equations": [
+     "ekuazioak",
+     "ekuazioa",
+     "x aurkitu",
+     "aljebra"
+    ],
+    "long_multiplication": [
+     "biderketa idatzia",
+     "zutabekako biderketa",
+     "biderketa luzea",
+     "biderketak koadernoan"
+    ],
+    "missing_numbers": [
+     "falta diren zenbakiak",
+     "falta den zenbakia",
+     "zer falta da",
+     "bilatu falta den zenbakia"
+    ],
+    "money": [
+     "dirua",
+     "kanbioa",
+     "kanbioa eman",
+     "erosketak",
+     "ordaindu",
+     "euroak"
+    ],
+    "negatives": [
+     "zenbaki negatiboak",
+     "negatiboak",
+     "zero azpitik",
+     "minus zenbakiak",
+     "tenperatura"
+    ],
+    "number_bonds": [
+     "zenbaki-bikoteak",
+     "zenbaki bikoteak",
+     "bikoteak",
+     "hamar egiten duten bikoteak",
+     "hamarraren lagunak"
+    ],
+    "number_line": [
+     "zenbaki-zuzena",
+     "zenbaki zuzena",
+     "zenbaki-lerroa",
+     "erdi-erdian"
+    ],
+    "number_patterns": [
+     "zenbaki-segidak",
+     "segidak",
+     "sekuentziak",
+     "serieak",
+     "urratsetan zenbatu"
+    ],
+    "odd_even": [
+     "bakoitiak eta bikoitiak",
+     "bakoitia ala bikoitia",
+     "bakoitia",
+     "bikoitia",
+     "zenbaki bikoitiak",
+     "zenbaki bakoitiak"
+    ],
+    "order_of_operations": [
+     "eragiketen ordena",
+     "eragiketen hierarkia",
+     "parentesiak",
+     "zer doa lehenengo"
+    ],
+    "ordering": [
+     "zenbakiak ordenatu",
+     "ordenatu",
+     "ordena",
+     "txikienetik",
+     "handienetik"
+    ],
+    "percent_conversions": [
+     "zatikiak hamartarrak eta ehunekoak",
+     "zatikiak ehunekora",
+     "ehunekoak zatikira",
+     "hamartarrak ehunekora",
+     "ehuneko zenbat"
+    ],
+    "percentages": [
+     "ehunekoak",
+     "ehunekoa",
+     "ehuneko",
+     "portzentaiak"
+    ],
+    "pie_charts": [
+     "sektore-diagramak",
+     "sektore diagramak",
+     "sektore-diagrama",
+     "tarta-diagramak",
+     "zirkulu-diagramak"
+    ],
+    "place_value": [
+     "posizio-balioa",
+     "batekoak eta hamarrekoak",
+     "batekoak hamarrekoak eta ehunekoak",
+     "batekoak",
+     "hamarrekoak",
+     "ehunekoak",
+     "zifrak"
+    ],
+    "powers_roots": [
+     "berreturak eta erroak",
+     "berreturak",
+     "karratuak",
+     "zenbaki karratuak",
+     "erro karratuak",
+     "ber bi",
+     "erro kubikoak"
+    ],
+    "primes": [
+     "zenbaki lehenak",
+     "lehenak",
+     "lehena"
+    ],
+    "probability": [
+     "probabilitatea",
+     "aukera",
+     "dadoak",
+     "zoria"
+    ],
+    "rates": [
+     "abiadura",
+     "pieza bakoitzeko prezioa",
+     "prezio unitarioa",
+     "abiadura eta distantzia",
+     "proportzionaltasuna"
+    ],
+    "ratios": [
+     "arrazoiak",
+     "arrazoia",
+     "proportzioa",
+     "arrazoi batean banatu",
+     "errezetak"
+    ],
+    "rounding": [
+     "biribiltzea",
+     "biribildu",
+     "hamarreko hurbilenera",
+     "ehuneko hurbilenera"
+    ],
+    "rounding_decimals": [
+     "hamartarrak biribiltzea",
+     "hamartarrak biribildu",
+     "hamartar batera biribildu",
+     "bi hamartarrera"
+    ],
+    "scale": [
+     "eskala",
+     "maparen eskala",
+     "eskala-marrazkiak",
+     "mapak"
+    ],
+    "shapes": [
+     "irudiak",
+     "irudi geometrikoak",
+     "irudi lauak",
+     "gorputz geometrikoak",
+     "gorputzak",
+     "geometria"
+    ],
+    "short_division": [
+     "zatiketa idatzia",
+     "zatiketa luzea",
+     "zatiketak koadernoan",
+     "zatiketa laburra"
+    ],
+    "subtraction_facts": [
+     "buruz kendu",
+     "buruzko kenketak",
+     "buruz kentzea",
+     "kalkulu mentala kenketan"
+    ],
+    "symmetry": [
+     "simetria",
+     "simetria-ardatzak",
+     "ispilu-irudiak",
+     "ispilua"
+    ],
+    "times_tables": [
+     "biderketa-taulak",
+     "biderketa taulak",
+     "taulak",
+     "biderketak",
+     "biderkatu",
+     "biderketa"
+    ],
+    "units": [
+     "unitateak",
+     "neurri-unitateak",
+     "neurri unitateak",
+     "metroak eta zentimetroak",
+     "unitateak aldatu",
+     "neurtu",
+     "kiloak eta gramoak",
+     "litroak"
+    ],
+    "venn": [
+     "venn diagramak",
+     "venn diagrama",
+     "venn"
+    ],
+    "volume": [
+     "bolumena",
+     "kuboak",
+     "zentimetro kubikoak",
+     "zenbat sartzen den kutxa batean",
+     "edukiera"
+    ],
+    "word_problems": [
+     "buruketak",
+     "problemak",
+     "hitzezko problemak",
+     "istorioak"
+    ]
+   }
+  },
+  "reading": {
+   "guarded": false,
+   "package": "ovos-skill-reading-teacher",
+   "skill_id": "ovos-skill-reading-teacher.emkay-voice",
+   "subject": [
+    "irakurtzen",
+    "irakurketa",
+    "irakurri"
+   ],
+   "topics": {
+    "blending": [
+     "hotsak batzea",
+     "hotsak batu",
+     "hotsen batuketa"
+    ],
+    "common_words": [
+     "hitz arruntak",
+     "hitz ohikoak"
+    ],
+    "comprehension": [
+     "irakurmena",
+     "ulermena",
+     "ipuin bat irakurri",
+     "ipuinak irakurri"
+    ],
+    "dictation": [
+     "diktaketa",
+     "hitzak idatzi",
+     "letrakatu"
+    ],
+    "letters": [
+     "letrak",
+     "letra",
+     "letra jokoa",
+     "alfabetoa"
+    ],
+    "listening": [
+     "ipuinak",
+     "ipuin bat entzun",
+     "ipuina",
+     "entzuteko jokoa",
+     "ipuin lehiaketa",
+     "ipuin klasikoa"
+    ],
+    "read_sentence": [
+     "esaldiak",
+     "esaldiak irakurri",
+     "esaldia irakurri",
+     "esaldi bat irakurri",
+     "esaldia"
+    ],
+    "read_word": [
+     "hitzak irakurri",
+     "hitza irakurri",
+     "hitz bat irakurri"
+    ],
+    "rhyme": [
+     "errima",
+     "errimak",
+     "errimatu",
+     "errima jokoa",
+     "errima lehiaketa"
+    ],
+    "segmenting": [
+     "hitzak zatitu",
+     "hitz baten hotsak",
+     "zenbat hots",
+     "erdiko hotsa"
+    ],
+    "sounds": [
+     "lehen hotsa",
+     "lehen hotsak",
+     "azken hotsa",
+     "azken hotsak",
+     "letren hotsak"
+    ],
+    "spelling": [
+     "ortografia arauak",
+     "ortografia araua",
+     "ortografia",
+     "hitz zailak"
+    ],
+    "syllables": [
+     "silabak",
+     "silaba",
+     "txaloak",
+     "hitzak txalotu",
+     "silaba jokoa"
+    ]
+   }
+  },
+  "religion": {
+   "guarded": false,
+   "package": "ovos-skill-religion-teacher",
+   "skill_id": "ovos-skill-religion-teacher.emkay-voice",
+   "subject": [
+    "erlijioa",
+    "erlijioak",
+    "sinesmenak",
+    "fedea",
+    "erlijio kultura"
+   ],
+   "topics": {
+    "branches": [
+     "korronteak",
+     "korrontea",
+     "sunitak eta xiitak",
+     "katolikoak eta protestanteak",
+     "erlijioen adarrak"
+    ],
+    "buildings": [
+     "eraikinak",
+     "eraikina",
+     "elizak eta meskitak",
+     "eraikin sakratuak",
+     "gurtza-lekuak"
+    ],
+    "coming_of_age": [
+     "heldu bihurtzea",
+     "fedean heldu bihurtzea",
+     "sendotza",
+     "igarobide-erritoak"
+    ],
+    "critique": [
+     "kritika",
+     "erlijioaren kritika",
+     "erlijioari egindako kritika"
+    ],
+    "dialogue": [
+     "elkarrizketa",
+     "erlijioen arteko elkarrizketa"
+    ],
+    "extremism": [
+     "muturrekotasuna",
+     "gatazkak",
+     "gatazka erlijiosoak",
+     "terrorismoa"
+    ],
+    "fasting": [
+     "baraua",
+     "barauak",
+     "barau-egunak",
+     "barau egitea"
+    ],
+    "festivals": [
+     "jaiak",
+     "jaia",
+     "jai-egunak",
+     "egun sakratuak",
+     "jai erlijiosoak"
+    ],
+    "founders": [
+     "sortzaileak",
+     "sortzailea",
+     "profetak",
+     "profeta",
+     "erlijioen sortzaileak"
+    ],
+    "freedom": [
+     "erlijio-askatasuna",
+     "erlijio askatasuna",
+     "sinesteko askatasuna"
+    ],
+    "gods": [
+     "jainkoa jainkoak edo bat ere ez",
+     "jainkoak",
+     "jainkoa",
+     "jendeak zer sinesten duen",
+     "jainkoarengan sinestea"
+    ],
+    "methods": [
+     "erlijioen ikertzaileak",
+     "erlijio zientziak",
+     "iturrien kritika",
+     "nola lan egiten duten erlijioen ikertzaileek"
+    ],
+    "phenomena": [
+     "mitoa erritua eta leku sakratuak",
+     "erlijioaren fenomenologia",
+     "mitoak",
+     "errituak",
+     "leku sakratuak"
+    ],
+    "same_or_different": [
+     "komuna ala desberdina",
+     "berdina ala desberdina",
+     "antzekotasunak eta desberdintasunak",
+     "zer duten komunean"
+    ],
+    "scriptures": [
+     "testu sakratuak",
+     "liburu sakratuak",
+     "liburu sakratua",
+     "idazteunak"
+    ],
+    "spread": [
+     "munduko zein tokitan",
+     "munduko erlijioak",
+     "erlijioen mundu-mapa"
+    ],
+    "states": [
+     "estatua eta erlijioa",
+     "estatu-eliza",
+     "erlijioa eta gizartea",
+     "laikotasuna"
+    ],
+    "stories": [
+     "kontakizunak",
+     "kontakizuna",
+     "istorioak",
+     "istorio bera",
+     "noe",
+     "abraham",
+     "moises"
+    ],
+    "symbols": [
+     "ikurrak",
+     "ikurra",
+     "sinboloak",
+     "ikur erlijiosoak",
+     "sinbolo erlijiosoak"
+    ],
+    "timeline": [
+     "historia",
+     "erlijioen historia",
+     "zer izan zen lehenago",
+     "denbora-lerroa"
+    ]
+   }
+  },
+  "rights": {
+   "guarded": true,
+   "package": "ovos-skill-rights-teacher",
+   "skill_id": "ovos-skill-rights-teacher.emkay-voice",
+   "subject": [
+    "haurren eskubideak",
+    "nire eskubideak"
+   ],
+   "topics": {
+    "adults_may": [
+     "helduek egin dezaketena eta egin ezin dutena",
+     "helduek egin dezaketena",
+     "helduek egin ezin dutena"
+    ],
+    "bullying": [
+     "jazarpena",
+     "eskola-jazarpena",
+     "ziberjazarpena",
+     "bullyinga"
+    ],
+    "convention_works": [
+     "konbentzioak nola funtzionatzen duen",
+     "haurren eskubideei buruzko konbentzioa",
+     "haurren eskubideen konbentzioa",
+     "konbentzioa"
+    ],
+    "getting_help": [
+     "non aurkitu laguntza",
+     "non aurkitzen dut laguntza",
+     "laguntza-telefonoak",
+     "laguntza-telefonoa",
+     "nora dei dezaket"
+    ],
+    "if_a_child_tells": [
+     "haur batek zerbait kontatzen badit",
+     "haur batek kontatzen duenean",
+     "haur batek kontatu dit",
+     "haurrak zerbait larria kontatzen du"
+    ],
+    "my_body": [
+     "nire gorputza nirea da",
+     "nire gorputza",
+     "gorputza",
+     "ezetz esan",
+     "atal pribatuak"
+    ],
+    "my_rights": [
+     "zer eskubide ditudan",
+     "konbentzioko eskubideak",
+     "eskubideak konbentzioan",
+     "nire eskubideak konbentzioan"
+    ],
+    "safe_grownups": [
+     "konfiantzako helduak",
+     "seguru sentitzen naizen helduak",
+     "nori konta diezaioket"
+    ],
+    "secrets": [
+     "sekretu onak eta txarrak",
+     "sekretuak",
+     "sekretua",
+     "sekretu onak",
+     "sekretu txarrak"
+    ],
+    "talking_with_children": [
+     "haurrekin mugei buruz hitz egitea",
+     "nire seme-alabarekin mugei buruz hitz egitea",
+     "haurrak eta mugak",
+     "mugei buruz hitz egin"
+    ],
+    "world": [
+     "haurren eskubideak munduan",
+     "munduko haurrak",
+     "haur-lana",
+     "haurrak gerran"
+    ],
+    "youth_rights": [
+     "gazteen eskubideak",
+     "erantzukizun penala",
+     "lan txikia",
+     "gazteentzako arauak"
+    ]
+   }
+  }
+ }
+}

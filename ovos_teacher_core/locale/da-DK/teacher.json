@@ -112,6 +112,39 @@
  "calm_two_left": [
   "To mere. Så stopper vi."
  ],
+ "catalog_cant_go_online": [
+  "Jeg kunne ikke gå online, så jeg kan ikke hente den lige nu."
+ ],
+ "catalog_declined": [
+  "Det er i orden.",
+  "Okay, så lader vi den ligge."
+ ],
+ "catalog_fetch_failed": [
+  "Jeg kunne ikke hente læreren – {subject}. Måske er der ikke forbindelse til internettet. Prøv igen senere."
+ ],
+ "catalog_fetching": [
+  "Jeg henter læreren – {subject}. Det tager lidt tid. Jeg svarer, så snart den er klar."
+ ],
+ "catalog_guarded": [
+  "Det har jeg en lærer til – {subject}. Den sættes op og slås til i kontrolpanelet – børn bør gøre det sammen med en voksen."
+ ],
+ "catalog_loading": [
+  "Et øjeblik – jeg finder læreren frem: {subject}. Første gang tager det lidt tid.",
+  "Lige et øjeblik, jeg henter min lærer i det frem – {subject}. Det første svar tager lidt længere."
+ ],
+ "catalog_off": [
+  "Det har jeg en lærer til – {subject} – men den er slået fra. Den slås til i kontrolpanelet."
+ ],
+ "catalog_offer": [
+  "Det har jeg en lærer til – {subject} – men den er ikke hentet endnu. Skal jeg hente den?",
+  "Der er en lærer, der kan det – {subject}. Den skal hentes først. Skal jeg hente den?"
+ ],
+ "catalog_offer_offline": [
+  "Det har jeg en lærer til – {subject}. Den skal hentes fra nettet, og jeg er sat til kun lokalt lige nu. Må jeg gå online et øjeblik og hente den?"
+ ],
+ "catalog_offline_again": [
+  "Nu er jeg kun lokal igen."
+ ],
  "chose_other": [
   "Det er en god tanke. Her er, hvad vi ved."
  ],

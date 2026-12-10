@@ -112,6 +112,37 @@
  "calm_two_left": [
   "Nog twee. Dan stoppen we."
  ],
+ "catalog_cant_go_online": [
+  "Ik kon niet online gaan, dus ik kan hem nu niet ophalen."
+ ],
+ "catalog_declined": [
+  "Prima.",
+  "Oké, dan laten we het zo."
+ ],
+ "catalog_fetch_failed": [
+  "Ik kon de leraar niet ophalen – {subject}. Misschien is er geen internetverbinding. Probeer het later nog eens."
+ ],
+ "catalog_fetching": [
+  "Ik haal de leraar op – {subject}. Dat duurt even. Ik antwoord zodra hij klaar is."
+ ],
+ "catalog_guarded": [
+  "Daar heb ik een leraar voor – {subject}. Die wordt ingesteld en aangezet in het bedieningspaneel – kinderen doen dat het best samen met een volwassene."
+ ],
+ "catalog_loading": [
+  "Een momentje – ik haal de leraar erbij: {subject}. De eerste keer duurt het even."
+ ],
+ "catalog_off": [
+  "Daar heb ik een leraar voor – {subject} – maar die staat uit. Die wordt aangezet in het bedieningspaneel."
+ ],
+ "catalog_offer": [
+  "Daar heb ik een leraar voor – {subject} – maar die is nog niet opgehaald. Zal ik hem ophalen?"
+ ],
+ "catalog_offer_offline": [
+  "Daar heb ik een leraar voor – {subject}. Die moet van internet worden gehaald, en ik sta nu op alleen lokaal. Mag ik even online gaan om hem op te halen?"
+ ],
+ "catalog_offline_again": [
+  "Nu ben ik weer alleen lokaal."
+ ],
  "chose_other": [
   "Dat is een goede gedachte. Dit is wat we weten."
  ],

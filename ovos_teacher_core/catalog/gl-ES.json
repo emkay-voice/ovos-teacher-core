@@ -1,0 +1,1246 @@
+{
+ "teachers": {
+  "ai": {
+   "guarded": false,
+   "package": "ovos-skill-ai-teacher",
+   "skill_id": "ovos-skill-ai-teacher.emkay-voice",
+   "subject": [
+    "sobre intelixencia artificial",
+    "intelixencia artificial",
+    "a intelixencia artificial",
+    "ia",
+    "privacidade"
+   ],
+   "topics": {
+    "architecture": [
+     "como funciona ovos",
+     "a arquitectura",
+     "o bus de mensaxes"
+    ],
+    "by_design": [
+     "a privacidade desde o deseño",
+     "privacy by design",
+     "a minimización de datos"
+    ],
+    "checking": [
+     "comprobar fontes",
+     "atopar a fonte",
+     "a fonte"
+    ],
+    "click": [
+     "farías clic",
+     "facer clic",
+     "estafas",
+     "phishing"
+    ],
+    "evaluation": [
+     "probar un asistente de voz",
+     "as probas",
+     "golden utterances"
+    ],
+    "fact_checking": [
+     "a verificación de feitos",
+     "comprobar os feitos"
+    ],
+    "family_safety": [
+     "a seguridade da familia en internet",
+     "axudar a familia en internet"
+    ],
+    "footprint": [
+     "a miña pegada dixital",
+     "pegada dixital",
+     "aplicacións de balde"
+    ],
+    "guessing": [
+     "adiviñar",
+     "adiviña",
+     "vivo"
+    ],
+    "in_the_browser": [
+     "emkay no navegador",
+     "pyodide",
+     "webassembly"
+    ],
+    "language_models": [
+     "modelos de linguaxe",
+     "modelo de linguaxe",
+     "chatbots"
+    ],
+    "learning": [
+     "como aprenden as máquinas",
+     "como aprende unha máquina",
+     "aprender"
+    ],
+    "listening": [
+     "a palabra de activación",
+     "palabra de activación",
+     "escoitar"
+    ],
+    "misinformation": [
+     "desinformación",
+     "deepfakes",
+     "noticias falsas"
+    ],
+    "next_word": [
+     "a palabra seguinte",
+     "palabra seguinte",
+     "modelos de linguaxe"
+    ],
+    "passwords": [
+     "os contrasinais",
+     "contrasinal"
+    ],
+    "pipeline_order": [
+     "o pipeline",
+     "a orde dos pasos"
+    ],
+    "predict": [
+     "adiviña que fai emkay",
+     "adiviñar que fai emkay",
+     "que entende emkay"
+    ],
+    "profiling": [
+     "rastrexo e perfís",
+     "rastrexo",
+     "burbullas de filtro"
+    ],
+    "rights": [
+     "os meus dereitos",
+     "os meus datos",
+     "rxpd"
+    ],
+    "secrets": [
+     "os segredos",
+     "segredo"
+    ],
+    "share_online": [
+     "que se pode compartir",
+     "compartir en internet",
+     "privado"
+    ],
+    "similar": [
+     "embeddings",
+     "frases que queren dicir o mesmo",
+     "significado"
+    ],
+    "source_kind": [
+     "publicidade e noticias",
+     "publicidade opinión ou noticia",
+     "publicidade"
+    ],
+    "sources": [
+     "as fontes",
+     "fontes",
+     "verdade",
+     "noticias falsas"
+    ],
+    "steps": [
+     "os catro pasos",
+     "catro pasos",
+     "os pasos"
+    ],
+    "strangers": [
+     "os descoñecidos en internet",
+     "descoñecidos",
+     "o outro lado"
+    ],
+    "talking_about_it": [
+     "falar de noticias falsas",
+     "falar coa familia de noticias falsas"
+    ],
+    "threat_models": [
+     "os modelos de ameaza",
+     "a seguridade na casa"
+    ],
+    "under_the_hood": [
+     "baixo o capó",
+     "redes neuronais",
+     "como funciona por dentro"
+    ]
+   }
+  },
+  "body": {
+   "guarded": true,
+   "package": "ovos-skill-body-teacher",
+   "skill_id": "ovos-skill-body-teacher.emkay-voice",
+   "subject": [
+    "sobre o corpo",
+    "o corpo",
+    "o meu corpo"
+   ],
+   "topics": {
+    "adult_talk": [
+     "falar cos nenos do corpo",
+     "falar co meu fillo",
+     "para adultos"
+    ],
+    "babies": [
+     "de onde veñen os bebés",
+     "os bebés"
+    ],
+    "body_parts": [
+     "as partes do corpo",
+     "os nomes do corpo",
+     "partes do corpo"
+    ],
+    "boundaries": [
+     "os límites",
+     "consentimento no día a día"
+    ],
+    "consent": [
+     "o consentimento",
+     "idade de consentimento",
+     "a idade de consentimento sexual"
+    ],
+    "families": [
+     "as familias",
+     "familias distintas"
+    ],
+    "feelings": [
+     "o namoramento",
+     "estar namorado",
+     "a amizade"
+    ],
+    "identity": [
+     "a sexualidade",
+     "xénero e sexualidade",
+     "identidade de xénero"
+    ],
+    "images": [
+     "fotos íntimas",
+     "nudes",
+     "chantaxe"
+    ],
+    "my_body": [
+     "o meu corpo é meu",
+     "o meu corpo",
+     "dicir que non"
+    ],
+    "online": [
+     "internet",
+     "en liña",
+     "seguridade en internet"
+    ],
+    "periods": [
+     "a regra",
+     "menstruación",
+     "hixiene"
+    ],
+    "porn": [
+     "o porno",
+     "porno e realidade"
+    ],
+    "protection": [
+     "os anticonceptivos",
+     "as ITS",
+     "preservativo"
+    ],
+    "puberty": [
+     "a puberdade",
+     "puberdade",
+     "o corpo cambia"
+    ],
+    "relationships": [
+     "as relacións",
+     "relacións sas",
+     "relacións tóxicas"
+    ]
+   }
+  },
+  "brain": {
+   "guarded": true,
+   "package": "ovos-skill-brain-teacher",
+   "skill_id": "ovos-skill-brain-teacher.emkay-voice",
+   "subject": [
+    "sobre o meu cerebro",
+    "o meu cerebro",
+    "o cerebro",
+    "eu e o meu cerebro"
+   ],
+   "topics": {
+    "adhd": [
+     "tdah",
+     "o tdah",
+     "hiperactividade"
+    ],
+    "autism": [
+     "autismo",
+     "o autismo",
+     "autista"
+    ],
+    "brain": [
+     "que fai o cerebro",
+     "que fai o meu cerebro",
+     "as tarefas do cerebro"
+    ],
+    "breaks": [
+     "as pausas e o movemento",
+     "pausas",
+     "movemento",
+     "moverse"
+    ],
+    "different": [
+     "todos os cerebros son diferentes",
+     "cerebros diferentes",
+     "os cerebros son diferentes"
+    ],
+    "feelings": [
+     "as emocións",
+     "emocións",
+     "sentimentos"
+    ],
+    "friends": [
+     "ser un bo amigo",
+     "un bo amigo",
+     "amigos",
+     "irmáns",
+     "o meu irmán",
+     "a miña irmá"
+    ],
+    "group_different": [
+     "cando o cerebro funciona dun xeito un pouco diferente",
+     "cando o cerebro funciona diferente",
+     "cerebro diferente"
+    ],
+    "group_teen": [
+     "para mozos",
+     "mozos",
+     "adolescentes"
+    ],
+    "helps": [
+     "que axuda",
+     "puntos fortes",
+     "os meus puntos fortes"
+    ],
+    "sleep": [
+     "o sono",
+     "sono",
+     "durmir"
+    ],
+    "teen_brain": [
+     "o cerebro na puberdade",
+     "a puberdade",
+     "o cerebro dos adolescentes"
+    ],
+    "teen_diagnoses": [
+     "autismo e tdah para mozos",
+     "mozos con tdah",
+     "mozos autistas"
+    ],
+    "teen_help": [
+     "a avaliación e a axuda",
+     "a avaliación",
+     "o diagnóstico"
+    ]
+   }
+  },
+  "code": {
+   "guarded": false,
+   "package": "ovos-skill-code-teacher",
+   "skill_id": "ovos-skill-code-teacher.emkay-voice",
+   "subject": [
+    "programación",
+    "programar",
+    "a programar"
+   ],
+   "topics": {
+    "bugs": [
+     "bugs",
+     "un bug",
+     "erros nos programas"
+    ],
+    "conditions": [
+     "se",
+     "se e se non",
+     "escoller",
+     "condicións"
+    ],
+    "events": [
+     "eventos",
+     "cando pasa algo"
+    ],
+    "functions": [
+     "funcións",
+     "os meus propios bloques",
+     "bloques propios"
+    ],
+    "lists": [
+     "listas",
+     "unha lista"
+    ],
+    "loops": [
+     "bucles",
+     "un bucle",
+     "repetir",
+     "repetición"
+    ],
+    "read_code": [
+     "ler código",
+     "python",
+     "código de verdade"
+    ],
+    "steps": [
+     "pasos",
+     "programas",
+     "que é un programa"
+    ],
+    "variables": [
+     "variables",
+     "unha variable"
+    ]
+   }
+  },
+  "cooking": {
+   "guarded": false,
+   "package": "ovos-skill-cooking-teacher",
+   "skill_id": "ovos-skill-cooking-teacher.emkay-voice",
+   "subject": [
+    "cociña",
+    "a cociña",
+    "comida",
+    "a cociña e a comida"
+   ],
+   "topics": {
+    "compare": [
+     "o que hai na comida",
+     "nutrición",
+     "vitaminas",
+     "proteína e azucre"
+    ],
+    "food_group": [
+     "grupos de alimentos",
+     "os grupos de alimentos",
+     "o prato"
+    ],
+    "measure": [
+     "medidas",
+     "medir",
+     "medidas na cociña",
+     "as medidas na cociña"
+    ],
+    "plate": [
+     "unha comida variada",
+     "comidas variadas",
+     "unha comida equilibrada"
+    ],
+    "safe_or_not": [
+     "seguridade na cociña",
+     "hixiene",
+     "hixiene na cociña",
+     "a seguridade e a hixiene na cociña"
+    ]
+   }
+  },
+  "copyright": {
+   "guarded": false,
+   "package": "ovos-skill-copyright-teacher",
+   "skill_id": "ovos-skill-copyright-teacher.emkay-voice",
+   "subject": [
+    "dereitos de autor",
+    "os dereitos de autor",
+    "licenzas",
+    "copyright"
+   ],
+   "topics": {
+    "borrow_copy_share": [
+     "coller emprestado copiar ou compartir",
+     "emprestar copiar compartir",
+     "coller emprestado",
+     "copiar"
+    ],
+    "cc_marks": [
+     "creative commons",
+     "os símbolos creative commons",
+     "símbolos cc",
+     "os símbolos"
+    ],
+    "compatibility": [
+     "compatibilidade",
+     "compatibilidade de licenzas"
+    ],
+    "copyleft": [
+     "copyleft",
+     "copyleft ou permisiva",
+     "licenzas permisivas"
+    ],
+    "copyright_basics": [
+     "dereitos de autor",
+     "os dereitos de autor",
+     "copyright"
+    ],
+    "data_models": [
+     "datos e modelos",
+     "modelos de ia",
+     "ia de código aberto"
+    ],
+    "four_freedoms": [
+     "as catro liberdades",
+     "catro liberdades",
+     "liberdades"
+    ],
+    "free_or_gratis": [
+     "de balde ou libre",
+     "libre ou de balde",
+     "gratis ou libre",
+     "software libre"
+    ],
+    "history": [
+     "historia",
+     "a historia do software libre",
+     "gnu"
+    ],
+    "how_long": [
+     "dominio público",
+     "canto duran os dereitos de autor"
+    ],
+    "ip_kind": [
+     "marca",
+     "patente",
+     "dereitos de autor marca ou patente"
+    ],
+    "may_i": [
+     "podo",
+     "podo usalo",
+     "licenzas"
+    ],
+    "mine": [
+     "de quen é",
+     "de quen é un debuxo",
+     "o meu debuxo",
+     "preguntar primeiro"
+    ],
+    "practice": [
+     "licenzas na práctica",
+     "agpl",
+     "cambio de licenza",
+     "cla"
+    ],
+    "where_in_world": [
+     "onde no mundo",
+     "outros países"
+    ],
+    "world": [
+     "dereitos de autor no mundo",
+     "fair use",
+     "ia e dereitos de autor"
+    ]
+   }
+  },
+  "math": {
+   "guarded": false,
+   "package": "ovos-skill-math-teacher",
+   "skill_id": "ovos-skill-math-teacher.emkay-voice",
+   "subject": [
+    "matemáticas",
+    "matematicas"
+   ],
+   "topics": {
+    "addition_facts": [
+     "sumar de cabeza",
+     "sumas de cabeza",
+     "cálculo mental",
+     "suma mental",
+     "de cabeza",
+     "máis de cabeza"
+    ],
+    "angles": [
+     "ángulos",
+     "ángulo",
+     "tipos de ángulos",
+     "ángulos que faltan",
+     "ángulos dun triángulo",
+     "graos"
+    ],
+    "area_perimeter": [
+     "perímetro e área",
+     "área",
+     "perímetro",
+     "área e perímetro",
+     "a área dun rectángulo",
+     "a área dun triángulo"
+    ],
+    "arrays": [
+     "puntos en filas",
+     "filas de puntos",
+     "matrices"
+    ],
+    "averages": [
+     "medias",
+     "a media",
+     "media",
+     "mediana",
+     "moda",
+     "rango",
+     "estatística"
+    ],
+    "calendar": [
+     "o calendario",
+     "calendario",
+     "días da semana",
+     "meses",
+     "os meses"
+    ],
+    "charts": [
+     "diagramas de barras",
+     "gráficos de barras",
+     "gráficos",
+     "ler gráficos",
+     "diagramas"
+    ],
+    "clock_reading": [
+     "ler o reloxo",
+     "ler a hora",
+     "dicir a hora",
+     "o reloxo",
+     "que hora é",
+     "a hora"
+    ],
+    "clock_time": [
+     "canto dura",
+     "canto tempo pasa",
+     "minutos e horas",
+     "tempo entre",
+     "cálculos de tempo"
+    ],
+    "column_addition": [
+     "sumas en columna",
+     "suma en columna",
+     "sumar en columna",
+     "sumas levando",
+     "en columna",
+     "sumas escritas"
+    ],
+    "column_subtraction": [
+     "restas en columna",
+     "resta en columna",
+     "restar en columna",
+     "restas levando",
+     "restas escritas"
+    ],
+    "comparing": [
+     "comparar números",
+     "comparar",
+     "cal é maior",
+     "maior ou menor",
+     "maior que"
+    ],
+    "counting": [
+     "contar",
+     "contar puntos",
+     "conta",
+     "cadros de dez"
+    ],
+    "decimals": [
+     "decimais",
+     "números decimais",
+     "a coma",
+     "décimas e centésimas"
+    ],
+    "division_facts": [
+     "división",
+     "divisións",
+     "dividir",
+     "entre",
+     "repartir"
+    ],
+    "doubles_halves": [
+     "dobres",
+     "metades",
+     "dobre",
+     "metade",
+     "dobres e metades"
+    ],
+    "estimating": [
+     "estimar",
+     "estimación",
+     "estimacións",
+     "aproximadamente",
+     "redondear para estimar"
+    ],
+    "fraction_ops": [
+     "operacións con fraccións",
+     "sumar fraccións",
+     "fraccións equivalentes",
+     "simplificar fraccións",
+     "contas con fraccións"
+    ],
+    "fraction_shapes": [
+     "fraccións en figuras",
+     "figuras e fraccións",
+     "fraccións pintadas",
+     "canto está pintado"
+    ],
+    "fractions_of_amounts": [
+     "fracción dun número",
+     "fraccións de cantidades",
+     "fracción de",
+     "un terzo de",
+     "un cuarto de"
+    ],
+    "group_fractions": [
+     "fraccións",
+     "fracción"
+    ],
+    "group_minus": [
+     "menos",
+     "restar",
+     "restas",
+     "resta",
+     "quitar",
+     "contas de restar"
+    ],
+    "group_plus": [
+     "máis",
+     "sumar",
+     "sumas",
+     "suma",
+     "contas de sumar"
+    ],
+    "linear_equations": [
+     "ecuacións",
+     "ecuación",
+     "despexar x",
+     "álxebra"
+    ],
+    "long_multiplication": [
+     "multiplicación en columna",
+     "multiplicacións en columna",
+     "multiplicar en columna",
+     "multiplicacións escritas",
+     "multiplicacións levando"
+    ],
+    "missing_numbers": [
+     "números que faltan",
+     "número que falta",
+     "que falta",
+     "busca o número que falta"
+    ],
+    "money": [
+     "diñeiro",
+     "cartos",
+     "cambio",
+     "dar o cambio",
+     "ir á tenda",
+     "pagar",
+     "euros"
+    ],
+    "negatives": [
+     "números negativos",
+     "negativos",
+     "por debaixo do cero",
+     "números con menos",
+     "temperatura"
+    ],
+    "number_bonds": [
+     "parellas de números",
+     "parellas",
+     "parellas que suman dez",
+     "amigos do dez",
+     "descomposición de números"
+    ],
+    "number_line": [
+     "recta numérica",
+     "a recta numérica",
+     "rectas numéricas",
+     "no medio entre"
+    ],
+    "number_patterns": [
+     "series numéricas",
+     "series",
+     "secuencias",
+     "números que faltan nunha serie",
+     "contar de tantos en tantos"
+    ],
+    "odd_even": [
+     "pares e impares",
+     "par ou impar",
+     "impar",
+     "par",
+     "números pares",
+     "números impares"
+    ],
+    "order_of_operations": [
+     "orde das operacións",
+     "xerarquía das operacións",
+     "parénteses",
+     "que vai primeiro"
+    ],
+    "ordering": [
+     "ordenar números",
+     "ordenar",
+     "pór os números en orde",
+     "do menor ao maior",
+     "do maior ao menor"
+    ],
+    "percent_conversions": [
+     "fraccións decimais e porcentaxes",
+     "fraccións a porcentaxes",
+     "porcentaxes a fraccións",
+     "decimais a porcentaxes",
+     "cantos por cento"
+    ],
+    "percentages": [
+     "porcentaxes",
+     "por cento",
+     "porcentaxe",
+     "tanto por cento"
+    ],
+    "pie_charts": [
+     "diagramas de sectores",
+     "diagrama de sectores",
+     "gráficos circulares",
+     "gráfico de sectores"
+    ],
+    "place_value": [
+     "valor posicional",
+     "unidades e decenas",
+     "unidades decenas e centenas",
+     "unidades",
+     "decenas",
+     "centenas",
+     "posicións",
+     "cifras"
+    ],
+    "powers_roots": [
+     "potencias e raíces",
+     "potencias",
+     "cadrados",
+     "cadrados perfectos",
+     "raíces cadradas",
+     "ao cadrado",
+     "elevado a",
+     "raíces cúbicas"
+    ],
+    "primes": [
+     "números primos",
+     "primos",
+     "primo"
+    ],
+    "probability": [
+     "probabilidade",
+     "posibilidade",
+     "a probabilidade de",
+     "dados",
+     "probable"
+    ],
+    "rates": [
+     "velocidade",
+     "prezo por unidade",
+     "prezo por peza",
+     "velocidade e distancia",
+     "taxas"
+    ],
+    "ratios": [
+     "razóns",
+     "razón",
+     "repartir nunha razón",
+     "receitas",
+     "proporción",
+     "proporcións"
+    ],
+    "rounding": [
+     "redondear",
+     "redondeo",
+     "á decena máis próxima",
+     "á centena máis próxima"
+    ],
+    "rounding_decimals": [
+     "redondear decimais",
+     "redondeo de decimais",
+     "cifras decimais",
+     "redondear ás décimas"
+    ],
+    "scale": [
+     "escala",
+     "escala dun mapa",
+     "debuxos a escala"
+    ],
+    "shapes": [
+     "figuras",
+     "figuras planas",
+     "corpos xeométricos",
+     "figuras 3d",
+     "figuras 2d",
+     "xeometría",
+     "polígonos"
+    ],
+    "short_division": [
+     "división en columna",
+     "divisións",
+     "divisións longas",
+     "divisións escritas",
+     "facer divisións"
+    ],
+    "subtraction_facts": [
+     "restar de cabeza",
+     "restas de cabeza",
+     "menos de cabeza",
+     "resta mental"
+    ],
+    "symmetry": [
+     "simetría",
+     "eixes de simetría",
+     "imaxes no espello",
+     "espello"
+    ],
+    "times_tables": [
+     "táboas de multiplicar",
+     "as táboas",
+     "táboas",
+     "multiplicación",
+     "multiplicar",
+     "por"
+    ],
+    "units": [
+     "unidades de medida",
+     "medidas",
+     "metros e centímetros",
+     "cambiar de unidade",
+     "medir",
+     "quilos e gramos",
+     "litros"
+    ],
+    "venn": [
+     "diagramas de venn",
+     "diagrama de venn",
+     "venn"
+    ],
+    "volume": [
+     "volume",
+     "cubos",
+     "centímetros cúbicos",
+     "canto lle cabe a unha caixa",
+     "litros"
+    ],
+    "word_problems": [
+     "problemas",
+     "problemas de palabras",
+     "problemas con historias",
+     "historias"
+    ]
+   }
+  },
+  "reading": {
+   "guarded": false,
+   "package": "ovos-skill-reading-teacher",
+   "skill_id": "ovos-skill-reading-teacher.emkay-voice",
+   "subject": [
+    "a ler",
+    "lectura",
+    "ler"
+   ],
+   "topics": {
+    "blending": [
+     "xuntar sons",
+     "unir sons",
+     "xuntar os sons"
+    ],
+    "common_words": [
+     "palabras frecuentes",
+     "palabras máis usadas"
+    ],
+    "comprehension": [
+     "comprensión lectora",
+     "comprensión",
+     "ler un conto",
+     "ler contos"
+    ],
+    "dictation": [
+     "ditado",
+     "escribir palabras",
+     "soletrear"
+    ],
+    "letters": [
+     "letras",
+     "as letras",
+     "letra",
+     "xogo das letras",
+     "o alfabeto",
+     "alfabeto"
+    ],
+    "listening": [
+     "contos",
+     "escoitar un conto",
+     "conto",
+     "xogo de escoitar",
+     "concurso de contos",
+     "conto clásico"
+    ],
+    "read_sentence": [
+     "frases",
+     "ler frases",
+     "ler a frase",
+     "ler unha frase",
+     "frase"
+    ],
+    "read_word": [
+     "ler palabras",
+     "ler a palabra",
+     "ler unha palabra"
+    ],
+    "rhyme": [
+     "rima",
+     "rimas",
+     "rimar",
+     "xogo das rimas",
+     "concurso de rimas"
+    ],
+    "segmenting": [
+     "separar palabras",
+     "sons dunha palabra",
+     "cantos sons",
+     "son do medio"
+    ],
+    "sounds": [
+     "primeiro son",
+     "primeiros sons",
+     "último son",
+     "últimos sons",
+     "sons das letras"
+    ],
+    "spelling": [
+     "regras de ortografía",
+     "regra de ortografía",
+     "ortografía",
+     "palabras difíciles"
+    ],
+    "syllables": [
+     "sílabas",
+     "sílaba",
+     "palmadas",
+     "dar palmadas",
+     "xogo das sílabas"
+    ]
+   }
+  },
+  "religion": {
+   "guarded": false,
+   "package": "ovos-skill-religion-teacher",
+   "skill_id": "ovos-skill-religion-teacher.emkay-voice",
+   "subject": [
+    "relixión",
+    "relixións",
+    "crenzas",
+    "fe",
+    "cultura relixiosa"
+   ],
+   "topics": {
+    "branches": [
+     "correntes",
+     "corrente",
+     "sunitas e xiítas",
+     "católicos e protestantes",
+     "ramas das relixións"
+    ],
+    "buildings": [
+     "edificios",
+     "edificio",
+     "igrexas e mesquitas",
+     "edificios sagrados",
+     "lugares de culto"
+    ],
+    "coming_of_age": [
+     "facerse adulto",
+     "facerse adulto na fe",
+     "confirmación",
+     "ritos de paso"
+    ],
+    "critique": [
+     "crítica",
+     "crítica da relixión",
+     "crítica á relixión"
+    ],
+    "dialogue": [
+     "diálogo",
+     "diálogo interrelixioso"
+    ],
+    "extremism": [
+     "extremismo",
+     "conflitos",
+     "conflitos relixiosos",
+     "terrorismo"
+    ],
+    "fasting": [
+     "xaxún",
+     "xaxúns",
+     "días de xaxún",
+     "xaxuar"
+    ],
+    "festivals": [
+     "festas",
+     "festa",
+     "días festivos",
+     "días sagrados",
+     "festas relixiosas"
+    ],
+    "founders": [
+     "fundadores",
+     "fundador",
+     "profetas",
+     "profeta",
+     "os fundadores das relixións"
+    ],
+    "freedom": [
+     "liberdade relixiosa",
+     "liberdade de relixión",
+     "liberdade de crenza"
+    ],
+    "gods": [
+     "deus deuses ou ningún",
+     "deuses",
+     "deus",
+     "o que cre a xente",
+     "crer en deus"
+    ],
+    "methods": [
+     "estudosos das relixións",
+     "ciencias das relixións",
+     "crítica de fontes",
+     "como traballan os estudosos das relixións"
+    ],
+    "phenomena": [
+     "mito rito e lugares sagrados",
+     "fenomenoloxía da relixión",
+     "mitos",
+     "ritos",
+     "rituais",
+     "lugares sagrados"
+    ],
+    "same_or_different": [
+     "en común ou distinto",
+     "igual ou distinto",
+     "semellanzas e diferenzas",
+     "o que teñen en común"
+    ],
+    "scriptures": [
+     "textos sagrados",
+     "libros sagrados",
+     "libro sagrado",
+     "escrituras"
+    ],
+    "spread": [
+     "onde no mundo",
+     "as relixións do mundo",
+     "o mapa do mundo das relixións"
+    ],
+    "states": [
+     "estado e relixión",
+     "igrexa de estado",
+     "relixión e sociedade",
+     "laicidade"
+    ],
+    "stories": [
+     "relatos",
+     "relato",
+     "historias",
+     "a mesma historia",
+     "noé",
+     "abraham",
+     "moisés"
+    ],
+    "symbols": [
+     "símbolos",
+     "símbolo",
+     "signos",
+     "signos relixiosos",
+     "símbolos relixiosos"
+    ],
+    "timeline": [
+     "historia",
+     "a historia das relixións",
+     "que foi primeiro",
+     "liña do tempo"
+    ]
+   }
+  },
+  "rights": {
+   "guarded": true,
+   "package": "ovos-skill-rights-teacher",
+   "skill_id": "ovos-skill-rights-teacher.emkay-voice",
+   "subject": [
+    "sobre dereitos da infancia",
+    "dereitos da infancia",
+    "os dereitos da infancia",
+    "os meus dereitos"
+   ],
+   "topics": {
+    "adults_may": [
+     "o que os adultos poden e non poden facer",
+     "o que os adultos poden facer",
+     "o que os adultos non poden facer"
+    ],
+    "bullying": [
+     "acoso",
+     "o acoso",
+     "acoso escolar",
+     "ciberacoso",
+     "bullying"
+    ],
+    "convention_works": [
+     "como funciona a convención",
+     "a convención sobre os dereitos do neno",
+     "convención sobre os dereitos do neno",
+     "a convención"
+    ],
+    "getting_help": [
+     "onde atopar axuda",
+     "onde atopo axuda",
+     "liñas de axuda",
+     "a liña de axuda",
+     "a quen podo chamar"
+    ],
+    "if_a_child_tells": [
+     "se un neno me conta algo",
+     "cando un neno conta algo",
+     "un neno contoume",
+     "neno conta algo grave"
+    ],
+    "my_body": [
+     "o meu corpo é meu",
+     "o meu corpo",
+     "o corpo",
+     "dicir que non",
+     "partes íntimas"
+    ],
+    "my_rights": [
+     "que dereitos teño",
+     "os dereitos da convención",
+     "dereitos na convención",
+     "os meus dereitos na convención"
+    ],
+    "safe_grownups": [
+     "adultos de confianza",
+     "adultos cos que me sinto seguro",
+     "a quen llo podo contar"
+    ],
+    "secrets": [
+     "segredos bos e malos",
+     "os segredos",
+     "segredos",
+     "segredo",
+     "segredos bos",
+     "segredos malos"
+    ],
+    "talking_with_children": [
+     "falar cos nenos sobre os límites",
+     "falar co meu fillo sobre os límites",
+     "os nenos e os límites",
+     "falo cos nenos sobre os límites"
+    ],
+    "world": [
+     "os dereitos da infancia no mundo",
+     "os nenos no mundo",
+     "traballo infantil",
+     "nenos na guerra"
+    ],
+    "youth_rights": [
+     "dereitos dos mozos",
+     "os dereitos dos mozos",
+     "responsabilidade penal",
+     "traballiño",
+     "normas para mozos"
+    ]
+   }
+  }
+ }
+}

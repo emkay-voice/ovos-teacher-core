@@ -112,6 +112,37 @@
  "calm_two_left": [
   "Dos més. Després parem."
  ],
+ "catalog_cant_go_online": [
+  "No m'he pogut connectar, així que ara no el puc baixar."
+ ],
+ "catalog_declined": [
+  "D'acord.",
+  "Molt bé, ho deixem."
+ ],
+ "catalog_fetch_failed": [
+  "No he pogut baixar el professor – {subject}. Potser no hi ha connexió a internet. Torna-ho a provar més tard."
+ ],
+ "catalog_fetching": [
+  "Estic baixant el professor – {subject}. Triga una mica. Respondré tan aviat com estigui a punt."
+ ],
+ "catalog_guarded": [
+  "Per a això tinc un professor – {subject}. Es configura i s'activa al tauler de control – els infants ho haurien de fer amb un adult."
+ ],
+ "catalog_loading": [
+  "Un moment – preparo el professor: {subject}. La primera vegada triga una mica."
+ ],
+ "catalog_off": [
+  "Per a això tinc un professor – {subject} – però està desactivat. S'activa al tauler de control."
+ ],
+ "catalog_offer": [
+  "Per a això tinc un professor – {subject} – però encara no està baixat. El baixo?"
+ ],
+ "catalog_offer_offline": [
+  "Per a això tinc un professor – {subject}. S'ha de baixar d'internet, i ara estic en mode només local. Puc connectar-me un moment per baixar-lo?"
+ ],
+ "catalog_offline_again": [
+  "Ja torno a estar en mode només local."
+ ],
  "chose_other": [
   "És una bona idea. Això és el que sabem."
  ],

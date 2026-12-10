@@ -112,6 +112,37 @@
  "calm_two_left": [
   "Bi gehiago. Gero gelditu egingo gara."
  ],
+ "catalog_cant_go_online": [
+  "Ezin izan naiz konektatu, beraz orain ezin dut deskargatu."
+ ],
+ "catalog_declined": [
+  "Ados.",
+  "Ondo, utziko dugu."
+ ],
+ "catalog_fetch_failed": [
+  "Ezin izan dut irakaslea deskargatu – {subject}. Agian ez dago interneteko konexiorik. Saiatu berriro geroago."
+ ],
+ "catalog_fetching": [
+  "Irakaslea deskargatzen ari naiz – {subject}. Denbora pixka bat behar du. Prest dagoenean erantzungo dut."
+ ],
+ "catalog_guarded": [
+  "Horretarako irakasle bat daukat – {subject}. Kontrol-panelean konfiguratu eta aktibatzen da – haurrek heldu batekin batera egin beharko lukete."
+ ],
+ "catalog_loading": [
+  "Une bat – irakaslea prestatzen ari naiz: {subject}. Lehen aldian denbora pixka bat behar du."
+ ],
+ "catalog_off": [
+  "Horretarako irakasle bat daukat – {subject} – baina desaktibatuta dago. Kontrol-panelean aktibatzen da."
+ ],
+ "catalog_offer": [
+  "Horretarako irakasle bat daukat – {subject} – baina oraindik ez dago deskargatuta. Deskargatuko dut?"
+ ],
+ "catalog_offer_offline": [
+  "Horretarako irakasle bat daukat – {subject}. Internetetik deskargatu behar da, eta orain tokian bakarrik moduan nago. Une batez konektatu eta deskargatu dezaket?"
+ ],
+ "catalog_offline_again": [
+  "Berriro tokian bakarrik nago."
+ ],
  "chose_other": [
   "Ideia ona da. Hau dakigu."
  ],

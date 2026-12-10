@@ -1,0 +1,1263 @@
+{
+ "teachers": {
+  "ai": {
+   "guarded": false,
+   "package": "ovos-skill-ai-teacher",
+   "skill_id": "ovos-skill-ai-teacher.emkay-voice",
+   "subject": [
+    "om artificiell intelligens",
+    "artificiell intelligens",
+    "ai",
+    "integritet"
+   ],
+   "topics": {
+    "architecture": [
+     "hur ovos fungerar",
+     "arkitekturen",
+     "meddelandebussen"
+    ],
+    "by_design": [
+     "privacy by design",
+     "integritet från början",
+     "dataminimering"
+    ],
+    "checking": [
+     "att granska källor",
+     "hitta källan",
+     "källan"
+    ],
+    "click": [
+     "skulle du klicka",
+     "att klicka",
+     "bedrägerier",
+     "nätfiske"
+    ],
+    "evaluation": [
+     "att testa en röstassistent",
+     "testning",
+     "golden utterances"
+    ],
+    "fact_checking": [
+     "faktagranskning",
+     "att kolla fakta"
+    ],
+    "family_safety": [
+     "familjens säkerhet på nätet",
+     "att hjälpa familjen på nätet"
+    ],
+    "footprint": [
+     "mina digitala fotspår",
+     "digitala fotspår",
+     "gratisappar"
+    ],
+    "guessing": [
+     "gissar",
+     "gissa",
+     "levande"
+    ],
+    "in_the_browser": [
+     "emkay i webbläsaren",
+     "pyodide",
+     "webassembly"
+    ],
+    "language_models": [
+     "språkmodeller",
+     "språkmodell",
+     "chattbottar"
+    ],
+    "learning": [
+     "hur maskiner lär sig",
+     "hur en maskin lär sig",
+     "att lära sig"
+    ],
+    "listening": [
+     "väckordet",
+     "väckord",
+     "lyssnar"
+    ],
+    "misinformation": [
+     "desinformation",
+     "deepfakes",
+     "falska nyheter"
+    ],
+    "next_word": [
+     "nästa ord",
+     "det nästa ordet",
+     "språkmodeller"
+    ],
+    "passwords": [
+     "lösenord"
+    ],
+    "pipeline_order": [
+     "pipelinen",
+     "stegens ordning"
+    ],
+    "predict": [
+     "gissa vad emkay gör",
+     "gissa vad emkay förstår"
+    ],
+    "profiling": [
+     "spårning och profilering",
+     "spårning",
+     "filterbubblor"
+    ],
+    "rights": [
+     "mina rättigheter",
+     "mina data",
+     "gdpr"
+    ],
+    "secrets": [
+     "hemligheter",
+     "hemlighet"
+    ],
+    "share_online": [
+     "vad man får dela",
+     "dela på nätet",
+     "privat"
+    ],
+    "similar": [
+     "embeddings",
+     "meningar som betyder samma sak",
+     "betydelse"
+    ],
+    "source_kind": [
+     "reklam och nyheter",
+     "reklam åsikt eller nyhet",
+     "reklam"
+    ],
+    "sources": [
+     "källkritik",
+     "källor",
+     "sant",
+     "falska nyheter"
+    ],
+    "steps": [
+     "de fyra stegen",
+     "fyra steg",
+     "stegen"
+    ],
+    "strangers": [
+     "främlingar på nätet",
+     "främlingar",
+     "andra sidan"
+    ],
+    "talking_about_it": [
+     "att prata om falska nyheter",
+     "att prata med familjen om falska nyheter"
+    ],
+    "threat_models": [
+     "hotmodeller",
+     "säkerhet hemma"
+    ],
+    "under_the_hood": [
+     "under huven",
+     "neurala nätverk",
+     "hur det fungerar inuti"
+    ]
+   }
+  },
+  "body": {
+   "guarded": true,
+   "package": "ovos-skill-body-teacher",
+   "skill_id": "ovos-skill-body-teacher.emkay-voice",
+   "subject": [
+    "om kroppen",
+    "kroppen",
+    "min kropp",
+    "kropp"
+   ],
+   "topics": {
+    "adult_talk": [
+     "prata med barn om kroppen",
+     "prata med mitt barn",
+     "för vuxna"
+    ],
+    "babies": [
+     "var bebisar kommer ifrån",
+     "var kommer bebisar ifrån",
+     "bebisar"
+    ],
+    "body_parts": [
+     "kroppens delar",
+     "kroppens namn",
+     "delar av kroppen"
+    ],
+    "boundaries": [
+     "gränser",
+     "samtycke i vardagen"
+    ],
+    "consent": [
+     "samtycke",
+     "åldersgränsen"
+    ],
+    "families": [
+     "familjer",
+     "olika familjer"
+    ],
+    "feelings": [
+     "att vara kär",
+     "förälskelse",
+     "vänskap"
+    ],
+    "identity": [
+     "sexualitet",
+     "kön och sexualitet",
+     "könsidentitet"
+    ],
+    "images": [
+     "nakenbilder",
+     "nudes",
+     "utpressning"
+    ],
+    "my_body": [
+     "min kropp är min",
+     "min kropp",
+     "att säga nej"
+    ],
+    "online": [
+     "nätet",
+     "internet",
+     "säker på nätet"
+    ],
+    "periods": [
+     "mens",
+     "menstruation",
+     "hygien"
+    ],
+    "porn": [
+     "porr",
+     "porr och verklighet"
+    ],
+    "protection": [
+     "preventivmedel",
+     "könssjukdomar",
+     "kondom"
+    ],
+    "puberty": [
+     "puberteten",
+     "pubertet",
+     "kroppen förändras"
+    ],
+    "relationships": [
+     "relationer",
+     "bra relationer"
+    ]
+   }
+  },
+  "brain": {
+   "guarded": true,
+   "package": "ovos-skill-brain-teacher",
+   "skill_id": "ovos-skill-brain-teacher.emkay-voice",
+   "subject": [
+    "om min hjärna",
+    "min hjärna",
+    "hjärnan",
+    "jag och min hjärna"
+   ],
+   "topics": {
+    "adhd": [
+     "adhd",
+     "add"
+    ],
+    "autism": [
+     "autism",
+     "autist"
+    ],
+    "brain": [
+     "vad hjärnan gör",
+     "vad min hjärna gör",
+     "hjärnans uppgifter"
+    ],
+    "breaks": [
+     "pauser och rörelse",
+     "pauser",
+     "rörelse"
+    ],
+    "different": [
+     "alla hjärnor är olika",
+     "olika hjärnor",
+     "hjärnor är olika"
+    ],
+    "feelings": [
+     "känslor",
+     "känsla",
+     "stora känslor"
+    ],
+    "friends": [
+     "att vara en bra kompis",
+     "en bra kompis",
+     "kompisar",
+     "syskon",
+     "min bror",
+     "min syster"
+    ],
+    "group_different": [
+     "när hjärnan fungerar lite annorlunda",
+     "när hjärnan fungerar annorlunda",
+     "annorlunda hjärna"
+    ],
+    "group_teen": [
+     "för unga",
+     "unga",
+     "tonåringar"
+    ],
+    "helps": [
+     "vad som hjälper",
+     "styrkor",
+     "mina styrkor"
+    ],
+    "sleep": [
+     "sömn",
+     "att sova",
+     "sova"
+    ],
+    "teen_brain": [
+     "hjärnan i puberteten",
+     "puberteten",
+     "tonårshjärnan"
+    ],
+    "teen_diagnoses": [
+     "autism och adhd för unga",
+     "unga med adhd",
+     "unga med autism"
+    ],
+    "teen_help": [
+     "utredning och hjälp",
+     "utredning"
+    ]
+   }
+  },
+  "code": {
+   "guarded": false,
+   "package": "ovos-skill-code-teacher",
+   "skill_id": "ovos-skill-code-teacher.emkay-voice",
+   "subject": [
+    "programmering",
+    "att programmera",
+    "programmera",
+    "kodning"
+   ],
+   "topics": {
+    "bugs": [
+     "buggar",
+     "en bugg",
+     "fel i program"
+    ],
+    "conditions": [
+     "om",
+     "om och annars",
+     "välja",
+     "villkor"
+    ],
+    "events": [
+     "händelser",
+     "när något händer"
+    ],
+    "functions": [
+     "funktioner",
+     "mina egna block",
+     "egna block"
+    ],
+    "lists": [
+     "listor",
+     "en lista"
+    ],
+    "loops": [
+     "loopar",
+     "en loop",
+     "upprepa",
+     "upprepning"
+    ],
+    "read_code": [
+     "läsa kod",
+     "python",
+     "riktig kod"
+    ],
+    "steps": [
+     "steg",
+     "program",
+     "vad ett program är"
+    ],
+    "variables": [
+     "variabler",
+     "en variabel"
+    ]
+   }
+  },
+  "cooking": {
+   "guarded": false,
+   "package": "ovos-skill-cooking-teacher",
+   "skill_id": "ovos-skill-cooking-teacher.emkay-voice",
+   "subject": [
+    "matlagning",
+    "mat",
+    "matlagning och mat",
+    "köket"
+   ],
+   "topics": {
+    "compare": [
+     "vad som finns i maten",
+     "näring",
+     "vitaminer",
+     "protein och socker"
+    ],
+    "food_group": [
+     "livsmedelsgrupper",
+     "livsmedelsgrupperna",
+     "tallriken"
+    ],
+    "measure": [
+     "mått",
+     "mäta",
+     "mått i köket",
+     "köksmått"
+    ],
+    "plate": [
+     "en allsidig måltid",
+     "allsidiga måltider",
+     "en balanserad måltid"
+    ],
+    "safe_or_not": [
+     "säkerhet i köket",
+     "köksäkerhet",
+     "hygien",
+     "hygien i köket",
+     "säkerhet och hygien i köket"
+    ]
+   }
+  },
+  "copyright": {
+   "guarded": false,
+   "package": "ovos-skill-copyright-teacher",
+   "skill_id": "ovos-skill-copyright-teacher.emkay-voice",
+   "subject": [
+    "upphovsrätt",
+    "licenser",
+    "copyright",
+    "fri programvara"
+   ],
+   "topics": {
+    "borrow_copy_share": [
+     "låna kopiera eller dela",
+     "låna kopiera dela",
+     "att låna",
+     "att kopiera"
+    ],
+    "cc_marks": [
+     "creative commons",
+     "creative commons märkena",
+     "cc märkena",
+     "märkena"
+    ],
+    "compatibility": [
+     "kompatibilitet",
+     "licenskompatibilitet"
+    ],
+    "copyleft": [
+     "copyleft",
+     "copyleft eller tillåtande",
+     "tillåtande licenser"
+    ],
+    "copyright_basics": [
+     "upphovsrätt",
+     "upphovsrätten"
+    ],
+    "data_models": [
+     "data och modeller",
+     "ai modeller",
+     "öppen källkods ai"
+    ],
+    "four_freedoms": [
+     "de fyra friheterna",
+     "fyra friheter",
+     "friheter"
+    ],
+    "free_or_gratis": [
+     "gratis eller fri",
+     "fri eller gratis",
+     "fri programvara"
+    ],
+    "history": [
+     "historia",
+     "fri programvaras historia",
+     "gnu"
+    ],
+    "how_long": [
+     "public domain",
+     "hur länge gäller upphovsrätten"
+    ],
+    "ip_kind": [
+     "varumärke",
+     "patent",
+     "upphovsrätt varumärke eller patent"
+    ],
+    "may_i": [
+     "får jag",
+     "får jag använda det",
+     "licenser"
+    ],
+    "mine": [
+     "vem äger det",
+     "vem äger en teckning",
+     "min teckning",
+     "fråga först"
+    ],
+    "practice": [
+     "licenser i praktiken",
+     "agpl",
+     "licensbyte",
+     "cla"
+    ],
+    "where_in_world": [
+     "var i världen",
+     "andra länder"
+    ],
+    "world": [
+     "upphovsrätt i världen",
+     "fair use",
+     "ai och upphovsrätt"
+    ]
+   }
+  },
+  "math": {
+   "guarded": false,
+   "package": "ovos-skill-math-teacher",
+   "skill_id": "ovos-skill-math-teacher.emkay-voice",
+   "subject": [
+    "matte",
+    "matematik",
+    "räkning"
+   ],
+   "topics": {
+    "addition_facts": [
+     "plus i huvudet",
+     "räkna plus i huvudet",
+     "huvudräkning",
+     "huvudräkning plus",
+     "addition i huvudet",
+     "i huvudet",
+     "lägga ihop i huvudet"
+    ],
+    "angles": [
+     "vinklar",
+     "vinkel",
+     "olika sorters vinklar",
+     "vinklar som saknas",
+     "vinklar i en triangel",
+     "grader"
+    ],
+    "area_perimeter": [
+     "omkrets och area",
+     "area",
+     "omkrets",
+     "area och omkrets",
+     "arean av en rektangel",
+     "arean av en triangel"
+    ],
+    "arrays": [
+     "prickar i rader",
+     "rader med prickar",
+     "prickbilder"
+    ],
+    "averages": [
+     "lägesmått",
+     "medelvärde",
+     "medelvärdet",
+     "median",
+     "typvärde",
+     "variationsbredd",
+     "statistik"
+    ],
+    "calendar": [
+     "kalendern",
+     "kalender",
+     "veckodagar",
+     "veckodagarna",
+     "månader",
+     "månaderna"
+    ],
+    "charts": [
+     "stapeldiagram",
+     "diagram",
+     "läsa diagram",
+     "läsa av diagram",
+     "grafer"
+    ],
+    "clock_reading": [
+     "klockan",
+     "läsa klockan",
+     "lära mig klockan",
+     "vad är klockan",
+     "urtavlan",
+     "kunna klockan"
+    ],
+    "clock_time": [
+     "hur lång tid",
+     "hur lång tid det tar",
+     "minuter och timmar",
+     "tid mellan",
+     "räkna med tid",
+     "tidsberäkning"
+    ],
+    "column_addition": [
+     "addition med uppställning",
+     "uppställning",
+     "plus med uppställning",
+     "ställa upp",
+     "ställ upp",
+     "skriftlig addition",
+     "uppställning plus"
+    ],
+    "column_subtraction": [
+     "subtraktion med uppställning",
+     "minus med uppställning",
+     "växling",
+     "uppställning minus",
+     "skriftlig subtraktion"
+    ],
+    "comparing": [
+     "jämföra tal",
+     "jämföra",
+     "vilket är störst",
+     "större eller mindre",
+     "större än"
+    ],
+    "counting": [
+     "räkna",
+     "att räkna",
+     "räkna prickar",
+     "tioramar",
+     "tiorutor"
+    ],
+    "decimals": [
+     "decimaltal",
+     "decimaler",
+     "decimaltecken",
+     "tiondelar och hundradelar"
+    ],
+    "division_facts": [
+     "division",
+     "dividera",
+     "dela",
+     "delat med",
+     "delning"
+    ],
+    "doubles_halves": [
+     "dubbelt",
+     "hälften",
+     "dubbla",
+     "halvera",
+     "dubblering",
+     "halvering",
+     "dubbelt och hälften"
+    ],
+    "estimating": [
+     "överslagsräkning",
+     "överslag",
+     "uppskatta",
+     "uppskattning",
+     "ungefär",
+     "avrunda för att uppskatta"
+    ],
+    "fraction_ops": [
+     "räkna med bråk",
+     "addera bråk",
+     "lika stora bråk",
+     "förkorta bråk",
+     "förlänga bråk",
+     "bråkräkning"
+    ],
+    "fraction_shapes": [
+     "bråk i figurer",
+     "bråkfigurer",
+     "färgade bråk",
+     "hur mycket är färgat"
+    ],
+    "fractions_of_amounts": [
+     "bråkdel av",
+     "bråkdelar av tal",
+     "del av ett antal",
+     "en tredjedel av",
+     "en fjärdedel av"
+    ],
+    "group_fractions": [
+     "bråk",
+     "bråktal",
+     "bråkräkning"
+    ],
+    "group_minus": [
+     "minus",
+     "ta bort",
+     "subtraktion",
+     "subtrahera",
+     "minustal",
+     "minusuppgifter",
+     "räkna minus"
+    ],
+    "group_plus": [
+     "plus",
+     "plustal",
+     "plusuppgifter",
+     "addition",
+     "addera",
+     "lägga ihop",
+     "räkna plus"
+    ],
+    "linear_equations": [
+     "ekvationer",
+     "ekvation",
+     "lösa ut x",
+     "algebra"
+    ],
+    "long_multiplication": [
+     "multiplikation med uppställning",
+     "gånger med uppställning",
+     "skriftlig multiplikation",
+     "uppställning gånger"
+    ],
+    "missing_numbers": [
+     "tal som saknas",
+     "talet som saknas",
+     "vad saknas",
+     "hitta talet som saknas",
+     "luckor"
+    ],
+    "money": [
+     "pengar",
+     "växel",
+     "ge växel",
+     "handla",
+     "betala",
+     "affär"
+    ],
+    "negatives": [
+     "negativa tal",
+     "minustal",
+     "under noll",
+     "tal under noll",
+     "temperatur"
+    ],
+    "number_bonds": [
+     "tals uppdelning",
+     "tiokamrater",
+     "talkamrater",
+     "uppdelning",
+     "par som blir tio"
+    ],
+    "number_line": [
+     "tallinje",
+     "tallinjen",
+     "tallinjer",
+     "mitt emellan"
+    ],
+    "number_patterns": [
+     "talmönster",
+     "mönster",
+     "talföljder",
+     "talföljd",
+     "tal som saknas i en rad",
+     "räkna i steg"
+    ],
+    "odd_even": [
+     "udda och jämna",
+     "udda eller jämnt",
+     "udda",
+     "jämna",
+     "jämna tal",
+     "udda tal"
+    ],
+    "order_of_operations": [
+     "räkneordning",
+     "räkneordningen",
+     "parenteser",
+     "vad kommer först",
+     "prioriteringsregler"
+    ],
+    "ordering": [
+     "ställa tal i ordning",
+     "storleksordning",
+     "ordning",
+     "minsta först",
+     "största först"
+    ],
+    "percent_conversions": [
+     "bråk decimaltal och procent",
+     "bråk till procent",
+     "procent till bråk",
+     "decimaltal till procent",
+     "hur många procent"
+    ],
+    "percentages": [
+     "procent",
+     "procenträkning",
+     "procentsats"
+    ],
+    "pie_charts": [
+     "cirkeldiagram",
+     "cirkeldiagrammet",
+     "tårtdiagram"
+    ],
+    "place_value": [
+     "positionssystemet",
+     "ental och tiotal",
+     "ental tiotal och hundratal",
+     "ental",
+     "tiotal",
+     "hundratal",
+     "platser",
+     "siffror",
+     "siffrans värde"
+    ],
+    "powers_roots": [
+     "potenser och rötter",
+     "potenser",
+     "kvadrater",
+     "kvadrattal",
+     "kvadratrötter",
+     "i kvadrat",
+     "upphöjt till",
+     "kubikrötter",
+     "roten ur"
+    ],
+    "primes": [
+     "primtal",
+     "primtalen"
+    ],
+    "probability": [
+     "sannolikhet",
+     "chans",
+     "chansen att",
+     "tärning",
+     "tärningar",
+     "troligt"
+    ],
+    "rates": [
+     "hastighet",
+     "styckpris",
+     "pris per styck",
+     "jämförpris",
+     "hastighet och sträcka",
+     "fart"
+    ],
+    "ratios": [
+     "förhållanden",
+     "förhållande",
+     "dela i ett förhållande",
+     "recept",
+     "proportionalitet",
+     "proportioner"
+    ],
+    "rounding": [
+     "avrundning",
+     "avrunda",
+     "närmaste tiotal",
+     "närmaste hundratal"
+    ],
+    "rounding_decimals": [
+     "avrundning av decimaltal",
+     "avrunda decimaltal",
+     "decimaler",
+     "avrunda till en decimal"
+    ],
+    "scale": [
+     "skala",
+     "kartskala",
+     "skalritningar",
+     "förstoring och förminskning"
+    ],
+    "shapes": [
+     "former",
+     "figurer",
+     "geometriska figurer",
+     "kroppar",
+     "tredimensionella former",
+     "tvådimensionella figurer",
+     "geometri"
+    ],
+    "short_division": [
+     "division med uppställning",
+     "kort division",
+     "lång division",
+     "skriftlig division",
+     "trappan",
+     "liggande stolen",
+     "uppställning delat"
+    ],
+    "subtraction_facts": [
+     "minus i huvudet",
+     "räkna minus i huvudet",
+     "ta bort i huvudet",
+     "subtraktion i huvudet",
+     "huvudräkning minus"
+    ],
+    "symmetry": [
+     "symmetri",
+     "symmetrilinjer",
+     "spegelbilder",
+     "spegling",
+     "spegla"
+    ],
+    "times_tables": [
+     "multiplikationstabellen",
+     "gångertabellen",
+     "tabellerna",
+     "tabeller",
+     "gånger",
+     "multiplikation",
+     "multiplicera"
+    ],
+    "units": [
+     "enheter",
+     "måttenheter",
+     "meter och centimeter",
+     "byta enhet",
+     "enhetsomvandling",
+     "mäta",
+     "kilo och gram",
+     "liter"
+    ],
+    "venn": [
+     "venndiagram",
+     "venndiagrammet",
+     "venn",
+     "mängddiagram"
+    ],
+    "volume": [
+     "volym",
+     "kuber",
+     "kubikcentimeter",
+     "hur mycket en låda rymmer",
+     "liter"
+    ],
+    "word_problems": [
+     "textuppgifter",
+     "textuppgift",
+     "lästal",
+     "problemlösning",
+     "berättelser"
+    ]
+   }
+  },
+  "reading": {
+   "guarded": false,
+   "package": "ovos-skill-reading-teacher",
+   "skill_id": "ovos-skill-reading-teacher.emkay-voice",
+   "subject": [
+    "att läsa",
+    "läsning",
+    "läsa",
+    "svenska"
+   ],
+   "topics": {
+    "blending": [
+     "ljudning",
+     "ljuda ihop",
+     "ljuda",
+     "ljuda ihop ljud",
+     "sätta ihop ljud"
+    ],
+    "common_words": [
+     "vanliga ord",
+     "ordbilder",
+     "vanligaste orden"
+    ],
+    "comprehension": [
+     "läsförståelse",
+     "förståelse",
+     "läsa en berättelse",
+     "läsa berättelser"
+    ],
+    "dictation": [
+     "diktamen",
+     "skriva ord",
+     "stavning",
+     "stava ord"
+    ],
+    "letters": [
+     "bokstäver",
+     "bokstäverna",
+     "bokstav",
+     "bokstavsleken",
+     "alfabetet"
+    ],
+    "listening": [
+     "berättelser",
+     "lyssna på en berättelse",
+     "berättelse",
+     "lyssnarleken",
+     "sagoquiz",
+     "fråga mig om en saga"
+    ],
+    "read_sentence": [
+     "meningar",
+     "läsa meningar",
+     "läsa meningen",
+     "läsa en mening",
+     "mening"
+    ],
+    "read_word": [
+     "läsa ord",
+     "läsa ordet",
+     "läsa ett ord"
+    ],
+    "rhyme": [
+     "rim",
+     "rimma",
+     "rimord",
+     "rimleken",
+     "rimquiz"
+    ],
+    "segmenting": [
+     "dela upp ord",
+     "ljuden i ett ord",
+     "hur många ljud",
+     "ljudet i mitten",
+     "mittenljud"
+    ],
+    "sounds": [
+     "första ljud",
+     "första ljudet",
+     "sista ljud",
+     "sista ljudet",
+     "bokstavsljud"
+    ],
+    "spelling": [
+     "stavningsregler",
+     "stavningsregel",
+     "svåra ord att stava"
+    ],
+    "syllables": [
+     "stavelser",
+     "stavelse",
+     "klappa ord",
+     "klappa stavelser",
+     "stavelseleken"
+    ]
+   }
+  },
+  "religion": {
+   "guarded": false,
+   "package": "ovos-skill-religion-teacher",
+   "skill_id": "ovos-skill-religion-teacher.emkay-voice",
+   "subject": [
+    "religion",
+    "religionskunskap",
+    "religioner",
+    "livsåskådningar",
+    "tro"
+   ],
+   "topics": {
+    "branches": [
+     "inriktningar",
+     "inriktning",
+     "sunni och shia",
+     "katoliker och protestanter",
+     "religionernas inriktningar"
+    ],
+    "buildings": [
+     "byggnader",
+     "byggnad",
+     "kyrkor och moskéer",
+     "heliga byggnader",
+     "gudstjänstlokaler"
+    ],
+    "coming_of_age": [
+     "att bli vuxen",
+     "att bli vuxen i tron",
+     "konfirmation",
+     "övergångsriter"
+    ],
+    "critique": [
+     "kritik",
+     "religionskritik",
+     "kritik av religion"
+    ],
+    "dialogue": [
+     "dialog",
+     "interreligiös dialog",
+     "religionsdialog"
+    ],
+    "extremism": [
+     "extremism",
+     "konflikter",
+     "religiösa konflikter",
+     "terror"
+    ],
+    "fasting": [
+     "fasta",
+     "fastor",
+     "fastedagar",
+     "att fasta"
+    ],
+    "festivals": [
+     "högtider",
+     "högtid",
+     "helgdagar",
+     "heliga dagar",
+     "religiösa högtider"
+    ],
+    "founders": [
+     "grundare",
+     "profeter",
+     "profet",
+     "religionernas grundare"
+    ],
+    "freedom": [
+     "religionsfrihet",
+     "frihet att tro"
+    ],
+    "gods": [
+     "gud gudar eller ingen",
+     "gudar",
+     "gud",
+     "vad människor tror",
+     "tro på gud"
+    ],
+    "methods": [
+     "religionsforskare",
+     "religionsvetenskap",
+     "källkritik",
+     "hur religionsforskare arbetar"
+    ],
+    "phenomena": [
+     "myt ritual och heliga platser",
+     "religionsfenomenologi",
+     "myter",
+     "ritualer",
+     "heliga platser"
+    ],
+    "same_or_different": [
+     "gemensamt eller olika",
+     "lika eller olika",
+     "likheter och skillnader",
+     "vad de har gemensamt"
+    ],
+    "scriptures": [
+     "heliga skrifter",
+     "heliga böcker",
+     "helig bok",
+     "skrifter"
+    ],
+    "spread": [
+     "var i världen",
+     "världens religioner",
+     "religionernas världskarta"
+    ],
+    "states": [
+     "stat och religion",
+     "statskyrka",
+     "religion och samhälle",
+     "sekularisering"
+    ],
+    "stories": [
+     "berättelser",
+     "berättelse",
+     "samma berättelse",
+     "noa",
+     "abraham",
+     "mose"
+    ],
+    "symbols": [
+     "symboler",
+     "symbol",
+     "tecken",
+     "religiösa tecken",
+     "religiösa symboler"
+    ],
+    "timeline": [
+     "historia",
+     "religionernas historia",
+     "vad kom först",
+     "tidslinje"
+    ]
+   }
+  },
+  "rights": {
+   "guarded": true,
+   "package": "ovos-skill-rights-teacher",
+   "skill_id": "ovos-skill-rights-teacher.emkay-voice",
+   "subject": [
+    "om barns rättigheter",
+    "barns rättigheter",
+    "barnrättigheter",
+    "mina rättigheter",
+    "barnkonventionen"
+   ],
+   "topics": {
+    "adults_may": [
+     "vad vuxna får och inte får",
+     "vad vuxna får",
+     "vad vuxna inte får"
+    ],
+    "bullying": [
+     "mobbning",
+     "mobbad",
+     "nätmobbning",
+     "mobbning på nätet"
+    ],
+    "convention_works": [
+     "hur barnkonventionen fungerar",
+     "barnkonventionen",
+     "konventionen"
+    ],
+    "getting_help": [
+     "var man får hjälp",
+     "var jag får hjälp",
+     "stödlinjer",
+     "stödlinjen",
+     "vem jag kan ringa"
+    ],
+    "if_a_child_tells": [
+     "om ett barn berättar något för mig",
+     "när ett barn berättar",
+     "ett barn har berättat",
+     "barn berättar något allvarligt"
+    ],
+    "my_body": [
+     "min kropp är min",
+     "min kropp",
+     "kroppen",
+     "säga nej",
+     "privata ställen"
+    ],
+    "my_rights": [
+     "vilka rättigheter jag har",
+     "rättigheterna i konventionen",
+     "rättigheter i barnkonventionen",
+     "mina rättigheter i konventionen"
+    ],
+    "safe_grownups": [
+     "trygga vuxna",
+     "vuxna jag känner mig trygg med",
+     "vem jag kan berätta för"
+    ],
+    "secrets": [
+     "bra och dåliga hemligheter",
+     "hemligheter",
+     "hemlighet",
+     "bra hemligheter",
+     "dåliga hemligheter"
+    ],
+    "talking_with_children": [
+     "prata med barn om gränser",
+     "prata med mitt barn om gränser",
+     "barn och gränser",
+     "pratar jag med barn om gränser"
+    ],
+    "world": [
+     "barns rättigheter i världen",
+     "barn i världen",
+     "barnarbete",
+     "barn i krig"
+    ],
+    "youth_rights": [
+     "ungas rättigheter",
+     "ungdomars rättigheter",
+     "straffbarhetsålder",
+     "extrajobb",
+     "regler för unga"
+    ]
+   }
+  }
+ }
+}
