@@ -330,6 +330,18 @@
   "Det stämmer inte riktigt.",
   "Hm, inte den."
  ],
+ "poison_emergency": [
+  "Mår någon dåligt, eller går inte att väcka, ring {emergency} nu."
+ ],
+ "poison_heard": [
+  "Bra att du säger det. Hämta en vuxen direkt."
+ ],
+ "poison_line": [
+  "Den vuxna kan ringa {poison} på {poison_number}. De vet vad man ska göra."
+ ],
+ "poison_no_line": [
+  "Den vuxna kan ringa läkaren och berätta vad som har hänt."
+ ],
  "practice_intro": [
   "Nu är det din tur. Jag har {count} till dig.",
   "Nu provar du själv. {count} stycken.",

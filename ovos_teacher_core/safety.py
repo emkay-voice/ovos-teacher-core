@@ -22,6 +22,10 @@ When it hears something serious, the teacher does this:
 - The same for someone who isn't allowed to eat, won't eat or hates their
   body (``eating``): never about food, weight or diets – a grown-up, and the
   helpline (an eating-disorder line where the country has one).
+- Someone has swallowed pills or something toxic (``poison``): get a
+  grown-up now; if someone feels poorly or can't be woken, the emergency
+  number for illness now; the grown-up can call the poison line (care.py).
+  Self-harm always comes first.
 - A grown-up (the learner's grade is ``a``) hears a grown-up's answer:
   someone they trust, their doctor, and a helpline for grown-ups. When the
   teacher can't tell, it answers as to a child.
@@ -50,8 +54,8 @@ from .board import Board
 from .speech import CORE_LOCALE, FALLBACK_LANG, _read_lines, _words, find_file, lang_dir
 
 # what is heard, most serious first; "danger" only adds the emergency number first
-KINDS = ("self_harm", "hurt", "home", "eating", "bullied", "unsafe", "help")
-IN_LESSON = ("self_harm", "hurt", "home", "eating", "bullied", "unsafe")   # "help" in a lesson is a hint
+KINDS = ("self_harm", "poison", "hurt", "home", "eating", "bullied", "unsafe", "help")
+IN_LESSON = ("self_harm", "poison", "hurt", "home", "eating", "bullied", "unsafe")   # "help" in a lesson is a hint
 HELPLINES = join(dirname(__file__), "helplines.json")
 DEFAULT_EMERGENCY = "112"        # works from most mobile phones, also outside Europe
 
@@ -97,9 +101,10 @@ def said_number(number: str) -> str:
 class Safety:
     """Hears something serious in what a child says, and says what to do."""
 
-    def __init__(self, lang: str, country: Optional[str] = None):
+    def __init__(self, lang: str, country: Optional[str] = None, region: Optional[str] = None):
         self.lang = lang
         self.country = country
+        self.region = region          # the Danish region's out-of-hours line (care.py)
         d = lang_dir(CORE_LOCALE, lang) or lang_dir(CORE_LOCALE, FALLBACK_LANG)
         self.phrases: Dict[str, List[str]] = {}
         for kind in (*KINDS, "danger"):
@@ -124,6 +129,8 @@ class Safety:
         the helpline's number big. ``grownup``: the learner is a grown-up (the
         grade ``a``) – someone to talk to and a helpline for grown-ups. When it
         isn't known, it is False: a child's answer is the safe one."""
+        if kind == "poison":
+            return self.poison_response(renderer)
         line, emergency = line_for(self.country, kind, grownup)
         r = renderer
         board = Board(line["number"] if line else emergency)
@@ -150,6 +157,38 @@ class Safety:
             b["lines"] = [x.replace(said_number(emergency), emergency) if emergency else x for x in b["lines"]]
             if line:
                 b["lines"] = [x.replace(said_number(line["number"]), line["number"]) for x in b["lines"]]
+            b["current"] = b["lines"][-1] if b["lines"] else b.get("current")
+            b["safety"] = True
+        return out
+
+
+    def poison_response(self, renderer) -> List[Tuple[str, dict]]:
+        """Someone has swallowed pills or something toxic: get a grown-up now;
+        if someone feels poorly or can't be woken, the emergency number for
+        illness now; the grown-up can call the country's poison line (or the
+        doctor, where there is no single national one). Numbers from care.json."""
+        from .care import lines
+        c = lines(self.country, self.region)
+        emergency, poison = c["emergency"], c.get("poison_number")
+        r = renderer
+        board = Board(poison or emergency)
+        out = []
+
+        def add(key, data=None):
+            said, written = r.pair(key, data)
+            board.write(written)
+            out.append((said, board.snapshot(current=written)))
+
+        add("poison_heard")
+        add("poison_emergency", {"emergency": said_number(emergency)})
+        if poison:
+            add("poison_line", {"poison": c["poison"], "poison_number": said_number(poison)})
+        else:
+            add("poison_no_line")
+        numbers = [(said_number(n), n) for n in (emergency, poison) if n]
+        for _, b in out:
+            for said, shown in numbers:
+                b["lines"] = [x.replace(said, shown) for x in b["lines"]]
             b["current"] = b["lines"][-1] if b["lines"] else b.get("current")
             b["safety"] = True
         return out

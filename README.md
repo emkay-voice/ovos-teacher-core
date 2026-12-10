@@ -76,7 +76,9 @@ a maths lesson too, the teacher:
 - **stops the lesson**, with no summary and no goodbye, and doesn't bring it
   up again
 
-The same for a child who isn't allowed to eat, won't eat or hates their body
+The same when someone has swallowed pills or something toxic – get a
+grown-up now, the emergency number, and the country's poison line – and for a
+child who isn't allowed to eat, won't eat or hates their body
 – never a word about food, weight or diets. And a grown-up who tells
 something serious (a learner whose grade is "grown-up") hears a grown-up's
 answer – someone they trust, their doctor, and a helpline for grown-ups. When

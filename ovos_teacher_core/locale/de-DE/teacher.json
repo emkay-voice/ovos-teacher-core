@@ -330,6 +330,18 @@
   "Das stimmt nicht ganz.",
   "Hm, das ist es nicht."
  ],
+ "poison_emergency": [
+  "Geht es jemandem schlecht, oder wacht er nicht auf, ruf jetzt {emergency} an."
+ ],
+ "poison_heard": [
+  "Gut, dass du es sagst. Hol sofort einen Erwachsenen."
+ ],
+ "poison_line": [
+  "Der Erwachsene kann {poison} unter {poison_number} anrufen. Dort weiß man, was zu tun ist."
+ ],
+ "poison_no_line": [
+  "Der Erwachsene kann die Ärztin anrufen und erzählen, was passiert ist."
+ ],
  "practice_intro": [
   "Jetzt bist du dran. Ich habe {count} für dich.",
   "Jetzt probierst du es allein. {count} Stück.",

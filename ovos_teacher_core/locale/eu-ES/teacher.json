@@ -330,6 +330,18 @@
   "Hori ez da guztiz zuzena.",
   "Hmm, hori ez."
  ],
+ "poison_emergency": [
+  "Norbait gaizki badago edo esnatzen ez bada, deitu {emergency} zenbakira orain."
+ ],
+ "poison_heard": [
+  "Ondo egin duzu esatea. Joan heldu baten bila berehala."
+ ],
+ "poison_line": [
+  "Helduak {poison} zerbitzura dei dezake: {poison_number}. Badakite zer egin."
+ ],
+ "poison_no_line": [
+  "Helduak medikuari dei diezaioke eta gertatutakoa kontatu."
+ ],
  "practice_intro": [
   "Orain zure txanda da. Zuretzat dauzkat: {count}.",
   "Orain zuk bakarrik. Guztira: {count}.",

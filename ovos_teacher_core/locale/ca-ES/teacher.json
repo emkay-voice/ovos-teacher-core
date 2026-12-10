@@ -330,6 +330,18 @@
   "No és ben bé correcte.",
   "Mmm, aquest no."
  ],
+ "poison_emergency": [
+  "Si algú es troba malament o no es desperta, truca al {emergency} ara."
+ ],
+ "poison_heard": [
+  "Molt bé que ho diguis. Ves a buscar un adult de seguida."
+ ],
+ "poison_line": [
+  "L'adult pot trucar a {poison} al {poison_number}. Ells saben què cal fer."
+ ],
+ "poison_no_line": [
+  "L'adult pot trucar al metge i explicar què ha passat."
+ ],
  "practice_intro": [
   "Ara et toca a tu. En tinc {count} per a tu.",
   "Ara prova-ho tot sol. Són {count}.",

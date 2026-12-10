@@ -1,0 +1,76 @@
+{
+ "_about": "Where to call about health, per country (the location in mycroft.conf, never the language): your own doctor, the out-of-hours line, the emergency number for illness and injury, and the poison line. Every number has the page it was checked against and the date. A field that is null means there is no single national number we could check: the teacher then says it without a number. Children's helplines are teacher-core's (helplines.json).",
+ "_notes": "DK: Region Hovedstaden (1813) and Region Sjælland (1818) merge into Region Østdanmark on 1 January 2027 – check both numbers again then. NO: the medical emergency number is 113, not 112. FR: 15 is SAMU (112 works too). DE, FR, IT, NL: poison centres are regional, so no number. IT: 116117 is rolling out region by region. BR: Disque-Intoxicação doesn't cover every state.",
+ "countries": {
+  "DK": {
+   "emergency": {"number": "112", "source": "https://www.regionh.dk/english/healthcare-services/emergency-medical-services/pages/default.aspx", "checked": "2026-12-10"},
+   "after_hours": {
+    "name": "lægevagten",
+    "find": "sundhed.dk",
+    "by_region": {
+     "81": {"name": "Lægevagten i Region Nordjylland", "number": "70 15 03 00", "source": "https://rn.dk/akut", "checked": "2026-12-10"},
+     "82": {"name": "Lægevagten i Region Midtjylland", "number": "70 11 31 31", "source": "https://sundhed.dk/content/cms/74/135474_lgevagtens-natberedskab---information-til-opslagstavle.pdf", "checked": "2026-12-10"},
+     "83": {"name": "Lægevagten i Region Syddanmark", "number": "70 11 07 07", "source": "https://en.regionsyddanmark.dk/healthcare/emergency-medical-services/medical-helpline", "checked": "2026-12-10"},
+     "84": {"name": "Akuttelefonen", "number": "1813", "source": "https://www.regionh.dk/english/healthcare-services/emergency-medical-services/pages/default.aspx", "checked": "2026-12-10"},
+     "85": {"name": "Lægevagten i Region Sjælland", "number": "1818", "source": "https://www.regionsjaelland.dk/sundhed/akuthjaelp/laegevagten-ring-1818/contact-the-emergency-doctor", "checked": "2026-12-10"}
+    }
+   },
+   "poison": {"name": "Giftlinjen", "number": "82 12 12 12", "source": "https://www.sundhed.dk/borger/patienthaandbogen/akutte-sygdomme/foerstehjaelp/forgiftninger/naar-dit-barn-har-spist-giftige-planter/", "checked": "2026-12-10"}
+  },
+  "SE": {
+   "emergency": {"number": "112", "source": "https://www.1177.se/olyckor--skador/akuta-rad---forsta-hjalpen/forgiftning/", "checked": "2026-12-10"},
+   "after_hours": {"name": "1177", "number": "1177", "source": "https://www.1177.se/olyckor--skador/akuta-rad---forsta-hjalpen/forgiftning/", "checked": "2026-12-10"},
+   "poison": {"name": "Giftinformationscentralen", "number": "010-456 67 00", "source": "https://www.1177.se/Fakta-och-rad/Sjukdomar/Forgiftning/", "checked": "2026-12-10"}
+  },
+  "NO": {
+   "emergency": {"number": "113", "source": "https://helsenorge.no/other-languages/english/out-of-hours-medical-service", "checked": "2026-12-10"},
+   "after_hours": {"name": "legevakten", "number": "116 117", "source": "https://helsenorge.no/other-languages/english/out-of-hours-medical-service", "checked": "2026-12-10"},
+   "poison": {"name": "Giftinformasjonen", "number": "22 59 13 00", "source": "https://fhi.no/giftinformasjonen", "checked": "2026-12-10"}
+  },
+  "DE": {
+   "emergency": {"number": "112", "source": "https://gesund.bund.de/notfallnummern", "checked": "2026-12-10"},
+   "after_hours": {"name": "der ärztliche Bereitschaftsdienst", "number": "116 117", "source": "https://gesund.bund.de/notfallnummern", "checked": "2026-12-10"},
+   "poison": null
+  },
+  "NL": {
+   "emergency": {"number": "112", "source": "https://www.thuisarts.nl/dutch-healthcare/in-case-of-emergency", "checked": "2026-12-10"},
+   "after_hours": {"name": "de huisartsenpost", "number": null, "source": "https://www.thuisarts.nl/dutch-healthcare/in-case-of-emergency", "checked": "2026-12-10"},
+   "poison": null
+  },
+  "FR": {
+   "emergency": {"number": "15", "source": "https://www.anses.fr/fr/content/le-dispositif-national-de-toxicovigilance", "checked": "2026-12-10"},
+   "after_hours": null,
+   "poison": null
+  },
+  "ES": {
+   "emergency": {"number": "112", "source": "https://www.sanidad.gob.es/ca/areas/alertasEmergenciasSanitarias/alertasActuales/nCov/telefonos.htm", "checked": "2026-12-10"},
+   "after_hours": null,
+   "poison": {"name": "el Servicio de Información Toxicológica", "number": "91 562 04 20", "source": "https://www.mjusticia.gob.es/es/institucional/organismos/instituto-nacional/servicios/servicio-informacion/servicio-informacion1", "checked": "2026-12-10"}
+  },
+  "IT": {
+   "emergency": {"number": "112", "source": "https://www.regione.toscana.it/it/-/servizio-di-continuit%C3%A0-assistenziale-guardia-medica", "checked": "2026-12-10"},
+   "after_hours": {"name": "la guardia medica", "number": "116117", "source": "https://www.regione.toscana.it/it/-/servizio-di-continuit%C3%A0-assistenziale-guardia-medica", "checked": "2026-12-10"},
+   "poison": null
+  },
+  "PT": {
+   "emergency": {"number": "112", "source": "https://www.gov.pt/guias/contactos-de-emergencia-em-portugal", "checked": "2026-12-10"},
+   "after_hours": {"name": "o SNS 24", "number": "808 24 24 24", "source": "https://www.gov.pt/guias/a-minha-saude", "checked": "2026-12-10"},
+   "poison": null
+  },
+  "BR": {
+   "emergency": {"number": "192", "source": "https://www.mg.gov.br/servico/solicitar-atendimento-vitimas-de-intoxicacao-quimica-auto-exterminio-envenenamento-ou", "checked": "2026-12-10"},
+   "after_hours": null,
+   "poison": {"name": "o Disque-Intoxicação", "number": "0800 722 6001", "source": "https://www.gov.br/conitec/pt-br/midias/protocolos/resumidos/ddt_resumido_intoxicacoes_por_agrotoxicos_cap5.pdf", "checked": "2026-12-10"}
+  },
+  "GB": {
+   "emergency": {"number": "999", "source": "https://www.nhs.uk/using-the-nhs/nhs-services/urgent-and-emergency-care/when-to-call-999", "checked": "2026-12-10"},
+   "after_hours": {"name": "NHS 111", "number": "111", "source": "https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/", "checked": "2026-12-10"},
+   "poison": null
+  },
+  "US": {
+   "emergency": {"number": "911", "source": "https://webarchive.library.unt.edu/web/20130215183704/http://poisonhelp.hrsa.gov/faqs/calling-poison-help/index.html", "checked": "2026-12-10"},
+   "after_hours": null,
+   "poison": {"name": "Poison Help", "number": "1-800-222-1222", "source": "https://poisonhelp.hrsa.gov/the-poison-help-line/index.html", "checked": "2026-12-10"}
+  }
+ }
+}

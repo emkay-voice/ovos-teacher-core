@@ -330,6 +330,18 @@
   "Não está bem certo.",
   "Hum, esse não."
  ],
+ "poison_emergency": [
+  "Se alguém está passando mal ou não acorda, ligue {emergency} agora."
+ ],
+ "poison_heard": [
+  "Que bom que você contou. Chame um adulto agora mesmo."
+ ],
+ "poison_line": [
+  "O adulto pode ligar para {poison} no {poison_number}. Eles sabem o que fazer."
+ ],
+ "poison_no_line": [
+  "O adulto pode ligar para o médico e contar o que aconteceu."
+ ],
  "practice_intro": [
   "Agora é a sua vez. Tenho {count} para você.",
   "Agora tente sozinho. São {count}.",

@@ -235,11 +235,23 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     def safety(self, lang=None) -> Safety:
         """The safety layer, with the helpline of the device's country. Every
         teacher has it, and it can't be turned off."""
+        country, region = self.where()
+        return Safety(lang or self.lang, country, region)
+
+    def where(self):
+        """(country, region) of the device from mycroft.conf's location – (None,
+        None) when there is none, or OpenVoiceOS' default nobody chose."""
+        from .care import where
         try:
-            country = country_of(self.location)
+            return where(self.location)
         except Exception:  # noqa: BLE001 – no location: the default emergency number
-            country = None
-        return Safety(lang or self.lang, country)
+            return None, None
+
+    def care_lines(self) -> dict:
+        """Where to call about health here: the emergency number for illness,
+        the out-of-hours line, the poison line (care.py)."""
+        from .care import lines
+        return lines(*self.where())
 
     def say_safety(self, kind: str, danger: bool = False):
         """Calm and kind, a grown-up to tell, the helpline said and shown, and

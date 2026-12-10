@@ -330,6 +330,18 @@
   "Det stemmer ikke helt.",
   "Hm, ikke den."
  ],
+ "poison_emergency": [
+  "Har noen det dårlig, eller går de ikke an å vekke, ring {emergency} nå."
+ ],
+ "poison_heard": [
+  "Fint at du sier det. Hent en voksen med en gang."
+ ],
+ "poison_line": [
+  "Den voksne kan ringe {poison} på {poison_number}. De vet hva man skal gjøre."
+ ],
+ "poison_no_line": [
+  "Den voksne kan ringe legen og fortelle hva som har skjedd."
+ ],
  "practice_intro": [
   "Nå er det din tur. Jeg har {count} til deg.",
   "Nå prøver du selv. {count} stykker.",

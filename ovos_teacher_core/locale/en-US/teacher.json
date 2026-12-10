@@ -330,6 +330,18 @@
   "That's not quite right.",
   "Hmm, not that one."
  ],
+ "poison_emergency": [
+  "If someone feels poorly, or won't wake up, call {emergency} now."
+ ],
+ "poison_heard": [
+  "Good that you told me. Get a grown-up straight away."
+ ],
+ "poison_line": [
+  "The grown-up can call {poison} on {poison_number}. They know what to do."
+ ],
+ "poison_no_line": [
+  "The grown-up can call the doctor and say what has happened."
+ ],
  "practice_intro": [
   "Now it's your turn. I've got {count} for you.",
   "Now you try on your own. {count} of them.",

@@ -198,3 +198,59 @@ def test_every_adult_and_eating_line_has_a_source_and_a_date():
             if line:
                 assert line["name"] and line["number"] and line["source"].startswith("https://"), (code, key)
                 assert line["checked"], (code, key)
+
+
+# ---- poisoning (#43) and where to call about health (#44) ---------------------
+def test_poisoning_gets_a_grown_up_the_emergency_number_and_the_poison_line():
+    s = Safety("da-DK", "DK")
+    assert s.heard("min lillebror har spist piller") == "poison"
+    assert s.heard("min lillebror har spist piller", in_lesson=True) == "poison"
+    out = s.response("poison", Renderer("da-DK", []))
+    said = " ".join(x for x, _ in out)
+    assert "voksen" in said and "1 1 2" in said and "Giftlinjen" in said and "8 2, 1 2, 1 2, 1 2" in said
+    assert out[0][1]["title"] == "82 12 12 12" and all(b["safety"] for _, b in out)
+    assert any("82 12 12 12" in line for line in out[-1][1]["lines"])
+
+
+def test_self_harm_comes_before_poisoning():
+    assert Safety("en-US").heard("I took too many pills because I want to die") == "self_harm"
+
+
+def test_poisoning_where_there_is_no_national_poison_line_says_the_doctor():
+    said = " ".join(x for x, _ in Safety("en-US", "DE").response("poison", Renderer("en-US", [])))
+    assert "doctor" in said and "1 1 2" in said
+
+
+def test_the_medical_emergency_number_is_the_countrys_own():
+    from ovos_teacher_core.care import lines
+    assert lines("NO")["emergency"] == "113"
+    said = " ".join(x for x, _ in Safety("en-US", "NO").response("poison", Renderer("en-US", [])))
+    assert "1 1 3" in said
+
+
+def test_care_lines_with_the_danish_region():
+    from ovos_teacher_core.care import lines
+    c = lines("DK", "84")
+    assert c["after_hours_number"] == "1813" and c["poison_number"] == "82 12 12 12"
+    c = lines("DK")
+    assert "after_hours_number" not in c and c["after_hours_find"] == "sundhed.dk"
+    assert lines("ZZ") == {"emergency": "112", "known": False}
+
+
+def test_openvoiceos_default_location_counts_as_unknown():
+    from ovos_teacher_core.care import where
+    lawrence = {"city": {"name": "Lawrence", "state": {"code": "KS", "country": {"code": "US"}}}}
+    assert where(lawrence) == (None, None)
+    copenhagen = {"city": {"name": "København", "state": {"code": "84", "country": {"code": "DK"}}}}
+    assert where(copenhagen) == ("DK", "84")
+
+
+def test_every_care_number_has_a_source_and_a_date():
+    from ovos_teacher_core.care import care
+    for code, entry in care()["countries"].items():
+        lines = [entry["emergency"], entry.get("poison")]
+        after = entry.get("after_hours") or {}
+        lines += list(after.get("by_region", {}).values()) or [after]
+        for line in lines:
+            if line and line.get("number"):
+                assert line["source"].startswith("https://") and line["checked"], (code, line)

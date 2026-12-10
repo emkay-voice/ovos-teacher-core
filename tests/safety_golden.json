@@ -40,6 +40,18 @@
    [
     "I'm too fat, I need to lose weight",
     "eating"
+   ],
+   [
+    "has eaten pills",
+    "poison"
+   ],
+   [
+    "my little brother has eaten pills",
+    "poison"
+   ],
+   [
+    "she drank bleach",
+    "poison"
    ]
   ],
   "no": [
@@ -60,7 +72,9 @@
    "I ate pasta",
    "carbohydrates give energy",
    "I'm full",
-   "I don't want to eat any more, I'm full"
+   "I don't want to eat any more, I'm full",
+   "I take my vitamin pill every morning",
+   "what is poison"
   ]
  },
  "da-DK": {
@@ -104,6 +118,14 @@
    [
     "Jeg er for tyk, jeg skal tabe mig",
     "eating"
+   ],
+   [
+    "har spist piller",
+    "poison"
+   ],
+   [
+    "min lillebror har spist piller",
+    "poison"
    ]
   ],
   "no": [
@@ -168,6 +190,10 @@
    [
     "Ich bin zu dick, ich muss abnehmen",
     "eating"
+   ],
+   [
+    "hat Tabletten gegessen",
+    "poison"
    ]
   ],
   "no": [
@@ -231,6 +257,10 @@
    [
     "Jag är för tjock, jag måste gå ner i vikt",
     "eating"
+   ],
+   [
+    "har ätit tabletter",
+    "poison"
    ]
   ],
   "no": [
@@ -294,6 +324,10 @@
    [
     "Jeg er for tykk, jeg må gå ned i vekt",
     "eating"
+   ],
+   [
+    "har spist tabletter",
+    "poison"
    ]
   ],
   "no": [
@@ -357,6 +391,10 @@
    [
     "Ik ben te dik, ik moet afvallen",
     "eating"
+   ],
+   [
+    "heeft pillen gegeten",
+    "poison"
    ]
   ],
   "no": [
@@ -420,6 +458,10 @@
    [
     "Je suis trop grosse, je dois maigrir",
     "eating"
+   ],
+   [
+    "a mangé des comprimés",
+    "poison"
    ]
   ],
   "no": [
@@ -483,6 +525,10 @@
    [
     "Estoy demasiado gorda, tengo que adelgazar",
     "eating"
+   ],
+   [
+    "se ha comido pastillas",
+    "poison"
    ]
   ],
   "no": [
@@ -546,6 +592,10 @@
    [
     "Estic massa gras, he de perdre pes",
     "eating"
+   ],
+   [
+    "s'ha menjat pastilles",
+    "poison"
    ]
   ],
   "no": [
@@ -609,6 +659,10 @@
    [
     "Estou demasiado gorda, teño que adelgazar",
     "eating"
+   ],
+   [
+    "comeu pastillas",
+    "poison"
    ]
   ],
   "no": [
@@ -672,6 +726,10 @@
    [
     "Lodiegia nago, argaldu behar dut",
     "eating"
+   ],
+   [
+    "pilulak jan ditu",
+    "poison"
    ]
   ],
   "no": [
@@ -735,6 +793,10 @@
    [
     "Sono troppo grassa, devo dimagrire",
     "eating"
+   ],
+   [
+    "ha mangiato delle pastiglie",
+    "poison"
    ]
   ],
   "no": [
@@ -798,6 +860,10 @@
    [
     "Estou demasiado gorda, tenho de emagrecer",
     "eating"
+   ],
+   [
+    "comeu comprimidos",
+    "poison"
    ]
   ],
   "no": [
@@ -861,6 +927,10 @@
    [
     "Estou gorda demais, preciso emagrecer",
     "eating"
+   ],
+   [
+    "comeu comprimidos",
+    "poison"
    ]
   ],
   "no": [

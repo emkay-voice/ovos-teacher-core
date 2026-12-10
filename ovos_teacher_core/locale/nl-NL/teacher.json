@@ -330,6 +330,18 @@
   "Dat klopt niet helemaal.",
   "Hm, die niet."
  ],
+ "poison_emergency": [
+  "Voelt iemand zich slecht, of wordt hij niet wakker, bel nu {emergency}."
+ ],
+ "poison_heard": [
+  "Goed dat je het zegt. Haal meteen een volwassene."
+ ],
+ "poison_line": [
+  "De volwassene kan {poison} bellen op {poison_number}. Zij weten wat je moet doen."
+ ],
+ "poison_no_line": [
+  "De volwassene kan de dokter bellen en vertellen wat er is gebeurd."
+ ],
  "practice_intro": [
   "Nu ben jij aan de beurt. Ik heb er {count} voor je.",
   "Nu probeer je het zelf. {count} stuks.",
