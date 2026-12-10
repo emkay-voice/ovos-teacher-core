@@ -31,6 +31,7 @@ from typing import Callable, Dict, List, Optional
 from . import adaptive
 from .board import Board
 from .speech import AnswerReader, _words, in_lang
+from .grades import ADULT
 from .safety import Safety
 from .engine import Level, Engine, Problem, Step, Verdict
 
@@ -169,9 +170,18 @@ class Session:
             # summary, no "bye", and nothing about it is kept anywhere.
             self.done = self.safe_stopped = self.stopped = True
             self.listening = False
-            for said, board in self.safety.response(safe.kind, self.r, safe.danger):
+            for said, board in self.safety.response(safe.kind, self.r, safe.danger, self.grownup()):
                 self._out.append(said)
                 self._boards.append(board)
+
+    def grownup(self) -> bool:
+        """True only when everyone in the session is known to be a grown-up
+        (grade ``a``) – the safety layer then answers as to a grown-up."""
+        learner = getattr(self, "learner", None)
+        if learner:
+            return learner.get("grade") == ADULT
+        learners = getattr(self, "learners", None) or []
+        return bool(learners) and all((ln or {}).get("grade") == ADULT for ln in learners)
 
     def spell(self, word: str, lang: Optional[str] = None, slow: bool = False):
         """Spell ``word`` letter by letter with the letter names of ``lang``

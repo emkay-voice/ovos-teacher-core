@@ -491,17 +491,35 @@
  "safety_danger": [
   "Orain bertan arriskuan bazaude, deitu {emergency} zenbakira."
  ],
+ "safety_eating": [
+  "Eskerrik asko kontatzeagatik. Janariarekin eta zure gorputzarekin nola sentitzen zaren garrantzitsua da, eta ez duzu hori bakarrik eraman behar. Ez da zure errua."
+ ],
+ "safety_eating_adult": [
+  "Eskerrik asko kontatzeagatik. Janariarekin eta zure gorputzarekin nola sentitzen zaren garrantzitsua da, eta ez duzu bakarrik aurre egin behar. Zure medikuak ere lagun zaitzake."
+ ],
  "safety_grownup": [
   "Kontatu seguru sentiarazten zaituen heldu bati. Irakasle bat izan daiteke, hezitzaile bat, zure familiako norbait, edo zure ama edo aita, haiekin seguru sentitzen bazara."
+ ],
+ "safety_grownup_adult": [
+  "Ez duzu hau bakarrik eraman behar. Hitz egin konfiantzazko norbaitekin – lagun batekin, zure familiako norbaitekin edo zure medikuarekin."
  ],
  "safety_heard": [
   "Eskerrik asko kontatzeagatik. Oso ondo egin duzu esatean. Ez da zure errua."
  ],
+ "safety_heard_adult": [
+  "Eskerrik asko kontatzeagatik. Ausardia behar zen hori esateko, eta ez da zure errua."
+ ],
  "safety_helpline": [
   "{name} ere dei dezakezu, zenbaki honetara: {number}. Doakoa da, eta haurrei entzuteko daude."
  ],
+ "safety_helpline_adult": [
+  "{name} ere deitu dezakezu {number} zenbakira. Zu entzuteko daude."
+ ],
  "safety_later": [
   "Orain eskola utziko dugu. Nahi duzunean itzul zaitezke."
+ ],
+ "safety_later_adult": [
+  "Hemen utziko dugu oraingoz. Nahi duzunean itzul zaitezke."
  ],
  "safety_self_harm": [
   "Eskerrik asko kontatzeagatik. Pozten naiz esan duzulako. Garrantzitsua zara, eta ez duzu hau bakarrik eraman behar."

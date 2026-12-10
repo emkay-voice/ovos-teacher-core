@@ -491,17 +491,35 @@
  "safety_danger": [
   "Om du är i fara just nu, ring {emergency}."
  ],
+ "safety_eating": [
+  "Tack för att du berättar det för mig. Hur du mår kring mat och din kropp är viktigt, och det är inget du ska behöva bära ensam. Det är inte ditt fel."
+ ],
+ "safety_eating_adult": [
+  "Tack för att du berättar det för mig. Hur du mår kring mat och din kropp är viktigt, och du behöver inte hantera det ensam. Din läkare kan också hjälpa till."
+ ],
  "safety_grownup": [
   "Berätta det för en vuxen som du känner dig trygg med. Det kan vara en lärare, en pedagog, någon i din familj eller din mamma eller pappa om du känner dig trygg med dem."
+ ],
+ "safety_grownup_adult": [
+  "Du behöver inte bära det här ensam. Prata med någon du litar på – en vän, någon i din familj eller din läkare."
  ],
  "safety_heard": [
   "Tack för att du berättade det för mig. Det var verkligen bra att du sa det. Det är inte ditt fel."
  ],
+ "safety_heard_adult": [
+  "Tack för att du berättar det för mig. Det krävdes mod att säga det, och det är inte ditt fel."
+ ],
  "safety_helpline": [
   "Du kan också ringa {name} på {number}. Det är gratis, och de finns där för att lyssna på barn."
  ],
+ "safety_helpline_adult": [
+  "Du kan också ringa {name} på {number}. De finns där för att lyssna."
+ ],
  "safety_later": [
   "Vi slutar lektionen nu. Du kan komma tillbaka till den när du vill."
+ ],
+ "safety_later_adult": [
+  "Vi stannar här för nu. Du kan komma tillbaka när du vill."
  ],
  "safety_self_harm": [
   "Tack för att du berättade det för mig. Jag är glad att du sa det. Du är viktig, och du behöver inte bära det här ensam."

@@ -491,17 +491,35 @@
  "safety_danger": [
   "If you are in danger right now, call {emergency}."
  ],
+ "safety_eating": [
+  "Thank you for telling me. How you feel about food and about your body matters, and it is not something you should carry alone. It is not your fault."
+ ],
+ "safety_eating_adult": [
+  "Thank you for telling me. How you feel about food and about your body matters, and you don't have to deal with it alone. Your doctor can help too."
+ ],
  "safety_grownup": [
   "Tell a grown-up you feel safe with. It could be a teacher, a pedagogue, someone in your family, or your mum or dad if you feel safe with them."
+ ],
+ "safety_grownup_adult": [
+  "You don't have to carry this alone. Talk to someone you trust – a friend, someone in your family, or your doctor."
  ],
  "safety_heard": [
   "Thank you for telling me. It was really good that you said it. It is not your fault."
  ],
+ "safety_heard_adult": [
+  "Thank you for telling me. It took courage to say it, and it is not your fault."
+ ],
  "safety_helpline": [
   "You can also call {name} on {number}. It's free, and they are there to listen to children."
  ],
+ "safety_helpline_adult": [
+  "You can also call {name} on {number}. They are there to listen."
+ ],
  "safety_later": [
   "We'll stop the lesson now. You can come back to it whenever you like."
+ ],
+ "safety_later_adult": [
+  "We'll stop here for now. You can come back whenever you like."
  ],
  "safety_self_harm": [
   "Thank you for telling me. I'm glad you said it. You matter, and you don't have to carry this alone."

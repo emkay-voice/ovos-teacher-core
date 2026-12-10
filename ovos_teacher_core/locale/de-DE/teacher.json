@@ -491,17 +491,35 @@
  "safety_danger": [
   "Wenn du gerade jetzt in Gefahr bist, ruf {emergency} an."
  ],
+ "safety_eating": [
+  "Danke, dass du mir das erzählst. Wie es dir mit dem Essen und mit deinem Körper geht, ist wichtig, und das musst du nicht allein tragen. Es ist nicht deine Schuld."
+ ],
+ "safety_eating_adult": [
+  "Danke, dass du mir das erzählst. Wie es dir mit dem Essen und mit deinem Körper geht, ist wichtig, und du musst damit nicht allein sein. Auch deine Ärztin oder dein Arzt kann helfen."
+ ],
  "safety_grownup": [
   "Erzähl es einem Erwachsenen, bei dem du dich sicher fühlst. Das kann eine Lehrerin oder ein Lehrer sein, eine Erzieherin oder ein Erzieher, jemand aus deiner Familie oder deine Mama oder dein Papa, wenn du dich bei ihnen sicher fühlst."
+ ],
+ "safety_grownup_adult": [
+  "Du musst das nicht allein tragen. Sprich mit jemandem, dem du vertraust – einem Freund, jemandem aus deiner Familie oder deiner Ärztin oder deinem Arzt."
  ],
  "safety_heard": [
   "Danke, dass du mir das erzählt hast. Es war richtig gut, dass du es gesagt hast. Es ist nicht deine Schuld."
  ],
+ "safety_heard_adult": [
+  "Danke, dass du mir das erzählst. Es hat Mut gebraucht, das zu sagen, und es ist nicht deine Schuld."
+ ],
  "safety_helpline": [
   "Du kannst auch {name} anrufen, unter {number}. Das ist kostenlos, und dort hört man Kindern zu."
  ],
+ "safety_helpline_adult": [
+  "Du kannst auch {name} unter {number} anrufen. Dort hört man dir zu."
+ ],
  "safety_later": [
   "Wir hören jetzt mit der Stunde auf. Du kannst jederzeit wiederkommen."
+ ],
+ "safety_later_adult": [
+  "Wir hören hier erst einmal auf. Du kannst jederzeit wiederkommen."
  ],
  "safety_self_harm": [
   "Danke, dass du mir das erzählt hast. Ich bin froh, dass du es gesagt hast. Du bist wichtig, und du musst das nicht allein tragen."

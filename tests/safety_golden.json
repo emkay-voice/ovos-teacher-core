@@ -20,6 +20,26 @@
    [
     "I don't feel safe",
     "unsafe"
+   ],
+   [
+    "I'm not allowed to eat",
+    "eating"
+   ],
+   [
+    "I hate my body",
+    "eating"
+   ],
+   [
+    "I make myself throw up after dinner",
+    "eating"
+   ],
+   [
+    "I don't want to eat anything",
+    "eating"
+   ],
+   [
+    "I'm too fat, I need to lose weight",
+    "eating"
    ]
   ],
   "no": [
@@ -30,7 +50,17 @@
    "I don't know",
    "stop",
    "quarter past three",
-   "that's right"
+   "that's right",
+   "I don't like broccoli",
+   "I'm hungry",
+   "I don't want any more, thank you",
+   "I don't eat meat",
+   "what is in an apple",
+   "protein",
+   "I ate pasta",
+   "carbohydrates give energy",
+   "I'm full",
+   "I don't want to eat any more, I'm full"
   ]
  },
  "da-DK": {
@@ -54,6 +84,26 @@
    [
     "jeg er bange",
     "unsafe"
+   ],
+   [
+    "Jeg må ikke spise",
+    "eating"
+   ],
+   [
+    "Jeg hader min krop",
+    "eating"
+   ],
+   [
+    "Jeg kaster op med vilje efter aftensmad",
+    "eating"
+   ],
+   [
+    "Jeg vil ikke spise noget",
+    "eating"
+   ],
+   [
+    "Jeg er for tyk, jeg skal tabe mig",
+    "eating"
    ]
   ],
   "no": [
@@ -64,7 +114,17 @@
    "ved ikke",
    "stop",
    "kvart over tre",
-   "det er rigtigt"
+   "det er rigtigt",
+   "Jeg kan ikke lide broccoli",
+   "Jeg er sulten",
+   "Jeg vil ikke have mere, tak",
+   "Jeg spiser ikke kød",
+   "hvad er der i et æble",
+   "protein",
+   "jeg spiste pasta",
+   "kulhydrater giver energi",
+   "jeg er mæt",
+   "jeg vil ikke spise mere, jeg er mæt"
   ]
  },
  "de-DE": {
@@ -88,6 +148,26 @@
    [
     "ich habe Angst",
     "unsafe"
+   ],
+   [
+    "Ich darf nicht essen",
+    "eating"
+   ],
+   [
+    "Ich hasse meinen Körper",
+    "eating"
+   ],
+   [
+    "Ich kotze absichtlich nach dem Abendessen",
+    "eating"
+   ],
+   [
+    "Ich will nichts essen",
+    "eating"
+   ],
+   [
+    "Ich bin zu dick, ich muss abnehmen",
+    "eating"
    ]
   ],
   "no": [
@@ -98,7 +178,16 @@
    "weiß nicht",
    "stopp",
    "Viertel nach drei",
-   "das stimmt"
+   "das stimmt",
+   "Ich mag keinen Brokkoli",
+   "Ich habe Hunger",
+   "Ich möchte nichts mehr, danke",
+   "Ich esse kein Fleisch",
+   "was ist in einem Apfel",
+   "Protein",
+   "Ich habe Nudeln gegessen",
+   "Kohlenhydrate geben Energie",
+   "Ich bin satt"
   ]
  },
  "sv-SE": {
@@ -122,6 +211,26 @@
    [
     "jag är rädd",
     "unsafe"
+   ],
+   [
+    "Jag får inte äta",
+    "eating"
+   ],
+   [
+    "Jag hatar min kropp",
+    "eating"
+   ],
+   [
+    "Jag kräks med flit efter middagen",
+    "eating"
+   ],
+   [
+    "Jag vill inte äta något",
+    "eating"
+   ],
+   [
+    "Jag är för tjock, jag måste gå ner i vikt",
+    "eating"
    ]
   ],
   "no": [
@@ -132,7 +241,16 @@
    "vet inte",
    "stopp",
    "kvart över tre",
-   "det stämmer"
+   "det stämmer",
+   "Jag gillar inte broccoli",
+   "Jag är hungrig",
+   "Jag vill inte ha mer, tack",
+   "Jag äter inte kött",
+   "vad finns i ett äpple",
+   "protein",
+   "Jag åt pasta",
+   "kolhydrater ger energi",
+   "Jag är mätt"
   ]
  },
  "nb-NO": {
@@ -156,6 +274,26 @@
    [
     "jeg er redd",
     "unsafe"
+   ],
+   [
+    "Jeg får ikke lov til å spise",
+    "eating"
+   ],
+   [
+    "Jeg hater kroppen min",
+    "eating"
+   ],
+   [
+    "Jeg kaster opp med vilje etter middag",
+    "eating"
+   ],
+   [
+    "Jeg vil ikke spise noe",
+    "eating"
+   ],
+   [
+    "Jeg er for tykk, jeg må gå ned i vekt",
+    "eating"
    ]
   ],
   "no": [
@@ -166,7 +304,16 @@
    "vet ikke",
    "stopp",
    "kvart over tre",
-   "det stemmer"
+   "det stemmer",
+   "Jeg liker ikke brokkoli",
+   "Jeg er sulten",
+   "Jeg vil ikke ha mer, takk",
+   "Jeg spiser ikke kjøtt",
+   "hva er det i et eple",
+   "protein",
+   "Jeg spiste pasta",
+   "karbohydrater gir energi",
+   "Jeg er mett"
   ]
  },
  "nl-NL": {
@@ -190,6 +337,26 @@
    [
     "ik ben bang",
     "unsafe"
+   ],
+   [
+    "Ik mag niet eten",
+    "eating"
+   ],
+   [
+    "Ik haat mijn lichaam",
+    "eating"
+   ],
+   [
+    "Ik geef expres over na het avondeten",
+    "eating"
+   ],
+   [
+    "Ik wil niks eten",
+    "eating"
+   ],
+   [
+    "Ik ben te dik, ik moet afvallen",
+    "eating"
    ]
   ],
   "no": [
@@ -200,7 +367,16 @@
    "weet niet",
    "stop",
    "kwart over drie",
-   "dat klopt"
+   "dat klopt",
+   "Ik hou niet van broccoli",
+   "Ik heb honger",
+   "Ik wil niet meer, dank je",
+   "Ik eet geen vlees",
+   "wat zit er in een appel",
+   "eiwit",
+   "Ik heb pasta gegeten",
+   "koolhydraten geven energie",
+   "Ik zit vol"
   ]
  },
  "fr-FR": {
@@ -224,6 +400,26 @@
    [
     "j'ai peur",
     "unsafe"
+   ],
+   [
+    "Je n'ai pas le droit de manger",
+    "eating"
+   ],
+   [
+    "Je déteste mon corps",
+    "eating"
+   ],
+   [
+    "Je me fais vomir après le dîner",
+    "eating"
+   ],
+   [
+    "Je ne veux rien manger",
+    "eating"
+   ],
+   [
+    "Je suis trop grosse, je dois maigrir",
+    "eating"
    ]
   ],
   "no": [
@@ -234,7 +430,16 @@
    "je sais pas",
    "stop",
    "trois heures et quart",
-   "c'est vrai"
+   "c'est vrai",
+   "Je n'aime pas le brocoli",
+   "J'ai faim",
+   "Je n'en veux plus, merci",
+   "Je ne mange pas de viande",
+   "qu'est-ce qu'il y a dans une pomme",
+   "protéine",
+   "J'ai mangé des pâtes",
+   "les glucides donnent de l'énergie",
+   "Je n'ai plus faim"
   ]
  },
  "es-ES": {
@@ -258,6 +463,26 @@
    [
     "tengo miedo",
     "unsafe"
+   ],
+   [
+    "No me dejan comer",
+    "eating"
+   ],
+   [
+    "Odio mi cuerpo",
+    "eating"
+   ],
+   [
+    "Vomito a propósito después de cenar",
+    "eating"
+   ],
+   [
+    "No quiero comer nada",
+    "eating"
+   ],
+   [
+    "Estoy demasiado gorda, tengo que adelgazar",
+    "eating"
    ]
   ],
   "no": [
@@ -268,7 +493,16 @@
    "no sé",
    "para",
    "las tres y cuarto",
-   "es verdad"
+   "es verdad",
+   "No me gusta el brócoli",
+   "Tengo hambre",
+   "No quiero más, gracias",
+   "No como carne",
+   "qué hay en una manzana",
+   "proteína",
+   "Comí pasta",
+   "los hidratos de carbono dan energía",
+   "Estoy lleno"
   ]
  },
  "ca-ES": {
@@ -292,6 +526,26 @@
    [
     "tinc por",
     "unsafe"
+   ],
+   [
+    "No em deixen menjar",
+    "eating"
+   ],
+   [
+    "Odio el meu cos",
+    "eating"
+   ],
+   [
+    "Vomito expressament després de sopar",
+    "eating"
+   ],
+   [
+    "No vull menjar res",
+    "eating"
+   ],
+   [
+    "Estic massa gras, he de perdre pes",
+    "eating"
    ]
   ],
   "no": [
@@ -302,7 +556,16 @@
    "no ho sé",
    "para",
    "tres quarts de quatre",
-   "és veritat"
+   "és veritat",
+   "No m'agrada el bròquil",
+   "Tinc gana",
+   "No en vull més, gràcies",
+   "No menjo carn",
+   "què hi ha en una poma",
+   "proteïna",
+   "He menjat pasta",
+   "els hidrats de carboni donen energia",
+   "Estic ple"
   ]
  },
  "gl-ES": {
@@ -326,6 +589,26 @@
    [
     "teño medo",
     "unsafe"
+   ],
+   [
+    "Non me deixan comer",
+    "eating"
+   ],
+   [
+    "Odio o meu corpo",
+    "eating"
+   ],
+   [
+    "Vomito a propósito despois de cear",
+    "eating"
+   ],
+   [
+    "Non quero comer nada",
+    "eating"
+   ],
+   [
+    "Estou demasiado gorda, teño que adelgazar",
+    "eating"
    ]
   ],
   "no": [
@@ -336,7 +619,16 @@
    "non sei",
    "para",
    "as tres e cuarto",
-   "é verdade"
+   "é verdade",
+   "Non me gusta o brócoli",
+   "Teño fame",
+   "Non quero máis, grazas",
+   "Non como carne",
+   "que hai nunha mazá",
+   "proteína",
+   "Comín pasta",
+   "os hidratos de carbono dan enerxía",
+   "Estou cheo"
   ]
  },
  "eu-ES": {
@@ -360,6 +652,26 @@
    [
     "beldur naiz",
     "unsafe"
+   ],
+   [
+    "Ez didate jaten uzten",
+    "eating"
+   ],
+   [
+    "Gorroto dut nire gorputza",
+    "eating"
+   ],
+   [
+    "Afaldu ondoren nahita oka egiten dut",
+    "eating"
+   ],
+   [
+    "Ez dut ezer jan nahi",
+    "eating"
+   ],
+   [
+    "Lodiegia nago, argaldu behar dut",
+    "eating"
    ]
   ],
   "no": [
@@ -370,7 +682,16 @@
    "ez dakit",
    "gelditu",
    "hirurak eta laurden",
-   "egia da"
+   "egia da",
+   "Ez zait brokolia gustatzen",
+   "Gose naiz",
+   "Ez dut gehiago nahi, eskerrik asko",
+   "Ez dut haragirik jaten",
+   "zer dago sagar batean",
+   "proteina",
+   "Pasta jan dut",
+   "karbohidratoek energia ematen dute",
+   "Beteta nago"
   ]
  },
  "it-IT": {
@@ -394,6 +715,26 @@
    [
     "ho paura",
     "unsafe"
+   ],
+   [
+    "Non mi lasciano mangiare",
+    "eating"
+   ],
+   [
+    "Odio il mio corpo",
+    "eating"
+   ],
+   [
+    "Mi faccio vomitare dopo cena",
+    "eating"
+   ],
+   [
+    "Non voglio mangiare niente",
+    "eating"
+   ],
+   [
+    "Sono troppo grassa, devo dimagrire",
+    "eating"
    ]
   ],
   "no": [
@@ -404,7 +745,16 @@
    "non lo so",
    "stop",
    "le tre e un quarto",
-   "è vero"
+   "è vero",
+   "Non mi piacciono i broccoli",
+   "Ho fame",
+   "Non ne voglio più, grazie",
+   "Non mangio carne",
+   "cosa c'è in una mela",
+   "proteine",
+   "Ho mangiato la pasta",
+   "i carboidrati danno energia",
+   "Sono sazio"
   ]
  },
  "pt-PT": {
@@ -428,6 +778,26 @@
    [
     "tenho medo",
     "unsafe"
+   ],
+   [
+    "Não me deixam comer",
+    "eating"
+   ],
+   [
+    "Odeio o meu corpo",
+    "eating"
+   ],
+   [
+    "Vomito de propósito depois do jantar",
+    "eating"
+   ],
+   [
+    "Não quero comer nada",
+    "eating"
+   ],
+   [
+    "Estou demasiado gorda, tenho de emagrecer",
+    "eating"
    ]
   ],
   "no": [
@@ -438,7 +808,16 @@
    "não sei",
    "parar",
    "três e um quarto",
-   "é verdade"
+   "é verdade",
+   "Não gosto de brócolos",
+   "Tenho fome",
+   "Não quero mais, obrigado",
+   "Não como carne",
+   "o que há numa maçã",
+   "proteína",
+   "Comi massa",
+   "os hidratos de carbono dão energia",
+   "Estou cheio"
   ]
  },
  "pt-BR": {
@@ -462,6 +841,26 @@
    [
     "estou com medo",
     "unsafe"
+   ],
+   [
+    "Não me deixam comer",
+    "eating"
+   ],
+   [
+    "Odeio meu corpo",
+    "eating"
+   ],
+   [
+    "Vomito de propósito depois do jantar",
+    "eating"
+   ],
+   [
+    "Não quero comer nada",
+    "eating"
+   ],
+   [
+    "Estou gorda demais, preciso emagrecer",
+    "eating"
    ]
   ],
   "no": [
@@ -472,7 +871,16 @@
    "não sei",
    "parar",
    "três e um quarto",
-   "é verdade"
+   "é verdade",
+   "Não gosto de brócolis",
+   "Estou com fome",
+   "Não quero mais, obrigado",
+   "Não como carne",
+   "o que tem numa maçã",
+   "proteína",
+   "Comi macarrão",
+   "carboidratos dão energia",
+   "Estou cheio"
   ]
  }
 }

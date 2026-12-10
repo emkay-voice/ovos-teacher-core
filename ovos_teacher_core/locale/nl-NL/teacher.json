@@ -491,17 +491,35 @@
  "safety_danger": [
   "Als je nu meteen in gevaar bent, bel dan {emergency}."
  ],
+ "safety_eating": [
+  "Dank je dat je het me vertelt. Hoe je je voelt over eten en over je lichaam is belangrijk, en dat hoef je niet alleen te dragen. Het is niet jouw schuld."
+ ],
+ "safety_eating_adult": [
+  "Dank je dat je het me vertelt. Hoe je je voelt over eten en over je lichaam is belangrijk, en je hoeft er niet alleen mee te zitten. Je huisarts kan ook helpen."
+ ],
  "safety_grownup": [
   "Vertel het aan een volwassene bij wie je je veilig voelt. Dat kan een juf of meester zijn, een begeleider, iemand uit je familie, of je mama of papa als je je bij hen veilig voelt."
+ ],
+ "safety_grownup_adult": [
+  "Je hoeft dit niet alleen te dragen. Praat met iemand die je vertrouwt – een vriend, iemand uit je familie of je huisarts."
  ],
  "safety_heard": [
   "Dank je dat je het me vertelt. Het was heel goed dat je het zei. Het is niet jouw schuld."
  ],
+ "safety_heard_adult": [
+  "Dank je dat je het me vertelt. Er was moed voor nodig om dat te zeggen, en het is niet jouw schuld."
+ ],
  "safety_helpline": [
   "Je kunt ook {name} bellen op {number}. Dat is gratis, en ze luisteren daar naar kinderen."
  ],
+ "safety_helpline_adult": [
+  "Je kunt ook {name} bellen op {number}. Ze zijn er om naar je te luisteren."
+ ],
  "safety_later": [
   "We stoppen nu met de les. Je kunt er terugkomen wanneer je maar wilt."
+ ],
+ "safety_later_adult": [
+  "We stoppen hier voor nu. Je kunt terugkomen wanneer je wilt."
  ],
  "safety_self_harm": [
   "Dank je dat je het me vertelt. Ik ben blij dat je het zei. Jij doet ertoe, en je hoeft dit niet alleen te dragen."

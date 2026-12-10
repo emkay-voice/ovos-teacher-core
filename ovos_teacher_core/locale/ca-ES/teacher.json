@@ -491,17 +491,35 @@
  "safety_danger": [
   "Si ara mateix estàs en perill, truca al {emergency}."
  ],
+ "safety_eating": [
+  "Gràcies per explicar-m'ho. Com et sents amb el menjar i amb el teu cos és important, i no és una cosa que hagis de portar sol. No és culpa teva."
+ ],
+ "safety_eating_adult": [
+  "Gràcies per explicar-m'ho. Com et sents amb el menjar i amb el teu cos és important, i no ho has d'afrontar sol. El teu metge també et pot ajudar."
+ ],
  "safety_grownup": [
   "Explica-ho a un adult amb qui et sentis segur. Pot ser un mestre, un monitor, algú de la teva família, o la teva mare o el teu pare si et sents segur amb ells."
+ ],
+ "safety_grownup_adult": [
+  "No ho has de portar sol. Parla amb algú de confiança – un amic, algú de la teva família o el teu metge."
  ],
  "safety_heard": [
   "Gràcies per explicar-m'ho. Ha estat molt bé que ho diguessis. No és culpa teva."
  ],
+ "safety_heard_adult": [
+  "Gràcies per explicar-m'ho. Has tingut coratge de dir-ho, i no és culpa teva."
+ ],
  "safety_helpline": [
   "També pots trucar a {name} al {number}. És gratuït, i hi són per escoltar els infants."
  ],
+ "safety_helpline_adult": [
+  "També pots trucar a {name} al {number}. Són allà per escoltar-te."
+ ],
  "safety_later": [
   "Parem la classe ara. Hi pots tornar quan vulguis."
+ ],
+ "safety_later_adult": [
+  "Ho deixem aquí de moment. Pots tornar quan vulguis."
  ],
  "safety_self_harm": [
   "Gràcies per explicar-m'ho. M'alegro que ho hagis dit. Tu importes, i no has de portar això tot sol."

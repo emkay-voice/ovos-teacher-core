@@ -491,17 +491,35 @@
  "safety_danger": [
   "Si tu es en danger maintenant, appelle le {emergency}."
  ],
+ "safety_eating": [
+  "Merci de me l'avoir dit. Ce que tu ressens par rapport à la nourriture et à ton corps est important, et tu n'as pas à porter ça tout seul. Ce n'est pas de ta faute."
+ ],
+ "safety_eating_adult": [
+  "Merci de me l'avoir dit. Ce que vous ressentez par rapport à la nourriture et à votre corps est important, et vous n'avez pas à y faire face seul. Votre médecin peut aussi vous aider."
+ ],
  "safety_grownup": [
   "Parles-en à un adulte avec qui tu te sens en sécurité. Ça peut être un maître ou une maîtresse, un animateur, quelqu'un de ta famille, ou ta maman ou ton papa si tu te sens en sécurité avec eux."
+ ],
+ "safety_grownup_adult": [
+  "Vous n'avez pas à porter cela seul. Parlez-en à quelqu'un en qui vous avez confiance – un ami, un proche de votre famille ou votre médecin."
  ],
  "safety_heard": [
   "Merci de me l'avoir dit. C'était vraiment bien de le dire. Ce n'est pas de ta faute."
  ],
+ "safety_heard_adult": [
+  "Merci de me l'avoir dit. Il fallait du courage pour le dire, et ce n'est pas de votre faute."
+ ],
  "safety_helpline": [
   "Tu peux aussi appeler {name} au {number}. C'est gratuit, et ils sont là pour écouter les enfants."
  ],
+ "safety_helpline_adult": [
+  "Vous pouvez aussi appeler {name} au {number}. Ils sont là pour vous écouter."
+ ],
  "safety_later": [
   "On arrête la leçon maintenant. Tu pourras y revenir quand tu veux."
+ ],
+ "safety_later_adult": [
+  "Nous allons nous arrêter là pour le moment. Vous pouvez revenir quand vous voulez."
  ],
  "safety_self_harm": [
   "Merci de me l'avoir dit. Je suis content que tu l'aies dit. Tu comptes, et tu n'as pas à porter ça tout seul."

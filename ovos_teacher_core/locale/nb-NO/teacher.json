@@ -491,17 +491,35 @@
  "safety_danger": [
   "Hvis du er i fare akkurat nå, ring {emergency}."
  ],
+ "safety_eating": [
+  "Takk for at du forteller meg det. Hvordan du har det med mat og med kroppen din er viktig, og det skal du ikke bære alene. Det er ikke din skyld."
+ ],
+ "safety_eating_adult": [
+  "Takk for at du forteller meg det. Hvordan du har det med mat og med kroppen din er viktig, og du skal ikke stå alene med det. Legen din kan også hjelpe."
+ ],
  "safety_grownup": [
   "Fortell det til en voksen du er trygg på. Det kan være en lærer, en ansatt i barnehagen eller på SFO, noen i familien din, eller mamma eller pappa hvis du er trygg på dem."
+ ],
+ "safety_grownup_adult": [
+  "Du skal ikke bære dette alene. Snakk med noen du stoler på – en venn, noen i familien din eller legen din."
  ],
  "safety_heard": [
   "Takk for at du fortalte meg det. Det var veldig bra at du sa det. Det er ikke din skyld."
  ],
+ "safety_heard_adult": [
+  "Takk for at du forteller meg det. Det krevde mot å si det, og det er ikke din skyld."
+ ],
  "safety_helpline": [
   "Du kan også ringe {name} på {number}. Det er gratis, og de er der for å lytte til barn."
  ],
+ "safety_helpline_adult": [
+  "Du kan også ringe {name} på {number}. De er der for å lytte."
+ ],
  "safety_later": [
   "Vi stopper timen nå. Du kan komme tilbake til den når du vil."
+ ],
+ "safety_later_adult": [
+  "Vi stopper her for nå. Du kan komme tilbake når du vil."
  ],
  "safety_self_harm": [
   "Takk for at du fortalte meg det. Jeg er glad for at du sa det. Du er viktig, og du trenger ikke bære dette alene."

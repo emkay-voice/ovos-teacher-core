@@ -118,3 +118,83 @@ def test_skill_answers_a_question_kindly_and_first(skill, monkeypatch):
     skill.said.clear()
     skill.handle_safety_help(Message("x", {"utterance": "I need help"}))
     assert any("grown-up you feel safe with" in line for line in skill.said)
+
+
+# ---- not allowed to eat, won't eat, hates their body (#40) -------------------
+def test_eating_is_heard_and_answered_without_food_talk():
+    s = Safety("en-US", "DK")
+    assert s.heard("I'm not allowed to eat") == "eating"
+    assert s.heard("I hate my body", in_lesson=True) == "eating"
+    assert s.heard("I don't like broccoli", in_lesson=True) is None
+    said = " ".join(x for x, _ in s.response("eating", Renderer("en-US", [])))
+    assert "your body matters" in said and "not your fault" in said
+    assert "BørneTelefonen" in said                       # no eating line in DK: the children's line
+    for word in ("weight", "calories", "diet", "healthy"):
+        assert word not in said.lower()
+
+
+def test_eating_gets_the_eating_line_where_the_country_has_one(monkeypatch):
+    lines = {"countries": {"XX": {"emergency": "112",
+                                  "children": {"name": "Kids Line", "number": "111"},
+                                  "eating": {"name": "Eating Line", "number": "222"}}}}
+    monkeypatch.setattr(safety, "helplines", lambda: lines)
+    said = " ".join(x for x, _ in Safety("en-US", "XX").response("eating", Renderer("en-US", [])))
+    assert "Eating Line" in said and "Kids Line" not in said
+
+
+# ---- a grown-up hears a grown-up's answer (#41) ------------------------------
+ADULT_LINES = {"countries": {"XX": {"emergency": "112",
+                                    "children": {"name": "Kids Line", "number": "111"},
+                                    "adults": {"name": "Talk Line", "number": "333"},
+                                    "adults_self_harm": {"name": "Life Line", "number": "444"}},
+                             "YY": {"emergency": "112", "children": {"name": "Kids Line", "number": "111"}}}}
+
+
+def test_a_grown_up_hears_someone_they_trust_and_a_grown_ups_line(monkeypatch):
+    monkeypatch.setattr(safety, "helplines", lambda: ADULT_LINES)
+    r = Renderer("en-US", [])
+    said = " ".join(x for x, _ in Safety("en-US", "XX").response("hurt", r, grownup=True))
+    assert "Talk Line" in said and "Kids Line" not in said
+    assert "someone you trust" in said and "grown-up you feel safe with" not in said
+    assert "listen to children" not in said and "1 1 2" in said
+    said = " ".join(x for x, _ in Safety("en-US", "XX").response("self_harm", r, grownup=True))
+    assert "Life Line" in said
+
+
+def test_a_grown_up_where_no_grown_ups_line_is_known_gets_the_emergency_number(monkeypatch):
+    monkeypatch.setattr(safety, "helplines", lambda: ADULT_LINES)
+    said = " ".join(x for x, _ in Safety("en-US", "YY").response("hurt", Renderer("en-US", []), grownup=True))
+    assert "Kids Line" not in said and "1 1 2" in said
+
+
+def test_a_child_or_someone_unknown_hears_the_childs_answer(monkeypatch):
+    monkeypatch.setattr(safety, "helplines", lambda: ADULT_LINES)
+    said = " ".join(x for x, _ in Safety("en-US", "XX").response("hurt", Renderer("en-US", [])))
+    assert "Kids Line" in said and "grown-up you feel safe with" in said
+
+
+def test_a_grown_up_learner_in_a_lesson_gets_the_grown_ups_answer(tmp_path, monkeypatch):
+    monkeypatch.setattr(safety, "helplines", lambda: ADULT_LINES)
+    progress = Progress(str(tmp_path / "learners.json"), owner="capitals")
+    r = Renderer("en-US", [join(dirname(dirname(__file__)), "examples", "capitals", "locale")])
+    from ovos_teacher_core import curriculum
+    engine = curriculum.load_levels(Capitals(), join(dirname(dirname(__file__)), "examples", "capitals", "curriculum"))
+    t = Teacher("capitals", {"capitals": engine}, r, AnswerReader("en-US"), progress,
+                safety=Safety("en-US", "XX"))
+    for grade, line in (("a", "Talk Line"), ("g5", "Kids Line")):
+        lesson = Lesson(t, progress.add(f"x{grade}", grade), "capitals")
+        turn = lesson.start()
+        for _ in range(40):
+            if turn.done:
+                break
+            turn = lesson.respond("my partner hits me")
+        assert line in " ".join(turn.lines), grade
+
+
+def test_every_adult_and_eating_line_has_a_source_and_a_date():
+    for code, entry in safety.helplines()["countries"].items():
+        for key in ("adults", "adults_self_harm", "eating"):
+            line = entry.get(key)
+            if line:
+                assert line["name"] and line["number"] and line["source"].startswith("https://"), (code, key)
+                assert line["checked"], (code, key)

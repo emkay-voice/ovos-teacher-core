@@ -240,7 +240,9 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         the emergency number. Nothing about it is kept or logged."""
         r = self._teacher().renderer
         self._board_shown = False
-        for said, board in self.safety().response(kind, r, danger):
+        learner = self.progress.learner() if getattr(self, "progress", None) else None
+        grownup = bool(learner) and learner.get("grade") == "a"
+        for said, board in self.safety().response(kind, r, danger, grownup):
             self.show_board(board)
             self.say(said)
 

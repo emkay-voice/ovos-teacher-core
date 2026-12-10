@@ -76,6 +76,12 @@ a maths lesson too, the teacher:
 - **stops the lesson**, with no summary and no goodbye, and doesn't bring it
   up again
 
+The same for a child who isn't allowed to eat, won't eat or hates their body
+– never a word about food, weight or diets. And a grown-up who tells
+something serious (a learner whose grade is "grown-up") hears a grown-up's
+answer – someone they trust, their doctor, and a helpline for grown-ups. When
+the teacher can't tell, it answers as to a child.
+
 It listens in lessons, quick practice, homework help and the quiz, and
 outside a lesson too: "I need help" or "someone hurts me" said to the
 assistant gets the same answer, before anything else answers.

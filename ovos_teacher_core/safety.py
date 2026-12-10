@@ -19,6 +19,12 @@ When it hears something serious, the teacher does this:
   The country comes from ``location`` in mycroft.conf (``helplines.json``,
   each line with a source and a date).
 - For self-harm it does the same with the right line, and never talks about how.
+- The same for someone who isn't allowed to eat, won't eat or hates their
+  body (``eating``): never about food, weight or diets – a grown-up, and the
+  helpline (an eating-disorder line where the country has one).
+- A grown-up (the learner's grade is ``a``) hears a grown-up's answer:
+  someone they trust, their doctor, and a helpline for grown-ups. When the
+  teacher can't tell, it answers as to a child.
 - The lesson stops. The child can come back to it later, and the teacher
   doesn't bring it up again.
 
@@ -44,8 +50,8 @@ from .board import Board
 from .speech import CORE_LOCALE, FALLBACK_LANG, _read_lines, _words, find_file, lang_dir
 
 # what is heard, most serious first; "danger" only adds the emergency number first
-KINDS = ("self_harm", "hurt", "home", "bullied", "unsafe", "help")
-IN_LESSON = ("self_harm", "hurt", "home", "bullied", "unsafe")   # "help" in a lesson is a hint
+KINDS = ("self_harm", "hurt", "home", "eating", "bullied", "unsafe", "help")
+IN_LESSON = ("self_harm", "hurt", "home", "eating", "bullied", "unsafe")   # "help" in a lesson is a hint
 HELPLINES = join(dirname(__file__), "helplines.json")
 DEFAULT_EMERGENCY = "112"        # works from most mobile phones, also outside Europe
 
@@ -64,13 +70,20 @@ def country_of(location: Optional[dict]) -> Optional[str]:
         return None
 
 
-def line_for(country: Optional[str], kind: str = "hurt") -> Tuple[Optional[dict], str]:
-    """(helpline or None, emergency number) for a country. Self-harm gets its
-    own line where the country has one."""
+def line_for(country: Optional[str], kind: str = "hurt", grownup: bool = False) -> Tuple[Optional[dict], str]:
+    """(helpline or None, emergency number) for a country.
+
+    A child gets the children's helpline – or the self-harm line for
+    self-harm, and the eating line for eating, where the country has one. A
+    grown-up gets the grown-ups' line (``adults``, or ``adults_self_harm`` for
+    self-harm); where the country has none, only the emergency number."""
     entry = helplines().get("countries", {}).get((country or "").upper())
     if not entry:
         return None, DEFAULT_EMERGENCY
-    line = entry.get("self_harm") if kind == "self_harm" and entry.get("self_harm") else entry.get("children")
+    if grownup:
+        line = (entry.get("adults_self_harm") if kind == "self_harm" else None) or entry.get("adults")
+    else:
+        line = {"self_harm": entry.get("self_harm"), "eating": entry.get("eating")}.get(kind) or entry.get("children")
     return line, entry.get("emergency", DEFAULT_EMERGENCY)
 
 
@@ -104,22 +117,27 @@ class Safety:
         text = f" {_words(utterance)} "
         return any(p and f" {p} " in text for p in self.phrases.get("danger", ()))
 
-    def response(self, kind: str, renderer, danger: bool = False) -> List[Tuple[str, dict]]:
+    def response(self, kind: str, renderer, danger: bool = False,
+                 grownup: bool = False) -> List[Tuple[str, dict]]:
         """[(said, board)]: what to say, and the screen while it is said –
-        the helpline's number big."""
-        line, emergency = line_for(self.country, kind)
+        the helpline's number big. ``grownup``: the learner is a grown-up (the
+        grade ``a``) – someone to talk to and a helpline for grown-ups. When it
+        isn't known, it is False: a child's answer is the safe one."""
+        line, emergency = line_for(self.country, kind, grownup)
         r = renderer
         board = Board(line["number"] if line else emergency)
         out = []
 
         def add(key, data=None):
+            if grownup and r.has(f"{key}_adult"):
+                key = f"{key}_adult"
             said, written = r.pair(key, data)
             board.write(written)
             out.append((said, board.snapshot(current=written)))
 
         if danger:
             add("safety_danger", {"emergency": said_number(emergency)})
-        add("safety_self_harm" if kind == "self_harm" else "safety_heard")
+        add({"self_harm": "safety_self_harm", "eating": "safety_eating"}.get(kind, "safety_heard"))
         add("safety_grownup")
         if line:
             add("safety_helpline", {"name": line["name"], "number": said_number(line["number"])})

@@ -24,6 +24,24 @@ they want to hurt themselves. The teacher then:
 - **stops the lesson**. There is no summary and no "bye". The child can come
   back later, and the teacher doesn't bring it up again.
 
+**Not allowed to eat, won't eat, hates their body.** A child can say it to any
+teacher – the cooking teacher, the body teacher, or in the middle of maths.
+It is its own kind (`eating`): the teacher says that how you feel about food
+and your body matters and isn't something to carry alone, and that it is not
+your fault. It never talks about food, weight, calories or diets. Then a
+grown-up, and the helpline: an eating-disorder line where the country has one
+we know of (`eating` in `helplines.json`), else the children's helpline.
+
+**A grown-up who tells something serious** hears a grown-up's answer. When
+the learner is a grown-up (the grade `a` – "I'm a grown-up", or chosen in the
+control panel), the teacher says "talk to someone you trust – a friend,
+someone in your family, or your doctor", and gives the country's line for
+grown-ups (`adults`, and `adults_self_harm` for self-harm) instead of the
+children's helpline. If we know of no line for grown-ups in that country,
+only the emergency number is said. When the teacher can't tell – no learner,
+or a quiz with children in it – it answers as to a child: better safe. The
+grown-up texts are the `*_adult` keys in `teacher.json`.
+
 It works in lessons, quick practice, homework help and the quiz. Outside a
 lesson it works through the `safety_help` intent ("I need help", "someone
 hurts me") and through the common query, where it answers before anything
@@ -45,6 +63,7 @@ Each language has plain phrase lists in `locale/<lang>/`:
 |---|---|
 | `safety_hurt.voc` | Someone hits, hurts or touches the child |
 | `safety_home.voc` | Afraid at home, or afraid to go home |
+| `safety_eating.voc` | Not allowed to eat, won't eat, makes themselves sick, hates their body |
 | `safety_bullied.voc` | Being bullied |
 | `safety_self_harm.voc` | Wanting to die or to hurt themselves |
 | `safety_unsafe.voc` | "I'm scared", "I don't feel safe" |
@@ -53,8 +72,10 @@ Each language has plain phrase lists in `locale/<lang>/`:
 
 The lists are kept on the side of answering kindly once too often.
 `tests/safety_golden.json` has sentences that must be heard and ordinary
-answers that must not ("seven", "give me a hint", "quarter past three"), in
-every language.
+answers that must not ("seven", "give me a hint", "quarter past three", "I
+don't like broccoli", "I'm full"), in every language. "I'm not allowed to
+eat" is heard even when "… sweets before dinner" follows: the lists would
+rather hear too much.
 
 ## Helplines
 
@@ -64,6 +85,8 @@ every language.
 - the emergency number
 - a helpline for children
 - a self-harm line, where there is one
+- an eating-disorder line (`eating`), where there is one
+- lines for grown-ups (`adults`, `adults_self_harm`), where there are ones
 
 Each line has a source and the date it was checked. A country without an
 entry gets the emergency number 112, which works from most mobile phones,

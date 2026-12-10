@@ -491,17 +491,35 @@
  "safety_danger": [
   "Se estás en perigo agora mesmo, chama ao {emergency}."
  ],
+ "safety_eating": [
+  "Grazas por contarmo. Como te sentes coa comida e co teu corpo é importante, e non é algo que teñas que levar ti só. Non é culpa túa."
+ ],
+ "safety_eating_adult": [
+  "Grazas por contarmo. Como te sentes coa comida e co teu corpo é importante, e non tes que enfrontalo só. O teu médico tamén pode axudarte."
+ ],
  "safety_grownup": [
   "Cóntallo a un adulto co que te sintas seguro. Pode ser un mestre, un monitor, alguén da túa familia, ou a túa nai ou o teu pai se te sentes seguro con eles."
+ ],
+ "safety_grownup_adult": [
+  "Non tes que levar isto só. Fala con alguén de confianza – un amigo, alguén da túa familia ou o teu médico."
  ],
  "safety_heard": [
   "Grazas por contármolo. Estivo moi ben que o dixeses. Non é culpa túa."
  ],
+ "safety_heard_adult": [
+  "Grazas por contarmo. Fixo falta valor para dicilo, e non é culpa túa."
+ ],
  "safety_helpline": [
   "Tamén podes chamar a {name} ao {number}. É de balde, e están aí para escoitar aos nenos."
  ],
+ "safety_helpline_adult": [
+  "Tamén podes chamar a {name} ao {number}. Están aí para escoitarte."
+ ],
  "safety_later": [
   "Paramos a clase agora. Podes volver cando queiras."
+ ],
+ "safety_later_adult": [
+  "Deixámolo aquí polo de agora. Podes volver cando queiras."
  ],
  "safety_self_harm": [
   "Grazas por contármolo. Alégrome de que o dixeses. Ti importas, e non tes que cargar con isto só."

@@ -491,17 +491,35 @@
  "safety_danger": [
   "Se estás em perigo agora mesmo, liga {emergency}."
  ],
+ "safety_eating": [
+  "Obrigado por me contares. O que sentes em relação à comida e ao teu corpo é importante, e não é algo que tenhas de carregar sozinho. Não é culpa tua."
+ ],
+ "safety_eating_adult": [
+  "Obrigado por me contar. O que sente em relação à comida e ao seu corpo é importante, e não tem de enfrentar isto sozinho. O seu médico também pode ajudar."
+ ],
  "safety_grownup": [
   "Conta a um adulto com quem te sintas seguro. Pode ser um professor, um educador, alguém da tua família, ou a tua mãe ou o teu pai se te sentires seguro com eles."
+ ],
+ "safety_grownup_adult": [
+  "Não tem de carregar isto sozinho. Fale com alguém em quem confia – um amigo, alguém da sua família ou o seu médico."
  ],
  "safety_heard": [
   "Obrigado por me contares. Foi muito bom teres dito. Não é culpa tua."
  ],
+ "safety_heard_adult": [
+  "Obrigado por me contar. Foi preciso coragem para o dizer, e não é culpa sua."
+ ],
  "safety_helpline": [
   "Também podes ligar para {name}, para o {number}. É gratuito, e estão lá para ouvir as crianças."
  ],
+ "safety_helpline_adult": [
+  "Também pode ligar para {name} através do {number}. Estão lá para ouvir."
+ ],
  "safety_later": [
   "Paramos a aula agora. Podes voltar quando quiseres."
+ ],
+ "safety_later_adult": [
+  "Vamos parar aqui por agora. Pode voltar sempre que quiser."
  ],
  "safety_self_harm": [
   "Obrigado por me contares. Fico contente por teres dito. Tu importas, e não tens de carregar isto sozinho."
