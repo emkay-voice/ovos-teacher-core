@@ -145,6 +145,15 @@
  "catalog_offline_again": [
   "Now I'm local only again."
  ],
+ "catalog_suggest": [
+  "Would you like the teacher – {subject} – to explain it more deeply and show it on the board?"
+ ],
+ "catalog_suggest_fetch": [
+  "There's a teacher who can explain it more deeply and show it on the board – {subject}. It isn't fetched yet. Shall I fetch it?"
+ ],
+ "catalog_suggest_fetch_offline": [
+  "There's a teacher who can explain it more deeply and show it on the board – {subject}. It has to be fetched from the internet, and I'm set to local only right now. May I go online for a moment and fetch it?"
+ ],
  "chose_other": [
   "That's a good thought. Here's what we know."
  ],

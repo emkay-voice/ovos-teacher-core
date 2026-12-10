@@ -143,6 +143,15 @@
  "catalog_offline_again": [
   "Jetzt bin ich wieder nur lokal."
  ],
+ "catalog_suggest": [
+  "Soll der Lehrer – {subject} – das genauer erklären und an der Tafel zeigen?"
+ ],
+ "catalog_suggest_fetch": [
+  "Es gibt einen Lehrer, der das genauer erklären und an der Tafel zeigen kann – {subject}. Er ist noch nicht geladen. Soll ich ihn holen?"
+ ],
+ "catalog_suggest_fetch_offline": [
+  "Es gibt einen Lehrer, der das genauer erklären und an der Tafel zeigen kann – {subject}. Er muss aus dem Internet geholt werden, und ich bin gerade auf nur lokal gestellt. Darf ich kurz online gehen und ihn holen?"
+ ],
  "chose_other": [
   "Das ist ein guter Gedanke. Das wissen wir darüber."
  ],

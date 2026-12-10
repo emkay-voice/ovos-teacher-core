@@ -85,6 +85,38 @@ The pipeline handles it itself (`ovos-teacher-pipeline.missing`):
 A device where nothing answers `ovos.teacher.load` or `ovos.local_only.status`
 (within `wait_reply`, 1 s) is treated as having neither: the teacher is offered.
 
+## After another skill's answer
+
+When common query answers a question with another skill – Wikipedia, Wikidata
+– and the question is on a teacher's topic, the pipeline offers that teacher
+when the answer is done (`ovos.intent.matched` with `question:action…`, then
+`ovos.utterance.handled`):
+
+- **Here**: *"Would you like the teacher – AI – to explain it more deeply and
+  show it on the board?"* Yes sends it an `explain` request on that topic.
+- **Installed, not loaded**: the same question. Yes loads it (*"One moment
+  …"*) and it explains.
+- **Not installed**: *"There's a teacher who can explain it more deeply and
+  show it on the board – AI. It isn't fetched yet. Shall I fetch it?"* (local
+  only: it asks to go online). Yes fetches it, and it explains.
+
+To tell "installed" from "not installed" without loading anything, the
+pipeline asks `ovos.teacher.load` with `"check": true`: a device that puts
+teachers off answers `{"status": "installed"}` and loads nothing.
+
+So it doesn't nag:
+
+- only after a common query answer, and never after a teacher's own (it offers
+  practice itself)
+- at most once per teacher and topic a day (`SUGGEST_AGAIN`), and never while
+  another offer is open
+- a guarded teacher only when it is here and turned on
+- a topic phrase of at least four letters (`MIN_SUGGEST_TOPIC`): "what is
+  healthy food" doesn't bring the cooking teacher in on "food"
+- golden questions both ways in `tests/test_catalog.py`
+
+Turned off with `"suggest": false` in the pipeline's config.
+
 ## Settings
 
 In the pipeline's config (`intents.ovos-teacher-pipeline`):
@@ -93,12 +125,13 @@ In the pipeline's config (`intents.ovos-teacher-pipeline`):
 |---|---|---|
 | `catalog` | `true` | use the catalogue |
 | `wait_reply` | `1.0` | seconds the device has to answer `ovos.teacher.load` and `ovos.local_only.status` |
+| `suggest` | `true` | offer a teacher after another skill answered a question on its topic |
 
 ## The texts
 
 `catalog_*` in `teacher.json`, in all 14 languages: `catalog_guarded`,
 `catalog_loading`, `catalog_off`, `catalog_offer`, `catalog_offer_offline`,
 `catalog_declined`, `catalog_cant_go_online`, `catalog_fetching`,
-`catalog_fetch_failed`, `catalog_offline_again`. `{subject}` is the subject's
+`catalog_fetch_failed`, `catalog_offline_again`, `catalog_suggest`, `catalog_suggest_fetch`, `catalog_suggest_fetch_offline`. `{subject}` is the subject's
 first name in `subject.voc`, always after a dash so it fits "maths" as well as
 "about the body".

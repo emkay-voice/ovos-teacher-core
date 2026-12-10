@@ -143,6 +143,15 @@
  "catalog_offline_again": [
   "Ora sono di nuovo solo locale."
  ],
+ "catalog_suggest": [
+  "Vuoi che l'insegnante – {subject} – lo spieghi più a fondo e lo mostri alla lavagna?"
+ ],
+ "catalog_suggest_fetch": [
+  "C'è un insegnante che può spiegarlo più a fondo e mostrarlo alla lavagna – {subject}. Non è ancora scaricato. Lo scarico?"
+ ],
+ "catalog_suggest_fetch_offline": [
+  "C'è un insegnante che può spiegarlo più a fondo e mostrarlo alla lavagna – {subject}. Va scaricato da internet, e ora sono impostato su solo locale. Posso andare online un momento per scaricarlo?"
+ ],
  "chose_other": [
   "È un buon pensiero. Ecco cosa sappiamo."
  ],

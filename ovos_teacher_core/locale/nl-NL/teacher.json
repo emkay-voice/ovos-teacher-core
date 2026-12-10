@@ -143,6 +143,15 @@
  "catalog_offline_again": [
   "Nu ben ik weer alleen lokaal."
  ],
+ "catalog_suggest": [
+  "Wil je dat de leraar – {subject} – het uitgebreider uitlegt en op het bord laat zien?"
+ ],
+ "catalog_suggest_fetch": [
+  "Er is een leraar die het uitgebreider kan uitleggen en op het bord kan laten zien – {subject}. Die is nog niet opgehaald. Zal ik hem ophalen?"
+ ],
+ "catalog_suggest_fetch_offline": [
+  "Er is een leraar die het uitgebreider kan uitleggen en op het bord kan laten zien – {subject}. Die moet van internet worden gehaald, en ik sta nu op alleen lokaal. Mag ik even online gaan om hem op te halen?"
+ ],
  "chose_other": [
   "Dat is een goede gedachte. Dit is wat we weten."
  ],

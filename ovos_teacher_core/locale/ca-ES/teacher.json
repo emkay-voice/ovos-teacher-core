@@ -143,6 +143,15 @@
  "catalog_offline_again": [
   "Ja torno a estar en mode només local."
  ],
+ "catalog_suggest": [
+  "Vols que el professor – {subject} – ho expliqui més a fons i ho mostri a la pissarra?"
+ ],
+ "catalog_suggest_fetch": [
+  "Hi ha un professor que ho pot explicar més a fons i mostrar-ho a la pissarra – {subject}. Encara no està baixat. El baixo?"
+ ],
+ "catalog_suggest_fetch_offline": [
+  "Hi ha un professor que ho pot explicar més a fons i mostrar-ho a la pissarra – {subject}. S'ha de baixar d'internet, i ara estic en mode només local. Puc connectar-me un moment per baixar-lo?"
+ ],
  "chose_other": [
   "És una bona idea. Això és el que sabem."
  ],

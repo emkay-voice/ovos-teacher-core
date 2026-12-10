@@ -143,6 +143,15 @@
  "catalog_offline_again": [
   "Já estou outra vez só em modo local."
  ],
+ "catalog_suggest": [
+  "Queres que o professor – {subject} – explique isso com mais pormenor e o mostre no quadro?"
+ ],
+ "catalog_suggest_fetch": [
+  "Há um professor que pode explicar isso com mais pormenor e mostrá-lo no quadro – {subject}. Ainda não está descarregado. Queres que o descarregue?"
+ ],
+ "catalog_suggest_fetch_offline": [
+  "Há um professor que pode explicar isso com mais pormenor e mostrá-lo no quadro – {subject}. Tem de ser descarregado da internet, e agora estou em modo só local. Posso ligar-me um momento para o descarregar?"
+ ],
  "chose_other": [
   "É uma boa ideia. Isto é o que sabemos."
  ],

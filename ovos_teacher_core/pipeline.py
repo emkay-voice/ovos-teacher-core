@@ -81,6 +81,8 @@ WAIT_REPLY = 1.0          # s: how long the device has to answer ovos.teacher.lo
 OFFER_TIME = 60           # s: how long "shall I fetch it?" waits for yes or no
 ASK_AGAIN_TIME = 5 * 60   # s: a question is asked again if its teacher is ready within this
 INSTALL_TIME = 4 * 60     # s: how long fetching a teacher may take
+MIN_SUGGEST_TOPIC = 4     # letters: a shorter topic phrase in a question offers no teacher
+SUGGEST_AGAIN = 24 * 3600 # s: a teacher is offered for a topic at most once in this
 
 
 # ---- the phrases -------------------------------------------------------------
@@ -332,6 +334,11 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
         self.waiting: Dict[str, List[Tuple[float, object]]] = {}  # teacher_id -> questions to ask again
         self.wait_reply = float(self.config.get("wait_reply", WAIT_REPLY))
         self.use_catalog = bool(self.config.get("catalog", True))
+        # after another skill answered a question on a teacher's topic: offer
+        # the teacher, to explain it deeper and show it (docs/catalog.md)
+        self.suggest = bool(self.config.get("suggest", True))
+        self.answered: Dict[str, dict] = {}                # session -> a common query answer going on
+        self.suggested: Dict[Tuple[str, str], float] = {}  # (teacher_id, topic) -> when offered
         if self.bus is not None and hasattr(self.bus, "on"):
             self.bus.on("ovos.teacher.announce", self.handle_announce)
             self.bus.on("ovos.teacher.gone", self.handle_gone)
@@ -339,6 +346,8 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
             self.bus.on(MISSING, self.handle_missing)
             self.bus.on(FETCH, self.handle_fetch)
             self.bus.on(DECLINE, self.handle_decline)
+            self.bus.on("ovos.intent.matched", self.handle_matched)
+            self.bus.on("ovos.utterance.handled", self.handle_handled)
             self.ping()
 
     # ---- the teachers tell what they teach ---------------------------------
@@ -352,8 +361,10 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
         tid = message.data.get("teacher_id")
         now = time.time()
         for t, asked in self.waiting.pop(tid, []):
+            # the question again (recognizer_loop:utterance), or – after
+            # "shall the teacher explain it deeper?" – the teacher's explanation
             if now - t <= ASK_AGAIN_TIME and Message is not None:
-                self.bus.emit(Message("recognizer_loop:utterance", dict(asked.data), dict(asked.context or {})))
+                self.bus.emit(Message(asked.msg_type, dict(asked.data), dict(asked.context or {})))
 
     def handle_gone(self, message):
         self.registry.forget(message.data.get("teacher_id", ""))
@@ -520,10 +531,21 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
             return None
         for utt in utterances:
             said = self._yes_no(utt, lang)
-            if said:
-                return IntentHandlerMatch(match_type=FETCH if said == "yes" else DECLINE,
-                                          skill_id=PIPELINE_ID, utterance=utt,
-                                          match_data=dict(offer["data"], answer=utt))
+            if not said:
+                continue
+            data = dict(offer["data"], answer=utt)
+            if said == "yes" and offer.get("status") == "here":
+                # a teacher that is here explains it
+                tid = data["teacher_id"]
+                if tid in self.registry.teachers:
+                    return self._match(tid, "explain", data.get("utterance", ""), lang,
+                                       topic=data.get("topic", ""))
+                return None
+            if said == "yes" and offer.get("status") == "installed":
+                return IntentHandlerMatch(match_type=MISSING, skill_id=PIPELINE_ID, utterance=utt,
+                                          match_data=data)     # loaded, then it explains
+            return IntentHandlerMatch(match_type=FETCH if said == "yes" else DECLINE,
+                                      skill_id=PIPELINE_ID, utterance=utt, match_data=data)
         return None          # something else was said: the offer is dropped
 
     # ---- the handlers ---------------------------------------------------------
@@ -566,10 +588,16 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
         self.bus.emit(Message("mycroft.skill.handler.complete", {"name": message.msg_type}, ctx))
 
     def _asked(self, data: dict, message):
-        """The question as it was asked, to ask again when its teacher is here."""
+        """The question as it was asked, to ask again when its teacher is here –
+        or, after "shall the teacher explain it deeper?", the teacher's explanation."""
+        ctx = dict(getattr(message, "context", None) or {})
+        if data.get("explain"):
+            tid = data.get("teacher_id", "")
+            return Message(f"ovos.teacher.{tid}.request",
+                           {"mode": "explain", "topic": data.get("topic", ""), "teacher_id": tid,
+                            "utterance": data.get("utterance", ""), "lang": data.get("lang")}, ctx)
         return Message("recognizer_loop:utterance", {"utterances": [data.get("utterance", "")],
-                                                     "lang": data.get("lang")},
-                       dict(getattr(message, "context", None) or {}))
+                                                     "lang": data.get("lang")}, ctx)
 
     def _wait_for(self, tid: str, data: dict, message):
         self.waiting.setdefault(tid, []).append((time.time(), self._asked(data, message)))
@@ -639,3 +667,83 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
                 self._ask("ovos.local_only", {"enabled": True}, message)
                 self._say(message, "catalog_offline_again", said, lang)
             self._done(message)
+
+    # ---- after another skill's answer: a teacher can go deeper ------------------
+    #
+    # A question common query answered (Wikipedia, Wikidata …) on a topic a
+    # teacher has: when the answer is done, the pipeline offers the teacher –
+    # "Would you like the teacher – astronomy – to explain it more deeply and
+    # show it on the board?" – once per topic a day. Not after a teacher's own
+    # answer, never a guarded teacher that isn't here and turned on.
+    def handle_matched(self, message):
+        """``ovos.intent.matched``: remember a common query answer by another skill."""
+        if not self.suggest:
+            return
+        data = message.data or {}
+        if not str(data.get("intent_name", "")).startswith("question:action"):
+            return
+        if data.get("skill_id") in {t.get("skill_id") for t in self.registry.teachers.values()}:
+            return            # a teacher answered itself, and offers practice itself
+        self.answered[self._session(message)] = {"utterance": data.get("utterance") or "",
+                                                 "lang": data.get("lang") or "", "t": time.time()}
+
+    def handle_handled(self, message):
+        """``ovos.utterance.handled``: the answer is done – offer a teacher if one fits."""
+        sid = self._session(message)
+        asked = self.answered.pop(sid, None)
+        if not asked or time.time() - asked["t"] > 120 or sid in self.offers:
+            return
+        found = self.teacher_for(asked["utterance"], asked["lang"])
+        if not found:
+            return
+        tid, topic, here = found
+        key = (tid, normalize(topic))
+        if time.time() - self.suggested.get(key, 0) < SUGGEST_AGAIN:
+            return
+        lang = asked["lang"]
+        data = {"teacher_id": tid, "topic": topic, "utterance": asked["utterance"], "lang": lang,
+                "explain": True}
+        if here:
+            status, line = "here", "catalog_suggest"
+            said = {"subject": self.registry.subject_name(tid, lang)}
+        else:
+            _, entry, said = self._entry(data)
+            state = self._ask("ovos.teacher.load", {"teacher_id": tid, "skill_id": entry.get("skill_id"),
+                                                    "package": entry.get("package"), "check": True},
+                              message) or {}
+            if state.get("status") == "loaded":
+                return        # here, but turned off
+            if state.get("status") in ("installed", "loading"):
+                status, line = "installed", "catalog_suggest"
+            else:
+                local = self._ask("ovos.local_only.status", {}, message) or {}
+                data["local_only"] = bool(local.get("enabled"))
+                status = "missing"
+                line = "catalog_suggest_fetch_offline" if data["local_only"] else "catalog_suggest_fetch"
+        self.suggested[key] = time.time()
+        self.offers[sid] = {"t": time.time(), "data": data, "status": status}
+        self._say(message, line, said, lang, expect_response=True)
+
+    def teacher_for(self, utterance: str, lang: str) -> Optional[Tuple[str, str, bool]]:
+        """The teacher whose topic is in ``utterance``: ``(teacher_id, topic
+        phrase, is here)`` – a teacher that is here wins a tie; a guarded one
+        that isn't here never comes up."""
+        here_tables = {t: self.registry._lang(self.registry.teachers[t], lang)
+                       for t in self.registry.in_lang(lang)}
+        away = {t: e for t, e in (self.catalog(lang).items() if self.use_catalog else [])
+                if t not in self.registry.teachers and not e.get("guarded")}
+        here_ids, _, here_score = best_of(utterance, here_tables, self.registry.in_lang(lang))
+        away_ids, _, away_score = best_of(utterance, away, sorted(away))
+        if here_ids and here_score >= away_score:
+            tid, table, here = here_ids[0], here_tables[here_ids[0]], True
+        elif away_ids:
+            tid, table, here = away_ids[0], away[away_ids[0]], False
+        else:
+            return None
+        from .speech import found
+        phrases = {"t": [p for ps in (table.get("topics") or {}).values() for p in ps] + (table.get("subject") or [])}
+        hits = found(normalize(utterance), phrases)
+        topic = max((h[2] for h in hits), key=len) if hits else ""
+        if len(topic) < MIN_SUGGEST_TOPIC:
+            return None       # "mad", "ai": too short to be sure the question is about it
+        return tid, topic, here

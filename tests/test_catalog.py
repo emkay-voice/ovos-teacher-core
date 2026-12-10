@@ -218,3 +218,121 @@ def test_only_a_sentence_surely_about_learning_brings_in_a_missing_teacher(utter
 def test_a_learning_sentence_does(utterance, lang, tid):
     m = Device().p.match_high([utterance], lang)
     assert m and m.match_type == MISSING and m.match_data["teacher_id"] == tid
+
+
+# ---- after another skill's answer: a teacher can go deeper --------------------
+def _answered(d, utterance, lang="da-DK", skill_id="ovos-skill-wikipedia.openvoiceos", intent=None):
+    """Common query answered `utterance` with `skill_id`, and the answer is done."""
+    d.bus.emit(Message("ovos.intent.matched", {"skill_id": skill_id, "utterance": utterance, "lang": lang,
+                                               "intent_name": intent or f"question:action.{skill_id}"}))
+    d.bus.emit(Message("ovos.utterance.handled", {}))
+
+
+def _explained(d):
+    got = []
+    d.bus.on("ovos.teacher.ai.request", lambda m: got.append(m.data))
+    return got
+
+
+def test_after_wikipedia_a_missing_teacher_is_offered_and_explains_when_fetched():
+    d = Device()
+    explained = _explained(d)
+    _answered(d, "hvad er kunstig intelligens")
+    assert d.keys() == ["catalog_suggest_fetch"] and d.said[0][2] is True
+    m = d.p.match_high(["ja"], "da-DK")
+    assert m.match_type == FETCH
+    d.run(m)
+    assert d.sent == [("pip", ["ovos-skill-ai-teacher"])]
+    d.bus.emit(Message("ovos.teacher.announce", {"teacher_id": "ai", "skill_id": "ai.test",
+                                                 "langs": {"da-DK": {"subject": ["kunstig intelligens"], "topics": {}}}}))
+    # not the question again (Wikipedia answered that) – the teacher's explanation
+    assert d.asked_again == []
+    assert explained and explained[0]["mode"] == "explain" and explained[0]["topic"] == "kunstig intelligens"
+
+
+def test_an_installed_teacher_not_loaded_yet_is_loaded_and_explains():
+    d = Device(load="loading")
+    explained = _explained(d)
+    _answered(d, "hvad er kunstig intelligens")
+    assert d.keys() == ["catalog_suggest"] and d.sent == []
+    m = d.p.match_high(["ja tak"], "da-DK")
+    assert m.match_type == MISSING
+    d.run(m)
+    assert d.keys()[-1] == "catalog_loading"
+    d.bus.emit(Message("ovos.teacher.announce", {"teacher_id": "ai", "skill_id": "ai.test",
+                                                 "langs": {"da-DK": {"subject": ["kunstig intelligens"], "topics": {}}}}))
+    assert explained and explained[0]["mode"] == "explain"
+
+
+def test_a_teacher_that_is_here_is_offered_and_explains_on_yes():
+    d = Device()
+    d.p.registry.announce({"teacher_id": "ai", "skill_id": "ai.test", "langs": {"da-DK": {
+        "subject": ["kunstig intelligens"], "topics": {"llm": ["sprogmodeller"]}}}})
+    _answered(d, "hvad er sprogmodeller egentlig")
+    assert d.keys() == ["catalog_suggest"] and "kunstig intelligens" in d.said[0][1]
+    m = d.p.match_high(["ja"], "da-DK")
+    assert m.match_type == "ovos.teacher.ai.request"
+    assert m.match_data["mode"] == "explain" and m.match_data["topic"] == "sprogmodeller"
+
+
+def test_no_offer_after_a_teachers_own_answer_or_another_kind_of_match():
+    d = Device()
+    d.p.registry.announce({"teacher_id": "ai", "skill_id": "ai.test", "langs": {"da-DK": {
+        "subject": ["kunstig intelligens"], "topics": {}}}})
+    _answered(d, "hvad er kunstig intelligens", skill_id="ai.test")       # the teacher answered
+    _answered(d, "hvad er kunstig intelligens", intent="ovos-skill-x:some.intent")
+    assert d.said == []
+
+
+def test_a_topic_is_offered_once_a_day():
+    d = Device()
+    _answered(d, "hvad er kunstig intelligens")
+    d.p.match_high(["nej tak"], "da-DK")
+    _answered(d, "hvad er kunstig intelligens")
+    assert d.keys() == ["catalog_suggest_fetch"]
+
+
+def test_a_guarded_teacher_that_isnt_here_is_never_offered_after_an_answer():
+    d = Device()
+    _answered(d, "hvad er hjernen")
+    _answered(d, "hvordan virker kroppen")
+    assert d.said == []
+
+
+def test_local_only_says_it_must_be_fetched_from_the_internet():
+    d = Device(local_only=True)
+    _answered(d, "hvad er kunstig intelligens")
+    assert d.keys() == ["catalog_suggest_fetch_offline"]
+
+
+def test_it_can_be_turned_off():
+    d = Device()
+    d.p.suggest = False
+    _answered(d, "hvad er kunstig intelligens")
+    assert d.said == []
+
+
+@pytest.mark.parametrize("utterance,lang", [
+    # golden: questions that must not bring a teacher in after the answer
+    ("hvem er danmarks statsminister", "da-DK"),
+    ("hvor høj er eiffeltårnet", "da-DK"),
+    ("hvad er vejret i morgen", "da-DK"),
+    ("hvad er sund mad", "da-DK"),                # "mad" is too short to be sure
+    ("hvad er ai", "da-DK"),
+    ("who is the president of france", "en-US"),
+    ("how tall is mount everest", "en-US"),
+    ("when was the eiffel tower built", "en-US"),
+])
+def test_golden_no_teacher_for(utterance, lang):
+    assert Device().p.teacher_for(utterance, lang) is None
+
+
+@pytest.mark.parametrize("utterance,lang,tid", [
+    # golden: questions a teacher can go deeper on
+    ("hvad er kunstig intelligens", "da-DK", "ai"),
+    ("hvad er en brøk", "da-DK", "math"),
+    ("what is a fraction", "en-US", "math"),
+    ("what is copyright", "en-US", "copyright"),
+])
+def test_golden_teacher_for(utterance, lang, tid):
+    assert Device().p.teacher_for(utterance, lang)[0] == tid

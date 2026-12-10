@@ -143,6 +143,15 @@
  "catalog_offline_again": [
   "Nu är jag bara lokal igen."
  ],
+ "catalog_suggest": [
+  "Vill du att läraren – {subject} – förklarar det grundligare och visar det på tavlan?"
+ ],
+ "catalog_suggest_fetch": [
+  "Det finns en lärare som kan förklara det grundligare och visa det på tavlan – {subject}. Den är inte hämtad än. Ska jag hämta den?"
+ ],
+ "catalog_suggest_fetch_offline": [
+  "Det finns en lärare som kan förklara det grundligare och visa det på tavlan – {subject}. Den måste hämtas från internet, och jag är inställd på bara lokalt just nu. Får jag gå online en stund och hämta den?"
+ ],
  "chose_other": [
   "Det är en bra tanke. Så här vet vi."
  ],

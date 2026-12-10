@@ -143,6 +143,15 @@
  "catalog_offline_again": [
   "Me revoilà en mode local uniquement."
  ],
+ "catalog_suggest": [
+  "Veux-tu que le professeur – {subject} – l'explique plus en détail et le montre au tableau ?"
+ ],
+ "catalog_suggest_fetch": [
+  "Il y a un professeur qui peut l'expliquer plus en détail et le montrer au tableau – {subject}. Il n'est pas encore téléchargé. Je le télécharge ?"
+ ],
+ "catalog_suggest_fetch_offline": [
+  "Il y a un professeur qui peut l'expliquer plus en détail et le montrer au tableau – {subject}. Il faut le télécharger depuis internet, et je suis en mode local uniquement. Je peux me connecter un instant pour le télécharger ?"
+ ],
  "chose_other": [
   "C'est une bonne idée. Voilà ce qu'on sait."
  ],

@@ -143,6 +143,15 @@
  "catalog_offline_again": [
   "Berriro tokian bakarrik nago."
  ],
+ "catalog_suggest": [
+  "Nahi duzu irakasleak – {subject} – sakonago azaltzea eta arbelean erakustea?"
+ ],
+ "catalog_suggest_fetch": [
+  "Badago sakonago azaldu eta arbelean erakuts dezakeen irakasle bat – {subject}. Oraindik ez dago deskargatuta. Deskargatuko dut?"
+ ],
+ "catalog_suggest_fetch_offline": [
+  "Badago sakonago azaldu eta arbelean erakuts dezakeen irakasle bat – {subject}. Internetetik deskargatu behar da, eta orain tokian bakarrik moduan nago. Une batez konektatu eta deskargatu dezaket?"
+ ],
  "chose_other": [
   "Ideia ona da. Hau dakigu."
  ],

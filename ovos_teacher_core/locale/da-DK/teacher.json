@@ -145,6 +145,15 @@
  "catalog_offline_again": [
   "Nu er jeg kun lokal igen."
  ],
+ "catalog_suggest": [
+  "Vil du have, at læreren – {subject} – forklarer det grundigere og viser det på tavlen?"
+ ],
+ "catalog_suggest_fetch": [
+  "Der er en lærer, der kan forklare det grundigere og vise det på tavlen – {subject}. Den er ikke hentet endnu. Skal jeg hente den?"
+ ],
+ "catalog_suggest_fetch_offline": [
+  "Der er en lærer, der kan forklare det grundigere og vise det på tavlen – {subject}. Den skal hentes fra nettet, og jeg er sat til kun lokalt lige nu. Må jeg gå online et øjeblik og hente den?"
+ ],
  "chose_other": [
   "Det er en god tanke. Her er, hvad vi ved."
  ],
