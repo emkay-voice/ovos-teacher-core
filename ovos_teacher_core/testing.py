@@ -175,6 +175,26 @@ def check_dialogs(engines: Iterable[Engine], locale_root: str, langs: List[str],
     return out
 
 
+def check_choices(engines: Iterable[Engine], locale_root: str, langs: List[str], seeds: int = 30) -> List[str]:
+    """Every named choice the engines' problems offer ("jumps_pepper") has its
+    ``opt_<choice>.voc`` in every language, so the plain AnswerReader hears it.
+    Numbers and yes/no are left out – they are heard without a voc."""
+    names = set()
+    for e in engines:
+        for lvl in e.levels:
+            for seed in range(seeds):
+                for c in e.generate(lvl.id, seed).choices or []:
+                    if isinstance(c, str) and c not in ("yes", "no") and not c.lstrip("-").isdigit():
+                        names.add(c)
+    out = []
+    for lang in langs:
+        d = lang_dir(locale_root, lang)
+        for c in sorted(names):
+            if not d or not find_file(d, f"opt_{c}.voc"):
+                out.append(f"{lang}: opt_{c}.voc is missing")
+    return out
+
+
 def _written(key: str) -> Optional[str]:
     """The spoken key a written form belongs to: write_x -> x, write_calm_x -> calm_x."""
     return key[len("write_"):] if key.startswith("write_") else None

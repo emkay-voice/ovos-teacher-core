@@ -312,6 +312,16 @@ Within a session the levels move as usual, in memory only; the learners file
 gets `{"<topic>": {"covered_at": …}}` and nothing else, and the staff room
 lists it as "Gone through".
 
+### Named choices
+
+A `CHOICE` problem with named choices ("does the pepper jump, do both jump,
+or does nothing happen?" – `jumps_pepper`, `jumps_both`, `nothing`) needs
+no `parse_answer` of its own: give each choice an `opt_<choice>.voc` with
+the ways of saying it, and the plain `AnswerReader` hears it – the longest
+phrase wins, then "the first / second / third one", then your
+`parse_answer`. `testing.check_choices(engines, locale, langs)` finds a
+choice without its voc.
+
 ### Keeping children safe
 
 Every teacher has the safety layer, and it can't be turned off. When a child

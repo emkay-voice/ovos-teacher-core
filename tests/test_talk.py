@@ -209,3 +209,36 @@ def test_check_dialogs_knows_the_fields_every_text_has(tmp_path):
     assert check_dialogs([Burns()], str(tmp_path / "locale"), ["en-US"]) == \
         ["en-US: q_burn.dialog asks for ['emergency'] that burns doesn't give"]
     assert check_dialogs([Burns()], str(tmp_path / "locale"), ["en-US"], fields=["emergency"]) == []
+
+
+def test_the_plain_reader_hears_a_choice_from_the_teachers_opt_vocs(tmp_path):
+    """#50: "only the pepper" is jumps_pepper, "the salt and the pepper" jumps_both."""
+    d = tmp_path / "locale" / "en-US"
+    os.makedirs(d)
+    (d / "opt_jumps_pepper.voc").write_text("the pepper\nonly the pepper\nthe pepper jumps\n")
+    (d / "opt_jumps_both.voc").write_text("both\nthe salt and the pepper\nboth of them\n")
+    (d / "opt_nothing.voc").write_text("nothing\nnothing happens\nneither\n")
+    r = AnswerReader("en-US", None, [str(tmp_path / "locale")])
+    p = Problem("pepper", {}, "jumps_pepper", kind=CHOICE, choices=["jumps_pepper", "jumps_both", "nothing"])
+    assert r.read("only the pepper", p) == ("answer", "jumps_pepper")
+    assert r.read("the salt and the pepper", p) == ("answer", "jumps_both")
+    assert r.read("I think nothing happens", p) == ("answer", "nothing")
+    assert r.read("the second one", p) == ("answer", "jumps_both")
+    assert r.read("hint", p) == ("command", "hint")
+    assert r.read("stop", p) == ("command", "stop")
+
+
+def test_check_choices_finds_a_choice_without_its_voc(tmp_path):
+    from ovos_teacher_core.testing import check_choices
+
+    class Pepper(Engine):
+        id = "pepper"
+        levels = [Level("one", "g2", {})]
+
+        def make(self, params, rng):
+            return Problem("pepper", {}, "jumps_pepper", kind=CHOICE, choices=["jumps_pepper", "nothing", "yes"])
+
+    d = tmp_path / "locale" / "en-US"
+    os.makedirs(d)
+    (d / "opt_nothing.voc").write_text("nothing\n")
+    assert check_choices([Pepper()], str(tmp_path / "locale"), ["en-US"]) == ["en-US: opt_jumps_pepper.voc is missing"]

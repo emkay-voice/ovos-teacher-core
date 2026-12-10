@@ -390,6 +390,11 @@ class AnswerReader:
 
         A command wins unless the utterance holds digits: Danish "giv mig et
         hint" holds the number word "et", but it asks for a hint.
+
+        For a problem with choices, the teacher's ``opt_<choice>.voc`` are
+        heard first (the longest phrase wins, and wins over a shorter
+        command), then "the first / second / third one", then the teacher's
+        own ``parse_answer``.
         """
         choices = getattr(problem, "choices", None) or []
         if "yes" in choices and "no" in choices:
@@ -404,8 +409,21 @@ class AnswerReader:
             value = self.parse_answer(utterance, problem, self.lang)
             if value is not None and value != "":
                 return "answer", value
+        if choices:
+            # the teacher's own words for a choice (opt_<choice>.voc), the
+            # longest phrase winning – "only the pepper" over "the pepper"
+            heard = sorted(((self.said(utterance, f"opt_{c}"), c) for c in choices), key=lambda x: -x[0])
+            best = heard[0][0] if heard else 0
+            if best and (len(heard) == 1 or heard[1][0] != best) \
+                    and (not cmd or best > self.said(utterance, cmd, core=True)):
+                return "answer", heard[0][1]
         if cmd and not re.search(r"\d", utterance or ""):
             return "command", cmd
+        if choices:
+            nth = [i for i, name in enumerate(("choice_first", "choice_second", "choice_third"))
+                   if self.said(utterance, name, core=True)]
+            if len(nth) == 1 and nth[0] < len(choices):
+                return "answer", choices[nth[0]]         # "the second one"
         value = self.parse_answer(utterance, problem, self.lang) if self.parse_answer else utterance
         if value is not None and value != "":
             return "answer", value
