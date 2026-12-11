@@ -84,7 +84,7 @@ def test_a_section_names_its_own_boxes_and_columns_and_notes():
     text = text_of(report.staffroom_pdf([{"name": "Ida", "sections": {"dance": dance}}], r, now=1765000000))
     assert "(dances danced)" in text and "(Tempo)" in text and "(Danced)" in text
     assert "(leader - 84 of 90 bpm)" in text
-    assert "(Steps mastered)" not in text and "(Right)" not in text
+    assert "(Steps mastered)" not in text and "(Right)" not in text and "(right)" not in text.lower().replace("(right)\n", "")
 
 
 def test_no_share_right_means_no_right_box():

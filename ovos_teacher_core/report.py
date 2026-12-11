@@ -316,6 +316,9 @@ def _section_pages(pdf: _Pdf, sec: dict, line, name: str = "", heading: bool = F
     cols = [(L, line("report_pdf_topic")), (L + 200, sec.get("step_label") or line("report_pdf_step")),
             (L + 330, sec.get("tried_label") or line("report_pdf_tried")),
             (L + 395, line("report_pdf_right")), (L + 450, line("report_pdf_last"))]
+    rated = pct is not None or any(t.get("pct") is not None for t in topics)
+    if not rated:                                       # nothing to be right in: no column for it
+        cols = [c for c in cols if c[0] != L + 395]
     for x, head in cols:
         pdf.text(x, pdf.y, head, size=9, bold=True, grey=True)
     pdf.y -= 6
@@ -340,7 +343,8 @@ def _section_pages(pdf: _Pdf, sec: dict, line, name: str = "", heading: bool = F
         pdf.box(bx, pdf.y - 1, 80 * step / steps, 8, (0.13, 0.55, 0.3) if t.get("full") else (0.12, 0.5, 0.85))
         pdf.text(bx + 86, pdf.y, f"{step}/{steps}", size=9)
         pdf.text(L + 330, pdf.y, t.get("tried", 0), size=10)
-        pdf.text(L + 395, pdf.y, "–" if t.get("pct") is None else f"{t['pct']} %", size=10)
+        if rated:
+            pdf.text(L + 395, pdf.y, "–" if t.get("pct") is None else f"{t['pct']} %", size=10)
         pdf.text(L + 450, pdf.y, _date(t.get("last_seen"), line), size=9, grey=True)
         if t.get("note"):                              # "leader · 84 of 90 bpm", small under the title
             pdf.y -= 11
