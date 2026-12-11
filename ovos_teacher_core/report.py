@@ -283,17 +283,22 @@ def _section_pages(pdf: _Pdf, sec: dict, line, name: str = "", heading: bool = F
         pdf.box(L, pdf.y - 6, R - L, 26, (0.13, 0.65, 0.94))
         pdf.text(L + 10, pdf.y + 2, sec.get("title") or sec.get("teacher", ""), size=14, bold=True)
         pdf.y -= 34
-    # the totals in three boxes
+    # the totals in (up to) three boxes – the section's own, or steps / exercises / right
     pct = sec.get("pct")
-    facts = [(sec.get("mastered", 0), line("report_pdf_mastered")), (sec.get("tried", 0), line("report_pdf_tried")),
-             (f"{pct} %" if pct is not None else "–", line("report_pdf_right"))]
+    if sec.get("boxes") is not None:
+        facts = [(b.get("value", ""), b.get("label", "")) for b in sec["boxes"]][:3]
+    else:
+        facts = [(sec.get("mastered", 0), line("report_pdf_mastered")), (sec.get("tried", 0), line("report_pdf_tried"))]
+        if pct is not None:                  # nothing to be right in: no box rather than "–"
+            facts.append((f"{pct} %", line("report_pdf_right")))
     bw = (R - L - 20) / 3
     for i, (value, label) in enumerate(facts):
         x = L + i * (bw + 10)
         pdf.box(x, pdf.y - 44, bw, 54, (0.94, 0.95, 0.97))
         pdf.text(x + 12, pdf.y - 14, value, size=20, bold=True)
         pdf.text(x + 12, pdf.y - 34, label, size=9, grey=True)
-    pdf.y -= 74
+    if facts:
+        pdf.y -= 74
     for key, items in (("report_pdf_strong", sec.get("strong")), ("report_pdf_weak", sec.get("weak")),
                        ("report_pdf_due", sec.get("due")), ("report_pdf_week", sec.get("this_week")),
                        ("report_pdf_covered", sec.get("covered"))):
@@ -308,7 +313,8 @@ def _section_pages(pdf: _Pdf, sec: dict, line, name: str = "", heading: bool = F
     topics = sec.get("topics") or []
     pdf.text(L, pdf.y, line("report_pdf_topics"), size=14, bold=True)
     pdf.y -= 20
-    cols = [(L, line("report_pdf_topic")), (L + 200, line("report_pdf_step")), (L + 330, line("report_pdf_tried")),
+    cols = [(L, line("report_pdf_topic")), (L + 200, sec.get("step_label") or line("report_pdf_step")),
+            (L + 330, sec.get("tried_label") or line("report_pdf_tried")),
             (L + 395, line("report_pdf_right")), (L + 450, line("report_pdf_last"))]
     for x, head in cols:
         pdf.text(x, pdf.y, head, size=9, bold=True, grey=True)
@@ -325,7 +331,8 @@ def _section_pages(pdf: _Pdf, sec: dict, line, name: str = "", heading: bool = F
         pdf.need(20)
         if t.get("due"):                               # due for review: a dot, as on the screen
             pdf.box(L - 11, pdf.y + 2, 5, 5, (0.95, 0.65, 0.15))
-        pdf.text(L, pdf.y, t.get("title", ""), size=10)
+        title = t.get("title", "")
+        pdf.text(L, pdf.y, title if len(title) <= 34 else title[:33] + "…", size=10)
         steps = max(int(t.get("steps") or 1), 1)
         step = min(int(t.get("step") or 0), steps)
         bx = L + 200
@@ -335,6 +342,9 @@ def _section_pages(pdf: _Pdf, sec: dict, line, name: str = "", heading: bool = F
         pdf.text(L + 330, pdf.y, t.get("tried", 0), size=10)
         pdf.text(L + 395, pdf.y, "–" if t.get("pct") is None else f"{t['pct']} %", size=10)
         pdf.text(L + 450, pdf.y, _date(t.get("last_seen"), line), size=9, grey=True)
+        if t.get("note"):                              # "leader · 84 of 90 bpm", small under the title
+            pdf.y -= 11
+            pdf.text(L, pdf.y, t["note"][:60], size=8, grey=True)
         pdf.y -= 18
     # the mistakes that keep coming back
     if sec.get("mistakes"):
@@ -401,7 +411,8 @@ def staffroom_pdf(learners: List[dict], r, now: Optional[float] = None) -> bytes
         made = int(now or time.time())
         _header(doc, line("report_pdf_staffroom", {"name": ln.get("name", "")}), ln.get("grade"), made, line)
         if ln.get("calm"):
-            doc.text(56, doc.y + 14, line("calm_mode_name"), size=9, grey=True)
+            doc.text(56, doc.y + 2, line("calm_mode_name"), size=9, grey=True)
+            doc.y -= 24                     # the first section's heading starts below it
         if not secs:
             doc.text(56, doc.y, line("progress_none", {"name": ln.get("name", "")}), size=11, grey=True)
         for sec in secs:

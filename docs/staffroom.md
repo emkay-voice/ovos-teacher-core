@@ -69,6 +69,23 @@ so it doesn't need to know the teacher. Every field except `teacher` and
 }
 ```
 
+A section that isn't about steps and exercises can say how it wants to be
+shown – the dance teacher's, for one:
+
+```json
+{
+  "boxes": [{"value": 3, "label": "dances danced"},     // its own boxes (up to three),
+            {"value": "84 bpm", "label": "fastest waltz"}],  // or [] for none
+  "step_label": "Tempo",                                 // the step column's heading
+  "tried_label": "Danced",                               // the count column's heading
+  "topics": [{"title": "The waltz", "note": "leader · 84 of 90 bpm",   // small under the title
+              "step": 4, "steps": 5, "tried": 3}]
+}
+```
+
+Without `boxes` the three boxes are steps mastered, exercises and share
+right – and with no `pct` there is no "right" box rather than a "–".
+
 The sections are stored under the learner in `learners.json`, in
 `"sections": {"code": {…}, "math": {…}}`, next to each teacher's own
 progress data. It is all plain JSON, so My Emkay can sync it later. The format

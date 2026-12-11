@@ -57,3 +57,38 @@ def test_the_staff_room_pdf_has_every_teacher():
     assert "Sofie - alle l\xe6rere" in text
     assert text.index("(Matematik)") < text.index("(Programmering)")
     assert "Tabeller" in text and "Glemt at lukke l\xf8kken" in text and "Kommer igen og igen" in text
+
+
+def _ys(text: str, word: str):
+    """The y of each text op that shows ``word``."""
+    return [float(m.group(1)) for m in re.finditer(r"Td \(|([\d.]+) Td \(" + re.escape(word), text) if m.group(1)]
+
+
+def test_the_calm_line_is_above_the_first_heading():
+    """#67: "Rolig tilstand" was hidden behind the first section's blue heading."""
+    r = Renderer("da-DK", [])
+    text = text_of(report.staffroom_pdf([{"name": "Sofie", "grade": "g3", "calm": True,
+                                          "sections": {"code": CODE}}], r, now=1765000000))
+    calm = float(re.search(r"([\d.]+) Td \(Rolig tilstand\)", text).group(1))
+    box = re.search(r"0\.13 0\.65 0\.94 rg [\d.]+ ([\d.]+) [\d.]+ ([\d.]+) re f", text)
+    top = float(box.group(1)) + float(box.group(2))
+    assert calm > top + 2
+
+
+def test_a_section_names_its_own_boxes_and_columns_and_notes():
+    """#66: a dance teacher's section – its own boxes, a Tempo column and a note per topic."""
+    r = Renderer("en-US", [])
+    dance = {"teacher": "dance", "title": "Dance", "boxes": [{"value": 3, "label": "dances danced"}],
+             "step_label": "Tempo", "tried_label": "Danced",
+             "topics": [{"title": "The waltz", "note": "leader - 84 of 90 bpm", "step": 4, "steps": 5, "tried": 3}]}
+    text = text_of(report.staffroom_pdf([{"name": "Ida", "sections": {"dance": dance}}], r, now=1765000000))
+    assert "(dances danced)" in text and "(Tempo)" in text and "(Danced)" in text
+    assert "(leader - 84 of 90 bpm)" in text
+    assert "(Steps mastered)" not in text and "(Right)" not in text
+
+
+def test_no_share_right_means_no_right_box():
+    r = Renderer("en-US", [])
+    sec = dict(CODE, pct=None, topics=[])
+    text = text_of(report.staffroom_pdf([{"name": "Ida", "sections": {"code": sec}}], r, now=1765000000))
+    assert "(-) Tj" not in text
