@@ -526,6 +526,247 @@
     ]
    }
   },
+  "dance": {
+   "guarded": false,
+   "package": "ovos-skill-dance-teacher",
+   "skill_id": "ovos-skill-dance-teacher.emkay-voice",
+   "subject": [
+    "baile",
+    "bailar",
+    "a bailar",
+    "pasos de baile"
+   ],
+   "topics": {
+    "bachata": [
+     "a bachata",
+     "bachata"
+    ],
+    "chacha": [
+     "o chachachá",
+     "chachachá",
+     "chachacha",
+     "cha cha cha",
+     "cha-cha-cha",
+     "cha cha"
+    ],
+    "contra": [
+     "a contradanza",
+     "contradanza",
+     "contra",
+     "contra dance"
+    ],
+    "four_wall": [
+     "o baile en liña de catro paredes",
+     "catro paredes",
+     "four wall",
+     "four-wall"
+    ],
+    "foxtrot": [
+     "o foxtrot",
+     "foxtrot",
+     "fox trot"
+    ],
+    "jive": [
+     "o jive",
+     "jive"
+    ],
+    "lanciers": [
+     "os lanceiros",
+     "lanceiros",
+     "lanciers",
+     "cuadrilla"
+    ],
+    "line_dance": [
+     "o baile en liña",
+     "baile en liña",
+     "line dance",
+     "country"
+    ],
+    "polka": [
+     "a polca",
+     "polca",
+     "polka"
+    ],
+    "quickstep": [
+     "o quickstep",
+     "quickstep"
+    ],
+    "rumba": [
+     "a rumba",
+     "rumba",
+     "caixa de rumba"
+    ],
+    "salsa": [
+     "a salsa",
+     "salsa",
+     "salsa no un",
+     "mambo"
+    ],
+    "square_dance": [
+     "o square dance",
+     "square dance",
+     "squaredance"
+    ],
+    "swing": [
+     "o swing",
+     "swing",
+     "lindy",
+     "lindy hop",
+     "jitterbug"
+    ],
+    "tango": [
+     "o tango",
+     "tango"
+    ],
+    "two_step": [
+     "o two-step",
+     "two-step",
+     "two step",
+     "two step country"
+    ],
+    "viennese_turns": [
+     "os xiros da valsa vienesa",
+     "xiros da valsa vienesa",
+     "xiro natural",
+     "xiros naturais"
+    ],
+    "viennese_waltz": [
+     "a valsa vienesa",
+     "valsa vienesa",
+     "valsa que xira"
+    ],
+    "waltz": [
+     "a valsa",
+     "valsa",
+     "vals",
+     "valsa lenta",
+     "paso básico"
+    ]
+   }
+  },
+  "health": {
+   "guarded": false,
+   "package": "ovos-skill-health-teacher",
+   "skill_id": "ovos-skill-health-teacher.emkay-voice",
+   "subject": [
+    "saúde",
+    "hixiene",
+    "mestre de saúde",
+    "enfermidade e medicamentos"
+   ],
+   "topics": {
+    "being_sick": [
+     "estar enfermo",
+     "enfermo",
+     "enfermidade"
+    ],
+    "chronic": [
+     "enfermidades crónicas",
+     "enfermidade crónica",
+     "asma",
+     "diabetes",
+     "diabetes tipo 1",
+     "alerxia alimentaria",
+     "alerxia"
+    ],
+    "clean": [
+     "unllas",
+     "piollos",
+     "toallas",
+     "pelo"
+    ],
+    "doctor_vaccine": [
+     "o médico",
+     "ir ao médico",
+     "picadas"
+    ],
+    "first_aid": [
+     "primeiros auxilios",
+     "tiritas",
+     "queimaduras",
+     "feridas"
+    ],
+    "germ_sort": [
+     "bacteria ou virus",
+     "bacterias ou virus",
+     "clasificar bacterias e virus"
+    ],
+    "germs": [
+     "bacterias",
+     "virus",
+     "bacterias e virus",
+     "microbios"
+    ],
+    "hands": [
+     "lavado de mans",
+     "mans",
+     "lavar as mans"
+    ],
+    "health_info": [
+     "información fiable sobre saúde",
+     "mitos de saúde",
+     "mitos sobre a saúde",
+     "bulos de saúde",
+     "información de saúde"
+    ],
+    "immune": [
+     "o sistema inmunitario",
+     "sistema inmunitario",
+     "glóbulos brancos",
+     "defensas"
+    ],
+    "infections": [
+     "contaxio",
+     "enfermidades contaxiosas",
+     "arrefriado",
+     "gripe",
+     "gastroenterite",
+     "varicela"
+    ],
+    "kitchen": [
+     "a hixiene na cociña",
+     "a cociña",
+     "hixiene na cociña",
+     "carne crúa",
+     "as sobras",
+     "a neveira"
+    ],
+    "medicine": [
+     "medicamentos",
+     "antibióticos",
+     "penicilina"
+    ],
+    "medicine_body": [
+     "como funcionan os medicamentos",
+     "efectos secundarios",
+     "o prospecto",
+     "medicamentos no corpo"
+    ],
+    "medicine_safety": [
+     "medicamentos e seguridade",
+     "pastillas"
+    ],
+    "microbes": [
+     "fungos",
+     "fungo",
+     "pé de atleta",
+     "resistencia",
+     "resistencia aos antibióticos",
+     "bacterias resistentes"
+    ],
+    "sneeze": [
+     "tose",
+     "espirros",
+     "espirrar",
+     "tusir e espirrar"
+    ],
+    "vaccines": [
+     "vacinas",
+     "vacina",
+     "vacinación"
+    ]
+   }
+  },
   "math": {
    "guarded": false,
    "package": "ovos-skill-math-teacher",
@@ -920,6 +1161,52 @@
     ]
    }
   },
+  "music": {
+   "guarded": false,
+   "package": "ovos-skill-music-teacher",
+   "skill_id": "ovos-skill-music-teacher.emkay-voice",
+   "subject": [
+    "música",
+    "a música",
+    "tocar música",
+    "un instrumento",
+    "tocar un instrumento"
+   ],
+   "topics": {
+    "bass": [
+     "baixo",
+     "baixo eléctrico"
+    ],
+    "ear": [
+     "adestramento auditivo",
+     "o meu oído",
+     "oído musical"
+    ],
+    "guitar": [
+     "guitarra",
+     "guitarra acústica",
+     "guitarra eléctrica"
+    ],
+    "piano": [
+     "piano",
+     "teclado"
+    ],
+    "reading": [
+     "ler música",
+     "ler partituras",
+     "lectura musical",
+     "partitura",
+     "solfexo"
+    ],
+    "voice": [
+     "cantar",
+     "canta",
+     "voz",
+     "a miña voz",
+     "canto"
+    ]
+   }
+  },
   "reading": {
    "guarded": false,
    "package": "ovos-skill-reading-teacher",
@@ -1239,6 +1526,369 @@
      "responsabilidade penal",
      "traballiño",
      "normas para mozos"
+    ]
+   }
+  },
+  "science": {
+   "guarded": false,
+   "package": "ovos-skill-science-teacher",
+   "skill_id": "ovos-skill-science-teacher.emkay-voice",
+   "subject": [
+    "física",
+    "ciencias",
+    "química",
+    "física e química",
+    "ciencias naturais"
+   ],
+   "topics": {
+    "circuits": [
+     "circuítos en serie e en paralelo",
+     "serie e paralelo",
+     "circuítos",
+     "circuíto en serie",
+     "circuíto en paralelo"
+    ],
+    "density": [
+     "flotar ou afundirse",
+     "densidade",
+     "a densidade",
+     "que flota"
+    ],
+    "electromagnet": [
+     "electroimáns",
+     "electroimán",
+     "o electroimán"
+    ],
+    "energy": [
+     "a enerxía",
+     "enerxía",
+     "quilovatios hora",
+     "kwh",
+     "a factura da luz"
+    ],
+    "half_life": [
+     "período de semidesintegración",
+     "semivida",
+     "a radioactividade",
+     "radioactividade",
+     "desintegración"
+    ],
+    "hot_cold": [
+     "frío e calor",
+     "quente e frío",
+     "máis quente e máis frío"
+    ],
+    "lever": [
+     "as pancas",
+     "panca",
+     "o bambán",
+     "bambán",
+     "as pancas e o bambán",
+     "palanca de ferro"
+    ],
+    "light": [
+     "a luz e a sombra",
+     "luz e sombra",
+     "sombras",
+     "transparente"
+    ],
+    "magnetism": [
+     "os imáns",
+     "imáns",
+     "magnetismo",
+     "imán",
+     "compás"
+    ],
+    "motion": [
+     "a velocidade",
+     "velocidade",
+     "a velocidade e o movemento",
+     "movemento",
+     "quilómetros por hora"
+    ],
+    "newton": [
+     "as forzas",
+     "forzas",
+     "a lei de newton",
+     "as leis de newton",
+     "aceleración",
+     "caída libre"
+    ],
+    "ohms_law": [
+     "a lei de ohm",
+     "lei de ohm",
+     "ohm",
+     "corrente e tensión",
+     "electricidade",
+     "corrente tensión e resistencia",
+     "potencia",
+     "circuítos eléctricos"
+    ],
+    "periodic_table": [
+     "a táboa periódica",
+     "táboa periódica",
+     "os elementos",
+     "elementos",
+     "átomos",
+     "protóns e neutróns"
+    ],
+    "ph_scale": [
+     "a escala de ph",
+     "escala de ph",
+     "ph",
+     "ácidos e bases",
+     "ácido e básico"
+    ],
+    "planet_weight": [
+     "o peso noutros astros",
+     "peso noutros planetas",
+     "peso na lúa",
+     "canto se pesa na lúa",
+     "gravidade",
+     "masa e peso"
+    ],
+    "pressure": [
+     "a presión",
+     "presión",
+     "presión do aire",
+     "presión da auga",
+     "pascais"
+    ],
+    "reactions": [
+     "reaccións químicas",
+     "reacción química",
+     "reaccións",
+     "química"
+    ],
+    "sound": [
+     "sons",
+     "sons graves e agudos",
+     "grave e agudo"
+    ],
+    "states": [
+     "sólido líquido e gas",
+     "sólido líquido gas",
+     "estados da materia",
+     "derreter e conxelar"
+    ],
+    "temperature": [
+     "a temperatura",
+     "temperatura",
+     "celsius e kelvin",
+     "kelvin",
+     "fahrenheit",
+     "graos"
+    ],
+    "waves": [
+     "as ondas",
+     "ondas",
+     "as ondas e o son",
+     "o son",
+     "lóstregos e tronos",
+     "trono"
+    ]
+   }
+  },
+  "space": {
+   "guarded": false,
+   "package": "ovos-skill-space-teacher",
+   "skill_id": "ovos-skill-space-teacher.emkay-voice",
+   "subject": [
+    "o espazo",
+    "espazo",
+    "profesor do espazo",
+    "astronomía",
+    "o ceo",
+    "o universo",
+    "os planetas"
+   ],
+   "topics": {
+    "big_bang": [
+     "o big bang",
+     "big bang",
+     "o universo"
+    ],
+    "black_holes": [
+     "os buratos negros",
+     "buratos negros",
+     "burato negro"
+    ],
+    "constellations": [
+     "as constelacións",
+     "constelacións"
+    ],
+    "day_night": [
+     "o día e a noite",
+     "día e noite"
+    ],
+    "eclipses": [
+     "as eclipses",
+     "eclipses",
+     "eclipse"
+    ],
+    "exoplanets": [
+     "os planetas doutras estrelas",
+     "exoplanetas",
+     "exoplaneta",
+     "vida no espazo"
+    ],
+    "galaxies": [
+     "as galaxias e os anos luz",
+     "as galaxias",
+     "galaxias",
+     "a vía láctea",
+     "anos luz",
+     "andrómeda"
+    ],
+    "how_big": [
+     "que grande e que lonxe",
+     "que grande",
+     "que lonxe"
+    ],
+    "how_computed": [
+     "como calculas o ceo",
+     "como calculas",
+     "astronomy engine"
+    ],
+    "light_pollution": [
+     "a contaminación lumínica",
+     "contaminación lumínica",
+     "ceo escuro"
+    ],
+    "moon_phases": [
+     "as fases da lúa",
+     "fases da lúa"
+    ],
+    "myth_fact": [
+     "mito ou realidade",
+     "os mitos",
+     "mitos",
+     "mito"
+    ],
+    "planets_order": [
+     "os planetas",
+     "planetas"
+    ],
+    "seasons": [
+     "as estacións",
+     "estacións"
+    ],
+    "shooting_stars": [
+     "as estrelas fugaces",
+     "estrelas fugaces"
+    ],
+    "sky_coordinates": [
+     "orientarse no ceo",
+     "coordenadas",
+     "prismáticos",
+     "telescopio"
+    ],
+    "solar_system": [
+     "o sistema solar",
+     "sistema solar",
+     "cometas"
+    ],
+    "spaceflight": [
+     "as viaxes espaciais",
+     "foguetes",
+     "astronautas"
+    ],
+    "star_lives": [
+     "a vida das estrelas",
+     "vida das estrelas",
+     "como nacen as estrelas",
+     "supernovas",
+     "ananas brancas"
+    ],
+    "star_signs": [
+     "os signos do zodíaco",
+     "signos do zodíaco",
+     "zodíaco",
+     "astroloxía",
+     "horóscopos"
+    ],
+    "stars_suns": [
+     "as estrelas",
+     "estrelas"
+    ],
+    "which_planet": [
+     "que planeta",
+     "adiviña o planeta"
+    ]
+   }
+  },
+  "tooth": {
+   "guarded": false,
+   "package": "ovos-skill-tooth-teacher",
+   "skill_id": "ovos-skill-tooth-teacher.emkay-voice",
+   "subject": [
+    "dentes",
+    "os dentes",
+    "coidado dental"
+   ],
+   "topics": {
+    "acid": [
+     "ácido",
+     "azucre e ácido",
+     "erosión dental",
+     "refrescos",
+     "zume"
+    ],
+    "brushing": [
+     "cepillar os dentes",
+     "como cepillar os dentes",
+     "pasta de dentes",
+     "flúor"
+    ],
+    "dentist": [
+     "dentista",
+     "o dentista",
+     "ir ao dentista",
+     "moas do xuízo",
+     "revisión dental"
+    ],
+    "drinks": [
+     "bebidas enerxéticas",
+     "bebida enerxética",
+     "bebidas deportivas",
+     "bebida deportiva"
+    ],
+    "fluoride": [
+     "flúor",
+     "pasta de dentes con flúor",
+     "pasta de dentes"
+    ],
+    "gum_disease": [
+     "enfermidades das enxivas",
+     "xenxivite",
+     "periodontite",
+     "piorrea"
+    ],
+    "gums": [
+     "enxivas",
+     "enxiva",
+     "fío dental",
+     "enxivas que sangran"
+    ],
+    "inside_tooth": [
+     "por dentro dun dente",
+     "as capas do dente",
+     "esmalte",
+     "dentina",
+     "o nervio do dente"
+    ],
+    "sugar": [
+     "bacterias",
+     "azucre",
+     "caries",
+     "as bacterias e o azucre",
+     "ácido"
+    ],
+    "teeth": [
+     "os teus dentes",
+     "os meus dentes",
+     "dentes de leite",
+     "dentes definitivos"
     ]
    }
   }

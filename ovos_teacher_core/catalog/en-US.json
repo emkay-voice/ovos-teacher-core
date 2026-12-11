@@ -535,6 +535,267 @@
     ]
    }
   },
+  "dance": {
+   "guarded": false,
+   "package": "ovos-skill-dance-teacher",
+   "skill_id": "ovos-skill-dance-teacher.emkay-voice",
+   "subject": [
+    "to dance",
+    "dance",
+    "dancing",
+    "dance steps",
+    "dances"
+   ],
+   "topics": {
+    "bachata": [
+     "bachata",
+     "the bachata"
+    ],
+    "chacha": [
+     "the cha-cha",
+     "cha-cha",
+     "cha cha",
+     "cha-cha-cha",
+     "cha cha cha",
+     "chachacha"
+    ],
+    "contra": [
+     "contra dance",
+     "contra",
+     "contra dancing",
+     "longways dance"
+    ],
+    "four_wall": [
+     "the four-wall line dance",
+     "four wall",
+     "four-wall",
+     "four wall line dance",
+     "four-wall line dance",
+     "emkay's four-wall"
+    ],
+    "foxtrot": [
+     "the foxtrot",
+     "foxtrot",
+     "social foxtrot"
+    ],
+    "jive": [
+     "the jive",
+     "jive"
+    ],
+    "lanciers": [
+     "the lanciers",
+     "lanciers",
+     "les lanciers",
+     "lancers",
+     "quadrille"
+    ],
+    "line_dance": [
+     "the line dance",
+     "line dance",
+     "line dancing",
+     "emkay's line dance",
+     "country dance"
+    ],
+    "polka": [
+     "the polka",
+     "polka"
+    ],
+    "quickstep": [
+     "the quickstep",
+     "quickstep"
+    ],
+    "rumba": [
+     "the rumba",
+     "rumba",
+     "rumba box",
+     "the rumba box"
+    ],
+    "salsa": [
+     "salsa",
+     "salsa on one",
+     "mambo"
+    ],
+    "square_dance": [
+     "square dance",
+     "squaredance",
+     "a square dance",
+     "square dancing"
+    ],
+    "swing": [
+     "swing",
+     "east coast swing",
+     "lindy",
+     "lindy hop",
+     "jitterbug"
+    ],
+    "tango": [
+     "the tango",
+     "tango",
+     "tango walk"
+    ],
+    "two_step": [
+     "the two-step",
+     "two-step",
+     "two step",
+     "country two-step"
+    ],
+    "viennese_turns": [
+     "the viennese waltz turns",
+     "viennese waltz turns",
+     "viennese turns",
+     "natural turns",
+     "the natural turn"
+    ],
+    "viennese_waltz": [
+     "the viennese waltz",
+     "viennese waltz",
+     "vienna waltz",
+     "turning waltz"
+    ],
+    "waltz": [
+     "the waltz",
+     "waltz",
+     "box step",
+     "slow waltz",
+     "english waltz"
+    ]
+   }
+  },
+  "health": {
+   "guarded": false,
+   "package": "ovos-skill-health-teacher",
+   "skill_id": "ovos-skill-health-teacher.emkay-voice",
+   "subject": [
+    "health",
+    "hygiene",
+    "health and hygiene",
+    "illness and medicine",
+    "the health teacher"
+   ],
+   "topics": {
+    "being_sick": [
+     "being ill",
+     "being sick",
+     "when you're ill",
+     "illness"
+    ],
+    "chronic": [
+     "chronic illnesses",
+     "chronic illness",
+     "asthma",
+     "diabetes",
+     "type 1 diabetes",
+     "food allergy",
+     "allergies",
+     "allergy"
+    ],
+    "clean": [
+     "nails",
+     "lice",
+     "head lice",
+     "towels",
+     "hair"
+    ],
+    "doctor_vaccine": [
+     "the doctor",
+     "going to the doctor",
+     "jabs",
+     "shots"
+    ],
+    "first_aid": [
+     "first aid",
+     "plasters",
+     "burns",
+     "cuts"
+    ],
+    "germ_sort": [
+     "bacteria or virus",
+     "bacteria or viruses",
+     "sorting bacteria and viruses"
+    ],
+    "germs": [
+     "germs",
+     "bacteria",
+     "viruses",
+     "bacteria and viruses"
+    ],
+    "hands": [
+     "hand washing",
+     "handwashing",
+     "hands",
+     "washing hands",
+     "washing your hands"
+    ],
+    "health_info": [
+     "reliable health information",
+     "health myths",
+     "myths about health",
+     "fake health advice",
+     "health information"
+    ],
+    "immune": [
+     "the immune system",
+     "immune system",
+     "white blood cells"
+    ],
+    "infections": [
+     "infections",
+     "how illnesses spread",
+     "spreading",
+     "colds",
+     "flu",
+     "the flu",
+     "tummy bugs",
+     "chickenpox",
+     "childhood illnesses"
+    ],
+    "kitchen": [
+     "kitchen hygiene",
+     "the kitchen",
+     "hygiene in the kitchen",
+     "raw meat",
+     "leftovers",
+     "food hygiene"
+    ],
+    "medicine": [
+     "medicine",
+     "antibiotics",
+     "penicillin"
+    ],
+    "medicine_body": [
+     "how medicine works",
+     "side effects",
+     "the package leaflet",
+     "medicine in the body"
+    ],
+    "medicine_safety": [
+     "medicine safety",
+     "safe medicine",
+     "pills"
+    ],
+    "microbes": [
+     "fungi",
+     "fungus",
+     "athlete's foot",
+     "resistance",
+     "antibiotic resistance",
+     "resistant bacteria"
+    ],
+    "sneeze": [
+     "coughs",
+     "sneezes",
+     "coughing and sneezing",
+     "sneezing",
+     "coughing"
+    ],
+    "vaccines": [
+     "vaccines",
+     "vaccine",
+     "vaccination",
+     "vaccinations"
+    ]
+   }
+  },
   "math": {
    "guarded": false,
    "package": "ovos-skill-math-teacher",
@@ -930,6 +1191,57 @@
     ]
    }
   },
+  "music": {
+   "guarded": false,
+   "package": "ovos-skill-music-teacher",
+   "skill_id": "ovos-skill-music-teacher.emkay-voice",
+   "subject": [
+    "music",
+    "to play music",
+    "an instrument",
+    "to play an instrument"
+   ],
+   "topics": {
+    "bass": [
+     "bass",
+     "bass guitar",
+     "electric bass"
+    ],
+    "ear": [
+     "ear training",
+     "train my ear",
+     "my ear"
+    ],
+    "guitar": [
+     "guitar",
+     "acoustic guitar",
+     "electric guitar"
+    ],
+    "piano": [
+     "piano",
+     "keyboard",
+     "keys",
+     "grand piano"
+    ],
+    "reading": [
+     "read music",
+     "read notes",
+     "read the notes",
+     "reading music",
+     "sheet music",
+     "note reading",
+     "read sheet music",
+     "reading lesson"
+    ],
+    "voice": [
+     "sing",
+     "singing",
+     "voice",
+     "my voice",
+     "vocals"
+    ]
+   }
+  },
   "reading": {
    "guarded": false,
    "package": "ovos-skill-reading-teacher",
@@ -1278,6 +1590,382 @@
      "age of criminal responsibility",
      "part-time job",
      "rules for young people"
+    ]
+   }
+  },
+  "science": {
+   "guarded": false,
+   "package": "ovos-skill-science-teacher",
+   "skill_id": "ovos-skill-science-teacher.emkay-voice",
+   "subject": [
+    "science",
+    "physics",
+    "chemistry",
+    "physics and chemistry",
+    "physical science"
+   ],
+   "topics": {
+    "circuits": [
+     "series and parallel circuits",
+     "series and parallel",
+     "circuits",
+     "series circuits",
+     "parallel circuits"
+    ],
+    "density": [
+     "float or sink",
+     "density",
+     "what floats",
+     "floating and sinking"
+    ],
+    "electromagnet": [
+     "electromagnets",
+     "electromagnet",
+     "the electromagnet"
+    ],
+    "energy": [
+     "energy",
+     "kilowatt hours",
+     "kilowatt-hours",
+     "kwh",
+     "the electricity bill",
+     "energy and kilowatt hours"
+    ],
+    "half_life": [
+     "half-life",
+     "half life",
+     "radioactivity",
+     "radioactivity and half-life",
+     "decay"
+    ],
+    "hot_cold": [
+     "hot and cold",
+     "warm and cold",
+     "warmer and colder",
+     "what is warmer"
+    ],
+    "lever": [
+     "levers",
+     "lever",
+     "the seesaw",
+     "seesaws",
+     "levers and the seesaw",
+     "crowbar"
+    ],
+    "light": [
+     "light and shadow",
+     "shadows",
+     "shadow",
+     "light and shadows",
+     "see-through"
+    ],
+    "magnetism": [
+     "magnets",
+     "magnetism",
+     "magnet",
+     "compass"
+    ],
+    "motion": [
+     "speed",
+     "speed and motion",
+     "motion",
+     "velocity",
+     "kilometres per hour"
+    ],
+    "newton": [
+     "forces",
+     "newton's law",
+     "newton's laws",
+     "forces and newton's law",
+     "acceleration",
+     "free fall"
+    ],
+    "ohms_law": [
+     "ohm's law",
+     "ohms law",
+     "ohm",
+     "current and voltage",
+     "electricity",
+     "current voltage and resistance",
+     "power",
+     "electric circuits"
+    ],
+    "periodic_table": [
+     "the periodic table",
+     "periodic table",
+     "elements",
+     "the elements",
+     "atoms",
+     "protons and neutrons"
+    ],
+    "ph_scale": [
+     "the ph scale",
+     "ph scale",
+     "ph",
+     "acids and bases",
+     "acidic and basic"
+    ],
+    "planet_weight": [
+     "weight on other worlds",
+     "weight on other planets",
+     "weight on the moon",
+     "what you weigh on the moon",
+     "gravity",
+     "mass and weight"
+    ],
+    "pressure": [
+     "pressure",
+     "air pressure",
+     "water pressure",
+     "pascals"
+    ],
+    "reactions": [
+     "chemical reactions",
+     "chemical reaction",
+     "reactions",
+     "chemistry"
+    ],
+    "sound": [
+     "sounds",
+     "deep and high sounds",
+     "high and low sounds",
+     "deep and high",
+     "sound"
+    ],
+    "states": [
+     "solid liquid and gas",
+     "solid liquid gas",
+     "states of matter",
+     "solids liquids and gases",
+     "melting and freezing"
+    ],
+    "temperature": [
+     "temperature",
+     "temperatures",
+     "celsius and kelvin",
+     "kelvin",
+     "fahrenheit",
+     "degrees"
+    ],
+    "waves": [
+     "waves",
+     "waves and sound",
+     "sound and waves",
+     "thunder and lightning",
+     "thunder"
+    ]
+   }
+  },
+  "space": {
+   "guarded": false,
+   "package": "ovos-skill-space-teacher",
+   "skill_id": "ovos-skill-space-teacher.emkay-voice",
+   "subject": [
+    "space",
+    "space teacher",
+    "astronomy",
+    "the sky",
+    "the universe",
+    "the planets"
+   ],
+   "topics": {
+    "big_bang": [
+     "the big bang",
+     "big bang",
+     "the universe"
+    ],
+    "black_holes": [
+     "black holes",
+     "black hole"
+    ],
+    "constellations": [
+     "constellations",
+     "the constellations",
+     "star pictures"
+    ],
+    "day_night": [
+     "day and night",
+     "night and day",
+     "why it gets dark"
+    ],
+    "eclipses": [
+     "eclipses",
+     "eclipse"
+    ],
+    "exoplanets": [
+     "planets around other stars",
+     "exoplanets",
+     "exoplanet",
+     "life in space"
+    ],
+    "galaxies": [
+     "galaxies",
+     "the milky way",
+     "light years",
+     "andromeda"
+    ],
+    "how_big": [
+     "how big and how far",
+     "how big",
+     "how far",
+     "distances in space"
+    ],
+    "how_computed": [
+     "how you work out the sky",
+     "how i work out the sky",
+     "how you calculate",
+     "astronomy engine"
+    ],
+    "light_pollution": [
+     "light pollution",
+     "dark skies",
+     "dark sky"
+    ],
+    "moon_phases": [
+     "the moon's phases",
+     "moon phases",
+     "phases of the moon",
+     "the moon"
+    ],
+    "myth_fact": [
+     "myth or fact",
+     "myths",
+     "myth"
+    ],
+    "planets_order": [
+     "the planets",
+     "planets",
+     "the planets in order"
+    ],
+    "seasons": [
+     "the seasons",
+     "seasons",
+     "summer and winter"
+    ],
+    "shooting_stars": [
+     "shooting stars",
+     "meteors"
+    ],
+    "sky_coordinates": [
+     "finding your way in the sky",
+     "sky coordinates",
+     "coordinates",
+     "binoculars",
+     "telescopes"
+    ],
+    "solar_system": [
+     "the solar system",
+     "solar system",
+     "comets",
+     "asteroids"
+    ],
+    "spaceflight": [
+     "spaceflight",
+     "rockets",
+     "astronauts",
+     "space travel",
+     "the space station"
+    ],
+    "star_lives": [
+     "the lives of the stars",
+     "lives of stars",
+     "star lives",
+     "how stars are born",
+     "supernovas",
+     "white dwarfs"
+    ],
+    "star_signs": [
+     "star signs",
+     "zodiac",
+     "astrology",
+     "horoscopes"
+    ],
+    "stars_suns": [
+     "the stars",
+     "stars",
+     "what stars are"
+    ],
+    "which_planet": [
+     "which planet",
+     "guess the planet",
+     "planet quiz"
+    ]
+   }
+  },
+  "tooth": {
+   "guarded": false,
+   "package": "ovos-skill-tooth-teacher",
+   "skill_id": "ovos-skill-tooth-teacher.emkay-voice",
+   "subject": [
+    "teeth",
+    "the teeth",
+    "dental care"
+   ],
+   "topics": {
+    "acid": [
+     "acid",
+     "sugar and acid",
+     "acid erosion",
+     "fizzy drinks",
+     "juice"
+    ],
+    "brushing": [
+     "brushing teeth",
+     "how to brush teeth",
+     "toothpaste",
+     "fluoride"
+    ],
+    "dentist": [
+     "dentist",
+     "the dentist",
+     "going to the dentist",
+     "wisdom teeth",
+     "check-up"
+    ],
+    "drinks": [
+     "energy drinks",
+     "energy drink",
+     "sports drinks",
+     "sports drink"
+    ],
+    "fluoride": [
+     "fluoride",
+     "fluoride toothpaste",
+     "toothpaste"
+    ],
+    "gum_disease": [
+     "gum disease",
+     "gingivitis",
+     "periodontitis",
+     "periodontal disease"
+    ],
+    "gums": [
+     "gums",
+     "floss",
+     "dental floss",
+     "bleeding gums"
+    ],
+    "inside_tooth": [
+     "inside a tooth",
+     "tooth layers",
+     "enamel",
+     "dentine",
+     "the nerve in a tooth"
+    ],
+    "sugar": [
+     "bacteria",
+     "sugar",
+     "holes in teeth",
+     "bacteria and sugar",
+     "acid",
+     "tooth decay"
+    ],
+    "teeth": [
+     "your teeth",
+     "my teeth",
+     "milk teeth",
+     "baby teeth",
+     "adult teeth"
     ]
    }
   }

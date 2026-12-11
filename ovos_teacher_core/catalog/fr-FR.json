@@ -525,6 +525,247 @@
     ]
    }
   },
+  "dance": {
+   "guarded": false,
+   "package": "ovos-skill-dance-teacher",
+   "skill_id": "ovos-skill-dance-teacher.emkay-voice",
+   "subject": [
+    "danse",
+    "danser",
+    "la danse",
+    "pas de danse",
+    "les danses"
+   ],
+   "topics": {
+    "bachata": [
+     "la bachata",
+     "bachata"
+    ],
+    "chacha": [
+     "le cha-cha-cha",
+     "cha-cha-cha",
+     "cha cha cha",
+     "cha-cha",
+     "cha cha",
+     "chachacha"
+    ],
+    "contra": [
+     "la contredanse",
+     "contredanse",
+     "contra",
+     "contra dance"
+    ],
+    "four_wall": [
+     "la line dance à quatre murs",
+     "quatre murs",
+     "four wall",
+     "four-wall"
+    ],
+    "foxtrot": [
+     "le fox-trot",
+     "fox-trot",
+     "foxtrot",
+     "fox trot"
+    ],
+    "jive": [
+     "le jive",
+     "jive"
+    ],
+    "lanciers": [
+     "les lanciers",
+     "lanciers",
+     "quadrille"
+    ],
+    "line_dance": [
+     "la line dance",
+     "line dance",
+     "danse en ligne",
+     "country"
+    ],
+    "polka": [
+     "la polka",
+     "polka"
+    ],
+    "quickstep": [
+     "le quickstep",
+     "quickstep"
+    ],
+    "rumba": [
+     "la rumba",
+     "rumba",
+     "boîte de rumba"
+    ],
+    "salsa": [
+     "la salsa",
+     "salsa",
+     "salsa sur un",
+     "mambo"
+    ],
+    "square_dance": [
+     "le square dance",
+     "square dance",
+     "squaredance",
+     "danse carrée"
+    ],
+    "swing": [
+     "le swing",
+     "swing",
+     "lindy",
+     "lindy hop",
+     "jitterbug"
+    ],
+    "tango": [
+     "le tango",
+     "tango"
+    ],
+    "two_step": [
+     "le two-step",
+     "two-step",
+     "two step",
+     "two-step country"
+    ],
+    "viennese_turns": [
+     "les tours de la valse viennoise",
+     "tours de la valse viennoise",
+     "tour à droite",
+     "tours à droite",
+     "natural turn"
+    ],
+    "viennese_waltz": [
+     "la valse viennoise",
+     "valse viennoise",
+     "valse tournante"
+    ],
+    "waltz": [
+     "la valse",
+     "valse",
+     "valse lente",
+     "valse anglaise",
+     "box step"
+    ]
+   }
+  },
+  "health": {
+   "guarded": false,
+   "package": "ovos-skill-health-teacher",
+   "skill_id": "ovos-skill-health-teacher.emkay-voice",
+   "subject": [
+    "santé",
+    "hygiène",
+    "professeur de santé",
+    "maladie et médicaments"
+   ],
+   "topics": {
+    "being_sick": [
+     "être malade",
+     "malade",
+     "maladie"
+    ],
+    "chronic": [
+     "maladies chroniques",
+     "maladie chronique",
+     "asthme",
+     "diabète",
+     "diabète de type 1",
+     "allergie alimentaire",
+     "allergie"
+    ],
+    "clean": [
+     "ongles",
+     "poux",
+     "serviettes",
+     "cheveux"
+    ],
+    "doctor_vaccine": [
+     "le médecin",
+     "aller chez le médecin",
+     "piqûres"
+    ],
+    "first_aid": [
+     "premiers secours",
+     "pansements",
+     "brûlures",
+     "plaies"
+    ],
+    "germ_sort": [
+     "bactérie ou virus",
+     "bactéries ou virus",
+     "trier bactéries et virus"
+    ],
+    "germs": [
+     "bactéries",
+     "virus",
+     "bactéries et virus",
+     "microbes"
+    ],
+    "hands": [
+     "lavage des mains",
+     "mains",
+     "se laver les mains"
+    ],
+    "health_info": [
+     "informations fiables sur la santé",
+     "mythes sur la santé",
+     "fausses informations santé",
+     "infos santé"
+    ],
+    "immune": [
+     "le système immunitaire",
+     "système immunitaire",
+     "globules blancs"
+    ],
+    "infections": [
+     "contagion",
+     "maladies contagieuses",
+     "rhume",
+     "grippe",
+     "gastro",
+     "varicelle"
+    ],
+    "kitchen": [
+     "l'hygiène dans la cuisine",
+     "la cuisine",
+     "hygiène alimentaire",
+     "viande crue",
+     "les restes",
+     "le réfrigérateur"
+    ],
+    "medicine": [
+     "médicaments",
+     "antibiotiques",
+     "pénicilline"
+    ],
+    "medicine_body": [
+     "comment marchent les médicaments",
+     "effets secondaires",
+     "la notice",
+     "médicaments dans le corps"
+    ],
+    "medicine_safety": [
+     "médicaments et sécurité",
+     "comprimés"
+    ],
+    "microbes": [
+     "champignons",
+     "champignon",
+     "pied d'athlète",
+     "résistance",
+     "résistance aux antibiotiques",
+     "bactéries résistantes"
+    ],
+    "sneeze": [
+     "toux",
+     "éternuements",
+     "éternuer",
+     "la toux et les éternuements"
+    ],
+    "vaccines": [
+     "vaccins",
+     "vaccin",
+     "vaccination"
+    ]
+   }
+  },
   "math": {
    "guarded": false,
    "package": "ovos-skill-math-teacher",
@@ -953,6 +1194,55 @@
     ]
    }
   },
+  "music": {
+   "guarded": false,
+   "package": "ovos-skill-music-teacher",
+   "skill_id": "ovos-skill-music-teacher.emkay-voice",
+   "subject": [
+    "la musique",
+    "musique",
+    "jouer de la musique",
+    "un instrument",
+    "jouer d'un instrument"
+   ],
+   "topics": {
+    "bass": [
+     "basse",
+     "guitare basse",
+     "basse électrique"
+    ],
+    "ear": [
+     "entraînement de l'oreille",
+     "mon oreille",
+     "formation de l'oreille"
+    ],
+    "guitar": [
+     "guitare",
+     "guitare acoustique",
+     "guitare électrique",
+     "guitare classique"
+    ],
+    "piano": [
+     "piano",
+     "clavier",
+     "piano à queue"
+    ],
+    "reading": [
+     "lire la musique",
+     "lire les notes",
+     "lecture musicale",
+     "partition",
+     "solfège"
+    ],
+    "voice": [
+     "chanter",
+     "chante",
+     "voix",
+     "ma voix",
+     "chant"
+    ]
+   }
+  },
   "reading": {
    "guarded": false,
    "package": "ovos-skill-reading-teacher",
@@ -1275,6 +1565,368 @@
      "responsabilité pénale",
      "petit boulot",
      "règles pour les jeunes"
+    ]
+   }
+  },
+  "science": {
+   "guarded": false,
+   "package": "ovos-skill-science-teacher",
+   "skill_id": "ovos-skill-science-teacher.emkay-voice",
+   "subject": [
+    "physique",
+    "sciences",
+    "chimie",
+    "physique-chimie",
+    "sciences physiques"
+   ],
+   "topics": {
+    "circuits": [
+     "les circuits en série et en parallèle",
+     "série et parallèle",
+     "les circuits",
+     "circuit en série",
+     "circuit en parallèle"
+    ],
+    "density": [
+     "flotter ou couler",
+     "masse volumique",
+     "densité",
+     "ce qui flotte"
+    ],
+    "electromagnet": [
+     "les électroaimants",
+     "électroaimant",
+     "l'électroaimant"
+    ],
+    "energy": [
+     "l'énergie",
+     "énergie",
+     "kilowattheures",
+     "kwh",
+     "la facture d'électricité"
+    ],
+    "half_life": [
+     "la demi-vie",
+     "demi-vie",
+     "la radioactivité",
+     "radioactivité",
+     "désintégration"
+    ],
+    "hot_cold": [
+     "le chaud et le froid",
+     "chaud et froid",
+     "plus chaud et plus froid"
+    ],
+    "lever": [
+     "les leviers",
+     "levier",
+     "la balançoire",
+     "balançoire",
+     "les leviers et la balançoire",
+     "pied-de-biche"
+    ],
+    "light": [
+     "la lumière et l'ombre",
+     "lumière et ombre",
+     "les ombres",
+     "transparent"
+    ],
+    "magnetism": [
+     "les aimants",
+     "aimants",
+     "magnétisme",
+     "aimant",
+     "boussole"
+    ],
+    "motion": [
+     "la vitesse",
+     "vitesse",
+     "la vitesse et le mouvement",
+     "mouvement",
+     "kilomètres par heure"
+    ],
+    "newton": [
+     "les forces",
+     "forces",
+     "la loi de newton",
+     "les lois de newton",
+     "accélération",
+     "chute libre"
+    ],
+    "ohms_law": [
+     "la loi d'ohm",
+     "loi d'ohm",
+     "ohm",
+     "courant et tension",
+     "électricité",
+     "courant tension et résistance",
+     "puissance",
+     "circuits électriques"
+    ],
+    "periodic_table": [
+     "le tableau périodique",
+     "tableau périodique",
+     "les éléments",
+     "éléments",
+     "atomes",
+     "protons et neutrons"
+    ],
+    "ph_scale": [
+     "l'échelle de ph",
+     "échelle de ph",
+     "ph",
+     "acides et bases",
+     "acide et basique"
+    ],
+    "planet_weight": [
+     "le poids sur d'autres astres",
+     "poids sur d'autres planètes",
+     "poids sur la lune",
+     "combien on pèse sur la lune",
+     "pesanteur",
+     "masse et poids"
+    ],
+    "pressure": [
+     "la pression",
+     "pression",
+     "pression de l'air",
+     "pression de l'eau",
+     "pascals"
+    ],
+    "reactions": [
+     "les réactions chimiques",
+     "réaction chimique",
+     "réactions",
+     "chimie"
+    ],
+    "sound": [
+     "les sons",
+     "sons graves et aigus",
+     "grave et aigu"
+    ],
+    "states": [
+     "solide liquide et gaz",
+     "solide liquide gaz",
+     "les états de la matière",
+     "fondre et geler"
+    ],
+    "temperature": [
+     "la température",
+     "température",
+     "celsius et kelvin",
+     "kelvin",
+     "fahrenheit",
+     "degrés"
+    ],
+    "waves": [
+     "les ondes",
+     "ondes",
+     "les ondes et le son",
+     "le son",
+     "l'éclair et le tonnerre",
+     "tonnerre"
+    ]
+   }
+  },
+  "space": {
+   "guarded": false,
+   "package": "ovos-skill-space-teacher",
+   "skill_id": "ovos-skill-space-teacher.emkay-voice",
+   "subject": [
+    "l'espace",
+    "espace",
+    "professeur de l'espace",
+    "astronomie",
+    "le ciel",
+    "l'univers",
+    "les planètes"
+   ],
+   "topics": {
+    "big_bang": [
+     "le big bang",
+     "big bang",
+     "l'univers"
+    ],
+    "black_holes": [
+     "les trous noirs",
+     "trous noirs",
+     "trou noir"
+    ],
+    "constellations": [
+     "les constellations",
+     "constellations"
+    ],
+    "day_night": [
+     "le jour et la nuit",
+     "jour et nuit"
+    ],
+    "eclipses": [
+     "les éclipses",
+     "éclipses",
+     "éclipse"
+    ],
+    "exoplanets": [
+     "les planètes autour d'autres étoiles",
+     "exoplanètes",
+     "exoplanète",
+     "la vie dans l'espace"
+    ],
+    "galaxies": [
+     "les galaxies et les années lumière",
+     "les galaxies",
+     "galaxies",
+     "la voie lactée",
+     "années lumière",
+     "andromède"
+    ],
+    "how_big": [
+     "grand comment et loin comment",
+     "grand comment",
+     "loin comment"
+    ],
+    "how_computed": [
+     "comment tu calcules le ciel",
+     "comment tu calcules",
+     "astronomy engine"
+    ],
+    "light_pollution": [
+     "la pollution lumineuse",
+     "pollution lumineuse",
+     "ciel noir"
+    ],
+    "moon_phases": [
+     "les phases de la lune",
+     "phases de la lune"
+    ],
+    "myth_fact": [
+     "mythe ou réalité",
+     "les mythes",
+     "mythes",
+     "mythe"
+    ],
+    "planets_order": [
+     "les planètes",
+     "planètes"
+    ],
+    "seasons": [
+     "les saisons",
+     "saisons"
+    ],
+    "shooting_stars": [
+     "les étoiles filantes",
+     "étoiles filantes"
+    ],
+    "sky_coordinates": [
+     "se repérer dans le ciel",
+     "coordonnées",
+     "jumelles",
+     "télescope"
+    ],
+    "solar_system": [
+     "le système solaire",
+     "système solaire",
+     "comètes"
+    ],
+    "spaceflight": [
+     "les voyages dans l'espace",
+     "fusées",
+     "astronautes"
+    ],
+    "star_lives": [
+     "la vie des étoiles",
+     "vie des étoiles",
+     "comment naissent les étoiles",
+     "supernova",
+     "naines blanches"
+    ],
+    "star_signs": [
+     "les signes du zodiaque",
+     "signes du zodiaque",
+     "zodiaque",
+     "astrologie",
+     "horoscopes"
+    ],
+    "stars_suns": [
+     "les étoiles",
+     "étoiles"
+    ],
+    "which_planet": [
+     "quelle planète",
+     "devine la planète"
+    ]
+   }
+  },
+  "tooth": {
+   "guarded": false,
+   "package": "ovos-skill-tooth-teacher",
+   "skill_id": "ovos-skill-tooth-teacher.emkay-voice",
+   "subject": [
+    "dents",
+    "les dents",
+    "soins dentaires"
+   ],
+   "topics": {
+    "acid": [
+     "acide",
+     "sucre et acide",
+     "érosion dentaire",
+     "sodas",
+     "jus"
+    ],
+    "brushing": [
+     "brossage des dents",
+     "comment se brosser les dents",
+     "dentifrice",
+     "fluor"
+    ],
+    "dentist": [
+     "dentiste",
+     "le dentiste",
+     "aller chez le dentiste",
+     "dents de sagesse",
+     "contrôle chez le dentiste"
+    ],
+    "drinks": [
+     "boissons énergisantes",
+     "boisson énergisante",
+     "boissons pour sportifs",
+     "boisson sportive"
+    ],
+    "fluoride": [
+     "fluor",
+     "dentifrice au fluor",
+     "dentifrice"
+    ],
+    "gum_disease": [
+     "maladies des gencives",
+     "gingivite",
+     "parodontite",
+     "déchaussement"
+    ],
+    "gums": [
+     "gencives",
+     "fil dentaire",
+     "gencives qui saignent"
+    ],
+    "inside_tooth": [
+     "l'intérieur d'une dent",
+     "les couches de la dent",
+     "émail",
+     "dentine",
+     "le nerf de la dent"
+    ],
+    "sugar": [
+     "bactéries",
+     "sucre",
+     "caries",
+     "les bactéries et le sucre",
+     "acide"
+    ],
+    "teeth": [
+     "tes dents",
+     "mes dents",
+     "dents de lait",
+     "dents définitives"
     ]
    }
   }

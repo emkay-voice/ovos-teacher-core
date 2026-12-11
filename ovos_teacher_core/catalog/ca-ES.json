@@ -525,6 +525,250 @@
     ]
    }
   },
+  "dance": {
+   "guarded": false,
+   "package": "ovos-skill-dance-teacher",
+   "skill_id": "ovos-skill-dance-teacher.emkay-voice",
+   "subject": [
+    "ball",
+    "ballar",
+    "a ballar",
+    "passos de ball"
+   ],
+   "topics": {
+    "bachata": [
+     "la bachata",
+     "bachata"
+    ],
+    "chacha": [
+     "el txa-txa-txa",
+     "txa-txa-txa",
+     "txa txa txa",
+     "cha cha cha",
+     "cha-cha-cha",
+     "txa txa"
+    ],
+    "contra": [
+     "la contradansa",
+     "contradansa",
+     "contra",
+     "contra dance"
+    ],
+    "four_wall": [
+     "el ball en línia de quatre parets",
+     "quatre parets",
+     "four wall",
+     "four-wall"
+    ],
+    "foxtrot": [
+     "el foxtrot",
+     "foxtrot",
+     "fox trot"
+    ],
+    "jive": [
+     "el jive",
+     "jive"
+    ],
+    "lanciers": [
+     "els llancers",
+     "llancers",
+     "lanciers",
+     "quadrilla"
+    ],
+    "line_dance": [
+     "el ball en línia",
+     "ball en línia",
+     "ball en linia",
+     "line dance",
+     "country"
+    ],
+    "polka": [
+     "la polca",
+     "polca",
+     "polka"
+    ],
+    "quickstep": [
+     "el quickstep",
+     "quickstep"
+    ],
+    "rumba": [
+     "la rumba",
+     "rumba",
+     "caixa de rumba"
+    ],
+    "salsa": [
+     "la salsa",
+     "salsa",
+     "salsa a l'u",
+     "mambo"
+    ],
+    "square_dance": [
+     "el square dance",
+     "square dance",
+     "squaredance"
+    ],
+    "swing": [
+     "el swing",
+     "swing",
+     "lindy",
+     "lindy hop",
+     "jitterbug"
+    ],
+    "tango": [
+     "el tango",
+     "tango"
+    ],
+    "two_step": [
+     "el two-step",
+     "two-step",
+     "two step",
+     "two step country"
+    ],
+    "viennese_turns": [
+     "els girs del vals vienès",
+     "girs del vals vienès",
+     "girs del vals vienes",
+     "gir natural",
+     "girs naturals"
+    ],
+    "viennese_waltz": [
+     "el vals vienès",
+     "vals vienès",
+     "vals vienes",
+     "vals que gira"
+    ],
+    "waltz": [
+     "el vals",
+     "vals",
+     "vals lent",
+     "vals anglès",
+     "pas bàsic"
+    ]
+   }
+  },
+  "health": {
+   "guarded": false,
+   "package": "ovos-skill-health-teacher",
+   "skill_id": "ovos-skill-health-teacher.emkay-voice",
+   "subject": [
+    "salut",
+    "higiene",
+    "mestre de salut",
+    "malaltia i medicaments"
+   ],
+   "topics": {
+    "being_sick": [
+     "estar malalt",
+     "malalt",
+     "malaltia"
+    ],
+    "chronic": [
+     "malalties cròniques",
+     "malaltia crònica",
+     "asma",
+     "diabetis",
+     "diabetis tipus 1",
+     "al·lèrgia alimentària",
+     "al·lèrgia"
+    ],
+    "clean": [
+     "ungles",
+     "polls",
+     "tovalloles",
+     "cabells"
+    ],
+    "doctor_vaccine": [
+     "el metge",
+     "anar al metge",
+     "punxades"
+    ],
+    "first_aid": [
+     "primers auxilis",
+     "tiretes",
+     "cremades",
+     "ferides"
+    ],
+    "germ_sort": [
+     "bacteri o virus",
+     "bacteris o virus",
+     "classificar bacteris i virus"
+    ],
+    "germs": [
+     "bacteris",
+     "virus",
+     "bacteris i virus",
+     "microbis"
+    ],
+    "hands": [
+     "rentar-se les mans",
+     "mans",
+     "higiene de mans"
+    ],
+    "health_info": [
+     "informació fiable sobre salut",
+     "mites de salut",
+     "mites sobre la salut",
+     "notícies falses de salut",
+     "informació de salut"
+    ],
+    "immune": [
+     "el sistema immunitari",
+     "sistema immunitari",
+     "glòbuls blancs",
+     "defenses"
+    ],
+    "infections": [
+     "contagi",
+     "malalties contagioses",
+     "refredat",
+     "grip",
+     "gastroenteritis",
+     "varicel·la"
+    ],
+    "kitchen": [
+     "la higiene a la cuina",
+     "la cuina",
+     "higiene a la cuina",
+     "carn crua",
+     "les sobres",
+     "la nevera"
+    ],
+    "medicine": [
+     "medicaments",
+     "antibiòtics",
+     "penicil·lina"
+    ],
+    "medicine_body": [
+     "com funcionen els medicaments",
+     "efectes secundaris",
+     "el prospecte",
+     "medicaments al cos"
+    ],
+    "medicine_safety": [
+     "medicaments i seguretat",
+     "pastilles"
+    ],
+    "microbes": [
+     "fongs",
+     "fong",
+     "peu d'atleta",
+     "resistència",
+     "resistència als antibiòtics",
+     "bacteris resistents"
+    ],
+    "sneeze": [
+     "tos",
+     "esternuts",
+     "esternudar",
+     "tossir i esternudar"
+    ],
+    "vaccines": [
+     "vacunes",
+     "vacuna",
+     "vacunació"
+    ]
+   }
+  },
   "math": {
    "guarded": false,
    "package": "ovos-skill-math-teacher",
@@ -941,6 +1185,52 @@
     ]
    }
   },
+  "music": {
+   "guarded": false,
+   "package": "ovos-skill-music-teacher",
+   "skill_id": "ovos-skill-music-teacher.emkay-voice",
+   "subject": [
+    "música",
+    "la música",
+    "tocar música",
+    "un instrument",
+    "tocar un instrument"
+   ],
+   "topics": {
+    "bass": [
+     "baix",
+     "baix elèctric"
+    ],
+    "ear": [
+     "entrenament auditiu",
+     "la meva orella",
+     "oïda"
+    ],
+    "guitar": [
+     "guitarra",
+     "guitarra acústica",
+     "guitarra elèctrica"
+    ],
+    "piano": [
+     "piano",
+     "teclat"
+    ],
+    "reading": [
+     "llegir música",
+     "llegir partitures",
+     "lectura musical",
+     "partitura",
+     "solfeig"
+    ],
+    "voice": [
+     "cantar",
+     "canta",
+     "veu",
+     "la meva veu",
+     "cant"
+    ]
+   }
+  },
   "reading": {
    "guarded": false,
    "package": "ovos-skill-reading-teacher",
@@ -1259,6 +1549,368 @@
      "responsabilitat penal",
      "feineta",
      "normes per als joves"
+    ]
+   }
+  },
+  "science": {
+   "guarded": false,
+   "package": "ovos-skill-science-teacher",
+   "skill_id": "ovos-skill-science-teacher.emkay-voice",
+   "subject": [
+    "física",
+    "ciències",
+    "química",
+    "física i química",
+    "ciències naturals"
+   ],
+   "topics": {
+    "circuits": [
+     "circuits en sèrie i en paral·lel",
+     "sèrie i paral·lel",
+     "circuits",
+     "circuit en sèrie",
+     "circuit en paral·lel"
+    ],
+    "density": [
+     "surar o enfonsar-se",
+     "densitat",
+     "la densitat",
+     "què sura"
+    ],
+    "electromagnet": [
+     "electroimants",
+     "electroimant",
+     "l'electroimant"
+    ],
+    "energy": [
+     "l'energia",
+     "energia",
+     "quilowatts hora",
+     "kwh",
+     "la factura de la llum"
+    ],
+    "half_life": [
+     "període de semidesintegració",
+     "semivida",
+     "la radioactivitat",
+     "radioactivitat",
+     "desintegració"
+    ],
+    "hot_cold": [
+     "fred i calor",
+     "calent i fred",
+     "més calent i més fred"
+    ],
+    "lever": [
+     "les palanques",
+     "palanca",
+     "el gronxador",
+     "gronxador",
+     "les palanques i el gronxador",
+     "perpalina"
+    ],
+    "light": [
+     "la llum i l'ombra",
+     "llum i ombra",
+     "ombres",
+     "transparent"
+    ],
+    "magnetism": [
+     "els imants",
+     "imants",
+     "magnetisme",
+     "imant",
+     "brúixola"
+    ],
+    "motion": [
+     "la velocitat",
+     "velocitat",
+     "la velocitat i el moviment",
+     "moviment",
+     "quilòmetres per hora"
+    ],
+    "newton": [
+     "les forces",
+     "forces",
+     "la llei de newton",
+     "les lleis de newton",
+     "acceleració",
+     "caiguda lliure"
+    ],
+    "ohms_law": [
+     "la llei d'ohm",
+     "llei d'ohm",
+     "ohm",
+     "corrent i voltatge",
+     "electricitat",
+     "corrent voltatge i resistència",
+     "potència",
+     "circuits elèctrics"
+    ],
+    "periodic_table": [
+     "la taula periòdica",
+     "taula periòdica",
+     "els elements",
+     "elements",
+     "àtoms",
+     "protons i neutrons"
+    ],
+    "ph_scale": [
+     "l'escala de ph",
+     "escala de ph",
+     "ph",
+     "àcids i bases",
+     "àcid i bàsic"
+    ],
+    "planet_weight": [
+     "el pes en altres astres",
+     "pes en altres planetes",
+     "pes a la lluna",
+     "quant es pesa a la lluna",
+     "gravetat",
+     "massa i pes"
+    ],
+    "pressure": [
+     "la pressió",
+     "pressió",
+     "pressió de l'aire",
+     "pressió de l'aigua",
+     "pascals"
+    ],
+    "reactions": [
+     "reaccions químiques",
+     "reacció química",
+     "reaccions",
+     "química"
+    ],
+    "sound": [
+     "sons",
+     "sons greus i aguts",
+     "greu i agut"
+    ],
+    "states": [
+     "sòlid líquid i gas",
+     "sòlid líquid gas",
+     "estats de la matèria",
+     "fondre i congelar"
+    ],
+    "temperature": [
+     "la temperatura",
+     "temperatura",
+     "celsius i kelvin",
+     "kelvin",
+     "fahrenheit",
+     "graus"
+    ],
+    "waves": [
+     "les ones",
+     "ones",
+     "les ones i el so",
+     "el so",
+     "llamps i trons",
+     "tro"
+    ]
+   }
+  },
+  "space": {
+   "guarded": false,
+   "package": "ovos-skill-space-teacher",
+   "skill_id": "ovos-skill-space-teacher.emkay-voice",
+   "subject": [
+    "l'espai",
+    "espai",
+    "professor de l'espai",
+    "astronomia",
+    "el cel",
+    "l'univers",
+    "els planetes"
+   ],
+   "topics": {
+    "big_bang": [
+     "el big bang",
+     "big bang",
+     "l'univers"
+    ],
+    "black_holes": [
+     "els forats negres",
+     "forats negres",
+     "forat negre"
+    ],
+    "constellations": [
+     "les constel·lacions",
+     "constel·lacions"
+    ],
+    "day_night": [
+     "el dia i la nit",
+     "dia i nit"
+    ],
+    "eclipses": [
+     "els eclipsis",
+     "eclipsis"
+    ],
+    "exoplanets": [
+     "els planetes d'altres estrelles",
+     "exoplanetes",
+     "exoplaneta",
+     "vida a l'espai"
+    ],
+    "galaxies": [
+     "les galàxies i els anys llum",
+     "les galàxies",
+     "galàxies",
+     "la via làctia",
+     "anys llum",
+     "andròmeda"
+    ],
+    "how_big": [
+     "que gran i que lluny",
+     "que gran",
+     "que lluny"
+    ],
+    "how_computed": [
+     "com calcules el cel",
+     "com calcules",
+     "astronomy engine"
+    ],
+    "light_pollution": [
+     "la contaminació lumínica",
+     "contaminació lumínica",
+     "cel fosc"
+    ],
+    "moon_phases": [
+     "les fases de la lluna",
+     "fases de la lluna"
+    ],
+    "myth_fact": [
+     "mite o realitat",
+     "els mites",
+     "mites",
+     "mite"
+    ],
+    "planets_order": [
+     "els planetes",
+     "planetes"
+    ],
+    "seasons": [
+     "les estacions",
+     "estacions"
+    ],
+    "shooting_stars": [
+     "els estels fugaços",
+     "estels fugaços"
+    ],
+    "sky_coordinates": [
+     "orientar-se al cel",
+     "coordenades",
+     "prismàtics",
+     "telescopi"
+    ],
+    "solar_system": [
+     "el sistema solar",
+     "sistema solar",
+     "cometes"
+    ],
+    "spaceflight": [
+     "els viatges espacials",
+     "coets",
+     "astronautes"
+    ],
+    "star_lives": [
+     "la vida de les estrelles",
+     "vida de les estrelles",
+     "com neixen les estrelles",
+     "supernoves",
+     "nanes blanques"
+    ],
+    "star_signs": [
+     "els signes del zodíac",
+     "signes del zodíac",
+     "zodíac",
+     "astrologia",
+     "horòscops"
+    ],
+    "stars_suns": [
+     "les estrelles",
+     "estrelles"
+    ],
+    "which_planet": [
+     "quin planeta",
+     "endevina el planeta"
+    ]
+   }
+  },
+  "tooth": {
+   "guarded": false,
+   "package": "ovos-skill-tooth-teacher",
+   "skill_id": "ovos-skill-tooth-teacher.emkay-voice",
+   "subject": [
+    "dents",
+    "les dents",
+    "cura dental"
+   ],
+   "topics": {
+    "acid": [
+     "àcid",
+     "sucre i àcid",
+     "erosió dental",
+     "refrescos",
+     "suc"
+    ],
+    "brushing": [
+     "raspallar-se les dents",
+     "com raspallar-se les dents",
+     "pasta de dents",
+     "fluor"
+    ],
+    "dentist": [
+     "dentista",
+     "el dentista",
+     "anar al dentista",
+     "queixals del seny",
+     "revisió dental"
+    ],
+    "drinks": [
+     "begudes energètiques",
+     "beguda energètica",
+     "begudes esportives",
+     "beguda esportiva"
+    ],
+    "fluoride": [
+     "fluor",
+     "pasta de dents amb fluor",
+     "pasta de dents"
+    ],
+    "gum_disease": [
+     "malalties de les genives",
+     "gingivitis",
+     "periodontitis",
+     "piorrea"
+    ],
+    "gums": [
+     "genives",
+     "geniva",
+     "fil dental",
+     "genives que sagnen"
+    ],
+    "inside_tooth": [
+     "per dins d'una dent",
+     "les capes de la dent",
+     "esmalt",
+     "dentina",
+     "el nervi de la dent"
+    ],
+    "sugar": [
+     "bacteris",
+     "sucre",
+     "càries",
+     "els bacteris i el sucre",
+     "àcid"
+    ],
+    "teeth": [
+     "les teves dents",
+     "les meves dents",
+     "dents de llet",
+     "dents definitives"
     ]
    }
   }

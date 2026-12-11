@@ -519,6 +519,230 @@
     ]
    }
   },
+  "dance": {
+   "guarded": false,
+   "package": "ovos-skill-dance-teacher",
+   "skill_id": "ovos-skill-dance-teacher.emkay-voice",
+   "subject": [
+    "dantza",
+    "dantzan",
+    "dantzatzen",
+    "dantza pausoak"
+   ],
+   "topics": {
+    "bachata": [
+     "bachata"
+    ],
+    "chacha": [
+     "txa-txa-txa",
+     "txa txa txa",
+     "cha cha cha",
+     "cha-cha-cha"
+    ],
+    "contra": [
+     "kontradantza",
+     "contra",
+     "contra dance"
+    ],
+    "four_wall": [
+     "lau hormako lerroko dantza",
+     "lau horma",
+     "four wall",
+     "four-wall"
+    ],
+    "foxtrot": [
+     "foxtrota",
+     "foxtrot"
+    ],
+    "jive": [
+     "jivea",
+     "jive"
+    ],
+    "lanciers": [
+     "lanzeroak",
+     "lanciers",
+     "kuadrilla"
+    ],
+    "line_dance": [
+     "lerroko dantza",
+     "line dance",
+     "country"
+    ],
+    "polka": [
+     "polka"
+    ],
+    "quickstep": [
+     "quickstepa",
+     "quickstep"
+    ],
+    "rumba": [
+     "rumba",
+     "rumba kaxa"
+    ],
+    "salsa": [
+     "salsa",
+     "mambo"
+    ],
+    "square_dance": [
+     "square dancea",
+     "square dance",
+     "squaredance"
+    ],
+    "swing": [
+     "swinga",
+     "swing",
+     "lindy",
+     "lindy hop"
+    ],
+    "tango": [
+     "tangoa",
+     "tango"
+    ],
+    "two_step": [
+     "two-stepa",
+     "two-step",
+     "two step"
+    ],
+    "viennese_turns": [
+     "vienako baltsaren birak",
+     "bira naturala",
+     "bira naturalak"
+    ],
+    "viennese_waltz": [
+     "vienako baltsa",
+     "baltsa biraka"
+    ],
+    "waltz": [
+     "baltsa",
+     "vals",
+     "baltsa motela",
+     "oinarrizko pausoa"
+    ]
+   }
+  },
+  "health": {
+   "guarded": false,
+   "package": "ovos-skill-health-teacher",
+   "skill_id": "ovos-skill-health-teacher.emkay-voice",
+   "subject": [
+    "osasuna",
+    "higienea",
+    "osasun-irakaslea",
+    "gaixotasuna eta botikak"
+   ],
+   "topics": {
+    "being_sick": [
+     "gaixo egotea",
+     "gaixo",
+     "gaixotasuna"
+    ],
+    "chronic": [
+     "gaixotasun kronikoak",
+     "gaixotasun kronikoa",
+     "asma",
+     "diabetesa",
+     "1 motako diabetesa",
+     "elikagai-alergia",
+     "alergia"
+    ],
+    "clean": [
+     "azazkalak",
+     "zorriak",
+     "eskuoihalak",
+     "ilea"
+    ],
+    "doctor_vaccine": [
+     "medikua",
+     "medikuarengana joan",
+     "ziztadak"
+    ],
+    "first_aid": [
+     "lehen sorospenak",
+     "tiritak",
+     "erredurak",
+     "zauriak"
+    ],
+    "germ_sort": [
+     "bakterioa ala birusa",
+     "bakterioak ala birusak",
+     "bakterioak eta birusak sailkatu"
+    ],
+    "germs": [
+     "bakterioak",
+     "birusak",
+     "bakterioak eta birusak",
+     "mikrobioak"
+    ],
+    "hands": [
+     "eskuak garbitzea",
+     "eskuak",
+     "esku-higienea"
+    ],
+    "health_info": [
+     "osasunari buruzko informazio fidagarria",
+     "osasun-mitoak",
+     "osasunari buruzko mitoak",
+     "osasun-gezurrak",
+     "osasun-informazioa"
+    ],
+    "immune": [
+     "immunitate-sistema",
+     "immunitate sistema",
+     "globulu zuriak",
+     "defentsak"
+    ],
+    "infections": [
+     "kutsatzea",
+     "gaixotasun kutsakorrak",
+     "hotzeria",
+     "gripea",
+     "gastroenteritisa",
+     "barizela"
+    ],
+    "kitchen": [
+     "sukaldeko higienea",
+     "sukaldea",
+     "higienea sukaldean",
+     "haragi gordina",
+     "hondarrak",
+     "hozkailua"
+    ],
+    "medicine": [
+     "botikak",
+     "antibiotikoak",
+     "penizilina"
+    ],
+    "medicine_body": [
+     "nola funtzionatzen duten botikek",
+     "bigarren mailako ondorioak",
+     "prospektua",
+     "botikak gorputzean"
+    ],
+    "medicine_safety": [
+     "botikak eta segurtasuna",
+     "pilulak"
+    ],
+    "microbes": [
+     "onddoak",
+     "onddoa",
+     "oin-onddoa",
+     "erresistentzia",
+     "antibiotikoekiko erresistentzia",
+     "bakterio erresistenteak"
+    ],
+    "sneeze": [
+     "eztula",
+     "doministikua",
+     "doministiku egin",
+     "eztula eta doministikua"
+    ],
+    "vaccines": [
+     "txertoak",
+     "txertoa",
+     "txertaketa"
+    ]
+   }
+  },
   "math": {
    "guarded": false,
    "package": "ovos-skill-math-teacher",
@@ -914,6 +1138,63 @@
     ]
    }
   },
+  "music": {
+   "guarded": false,
+   "package": "ovos-skill-music-teacher",
+   "skill_id": "ovos-skill-music-teacher.emkay-voice",
+   "subject": [
+    "musika",
+    "musika jotzen",
+    "instrumentu bat",
+    "instrumentua jotzen"
+   ],
+   "topics": {
+    "bass": [
+     "baxua",
+     "baxuan",
+     "baxuarekin",
+     "baxuaz",
+     "baxu elektrikoa",
+     "baxu"
+    ],
+    "ear": [
+     "belarri entrenamendua",
+     "nire belarria",
+     "belarria"
+    ],
+    "guitar": [
+     "gitarra",
+     "gitarran",
+     "gitarrarekin",
+     "gitarraz",
+     "gitarra akustikoa",
+     "gitarra elektrikoa"
+    ],
+    "piano": [
+     "pianoa",
+     "piano",
+     "pianoan",
+     "pianoarekin",
+     "pianoz",
+     "teklatua",
+     "teklatuan"
+    ],
+    "reading": [
+     "musika irakurtzen",
+     "notak irakurtzen",
+     "musika irakurketa",
+     "partitura",
+     "solfeoa"
+    ],
+    "voice": [
+     "abestu",
+     "kantatu",
+     "ahotsa",
+     "nire ahotsa",
+     "kantua"
+    ]
+   }
+  },
   "reading": {
    "guarded": false,
    "package": "ovos-skill-reading-teacher",
@@ -1225,6 +1506,348 @@
      "erantzukizun penala",
      "lan txikia",
      "gazteentzako arauak"
+    ]
+   }
+  },
+  "science": {
+   "guarded": false,
+   "package": "ovos-skill-science-teacher",
+   "skill_id": "ovos-skill-science-teacher.emkay-voice",
+   "subject": [
+    "fisika",
+    "zientziak",
+    "kimika",
+    "fisika eta kimika",
+    "natur zientziak"
+   ],
+   "topics": {
+    "circuits": [
+     "seriezko eta paraleloko zirkuituak",
+     "seriea eta paraleloa",
+     "zirkuituak",
+     "seriezko zirkuitua",
+     "paraleloko zirkuitua"
+    ],
+    "density": [
+     "flotatu ala hondoratu",
+     "dentsitatea",
+     "zer flotatzen du"
+    ],
+    "electromagnet": [
+     "elektroimanak",
+     "elektroimana",
+     "elektroiman"
+    ],
+    "energy": [
+     "energia",
+     "kilowatt-orduak",
+     "kilowatt orduak",
+     "kwh",
+     "argiaren faktura"
+    ],
+    "half_life": [
+     "erdibizitza",
+     "erradioaktibitatea",
+     "erradioaktibitatea eta erdibizitza",
+     "desintegrazioa"
+    ],
+    "hot_cold": [
+     "beroa eta hotza",
+     "bero eta hotz",
+     "beroago eta hotzago"
+    ],
+    "lever": [
+     "palankak",
+     "palanka",
+     "zabua",
+     "palankak eta zabua",
+     "palanka-burdina"
+    ],
+    "light": [
+     "argia eta itzala",
+     "argi eta itzal",
+     "itzalak",
+     "gardena"
+    ],
+    "magnetism": [
+     "imanak",
+     "magnetismoa",
+     "imana",
+     "iparrorratza"
+    ],
+    "motion": [
+     "abiadura",
+     "abiadura eta mugimendua",
+     "mugimendua",
+     "kilometro orduko"
+    ],
+    "newton": [
+     "indarrak",
+     "newtonen legea",
+     "newtonen legeak",
+     "indarrak eta newtonen legea",
+     "azelerazioa",
+     "erorketa librea"
+    ],
+    "ohms_law": [
+     "ohm-en legea",
+     "ohmen legea",
+     "ohm",
+     "korrontea eta tentsioa",
+     "elektrizitatea",
+     "korrontea tentsioa eta erresistentzia",
+     "potentzia",
+     "zirkuitu elektrikoak"
+    ],
+    "periodic_table": [
+     "taula periodikoa",
+     "taula periodikoaren",
+     "elementuak",
+     "atomoak",
+     "protoiak eta neutroiak"
+    ],
+    "ph_scale": [
+     "ph eskala",
+     "ph-a",
+     "ph",
+     "azidoak eta baseak",
+     "azidoa eta basikoa"
+    ],
+    "planet_weight": [
+     "pisua beste munduetan",
+     "pisua beste planetetan",
+     "pisua ilargian",
+     "zenbat pisatzen da ilargian",
+     "grabitatea",
+     "masa eta pisua"
+    ],
+    "pressure": [
+     "presioa",
+     "aire-presioa",
+     "ur-presioa",
+     "pascal"
+    ],
+    "reactions": [
+     "erreakzio kimikoak",
+     "erreakzio kimikoa",
+     "erreakzioak",
+     "kimika"
+    ],
+    "sound": [
+     "soinuak",
+     "soinu baxuak eta altuak",
+     "baxua eta altua"
+    ],
+    "states": [
+     "solidoa likidoa eta gasa",
+     "solido likido gas",
+     "materiaren egoerak",
+     "urtu eta izoztu"
+    ],
+    "temperature": [
+     "tenperatura",
+     "tenperaturak",
+     "celsius eta kelvin",
+     "kelvin",
+     "fahrenheit",
+     "graduak"
+    ],
+    "waves": [
+     "uhinak",
+     "uhinak eta soinua",
+     "soinua",
+     "tximistak eta trumoiak",
+     "trumoia"
+    ]
+   }
+  },
+  "space": {
+   "guarded": false,
+   "package": "ovos-skill-space-teacher",
+   "skill_id": "ovos-skill-space-teacher.emkay-voice",
+   "subject": [
+    "espazioa",
+    "espazioko irakaslea",
+    "astronomia",
+    "zerua",
+    "unibertsoa",
+    "planetak"
+   ],
+   "topics": {
+    "big_bang": [
+     "big banga",
+     "big bang",
+     "unibertsoa"
+    ],
+    "black_holes": [
+     "zulo beltzak",
+     "zulo beltza"
+    ],
+    "constellations": [
+     "konstelazioak"
+    ],
+    "day_night": [
+     "eguna eta gaua",
+     "gaua eta eguna"
+    ],
+    "eclipses": [
+     "eklipseak",
+     "eklipsea"
+    ],
+    "exoplanets": [
+     "beste izar batzuen planetak",
+     "exoplanetak",
+     "exoplaneta",
+     "bizia espazioan"
+    ],
+    "galaxies": [
+     "galaxiak eta argi-urteak",
+     "galaxiak",
+     "esne bidea",
+     "argi urteak",
+     "andromeda"
+    ],
+    "how_big": [
+     "zein handia eta zein urrun",
+     "zein handia",
+     "zein urrun"
+    ],
+    "how_computed": [
+     "nola kalkulatzen duzun zerua",
+     "nola kalkulatzen duzu",
+     "astronomy engine"
+    ],
+    "light_pollution": [
+     "argi-kutsadura",
+     "argi kutsadura",
+     "zeru iluna"
+    ],
+    "moon_phases": [
+     "ilargiaren faseak",
+     "ilargi faseak"
+    ],
+    "myth_fact": [
+     "mitoa ala egia",
+     "mitoak",
+     "mitoa"
+    ],
+    "planets_order": [
+     "planetak"
+    ],
+    "seasons": [
+     "urtaroak"
+    ],
+    "shooting_stars": [
+     "izar iheskorrak"
+    ],
+    "sky_coordinates": [
+     "zeruan orientatzea",
+     "koordenatuak",
+     "prismatikoak",
+     "teleskopioa"
+    ],
+    "solar_system": [
+     "eguzki-sistema",
+     "eguzki sistema",
+     "kometak"
+    ],
+    "spaceflight": [
+     "espazio-bidaiak",
+     "espazio bidaiak",
+     "suziriak",
+     "astronautak"
+    ],
+    "star_lives": [
+     "izarren bizitza",
+     "nola jaiotzen diren izarrak",
+     "supernobak",
+     "nano zuriak"
+    ],
+    "star_signs": [
+     "zodiakoko zeinuak",
+     "zodiakoa",
+     "astrologia",
+     "horoskopoak"
+    ],
+    "stars_suns": [
+     "izarrak"
+    ],
+    "which_planet": [
+     "zein planeta",
+     "asmatu planeta"
+    ]
+   }
+  },
+  "tooth": {
+   "guarded": false,
+   "package": "ovos-skill-tooth-teacher",
+   "skill_id": "ovos-skill-tooth-teacher.emkay-voice",
+   "subject": [
+    "hortzak",
+    "hortzen zaintza"
+   ],
+   "topics": {
+    "acid": [
+     "azidoa",
+     "azukrea eta azidoa",
+     "higadura",
+     "freskagarriak",
+     "zukua"
+    ],
+    "brushing": [
+     "hortzak garbitzea",
+     "nola garbitu hortzak",
+     "hortzetako orea",
+     "fluorra"
+    ],
+    "dentist": [
+     "dentista",
+     "dentistarenera joan",
+     "zentzu-haginak",
+     "hortzen azterketa"
+    ],
+    "drinks": [
+     "edari energetikoak",
+     "edari energetikoa",
+     "kirol edariak",
+     "kirol edaria"
+    ],
+    "fluoride": [
+     "fluorra",
+     "fluordun hortzetako pasta",
+     "hortzetako pasta"
+    ],
+    "gum_disease": [
+     "hortzoietako gaixotasunak",
+     "gingibitisa",
+     "periodontitisa",
+     "piorrea"
+    ],
+    "gums": [
+     "hortzoiak",
+     "hortzoia",
+     "hari dentala",
+     "hortzoiek odola botatzea"
+    ],
+    "inside_tooth": [
+     "hortz baten barrua",
+     "hortzaren geruzak",
+     "esmaltea",
+     "dentina",
+     "hortzaren nerbioa"
+    ],
+    "sugar": [
+     "bakterioak",
+     "azukrea",
+     "txantxarrak",
+     "bakterioak eta azukrea",
+     "azidoa"
+    ],
+    "teeth": [
+     "zure hortzak",
+     "nire hortzak",
+     "esne-hortzak",
+     "behin betiko hortzak"
     ]
    }
   }

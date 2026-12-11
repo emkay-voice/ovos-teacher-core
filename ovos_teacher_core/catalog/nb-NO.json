@@ -522,6 +522,250 @@
     ]
    }
   },
+  "dance": {
+   "guarded": false,
+   "package": "ovos-skill-dance-teacher",
+   "skill_id": "ovos-skill-dance-teacher.emkay-voice",
+   "subject": [
+    "å danse",
+    "dans",
+    "danse",
+    "dansetrinn"
+   ],
+   "topics": {
+    "bachata": [
+     "bachata",
+     "bachataen"
+    ],
+    "chacha": [
+     "cha-cha",
+     "cha cha",
+     "cha-cha-cha",
+     "cha cha cha",
+     "chachacha"
+    ],
+    "contra": [
+     "kontradans",
+     "kontra",
+     "contra dance",
+     "longwaysdans"
+    ],
+    "four_wall": [
+     "firevegglinedansen",
+     "firevegg",
+     "fire vegger",
+     "firevegg linedans",
+     "firevegglinedans",
+     "emkays firevegg"
+    ],
+    "foxtrot": [
+     "foxtroten",
+     "foxtrot",
+     "social foxtrot"
+    ],
+    "jive": [
+     "jiven",
+     "jive"
+    ],
+    "lanciers": [
+     "lanciers",
+     "lancieren",
+     "les lanciers",
+     "lancers",
+     "kadrilje"
+    ],
+    "line_dance": [
+     "linedansen",
+     "linedans",
+     "line dance",
+     "emkays linedans",
+     "countrydans"
+    ],
+    "polka": [
+     "polkaen",
+     "polka"
+    ],
+    "quickstep": [
+     "quickstepen",
+     "quickstep"
+    ],
+    "rumba": [
+     "rumbaen",
+     "rumba",
+     "rumba box",
+     "rumbaboksen"
+    ],
+    "salsa": [
+     "salsa",
+     "salsa on one",
+     "mambo"
+    ],
+    "square_dance": [
+     "square dance",
+     "squaredance",
+     "en square dance",
+     "squaredans"
+    ],
+    "swing": [
+     "swing",
+     "east coast swing",
+     "lindy",
+     "lindy hop",
+     "jitterbug"
+    ],
+    "tango": [
+     "tangoen",
+     "tango",
+     "tangotrinn"
+    ],
+    "two_step": [
+     "two-step",
+     "two step",
+     "country two-step",
+     "totrinn"
+    ],
+    "viennese_turns": [
+     "wienervalsens omdreininger",
+     "wieneromdreininger",
+     "naturlige omdreininger",
+     "den naturlige omdreiningen"
+    ],
+    "viennese_waltz": [
+     "wienervalsen",
+     "wienervals",
+     "wiener vals",
+     "snurrevals"
+    ],
+    "waltz": [
+     "valsen",
+     "vals",
+     "box step",
+     "langsom vals",
+     "engelsk vals"
+    ]
+   }
+  },
+  "health": {
+   "guarded": false,
+   "package": "ovos-skill-health-teacher",
+   "skill_id": "ovos-skill-health-teacher.emkay-voice",
+   "subject": [
+    "helse",
+    "hygiene",
+    "helselæreren",
+    "sykdom og medisin"
+   ],
+   "topics": {
+    "being_sick": [
+     "å være syk",
+     "syk",
+     "sykdom"
+    ],
+    "chronic": [
+     "kroniske sykdommer",
+     "kronisk sykdom",
+     "astma",
+     "diabetes",
+     "diabetes type 1",
+     "matallergi",
+     "allergi"
+    ],
+    "clean": [
+     "negler",
+     "lus",
+     "håndklær",
+     "hår"
+    ],
+    "doctor_vaccine": [
+     "legen",
+     "å gå til legen",
+     "sprøyter"
+    ],
+    "first_aid": [
+     "førstehjelp",
+     "plaster",
+     "brannskader",
+     "sår"
+    ],
+    "germ_sort": [
+     "bakterie eller virus",
+     "bakterier eller virus",
+     "sortere bakterier og virus"
+    ],
+    "germs": [
+     "bakterier",
+     "virus",
+     "bakterier og virus",
+     "basiller"
+    ],
+    "hands": [
+     "håndvask",
+     "hender",
+     "vaske hendene"
+    ],
+    "health_info": [
+     "pålitelig helsekunnskap",
+     "helsemyter",
+     "myter om helse",
+     "falske helseråd",
+     "helsekunnskap"
+    ],
+    "immune": [
+     "immunforsvaret",
+     "immunsystemet",
+     "hvite blodceller"
+    ],
+    "infections": [
+     "smitte",
+     "smittsomme sykdommer",
+     "forkjølelse",
+     "influensa",
+     "omgangssyke",
+     "vannkopper"
+    ],
+    "kitchen": [
+     "kjøkkenhygiene",
+     "kjøkkenet",
+     "hygiene på kjøkkenet",
+     "rått kjøtt",
+     "matrester",
+     "kjøleskapet"
+    ],
+    "medicine": [
+     "medisin",
+     "antibiotika",
+     "penicillin"
+    ],
+    "medicine_body": [
+     "hvordan medisin virker",
+     "bivirkninger",
+     "pakningsvedlegget",
+     "medisin i kroppen"
+    ],
+    "medicine_safety": [
+     "medisin og sikkerhet",
+     "tabletter"
+    ],
+    "microbes": [
+     "sopp",
+     "fotsopp",
+     "resistens",
+     "antibiotikaresistens",
+     "resistente bakterier"
+    ],
+    "sneeze": [
+     "hoste",
+     "nysing",
+     "nyse",
+     "hoste og nysing"
+    ],
+    "vaccines": [
+     "vaksiner",
+     "vaksine",
+     "vaksinasjon"
+    ]
+   }
+  },
   "math": {
    "guarded": false,
    "package": "ovos-skill-math-teacher",
@@ -948,6 +1192,59 @@
     ]
    }
   },
+  "music": {
+   "guarded": false,
+   "package": "ovos-skill-music-teacher",
+   "skill_id": "ovos-skill-music-teacher.emkay-voice",
+   "subject": [
+    "musikk",
+    "å spille musikk",
+    "et instrument",
+    "å spille et instrument"
+   ],
+   "topics": {
+    "bass": [
+     "bass",
+     "bassen",
+     "bassgitar",
+     "elbass"
+    ],
+    "ear": [
+     "gehørtrening",
+     "gehør",
+     "øret mitt"
+    ],
+    "guitar": [
+     "gitar",
+     "gitaren",
+     "akustisk gitar",
+     "elgitar",
+     "spansk gitar"
+    ],
+    "piano": [
+     "piano",
+     "pianoet",
+     "keyboard",
+     "flygel",
+     "tangenter"
+    ],
+    "reading": [
+     "lese noter",
+     "leser noter",
+     "lese musikk",
+     "notelesing",
+     "noteleksjon",
+     "notene",
+     "noter"
+    ],
+    "voice": [
+     "synge",
+     "syng",
+     "stemmen min",
+     "sangstemme"
+    ]
+   }
+  },
   "reading": {
    "guarded": false,
    "package": "ovos-skill-reading-teacher",
@@ -1267,6 +1564,357 @@
      "kriminell lavalder",
      "ekstrajobb",
      "regler for unge"
+    ]
+   }
+  },
+  "science": {
+   "guarded": false,
+   "package": "ovos-skill-science-teacher",
+   "skill_id": "ovos-skill-science-teacher.emkay-voice",
+   "subject": [
+    "naturfag",
+    "fysikk",
+    "kjemi",
+    "fysikk og kjemi"
+   ],
+   "topics": {
+    "circuits": [
+     "serie- og parallellkoblinger",
+     "serie og parallell",
+     "kretser",
+     "seriekobling",
+     "parallellkobling"
+    ],
+    "density": [
+     "flyte eller synke",
+     "massetetthet",
+     "tetthet",
+     "hva flyter"
+    ],
+    "electromagnet": [
+     "elektromagneter",
+     "elektromagnet",
+     "elektromagneten"
+    ],
+    "energy": [
+     "energi",
+     "kilowattimer",
+     "kilowatt timer",
+     "kwh",
+     "strømregningen"
+    ],
+    "half_life": [
+     "halveringstid",
+     "radioaktivitet",
+     "radioaktivitet og halveringstid",
+     "henfall"
+    ],
+    "hot_cold": [
+     "varmt og kaldt",
+     "varm og kald",
+     "varmere og kaldere",
+     "hva er varmest"
+    ],
+    "lever": [
+     "vektstenger",
+     "vektstang",
+     "dumpehusken",
+     "dumpehuske",
+     "vektstenger og dumpehusken",
+     "brekkjern"
+    ],
+    "light": [
+     "lys og skygge",
+     "skygger",
+     "skygge",
+     "gjennomsiktig"
+    ],
+    "magnetism": [
+     "magneter",
+     "magnetisme",
+     "magnet",
+     "kompass"
+    ],
+    "motion": [
+     "fart",
+     "fart og bevegelse",
+     "bevegelse",
+     "hastighet",
+     "kilometer i timen"
+    ],
+    "newton": [
+     "krefter",
+     "newtons lov",
+     "newtons lover",
+     "krefter og newtons lov",
+     "akselerasjon",
+     "fritt fall"
+    ],
+    "ohms_law": [
+     "ohms lov",
+     "ohm",
+     "strøm og spenning",
+     "elektrisitet",
+     "strøm spenning og resistans",
+     "effekt",
+     "elektriske kretser"
+    ],
+    "periodic_table": [
+     "det periodiske systemet",
+     "periodiske systemet",
+     "grunnstoffer",
+     "grunnstoffene",
+     "atomer",
+     "protoner og nøytroner"
+    ],
+    "ph_scale": [
+     "ph-skalaen",
+     "ph skalaen",
+     "ph",
+     "syrer og baser",
+     "surt og basisk"
+    ],
+    "planet_weight": [
+     "vekt på andre kloder",
+     "vekt på andre planeter",
+     "vekt på månen",
+     "hva man veier på månen",
+     "tyngdekraft",
+     "masse og vekt"
+    ],
+    "pressure": [
+     "trykk",
+     "trykket",
+     "lufttrykk",
+     "vanntrykk",
+     "pascal"
+    ],
+    "reactions": [
+     "kjemiske reaksjoner",
+     "kjemisk reaksjon",
+     "reaksjoner",
+     "kjemi"
+    ],
+    "sound": [
+     "lyder",
+     "dype og lyse lyder",
+     "dype og høye lyder",
+     "dyp og lys"
+    ],
+    "states": [
+     "fast flytende og gass",
+     "fast flytende gass",
+     "aggregattilstander",
+     "smelte og fryse"
+    ],
+    "temperature": [
+     "temperatur",
+     "temperaturer",
+     "celsius og kelvin",
+     "kelvin",
+     "fahrenheit",
+     "grader"
+    ],
+    "waves": [
+     "bølger",
+     "bølger og lyd",
+     "lyd og bølger",
+     "lyn og torden",
+     "torden"
+    ]
+   }
+  },
+  "space": {
+   "guarded": false,
+   "package": "ovos-skill-space-teacher",
+   "skill_id": "ovos-skill-space-teacher.emkay-voice",
+   "subject": [
+    "verdensrommet",
+    "romlæreren",
+    "astronomi",
+    "himmelen",
+    "universet",
+    "planetene"
+   ],
+   "topics": {
+    "big_bang": [
+     "big bang",
+     "universet"
+    ],
+    "black_holes": [
+     "svarte hull",
+     "svart hull"
+    ],
+    "constellations": [
+     "stjernebilder"
+    ],
+    "day_night": [
+     "dag og natt",
+     "natt og dag"
+    ],
+    "eclipses": [
+     "formørkelser",
+     "formørkelse"
+    ],
+    "exoplanets": [
+     "planeter rundt andre stjerner",
+     "eksoplaneter",
+     "eksoplanet",
+     "liv i verdensrommet"
+    ],
+    "galaxies": [
+     "galakser og lysår",
+     "galakser",
+     "melkeveien",
+     "lysår",
+     "andromeda"
+    ],
+    "how_big": [
+     "hvor stort og hvor langt",
+     "hvor stort",
+     "hvor langt"
+    ],
+    "how_computed": [
+     "hvordan du regner ut himmelen",
+     "hvordan du regner",
+     "astronomy engine"
+    ],
+    "light_pollution": [
+     "lysforurensning",
+     "mørk himmel"
+    ],
+    "moon_phases": [
+     "månens faser",
+     "månefaser"
+    ],
+    "myth_fact": [
+     "myte eller fakta",
+     "myter",
+     "myte"
+    ],
+    "planets_order": [
+     "planetene",
+     "planeter"
+    ],
+    "seasons": [
+     "årstidene",
+     "årstider"
+    ],
+    "shooting_stars": [
+     "stjerneskudd"
+    ],
+    "sky_coordinates": [
+     "å finne fram på himmelen",
+     "finne fram på himmelen",
+     "koordinater",
+     "kikkert",
+     "teleskop"
+    ],
+    "solar_system": [
+     "solsystemet",
+     "kometer"
+    ],
+    "spaceflight": [
+     "romfart",
+     "raketter",
+     "astronauter"
+    ],
+    "star_lives": [
+     "stjernenes liv",
+     "hvordan stjerner blir født",
+     "supernovaer",
+     "hvite dverger"
+    ],
+    "star_signs": [
+     "stjernetegn",
+     "dyrekretsen",
+     "astrologi",
+     "horoskoper"
+    ],
+    "stars_suns": [
+     "stjernene",
+     "stjerner"
+    ],
+    "which_planet": [
+     "hvilken planet",
+     "gjett planeten"
+    ]
+   }
+  },
+  "tooth": {
+   "guarded": false,
+   "package": "ovos-skill-tooth-teacher",
+   "skill_id": "ovos-skill-tooth-teacher.emkay-voice",
+   "subject": [
+    "tenner",
+    "tennene",
+    "tannpleie"
+   ],
+   "topics": {
+    "acid": [
+     "syre",
+     "sukker og syre",
+     "syreskader",
+     "brus",
+     "juice"
+    ],
+    "brushing": [
+     "pusse tennene",
+     "hvordan man pusser tennene",
+     "tannkrem",
+     "fluor"
+    ],
+    "dentist": [
+     "tannlege",
+     "tannlegen",
+     "gå til tannlegen",
+     "visdomstenner",
+     "tannkontroll"
+    ],
+    "drinks": [
+     "energidrikk",
+     "energidrikker",
+     "sportsdrikk",
+     "sportsdrikker"
+    ],
+    "fluoride": [
+     "fluor",
+     "fluortannkrem",
+     "tannkrem"
+    ],
+    "gum_disease": [
+     "tannkjøttsykdommer",
+     "tannkjøttbetennelse",
+     "periodontitt",
+     "tannløsning"
+    ],
+    "gums": [
+     "tannkjøtt",
+     "tannkjøttet",
+     "tanntråd",
+     "tannkjøttet blør"
+    ],
+    "inside_tooth": [
+     "inni en tann",
+     "tannens lag",
+     "emalje",
+     "emaljen",
+     "tannben",
+     "tannnerven"
+    ],
+    "sugar": [
+     "bakterier",
+     "sukker",
+     "hull i tennene",
+     "bakterier og sukker",
+     "syre",
+     "karies"
+    ],
+    "teeth": [
+     "tennene dine",
+     "tennene mine",
+     "melketenner",
+     "permanente tenner"
     ]
    }
   }

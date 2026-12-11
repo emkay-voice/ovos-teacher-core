@@ -523,6 +523,242 @@
     ]
    }
   },
+  "dance": {
+   "guarded": false,
+   "package": "ovos-skill-dance-teacher",
+   "skill_id": "ovos-skill-dance-teacher.emkay-voice",
+   "subject": [
+    "dansen",
+    "dans",
+    "danspasjes"
+   ],
+   "topics": {
+    "bachata": [
+     "bachata"
+    ],
+    "chacha": [
+     "de cha-cha-cha",
+     "cha-cha-cha",
+     "cha cha cha",
+     "cha-cha",
+     "cha cha",
+     "chachacha"
+    ],
+    "contra": [
+     "contra dance",
+     "contra",
+     "contradans"
+    ],
+    "four_wall": [
+     "de four-wall line dance",
+     "four wall",
+     "four-wall",
+     "vier muren"
+    ],
+    "foxtrot": [
+     "de foxtrot",
+     "foxtrot",
+     "slowfox"
+    ],
+    "jive": [
+     "de jive",
+     "jive"
+    ],
+    "lanciers": [
+     "de lanciers",
+     "lanciers",
+     "les lanciers",
+     "quadrille"
+    ],
+    "line_dance": [
+     "de line dance",
+     "line dance",
+     "linedance",
+     "line dancen",
+     "countrydans"
+    ],
+    "polka": [
+     "de polka",
+     "polka"
+    ],
+    "quickstep": [
+     "de quickstep",
+     "quickstep"
+    ],
+    "rumba": [
+     "de rumba",
+     "rumba",
+     "rumba box"
+    ],
+    "salsa": [
+     "salsa",
+     "salsa op een",
+     "mambo"
+    ],
+    "square_dance": [
+     "square dance",
+     "squaredance",
+     "square dancen"
+    ],
+    "swing": [
+     "swing",
+     "lindy",
+     "lindy hop",
+     "jitterbug",
+     "east coast swing"
+    ],
+    "tango": [
+     "de tango",
+     "tango"
+    ],
+    "two_step": [
+     "de two-step",
+     "two-step",
+     "two step",
+     "country two-step"
+    ],
+    "viennese_turns": [
+     "de draaien van de weense wals",
+     "weense wals draaien",
+     "rechtsom draaien",
+     "natural turn"
+    ],
+    "viennese_waltz": [
+     "de weense wals",
+     "weense wals",
+     "draaiende wals"
+    ],
+    "waltz": [
+     "de wals",
+     "wals",
+     "engelse wals",
+     "langzame wals",
+     "box step"
+    ]
+   }
+  },
+  "health": {
+   "guarded": false,
+   "package": "ovos-skill-health-teacher",
+   "skill_id": "ovos-skill-health-teacher.emkay-voice",
+   "subject": [
+    "gezondheid",
+    "hygiëne",
+    "gezondheidsleraar",
+    "ziekte en medicijnen"
+   ],
+   "topics": {
+    "being_sick": [
+     "ziek zijn",
+     "ziek",
+     "ziekte"
+    ],
+    "chronic": [
+     "chronische ziektes",
+     "chronische ziekte",
+     "astma",
+     "diabetes",
+     "diabetes type 1",
+     "voedselallergie",
+     "allergie"
+    ],
+    "clean": [
+     "nagels",
+     "luizen",
+     "handdoeken",
+     "haar"
+    ],
+    "doctor_vaccine": [
+     "de dokter",
+     "naar de dokter",
+     "prikken"
+    ],
+    "first_aid": [
+     "eerste hulp",
+     "pleisters",
+     "brandwonden",
+     "wondjes"
+    ],
+    "germ_sort": [
+     "bacterie of virus",
+     "bacteriën of virussen",
+     "bacteriën en virussen sorteren"
+    ],
+    "germs": [
+     "bacteriën",
+     "virussen",
+     "bacteriën en virussen",
+     "bacillen"
+    ],
+    "hands": [
+     "handen wassen",
+     "handen",
+     "handhygiëne"
+    ],
+    "health_info": [
+     "betrouwbare kennis over gezondheid",
+     "gezondheidsfabels",
+     "fabels over gezondheid",
+     "nepgezondheidsadvies",
+     "gezondheidsinformatie"
+    ],
+    "immune": [
+     "het afweersysteem",
+     "afweer",
+     "witte bloedcellen"
+    ],
+    "infections": [
+     "besmetting",
+     "besmettelijke ziektes",
+     "verkoudheid",
+     "griep",
+     "buikgriep",
+     "waterpokken"
+    ],
+    "kitchen": [
+     "hygiëne in de keuken",
+     "de keuken",
+     "keukenhygiëne",
+     "rauw vlees",
+     "restjes",
+     "de koelkast"
+    ],
+    "medicine": [
+     "medicijnen",
+     "antibiotica",
+     "penicilline"
+    ],
+    "medicine_body": [
+     "hoe medicijnen werken",
+     "bijwerkingen",
+     "bijsluiter",
+     "medicijnen in het lichaam"
+    ],
+    "medicine_safety": [
+     "medicijnen en veiligheid",
+     "pillen"
+    ],
+    "microbes": [
+     "schimmels",
+     "schimmel",
+     "voetschimmel",
+     "resistentie",
+     "antibioticaresistentie",
+     "resistente bacteriën"
+    ],
+    "sneeze": [
+     "hoesten",
+     "niezen",
+     "hoesten en niezen",
+     "nies"
+    ],
+    "vaccines": [
+     "vaccins",
+     "vaccin",
+     "vaccinatie"
+    ]
+   }
+  },
   "math": {
    "guarded": false,
    "package": "ovos-skill-math-teacher",
@@ -934,6 +1170,51 @@
     ]
    }
   },
+  "music": {
+   "guarded": false,
+   "package": "ovos-skill-music-teacher",
+   "skill_id": "ovos-skill-music-teacher.emkay-voice",
+   "subject": [
+    "muziek",
+    "muziek maken",
+    "een instrument",
+    "een instrument spelen"
+   ],
+   "topics": {
+    "bass": [
+     "bas",
+     "basgitaar",
+     "elektrische bas"
+    ],
+    "ear": [
+     "gehoortraining",
+     "mijn gehoor"
+    ],
+    "guitar": [
+     "gitaar",
+     "akoestische gitaar",
+     "elektrische gitaar"
+    ],
+    "piano": [
+     "piano",
+     "keyboard",
+     "vleugel",
+     "toetsen"
+    ],
+    "reading": [
+     "noten lezen",
+     "muziek lezen",
+     "notenleesles",
+     "bladmuziek"
+    ],
+    "voice": [
+     "zingen",
+     "zing",
+     "mijn stem",
+     "zang"
+    ]
+   }
+  },
   "reading": {
    "guarded": false,
    "package": "ovos-skill-reading-teacher",
@@ -1249,6 +1530,361 @@
      "strafrechtelijke leeftijd",
      "bijbaantje",
      "regels voor jongeren"
+    ]
+   }
+  },
+  "science": {
+   "guarded": false,
+   "package": "ovos-skill-science-teacher",
+   "skill_id": "ovos-skill-science-teacher.emkay-voice",
+   "subject": [
+    "natuurkunde",
+    "natuur en techniek",
+    "scheikunde",
+    "natuur- en scheikunde",
+    "nask"
+   ],
+   "topics": {
+    "circuits": [
+     "serie- en parallelschakelingen",
+     "serie en parallel",
+     "stroomkringen",
+     "serieschakeling",
+     "parallelschakeling"
+    ],
+    "density": [
+     "drijven of zinken",
+     "dichtheid",
+     "de dichtheid",
+     "wat drijft"
+    ],
+    "electromagnet": [
+     "elektromagneten",
+     "elektromagneet",
+     "de elektromagneet"
+    ],
+    "energy": [
+     "energie",
+     "kilowattuur",
+     "kilowatturen",
+     "kwh",
+     "de energierekening"
+    ],
+    "half_life": [
+     "halveringstijd",
+     "radioactiviteit",
+     "radioactiviteit en halveringstijd",
+     "verval"
+    ],
+    "hot_cold": [
+     "warm en koud",
+     "heet en koud",
+     "warmer en kouder"
+    ],
+    "lever": [
+     "hefbomen",
+     "hefboom",
+     "de wip",
+     "wip",
+     "hefbomen en de wip",
+     "koevoet"
+    ],
+    "light": [
+     "licht en schaduw",
+     "schaduwen",
+     "schaduw",
+     "doorzichtig"
+    ],
+    "magnetism": [
+     "magneten",
+     "magnetisme",
+     "magneet",
+     "kompas"
+    ],
+    "motion": [
+     "snelheid",
+     "snelheid en beweging",
+     "beweging",
+     "vaart",
+     "kilometer per uur"
+    ],
+    "newton": [
+     "krachten",
+     "de wet van newton",
+     "de wetten van newton",
+     "krachten en de wet van newton",
+     "versnelling",
+     "vrije val"
+    ],
+    "ohms_law": [
+     "de wet van ohm",
+     "wet van ohm",
+     "ohm",
+     "stroom en spanning",
+     "elektriciteit",
+     "stroom spanning en weerstand",
+     "vermogen",
+     "elektrische schakelingen"
+    ],
+    "periodic_table": [
+     "het periodiek systeem",
+     "periodiek systeem",
+     "elementen",
+     "de elementen",
+     "atomen",
+     "protonen en neutronen"
+    ],
+    "ph_scale": [
+     "de ph-schaal",
+     "ph-schaal",
+     "ph",
+     "zuren en basen",
+     "zuur en basisch"
+    ],
+    "planet_weight": [
+     "gewicht op andere hemellichamen",
+     "gewicht op andere planeten",
+     "gewicht op de maan",
+     "wat je weegt op de maan",
+     "zwaartekracht",
+     "massa en gewicht"
+    ],
+    "pressure": [
+     "druk",
+     "luchtdruk",
+     "waterdruk",
+     "pascal"
+    ],
+    "reactions": [
+     "chemische reacties",
+     "chemische reactie",
+     "reacties",
+     "scheikunde"
+    ],
+    "sound": [
+     "geluiden",
+     "lage en hoge geluiden",
+     "laag en hoog"
+    ],
+    "states": [
+     "vast vloeibaar en gas",
+     "vast vloeibaar gas",
+     "aggregatietoestanden",
+     "smelten en bevriezen"
+    ],
+    "temperature": [
+     "temperatuur",
+     "temperaturen",
+     "celsius en kelvin",
+     "kelvin",
+     "fahrenheit",
+     "graden"
+    ],
+    "waves": [
+     "golven",
+     "golven en geluid",
+     "geluid en golven",
+     "bliksem en donder",
+     "donder"
+    ]
+   }
+  },
+  "space": {
+   "guarded": false,
+   "package": "ovos-skill-space-teacher",
+   "skill_id": "ovos-skill-space-teacher.emkay-voice",
+   "subject": [
+    "de ruimte",
+    "ruimteleraar",
+    "sterrenkunde",
+    "de hemel",
+    "het heelal",
+    "de planeten"
+   ],
+   "topics": {
+    "big_bang": [
+     "de oerknal",
+     "oerknal",
+     "het heelal"
+    ],
+    "black_holes": [
+     "zwarte gaten",
+     "zwart gat"
+    ],
+    "constellations": [
+     "sterrenbeelden"
+    ],
+    "day_night": [
+     "dag en nacht",
+     "nacht en dag"
+    ],
+    "eclipses": [
+     "verduisteringen",
+     "verduistering"
+    ],
+    "exoplanets": [
+     "planeten rond andere sterren",
+     "exoplaneten",
+     "exoplaneet",
+     "leven in de ruimte"
+    ],
+    "galaxies": [
+     "sterrenstelsels en lichtjaren",
+     "sterrenstelsels",
+     "de melkweg",
+     "melkweg",
+     "lichtjaren",
+     "andromeda"
+    ],
+    "how_big": [
+     "hoe groot en hoe ver",
+     "hoe groot",
+     "hoe ver"
+    ],
+    "how_computed": [
+     "hoe je de hemel uitrekent",
+     "hoe je rekent",
+     "astronomy engine"
+    ],
+    "light_pollution": [
+     "lichtvervuiling",
+     "donkere hemel"
+    ],
+    "moon_phases": [
+     "schijngestalten van de maan",
+     "maanfasen",
+     "schijngestalten"
+    ],
+    "myth_fact": [
+     "fabel of feit",
+     "fabels",
+     "fabel",
+     "mythe"
+    ],
+    "planets_order": [
+     "de planeten",
+     "planeten"
+    ],
+    "seasons": [
+     "de seizoenen",
+     "seizoenen"
+    ],
+    "shooting_stars": [
+     "vallende sterren",
+     "meteoren"
+    ],
+    "sky_coordinates": [
+     "je weg vinden aan de hemel",
+     "coördinaten",
+     "verrekijker",
+     "telescoop"
+    ],
+    "solar_system": [
+     "het zonnestelsel",
+     "zonnestelsel",
+     "kometen"
+    ],
+    "spaceflight": [
+     "ruimtevaart",
+     "raketten",
+     "astronauten"
+    ],
+    "star_lives": [
+     "het leven van de sterren",
+     "leven van sterren",
+     "hoe sterren ontstaan",
+     "supernova",
+     "witte dwergen"
+    ],
+    "star_signs": [
+     "sterrentekens",
+     "dierenriem",
+     "astrologie",
+     "horoscopen"
+    ],
+    "stars_suns": [
+     "de sterren",
+     "sterren"
+    ],
+    "which_planet": [
+     "welke planeet",
+     "raad de planeet"
+    ]
+   }
+  },
+  "tooth": {
+   "guarded": false,
+   "package": "ovos-skill-tooth-teacher",
+   "skill_id": "ovos-skill-tooth-teacher.emkay-voice",
+   "subject": [
+    "tanden",
+    "de tanden",
+    "tandverzorging"
+   ],
+   "topics": {
+    "acid": [
+     "zuur",
+     "suiker en zuur",
+     "tanderosie",
+     "frisdrank",
+     "sap"
+    ],
+    "brushing": [
+     "tandenpoetsen",
+     "hoe je tanden poetst",
+     "tandpasta",
+     "fluoride"
+    ],
+    "dentist": [
+     "tandarts",
+     "de tandarts",
+     "naar de tandarts gaan",
+     "verstandskiezen",
+     "controle bij de tandarts"
+    ],
+    "drinks": [
+     "energiedrankjes",
+     "energiedrankje",
+     "sportdrankjes",
+     "sportdrank"
+    ],
+    "fluoride": [
+     "fluoride",
+     "fluoridetandpasta",
+     "tandpasta"
+    ],
+    "gum_disease": [
+     "tandvleesziekten",
+     "tandvleesontsteking",
+     "parodontitis",
+     "gingivitis"
+    ],
+    "gums": [
+     "tandvlees",
+     "flossdraad",
+     "flossen",
+     "bloedend tandvlees"
+    ],
+    "inside_tooth": [
+     "binnen in een tand",
+     "de lagen van een tand",
+     "glazuur",
+     "tandbeen",
+     "de zenuw in een tand"
+    ],
+    "sugar": [
+     "bacteriën",
+     "suiker",
+     "gaatjes in je tanden",
+     "bacteriën en suiker",
+     "zuur",
+     "cariës"
+    ],
+    "teeth": [
+     "je tanden",
+     "mijn tanden",
+     "melktanden",
+     "blijvende tanden"
     ]
    }
   }
