@@ -292,10 +292,16 @@ class Said:
 
 class FullDate:
     """A date always said in full ("Monday the 14th of December"), never as
-    "today" or "tomorrow" – a night of shooting stars, a birthday."""
+    "today" or "tomorrow" – a night of shooting stars, a birthday.
 
-    def __init__(self, day):
-        self.day = day
+    ``year``: None says it when it isn't this year, False never (a sentence
+    that names the year itself: "In {year}, Easter Sunday is on {date}"),
+    True always. ``weekday=False`` leaves the weekday out: "April 4th", "den
+    fjerde april", "el 4 d'abril" (``date_plain`` – with the article the
+    language puts before a date, where the weekday form has one)."""
+
+    def __init__(self, day, year=None, weekday: bool = True):
+        self.day, self.year, self.weekday = day, year, weekday
 
 
 # ---- times, dates and durations, said and written in the language's way ---------
@@ -323,7 +329,7 @@ def clock_words(r: "Renderer", when) -> Said:
     return Said(said.strip(), r.line("clock_written", data).strip())
 
 
-def date_words(r: "Renderer", day, today=None, relative: bool = True) -> Said:
+def date_words(r: "Renderer", day, today=None, relative: bool = True, year=None, weekday: bool = True) -> Said:
     import datetime as dt
     today = today or r.today()
     if relative:
@@ -338,7 +344,8 @@ def date_words(r: "Renderer", day, today=None, relative: bool = True) -> Said:
     month = f"date_month_{day.month}" if r.has(f"date_month_{day.month}") else f"month_{day.month}"
     data = {"weekday": r.line(f"weekday_{day.weekday()}"), "month": r.line(month),
             "day": day.day, "year": day.year}
-    key = "date" if day.year == today.year else "date_year"
+    with_year = (day.year != today.year) if year is None else bool(year)
+    key = ("date" if weekday else "date_plain") + ("_year" if with_year else "")
     written = r.line(key, data)
     if ordinals:
         data["day"] = ordinals[day.day - 1]
@@ -396,7 +403,7 @@ def time_value(r: "Renderer", value):
     if isinstance(value, dt.date):
         return date_words(r, value)
     if isinstance(value, FullDate):
-        return date_words(r, value.day, relative=False)
+        return date_words(r, value.day, relative=False, year=value.year, weekday=value.weekday)
     if isinstance(value, dt.timedelta):
         return Said(duration_words(r, value))
     return None

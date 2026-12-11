@@ -225,14 +225,26 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     def _teacher(self, lang=None) -> Teacher:
         lang = lang or self.lang
         roots = [join(self.res_dir, "locale")]
+        renderer = Renderer(lang, roots, self.say_value, write_value=self.write_value)
+        # calm mode outside a session too – an answer is built for whoever is
+        # learning on this device now (a session sets it from its own learner)
+        renderer.calm = self._calm_now()
         return Teacher(
             id=self.teacher_id, engines=self.engines,
-            renderer=Renderer(lang, roots, self.say_value, write_value=self.write_value),
+            renderer=renderer,
             reader=AnswerReader(lang, self.parse_answer, roots),
             progress=self.progress,
             practice_count=int(self.settings.get("practice_count", self.practice_count)),
             explain=self.settings.get("explain", "normal"),
             screen=self.has_screen(), told=self._told, safety=self.safety(lang))
+
+    def _calm_now(self) -> bool:
+        """Whether the device's current learner has calm mode – nobody is asked."""
+        try:
+            learner = self.progress.learner() if getattr(self, "progress", None) is not None else None
+        except Exception:  # noqa: BLE001 – no learners file yet
+            learner = None
+        return bool(learner and learner.get("calm"))
 
     # ---- keeping children safe (safety.py) --------------------------------------
     def safety(self, lang=None) -> Safety:
@@ -1109,11 +1121,34 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         self._help([data.get("phrase", "")])
 
     # ---- answers: a teacher that mostly answers (answer.py) ----------------------
+    def prepared(self, a: Answer) -> Answer:
+        """An answer made ready to say: an answer that names a lesson
+        (``a.lesson``) and has no offer of its own gets "shall we practise
+        it?" – then_lesson starts it."""
+        if a.lesson and not a.offer and a.lesson in self.engines:
+            r = self._teacher().renderer
+            a.offer, a.then = "qa_offer_lesson", "lesson"
+            a.offer_data = {**(a.offer_data or {}),
+                            "topic": r.line("topic_" + a.lesson) if r.has("topic_" + a.lesson) else a.lesson}
+        return a
+
+    def then_lesson(self, data: dict):
+        """Yes to "shall we practise it?" after an answer: a lesson in its
+        topic – a learner is asked for only now."""
+        eid = data.get("lesson_engine") or (data.get("offer_data") or {}).get("eid")
+        learner = self._learner() if eid in self.engines else None
+        if learner:
+            self.run(Lesson(self._teacher(), learner, eid))
+
     def say_answer(self, a: Answer, offer: bool = True):
         """Say an answer line by line, the board showing each as it is said,
         then ask its offer ("shall I show it on the star map?"); "yes" calls
         ``then_<name>(data)``. The same from an intent and from common query.
-        No learner is needed."""
+        No learner is needed. An answer about a concept is what "explain it
+        simpler" is about afterwards."""
+        a = self.prepared(a)
+        if a.concept:
+            self.remember_explained(a.concept, a.level or self.explain_level())
         for i, (said, _) in enumerate(a.lines):
             self.show_board(a.board(i))
             self.say(said)
@@ -1194,7 +1229,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             return None
         own = self.answer_question(utterance)
         if isinstance(own, Answer):
-            own = own.to_data() if own.lines else None
+            own = self.prepared(own).to_data() if own.lines else None
         if own and own.get("answer"):
             return {"kind": "own", **own}
         r = self._teacher().renderer

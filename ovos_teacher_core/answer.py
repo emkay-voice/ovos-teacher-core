@@ -17,6 +17,10 @@ said, then asks the offer; "yes" calls the teacher's ``then_<name>(data)``.
 The same answer returned from ``answer_question`` goes through OVOS' common
 query, and is said, shown and followed up the same way. No learner is needed
 for an answer – only for a lesson.
+
+    a.lesson = "fractions"          # no offer of its own: "shall we practise fractions?" and the lesson
+    a.add(pair, drawing=card)       # a drawing for this line only (the answer's drawing for the rest)
+    a.concept, a.level = "voltage", "simple"   # "explain it simpler" is about it afterwards
 """
 from typing import List, Optional, Tuple
 
@@ -26,14 +30,24 @@ class Answer:
                  conf: float = 0.8):
         self.title, self.place, self.drawing, self.kind, self.conf = title, place, drawing, kind, conf
         self.lines: List[Tuple[str, str]] = []          # (said, written)
+        self.drawings: List[Optional[dict]] = []        # a line's own drawing, or None: the answer's
         self.offer: Optional[str] = None                # a dialog key asked as yes/no afterwards
         self.offer_data: Optional[dict] = None
         self.then: Optional[str] = None                 # "yes" calls the teacher's then_<name>(data)
+        self.lesson: Optional[str] = None               # an engine: "shall we practise it?" when no offer
+        self.concept: Optional[str] = None              # the concept explained ("explain it simpler")
+        self.level: Optional[str] = None                # … and at which level
 
-    def add(self, pair) -> "Answer":
-        """A line: (said, written) – a Renderer.pair – or one string for both."""
+    def add(self, pair, drawing: Optional[dict] = None) -> "Answer":
+        """A line: (said, written) – a Renderer.pair – or one string for both,
+        and optionally a drawing shown while this line is said."""
         self.lines.append(tuple(pair) if isinstance(pair, (tuple, list)) else (pair, pair))
+        self.drawings.append(drawing)
         return self
+
+    def drawing_at(self, i: int) -> Optional[dict]:
+        own = self.drawings[i] if 0 <= i < len(self.drawings) else None
+        return own if own is not None else self.drawing
 
     @property
     def said(self) -> str:
@@ -45,7 +59,7 @@ class Answer:
         upto = len(written) - 1 if upto is None else upto
         b = {"title": self.title, "lines": written[:upto + 1],
              "current": written[min(upto, len(written) - 1)] if written else "",
-             "asking": False, "drawing": self.drawing}
+             "asking": False, "drawing": self.drawing_at(min(upto, len(written) - 1)) if written else self.drawing}
         if self.place:
             b["place"] = self.place
         return b
@@ -55,7 +69,9 @@ class Answer:
         return {"answer": self.said, "conf": self.conf, "lesson": False, "kind": "own",
                 "answer_kind": self.kind, "lines": [list(x) for x in self.lines], "title": self.title,
                 "place": self.place, "drawing": self.drawing, "offer": self.offer,
-                "offer_data": self.offer_data, "then": self.then}
+                "offer_data": self.offer_data, "then": self.then, "lesson_engine": self.lesson,
+                "drawings": self.drawings if any(d is not None for d in self.drawings) else None,
+                "concept": self.concept, "level": self.level}
 
     @classmethod
     def from_data(cls, data: dict) -> "Answer":
@@ -63,4 +79,6 @@ class Answer:
                 data.get("answer_kind") or "", data.get("conf", 0.8))
         a.lines = [tuple(x) for x in data.get("lines") or []]
         a.offer, a.offer_data, a.then = data.get("offer"), data.get("offer_data"), data.get("then")
+        a.drawings = list(data.get("drawings") or [None] * len(a.lines))
+        a.lesson, a.concept, a.level = data.get("lesson_engine"), data.get("concept"), data.get("level")
         return a

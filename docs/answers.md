@@ -35,6 +35,27 @@ goes through common query and is said, shown and followed up the same way.
 A plain dict from `answer_question` can carry a `board` that is shown while
 the answer is said. No board without a screen, or when the setting is off.
 
+More an answer can say:
+
+```python
+a.lesson = "fractions"                   # "shall we practise fractions?" – then_lesson starts it
+a.add(r.pair("care_emergency"), drawing={"kind": "number", "number": "112"})   # this line's own drawing
+a.concept, a.level = "voltage", "simple" # "explain it simpler" is about it afterwards
+```
+
+- **`lesson`**: an answer with no offer of its own asks `qa_offer_lesson`
+  with the topic's name, and "yes" runs `then_lesson` – a learner is asked
+  for only then. A teacher that talks instead of teaching can write its own
+  `then_lesson`.
+- **A drawing per line**: shown while that line is said; lines without one
+  show the answer's `drawing`.
+- **`concept` / `level`**: remembered when the answer is said (only when
+  ours was chosen in common query), so "explain it simpler" and "more
+  technical" are about it. `level` defaults to the learner's.
+- **Calm mode**: the renderer from `self._teacher()` is calm when the
+  device's current learner has calm mode, so an answer built from keys gets
+  the calm lines and always the same words – nobody is asked who it is.
+
 ## The device's place
 
 ```python
@@ -62,7 +83,24 @@ said and written the language's way, with teacher-core's own words:
 | `date` this week | "mandag" | | "Monday" |
 | `date` later | "torsdag den fireogtyvende december" | "torsdag den 24. december" | "Thursday, December twenty-fourth" |
 | `FullDate(date)` | always the whole date, never "tomorrow" | | |
+| `FullDate(date, year=False, weekday=False)` | "fjerde april" | "4. april" | "April fourth" |
 | `timedelta` | "7 timer og 10 minutter" | | "7 hours and 10 minutes" |
+
+`FullDate`'s `year` is None (said when it isn't this year), False (never –
+for a sentence that names the year itself: "In {year}, Easter Sunday is on
+{date}") or True (always). `weekday=False` leaves the weekday out
+(`date_plain`). Without the weekday, the date brings the article the language
+puts before a date, where it has one – so a teacher's own text leaves it out:
+
+| | `date_plain` | | `date_plain` |
+|---|---|---|---|
+| da | "4. april" (said "fjerde april") | nb | "den 4. april" |
+| en | "April 4" (said "April fourth") | sv | "den 4 april" |
+| de | "4. April" | nl | "4 april" |
+| ca | "el 4 d'abril" | es | "el 4 de abril" |
+| fr | "le 4 avril" | gl | "o 4 de abril" |
+| it | "il 4 aprile" | pt | "4 de abril" |
+| eu | "apirilaren 4a" | | |
 
 "Today" is `renderer.today()` – set `renderer.clock` to a function giving
 the place's own date.

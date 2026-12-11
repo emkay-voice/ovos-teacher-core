@@ -164,3 +164,105 @@ def test_a_repeating_screen_until_stop(skill, monkeypatch):
     assert skill.boards[-1]["n"] == 1
     assert skill.stop() is True and cancelled                  # "stop" ends it
     assert skill.stop() is False
+
+
+# ---- a date without the year or the weekday (#63) --------------------------------
+@pytest.mark.parametrize("lang, value, said, written", [
+    ("da-DK", FullDate(dt.date(2027, 4, 4), year=False, weekday=False), "fjerde april", "4. april"),
+    ("en-US", FullDate(dt.date(2027, 4, 4), year=False, weekday=False), "April fourth", "April 4"),
+    ("ca-ES", FullDate(dt.date(2027, 4, 4), year=False, weekday=False), "el 4 d'abril", "el 4 d'abril"),
+    ("de-DE", FullDate(dt.date(2027, 5, 1), year=False, weekday=False), "1. Mai", "1. Mai"),
+    ("da-DK", FullDate(dt.date(2027, 4, 4), weekday=False), "fjerde april 2027", "4. april 2027"),
+    ("da-DK", FullDate(dt.date(2026, 12, 11), year=True), "fredag den ellevte december 2026",
+     "fredag den 11. december 2026"),
+    ("da-DK", FullDate(dt.date(2027, 4, 4), year=False), "søndag den fjerde april", "søndag den 4. april"),
+])
+def test_a_date_without_the_year_or_the_weekday(lang, value, said, written):
+    r = Renderer(lang, [])
+    r.clock = lambda: dt.date(2026, 12, 10)
+    assert r.fill("{x}", {"x": value}) == said
+    assert r.fill("{x}", {"x": value}, written=True) == written
+
+
+def test_every_language_has_the_plain_date():
+    from ovos_teacher_core.speech import CORE_LOCALE
+    for lang in os.listdir(CORE_LOCALE):
+        r = Renderer(lang, [])
+        assert r.has("date_plain") and r.has("date_plain_year"), lang
+        assert r.has("date_plain_said") == r.has("date_said"), lang
+
+
+# ---- a lesson offered after an answer (#60) --------------------------------------
+def _lessons(skill, monkeypatch):
+    started = []
+    monkeypatch.setattr(skill, "_learner", lambda *a, **k: {"name": "Sofie", "grade": "g3"})
+    monkeypatch.setattr(skill, "run", lambda session: started.append(session.engine.id))
+    return started
+
+
+def test_an_answer_naming_a_lesson_offers_it(skill, monkeypatch):
+    started = _lessons(skill, monkeypatch)
+    a = Answer("Capitals").add("Paris is the capital of France.")
+    a.lesson = "capitals"
+    skill.say_answer(a)
+    assert started == ["capitals"]
+
+
+def test_the_lesson_offer_through_common_query(skill, monkeypatch):
+    started = _lessons(skill, monkeypatch)
+
+    def capitals(utterance):
+        a = Answer("Capitals").add("Paris is the capital of France.")
+        a.lesson = "capitals"
+        return a
+    monkeypatch.setattr(skill, "answer_question", capitals)
+    got = []
+    skill.bus.on("question:query.response", lambda m: got.append(m.data))
+    skill.handle_question_query(Message("question:query", {"phrase": "capital of france"}))
+    data = [g for g in got if "answer" in g][-1]["callback_data"]
+    assert data["offer"] == "qa_offer_lesson" and data["then"] == "lesson"
+    skill.handle_question_action(Message("question:action", {"skill_id": skill.skill_id, "callback_data": data}))
+    assert started == ["capitals"]
+
+
+def test_an_offer_of_its_own_wins_over_the_lesson(skill, monkeypatch):
+    started = _lessons(skill, monkeypatch)
+    a = skill.sky()
+    a.lesson = "capitals"
+    skill.say_answer(a)
+    assert skill.followed == ["map"] and started == []
+
+
+# ---- a drawing per line (#61) ----------------------------------------------------
+def test_a_line_can_have_its_own_drawing(skill):
+    a = Answer("Who to call", drawing={"kind": "svg", "svg": "<svg/>"})
+    a.add(("Your doctor.", "Doctor")).add(("Call 1 1 2.", "112"), drawing={"kind": "number", "number": "112"})
+    skill.say_answer(a)
+    assert skill.boards[0]["drawing"]["kind"] == "svg" and skill.boards[1]["drawing"]["number"] == "112"
+    back = Answer.from_data(a.to_data())
+    assert back.board(1)["drawing"]["number"] == "112" and back.board(0)["drawing"]["kind"] == "svg"
+
+
+# ---- the concept explained is remembered (#62) -----------------------------------
+def test_an_answer_about_a_concept_is_what_simpler_is_about(skill, monkeypatch):
+    def voltage(utterance):
+        a = Answer("Voltage").add("Voltage pushes the current.")
+        a.concept, a.level = "voltage", "simple"
+        return a
+    monkeypatch.setattr(skill, "answer_question", voltage)
+    got = []
+    skill.bus.on("question:query.response", lambda m: got.append(m.data))
+    skill.handle_question_query(Message("question:query", {"phrase": "what is voltage"}))
+    assert skill._explained is None                            # only when our answer is chosen
+    data = [g for g in got if "answer" in g][-1]["callback_data"]
+    skill.handle_question_action(Message("question:action", {"skill_id": skill.skill_id, "callback_data": data}))
+    assert skill._explained == ("voltage", "simple")
+
+
+# ---- calm mode in answers (#64) --------------------------------------------------
+def test_answers_are_calm_for_a_calm_learner(skill):
+    assert skill._teacher().renderer.calm is False             # nobody: not calm
+    sofie = skill.progress.add("Sofie", "g3")
+    skill.progress.set_calm(sofie, True)
+    skill.progress.save()
+    assert skill._teacher().renderer.calm is True
