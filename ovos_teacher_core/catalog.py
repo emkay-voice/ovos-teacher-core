@@ -63,6 +63,39 @@ def _source(skill_dir: str) -> str:
         return f.read()
 
 
+def _all_source(skill_dir: str) -> str:
+    """Every .py file of the skill package (not its tests), for a constant set elsewhere."""
+    out = []
+    for root, dirs, files in os.walk(skill_dir):
+        dirs[:] = [d for d in dirs if d not in ("test", "tests", "build", "tools", "docs", "__pycache__")
+                   and not d.startswith(".") and not d.endswith(".egg-info")]
+        for n in files:
+            if n.endswith(".py"):
+                with open(join(root, n), encoding="utf-8") as f:
+                    out.append(f.read())
+    return "\n".join(out)
+
+
+def teacher_id_of(skill_dir: str, src: Optional[str] = None) -> Optional[str]:
+    """The skill's ``teacher_id``: written out (``teacher_id = "dance"``) or
+    through a constant (``teacher_id = learning.TEACHER_ID`` with
+    ``TEACHER_ID = "dance"`` in any of its modules)."""
+    src = _source(skill_dir) if src is None else src
+    m = re.search(r'^\s+teacher_id\s*=\s*["\']([\w-]+)["\']', src, re.M)
+    if m:
+        return m.group(1)
+    m = re.search(r'^\s+teacher_id\s*=\s*(?:[\w.]+\.)?([A-Z_][A-Z0-9_]*)\s*$', src, re.M)
+    if not m:
+        return None
+    c = re.search(rf'^{m.group(1)}\s*(?::\s*str\s*)?=\s*["\']([\w-]+)["\']', _all_source(skill_dir), re.M)
+    return c.group(1) if c else None
+
+
+def _looks_like_teacher(skill_dir: str) -> bool:
+    root = join(skill_dir, "locale")
+    return isdir(root) and any(isfile(join(root, lang, "subject.voc")) for lang in os.listdir(root))
+
+
 def _package(skill_dir: str) -> str:
     path = join(skill_dir, "pyproject.toml")
     if isfile(path):
@@ -77,10 +110,13 @@ def read_teacher(skill_dir: str) -> Optional[dict]:
     """What a teacher in ``skill_dir`` would announce, in every language, or
     None when the folder isn't a teacher (no ``teacher_id``)."""
     src = _source(skill_dir)
-    m = re.search(r'^\s+teacher_id\s*=\s*["\']([\w-]+)["\']', src, re.M)
-    if not m:
+    tid = teacher_id_of(skill_dir, src)
+    if not tid:
+        if _looks_like_teacher(skill_dir):
+            import warnings
+            warnings.warn(f"{skill_dir}: it has a subject.voc but no teacher_id was found – "
+                          f"write teacher_id = \"…\" (or a constant set to a string) in the skill class")
         return None
-    tid = m.group(1)
     package = _package(skill_dir)
     root = join(skill_dir, "locale")
     langs, skill_id = {}, ""

@@ -40,7 +40,7 @@ except ImportError:                                  # older ovos-workshop
 from . import board as _board
 from . import curriculum
 from . import report
-from .engine import Engine, NUMBER
+from .engine import Engine, NUMBER, Topic
 from .grades import GRADE_IDS, grade_for_age, grade_from_school_year, in_band, school_year_in
 from .answer import Answer
 from .lesson import Concept, Demo, Homework, Lesson, Quiz, Teacher
@@ -89,6 +89,21 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     topic_groups: dict = {}
 
     # ---- what a teacher gives ----------------------------------------------
+    def make_topics(self) -> List[Topic]:
+        """Hook: topics the teacher has no engine for – it teaches them its
+        own way (``engine.Topic(id, grade_from, grade_to)``). They are
+        announced, in the catalogue and in school time like an engine's;
+        ``handle_lesson`` is the teacher's own for them."""
+        return []
+
+    def topic_ids(self) -> List[str]:
+        """Every topic the teacher has: its engines' and its other topics."""
+        return list(self.engines) + [t for t in getattr(self, "topics", {}) if t not in self.engines]
+
+    def topic_of(self, tid: str):
+        """The engine or Topic of ``tid`` – both have ``grade_from`` and ``grade_to``."""
+        return self.engines.get(tid) or getattr(self, "topics", {}).get(tid)
+
     def make_engines(self) -> List[Engine]:
         raise NotImplementedError
 
@@ -164,7 +179,8 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             self.log.info(f"{self.skill_id}: ovos-teacher-core {version('ovos-teacher-core')}")
         except Exception:
             pass
-        self.engines = {e.id: e for e in self.make_engines()}
+        self.engines = {e.id: e for e in (self.make_engines() or [])}
+        self.topics = {t.id: t for t in (self.make_topics() or [])}
         self.curriculum = curriculum.load(self.curriculum_dir, list(self.engines.values()))
         self.progress = self.make_progress(self.settings.get("learners_file") or None, self.teacher_id)
         piped = self.pipeline_on()
@@ -321,6 +337,8 @@ class TeacherSkill(PatientListening, ConversationalSkill):
 
     def can_teach(self, eid: str) -> bool:
         """Has the topic anything that can be done here – with or without a screen?"""
+        if eid not in self.engines:
+            return eid in self.topics          # a topic of the teacher's own: it knows
         return bool(self.engines[eid].usable_levels(self.has_screen()))
 
     def _screen_only(self, eid: str) -> bool:
@@ -471,7 +489,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         """The engine a learner asks for, from the teacher's topic_<id>.voc.
         The longest matching phrase wins ("column addition" over "addition")."""
         best, best_len = None, 0
-        for eid in self.engines:
+        for eid in self.topic_ids():
             for phrase in self.voc_list(f"topic_{eid}") or []:
                 if re.search(rf"\b{re.escape(phrase.lower())}\b", utterance.lower()) and len(phrase) > best_len:
                     best, best_len = eid, len(phrase)
@@ -495,9 +513,9 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         group = self.group_in(utterance)
         if not group:
             return None
-        members = [e for e in self.topic_groups[group] if e in self.engines]
-        fits = [e for e in members if in_band(learner["grade"], self.engines[e].grade_from,
-                                              self.engines[e].grade_to)] or members[:1]
+        members = [e for e in self.topic_groups[group] if self.topic_of(e)]
+        fits = [e for e in members if in_band(learner["grade"], self.topic_of(e).grade_from,
+                                              self.topic_of(e).grade_to)] or members[:1]
         if len(fits) == 1:
             return fits[0]
         said = self.get_response(self._teacher().renderer.line(f"which_{group}"))
@@ -507,7 +525,10 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     def choose(self, learner: dict):
         """(engine_id, level, mode) when the learner asks for no topic:
         a review that is due first, else the topic in their grade they have
-        practised least."""
+        practised least. A teacher with topics but no engines: the topic in
+        the learner's grade gone through longest ago (or never)."""
+        if not self.engines:
+            return self._choose_topic(learner), None, "lesson"
         due = [d for d in self.progress.due(learner, self.teacher_id) if d[0] in self.engines and self.can_teach(d[0])
                and (self.has_screen() or not self.engines[d[0]].needs_screen(d[1]))]
         if due:
@@ -520,6 +541,16 @@ class TeacherSkill(PatientListening, ConversationalSkill):
                                                      - GRADE_IDS.index(grade)))[:1]
         eid = min(candidates, key=lambda e: self.progress.tried(learner, self.teacher_id, e))
         return eid, None, "lesson"
+
+    def _choose_topic(self, learner: dict) -> Optional[str]:
+        grade = (learner or {}).get("grade")
+        mine = ((learner or {}).get("teachers", {}).get(self.teacher_id, {}) or {})
+        fits = [t for t in self.topics.values() if not grade or in_band(grade, t.grade_from, t.grade_to)] \
+            or list(self.topics.values())
+        if not fits:
+            return None
+        return min(fits, key=lambda t: (mine.get(t.id) or {}).get("covered_at")
+                   or (mine.get(t.id) or {}).get("last_seen") or 0).id
 
     # ---- running a lesson ------------------------------------------------------
     def run(self, session):
@@ -729,6 +760,10 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         if not eid:
             eid, level, chosen = self.choose(learner)
             mode = chosen if mode in ("lesson", "review") else mode
+        if eid not in self.engines:
+            # a topic the teacher teaches its own way: its handle_lesson does it
+            self.log.warning(f"{self.skill_id}: no engine for {eid!r} – override handle_lesson")
+            return
         if self._screen_only(eid):
             return
         if mode == "explain" and self.voc_match_core(utterance, "from_start"):
@@ -747,6 +782,8 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         if topic and not eid:
             self._say("topic_unknown", {"topics": self._topics()})
             return
+        if not self.engines or (eid and eid not in self.engines):
+            return                         # nothing to show worked through: the teacher's own demo, if any
         self.run(Demo(self._teacher(), [eid] if eid else None))
 
     def handle_quick(self, message):
@@ -755,6 +792,9 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             return
         utt = message.data.get("utterance", "")
         eid = self.engine_for(message.data.get("topic") or utt, learner) or self.choose(learner)[0]
+        if eid not in self.engines:            # quick practice needs an engine: the teacher's own lesson
+            self.handle_lesson(message)
+            return
         if self._screen_only(eid):
             return
         count = default_parse(message.data.get("count") or "", None, self.lang) or self.practice_count
@@ -767,6 +807,8 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             return
         utt = message.data.get("utterance", "")
         eid = self.topic_in(message.data.get("topic") or utt) or self.choose(learners[0])[0]
+        if eid not in self.engines:
+            return                              # a quiz needs an engine
         self.run(Quiz(self._teacher(), learners, eid))
 
     def handle_homework(self, message):
@@ -920,7 +962,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     def announced_engines(self) -> List[str]:
         """Hook: the topics the pipeline may send here (all of them; a teacher
         behind a parent's level gives only those turned on)."""
-        return list(self.engines)
+        return self.topic_ids()
 
     def _own(self, name: str) -> bool:
         """True when the teacher has its own ``name`` instead of TeacherSkill's."""
@@ -944,7 +986,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             subject = self._locale_phrases(lang, "subject")
             if topics or subject:
                 langs[lang] = {"subject": subject, "topics": topics}
-        grades = {eid: [e.grade_from, e.grade_to] for eid, e in self.engines.items()}
+        grades = {tid: [self.topic_of(tid).grade_from, self.topic_of(tid).grade_to] for tid in self.topic_ids()}
         return {"teacher_id": self.teacher_id, "skill_id": self.skill_id, "langs": langs, "grades": grades}
 
     def announce(self, message=None):
@@ -1072,7 +1114,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             self.handle_lesson(message.forward(message.msg_type, {"utterance": "", "topic": ""}))
         else:
             eid, level, mode = self.choose(learner)
-            if not self._screen_only(eid):
+            if eid in self.engines and not self._screen_only(eid):
                 self.run(Lesson(self._teacher(), learner, eid, level=level, mode=mode))
         if getattr(self._last_session, "stopped", False):
             return
@@ -1465,7 +1507,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
 
     def _topics(self) -> str:
         r = self._teacher().renderer
-        return r.join([r.line(f"topic_{eid}") for eid in self.engines])
+        return r.join([r.line(f"topic_{eid}") for eid in self.topic_ids()])
 
     # ---- the control panel -------------------------------------------------------
     def handle_panel_learners(self, message):

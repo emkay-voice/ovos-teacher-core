@@ -320,6 +320,32 @@ and "explain it simpler" / "more technical" work everywhere, also in the
 middle of a lesson. A teacher's own command in a lesson ("say it slower")
 goes in `session_command(utterance)`. See [explain.md](explain.md).
 
+### Topics without engines
+
+A teacher that teaches its own way – the dance teacher's dances, the music
+teacher's songs – needs no engines. Give its topics instead:
+
+```python
+from ovos_teacher_core.engine import Topic
+
+def make_engines(self):
+    return []
+
+def make_topics(self):
+    return [Topic("waltz", "g3", "a"), Topic("polka", "g1", "a")]
+
+def handle_lesson(self, message):        # the teacher's own way of teaching a topic
+    ...
+```
+
+The topics are announced to the pipeline, found by the catalogue, picked
+for school time (`choose()` takes the one in the learner's grade gone
+through longest ago) and named in "I can teach you …". What needs an engine
+– quick practice, the quiz, the demo, the worked examples – does nothing or
+goes to your `handle_lesson`. `teacher_id` may be a constant
+(`teacher_id = learning.TEACHER_ID`); the catalogue follows it, and warns
+about a folder with a `subject.voc` but no `teacher_id`.
+
 ### A teacher that mostly answers
 
 If most people will only ask your teacher things ("what can I see in the

@@ -307,3 +307,15 @@ def _distance(a: str, b: str) -> int:
                 cur[j] = min(cur[j], prev2[j - 2] + 1)
         prev2, prev = prev, cur
     return prev[-1]
+
+
+@dataclass
+class Topic:
+    """A topic of a teacher that has no engine for it – it teaches its own
+    way (the dance teacher's dances, the music teacher's songs). It still
+    names the topic and its grades, so the pipeline, the catalogue, school
+    time and the announcement know what the teacher teaches.
+    ``TeacherSkill.make_topics()`` gives them."""
+    id: str
+    grade_from: str = "p4"
+    grade_to: str = "a"
