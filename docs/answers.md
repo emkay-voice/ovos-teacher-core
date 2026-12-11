@@ -136,3 +136,19 @@ The board, colours and fonts stay teacher-core's.
 - `show_repeating(make_board, every=300, for_at_most=3*3600)` draws a screen
   now and again every `every` seconds – the turning starry sky, a clock –
   until "stop", which ends it like it ends a session.
+
+## Words for questions
+
+"What is …", "how do you …", "how many …", "why …" and "tell me about …"
+are teacher-core's own in every language (`question_what.voc`,
+`question_how.voc`, `question_how_much.voc`, `question_why.voc`,
+`question_tell.voc`), so a teacher that answers questions doesn't copy them:
+
+```python
+def answer_question(self, utterance):
+    if self.asks(utterance, "what") and self.topic_in(utterance) == "waltz":
+        ...
+    kind = self.question_kind(utterance)     # "how_much" for "how many beats …" – the longest phrase wins
+```
+
+A teacher's own `question_<kind>.voc` wins, as with every voc.

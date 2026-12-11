@@ -266,3 +266,29 @@ def test_answers_are_calm_for_a_calm_learner(skill):
     skill.progress.set_calm(sofie, True)
     skill.progress.save()
     assert skill._teacher().renderer.calm is True
+
+
+# ---- shared words for questions (#70) --------------------------------------------
+@pytest.mark.parametrize("lang, utterance, kind", [
+    ("en-US", "what is a waltz", "what"),
+    ("en-US", "how many beats are in a bar", "how_much"),
+    ("en-US", "how do you dance a polka", "how"),
+    ("en-US", "why do we need protein", "why"),
+    ("en-US", "tell me about the tango", "tell"),
+    ("da-DK", "hvad er en vals", "what"),
+    ("da-DK", "hvor mange slag er der", "how_much"),
+    ("da-DK", "fortæl mig om tango", "tell"),
+    ("de-DE", "warum tanzt man", "why"),
+])
+def test_shared_question_words(skill, monkeypatch, lang, utterance, kind):
+    monkeypatch.setattr(type(skill), "lang", property(lambda self: lang))
+    assert skill.question_kind(utterance) == kind
+    assert skill.asks(utterance, kind)
+    assert not skill.asks("Oslo", kind)
+
+
+def test_every_language_has_the_question_words():
+    from ovos_teacher_core.speech import CORE_LOCALE
+    for lang in os.listdir(CORE_LOCALE):
+        for kind in ("what", "how", "how_much", "why", "tell"):
+            assert os.path.isfile(os.path.join(CORE_LOCALE, lang, f"question_{kind}.voc")), (lang, kind)

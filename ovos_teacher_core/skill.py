@@ -1162,6 +1162,24 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             return
         self._help([data.get("phrase", "")])
 
+    # ---- shared words for questions ----------------------------------------------
+    QUESTION_KINDS = ("what", "how", "how_much", "why", "tell")
+
+    def asks(self, utterance: str, kind: str) -> bool:
+        """Does ``utterance`` ask "what is …" (``what``), "how do you …"
+        (``how``), "how many/much" (``how_much``), "why …" (``why``) or "tell
+        me about …" (``tell``)? teacher-core's ``question_<kind>.voc`` in every
+        language; a teacher's own voc of the same name wins."""
+        return bool(self._teacher().reader.said(utterance or "", f"question_{kind}"))
+
+    def question_kind(self, utterance: str) -> Optional[str]:
+        """The kind of question ``utterance`` is – the longest phrase wins
+        ("how many" over "how") – or None."""
+        reader = self._teacher().reader
+        said = [(reader.said(utterance or "", f"question_{k}"), k) for k in self.QUESTION_KINDS]
+        best = max(said)
+        return best[1] if best[0] else None
+
     # ---- answers: a teacher that mostly answers (answer.py) ----------------------
     def prepared(self, a: Answer) -> Answer:
         """An answer made ready to say: an answer that names a lesson
