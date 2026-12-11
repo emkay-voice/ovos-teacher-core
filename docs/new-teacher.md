@@ -424,6 +424,22 @@ shared blocks go, then:
 python -m ovos_teacher_core.controlpanel .
 ```
 
+Take only the shared parts that fit your teacher, by name – a dance teacher
+has no exercises to count and no worked examples to demo:
+
+```json
+{"type": "teacher-core", "only": ["learners", "staffroom_all", "answer_questions"],
+ "hints": {"answer_questions": "dance.answer_questions.hint"}}
+```
+
+or `"leave_out": ["demo", "demo_pause", "practice_count", "explain"]`. The
+names: blocks `learners`, `actions`, `settings`; actions `report`,
+`staffroom`, `calm`, `report_all`, `staffroom_all`, `demo`, `stop`; fields
+`practice_count`, `explain`, `answer_seconds`, `answer_questions`,
+`show_board`, `demo_pause`. `hints` gives a shared field a hint of your own
+(a text key in your `controlpanel.json`); your own text for a shared key
+always wins too.
+
 ## 7. Tests
 
 ```python
