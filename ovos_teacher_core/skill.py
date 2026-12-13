@@ -1022,14 +1022,41 @@ class TeacherSkill(PatientListening, ConversationalSkill):
 
     def handle_teacher_request(self, message):
         """The pipeline's request: ``mode`` lesson, explain, review, quick,
-        quiz, school, ask (two teachers fit) or unknown (none does)."""
+        quiz, school, ask (two teachers fit) or unknown (none does).
+
+        Another skill can ask too (Day Plan's "Maths 15 teacher:math"): with
+        ``learner`` the lesson is that learner's, without asking who, and
+        ``ovos.teacher.<id>.request.done`` says when it is over –
+        {"source", "mode", "completed"}, completed false when it was stopped
+        or couldn't start."""
         try:
             self.activate()                    # answers come through converse
         except Exception:
             pass
-        if not self.pipeline_open():
-            return
         mode = message.data.get("mode", "lesson")
+        self._last_session = None
+        ran = False
+        try:
+            if not self.pipeline_open():
+                return
+            name = message.data.get("learner")
+            if name and not self.progress.switch(name):
+                # someone new to this teacher: asked their grade, as always
+                grade = self._ask_grade(name)
+                if not grade:
+                    return
+                self.progress.add(name, grade)
+                self.progress.save()
+                self._say("welcome_learner", {"name": name})
+            ran = self._request(message, mode)
+        finally:
+            stopped = getattr(self._last_session, "stopped", False)
+            self.bus.emit(message.forward(f"ovos.teacher.{self.teacher_id}.request.done", {
+                "source": message.data.get("source"), "mode": mode,
+                "completed": bool(ran and not stopped)}))
+
+    def _request(self, message, mode) -> bool:
+        """Run a request through the handlers; False when there was nothing to run."""
         # through the handlers, so a teacher's own (a talk instead of a lesson,
         # a parent's switch) is what runs
         if mode == "lesson":
@@ -1054,6 +1081,10 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             subjects = [names.get(t, t) for t in message.data.get("teachers") or [self.teacher_id]]
             self._say("topic_unknown_all", {"topic": message.data.get("topic", ""),
                                             "subjects": self._teacher().renderer.join(subjects, "or")})
+            return False
+        else:
+            return False
+        return True
 
     def _hand_over(self, message, tid: str, data: dict):
         if tid == self.teacher_id:
