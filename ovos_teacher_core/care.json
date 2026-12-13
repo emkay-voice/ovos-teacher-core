@@ -1,6 +1,6 @@
 {
  "_about": "Where to call about health, per country (the location in mycroft.conf, never the language): your own doctor, the out-of-hours line, the emergency number for illness and injury, and the poison line. Every number has the page it was checked against and the date. A field that is null means there is no single national number we could check: the teacher then says it without a number. Children's helplines are teacher-core's (helplines.json).",
- "_notes": "DK: Region Hovedstaden (1813) and Region Sjælland (1818) merge into Region Østdanmark on 1 January 2027 – check both numbers again then. NO: the medical emergency number is 113, not 112. FR: 15 is SAMU (112 works too). DE, FR, IT, NL: poison centres are regional, so no number. IT: 116117 is rolling out region by region. BR: Disque-Intoxicação doesn't cover every state.",
+ "_notes": "DK: Region Hovedstaden (1813) and Region Sjælland (1818) merge into Region Østdanmark on 1 January 2027. Region Østdanmark says both numbers carry on where people know them (\"also\" on 84 and 85, checked 13 December 2026). Østdanmark's own region code isn't published yet: a device with it gets \"the number is on sundhed.dk\" until it's added here. NO: the medical emergency number is 113, not 112. FR: 15 is SAMU (112 works too). DE, FR, IT, NL: poison centres are regional, so no number. IT: 116117 is rolling out region by region. BR: Disque-Intoxicação doesn't cover every state.",
  "countries": {
   "DK": {
    "emergency": {"number": "112", "source": "https://www.regionh.dk/english/healthcare-services/emergency-medical-services/pages/default.aspx", "checked": "2026-12-10"},
@@ -11,8 +11,8 @@
      "81": {"name": "Lægevagten i Region Nordjylland", "number": "70 15 03 00", "source": "https://rn.dk/akut", "checked": "2026-12-10"},
      "82": {"name": "Lægevagten i Region Midtjylland", "number": "70 11 31 31", "source": "https://sundhed.dk/content/cms/74/135474_lgevagtens-natberedskab---information-til-opslagstavle.pdf", "checked": "2026-12-10"},
      "83": {"name": "Lægevagten i Region Syddanmark", "number": "70 11 07 07", "source": "https://en.regionsyddanmark.dk/healthcare/emergency-medical-services/medical-helpline", "checked": "2026-12-10"},
-     "84": {"name": "Akuttelefonen", "number": "1813", "source": "https://www.regionh.dk/english/healthcare-services/emergency-medical-services/pages/default.aspx", "checked": "2026-12-10"},
-     "85": {"name": "Lægevagten i Region Sjælland", "number": "1818", "source": "https://www.regionsjaelland.dk/sundhed/akuthjaelp/laegevagten-ring-1818/contact-the-emergency-doctor", "checked": "2026-12-10"}
+     "84": {"name": "Akuttelefonen", "number": "1813", "source": "https://www.regionh.dk/english/healthcare-services/emergency-medical-services/pages/default.aspx", "also": "https://via.ritzau.dk/pressemeddelelse/15093826/regioner-styrker-den-akutte-hjaelp-til-borgere-i-psykisk-krise", "checked": "2026-12-13"},
+     "85": {"name": "Lægevagten i Region Sjælland", "number": "1818", "source": "https://www.regionsjaelland.dk/sundhed/akuthjaelp/laegevagten-ring-1818/contact-the-emergency-doctor", "also": "https://via.ritzau.dk/pressemeddelelse/15093826/regioner-styrker-den-akutte-hjaelp-til-borgere-i-psykisk-krise", "checked": "2026-12-13"}
     }
    },
    "poison": {"name": "Giftlinjen", "number": "82 12 12 12", "source": "https://www.sundhed.dk/borger/patienthaandbogen/akutte-sygdomme/foerstehjaelp/forgiftninger/naar-dit-barn-har-spist-giftige-planter/", "checked": "2026-12-10"}

@@ -254,3 +254,13 @@ def test_every_care_number_has_a_source_and_a_date():
         for line in lines:
             if line and line.get("number"):
                 assert line["source"].startswith("https://") and line["checked"], (code, line)
+
+
+def test_eastern_denmark_keeps_both_lines_and_an_unknown_region_gets_sundhed_dk():
+    """Region Østdanmark (1 January 2027): 1813 and 1818 carry on where people know
+    them, and a region code we don't know yet says where to find the number (#52)."""
+    from ovos_teacher_core.care import lines
+    assert lines("DK", "84")["after_hours_number"] == "1813"
+    assert lines("DK", "85")["after_hours_number"] == "1818"
+    new = lines("DK", "86")
+    assert "after_hours_number" not in new and new["after_hours_find"] == "sundhed.dk"
