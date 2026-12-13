@@ -232,8 +232,35 @@ def test_school_time_makes_a_plan_and_hands_over(skill, monkeypatch):
     skill.handle_teacher_request(Message("x", {"mode": "school", "teachers": ["capitals", "math"],
                                                "names": {"capitals": "geography", "math": "maths"}}))
     assert any("geography and then maths" in (s or "") for s in skill.said)
-    assert sent[-1].msg_type == "ovos.teacher.math.request"
-    assert sent[-1].data["plan"] == ["capitals", "math"] and sent[-1].data["step"] == 1
+    handed = [m for m in sent if m.msg_type.endswith(".request")][-1]
+    assert handed.msg_type == "ovos.teacher.math.request"
+    assert handed.data["plan"] == ["capitals", "math"] and handed.data["step"] == 1
+    assert sent[-1].msg_type == "ovos.teacher.capitals.request.done"
+
+
+def test_another_skill_asks_for_a_learners_lesson_and_hears_when_it_is_over(skill, monkeypatch):
+    """Day Plan's step "Geography 15 teacher:capitals": the plan's person, no asking who,
+    and request.done when the lesson is over."""
+    _lang(skill, monkeypatch, "en-US")
+    skill.progress.add("emil", "g5")
+    skill.progress.add("ida", "g3")
+    sent = []
+    emit = skill.bus.emit
+    monkeypatch.setattr(skill.bus, "emit", lambda m: (sent.append(m), emit(m)))
+    _answers(skill, monkeypatch, ["Oslo"] * 20)
+    skill.handle_teacher_request(Message("ovos.teacher.capitals.request",
+                                         {"mode": "lesson", "learner": "emil", "source": "day_plan"}))
+    assert skill.progress.learner()["name"].lower() == "emil"
+    done = [m for m in sent if m.msg_type == "ovos.teacher.capitals.request.done"]
+    assert done and done[-1].data == {"source": "day_plan", "mode": "lesson", "completed": True}
+
+
+def test_a_request_that_cannot_run_is_done_but_not_completed(skill, monkeypatch):
+    sent = []
+    monkeypatch.setattr(skill.bus, "emit", lambda m: sent.append(m))
+    monkeypatch.setattr(type(skill), "pipeline_open", lambda self: False)
+    skill.handle_teacher_request(Message("x", {"mode": "lesson", "source": "day_plan"}))
+    assert sent[-1].msg_type == "ovos.teacher.capitals.request.done" and not sent[-1].data["completed"]
 
 
 def test_school_can_wait(skill, monkeypatch):
