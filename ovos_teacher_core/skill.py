@@ -19,6 +19,7 @@ The teacher's own ``locale/<lang>/`` holds its intents – ``lesson.intent``
 subject's dialogs. Switching learner ("it's Sofie's turn") and the shared
 dialogs come from teacher-core's own ``locale/``.
 """
+import json
 import os
 import re
 from os.path import join
@@ -195,15 +196,18 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         if self.explain_levels:                 # "explain it simpler" / "more technical"
             for name in ("explain_simpler", "explain_technical"):
                 self._register_core_intent(name, getattr(self, f"handle_{name}"))
-        bus = f"ovos.teacher.{self.teacher_id}."
-        self.add_event(bus + "learners", self.handle_panel_learners)
-        self.add_event(bus + "stop", lambda _: self.stop())
-        self.add_event(bus + "demo", self.handle_demo)
-        self.add_event(bus + "report", self.handle_panel_report)
-        self.add_event(bus + "staffroom", self.handle_panel_staffroom)
-        self.add_event(bus + "calm", self.handle_panel_calm)
+        # the shared blocks of the control panel page (controlpanel.shared.json)
+        # send under the page's own "bus": ovos.teacher.<id>. – or an older
+        # teacher's own prefix (ovos.dance_teacher.), heard here too (#72)
+        for bus in self._panel_prefixes():
+            self.add_event(bus + "learners", self.handle_panel_learners)
+            self.add_event(bus + "stop", lambda _: self.stop())
+            self.add_event(bus + "demo", self.handle_demo)
+            self.add_event(bus + "report", self.handle_panel_report)
+            self.add_event(bus + "staffroom", self.handle_panel_staffroom)
+            self.add_event(bus + "calm", self.handle_panel_calm)
         # the teacher pipeline (pipeline.py): what this teacher teaches, and its requests
-        self.add_event(bus + "request", self.handle_teacher_request)
+        self.add_event(f"ovos.teacher.{self.teacher_id}.request", self.handle_teacher_request)
         self.add_event("ovos.teacher.pipeline.ping", self.announce)
         # the pipeline asks whether a teacher in the catalogue is here (docs/catalog.md)
         self.add_event("ovos.teacher.load", self.handle_teacher_load)
@@ -964,6 +968,20 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         behind a parent's level gives only those turned on)."""
         return self.topic_ids()
 
+    def _panel_prefixes(self) -> List[str]:
+        """ovos.teacher.<id>., and the control panel page's own "bus" when the
+        teacher's controlpanel.json has another (an older teacher's prefix)."""
+        own = f"ovos.teacher.{self.teacher_id}."
+        prefixes = [own]
+        try:
+            with open(join(self.res_dir, "controlpanel.json"), encoding="utf-8") as f:
+                page_bus = json.load(f).get("bus")
+        except (OSError, ValueError, AttributeError, TypeError):
+            page_bus = None
+        if isinstance(page_bus, str) and page_bus.endswith(".") and page_bus != own:
+            prefixes.append(page_bus)
+        return prefixes
+
     def _own(self, name: str) -> bool:
         """True when the teacher has its own ``name`` instead of TeacherSkill's."""
         return getattr(type(self), name, None) is not getattr(TeacherSkill, name, None)
@@ -1184,19 +1202,26 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     def prepared(self, a: Answer) -> Answer:
         """An answer made ready to say: an answer that names a lesson
         (``a.lesson``) and has no offer of its own gets "shall we practise
-        it?" – then_lesson starts it."""
-        if a.lesson and not a.offer and a.lesson in self.engines:
+        it?" – then_lesson starts it. The lesson is an engine, or one of the
+        teacher's own topics (make_topics), which its handle_lesson teaches."""
+        if a.lesson and not a.offer and (a.lesson in self.engines or a.lesson in self.topics):
             r = self._teacher().renderer
             a.offer, a.then = "qa_offer_lesson", "lesson"
-            a.offer_data = {**(a.offer_data or {}),
+            a.offer_data = {**(a.offer_data or {}), "eid": a.lesson,
                             "topic": r.line("topic_" + a.lesson) if r.has("topic_" + a.lesson) else a.lesson}
         return a
 
     def then_lesson(self, data: dict):
         """Yes to "shall we practise it?" after an answer: a lesson in its
-        topic – a learner is asked for only now."""
+        topic – a learner is asked for only now. A topic of the teacher's own
+        (no engine) goes to its own handle_lesson, the way school time does."""
         eid = data.get("lesson_engine") or (data.get("offer_data") or {}).get("eid")
-        learner = self._learner() if eid in self.engines else None
+        if eid not in self.engines:
+            if eid in self.topics and self._own("handle_lesson"):
+                self.handle_lesson(Message(f"ovos.teacher.{self.teacher_id}.lesson",
+                                           {"utterance": "", "topic": eid}))
+            return
+        learner = self._learner()
         if learner:
             self.run(Lesson(self._teacher(), learner, eid))
 

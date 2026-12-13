@@ -112,8 +112,35 @@ def build(teacher_dir: str):
     return page, texts
 
 
+#: the keys a page's blocks name their messages with
+MESSAGE_KEYS = ("send", "query", "download")
+
+
+def foreign_messages(page: dict) -> list:
+    """The messages on a page that don't start with its "bus" – the control
+    panel refuses such a page as a whole (#72)."""
+    bus = page.get("bus") or ""
+    out = []
+
+    def walk(node):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if k in MESSAGE_KEYS and isinstance(v, str) and not v.startswith(bus):
+                    out.append(v)
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+    walk(page.get("blocks") or [])
+    return out
+
+
 def write(teacher_dir: str):
     page, texts = build(teacher_dir)
+    foreign = foreign_messages(page)
+    if foreign:
+        raise ValueError(f"{teacher_dir}: not the page's messages (they must start with "
+                         f"{page.get('bus')}): {', '.join(sorted(set(foreign)))}")
     with open(join(teacher_dir, "controlpanel.json"), "w", encoding="utf-8") as f:
         json.dump(page, f, ensure_ascii=False, indent=1)
         f.write("\n")

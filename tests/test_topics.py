@@ -61,6 +61,21 @@ def test_nothing_that_needs_an_engine_breaks(dance):
     assert dance.lessons[-1] == ""                                    # school time: its own lesson
 
 
+
+def test_an_answer_about_a_topic_offers_its_own_lesson(dance):
+    """#71: "shall we practise it?" for a topic with no engine, and "yes" goes
+    to the teacher's own handle_lesson with the topic, like school time."""
+    from ovos_teacher_core.answer import Answer
+    a = Answer()
+    a.lesson = "waltz"
+    a = dance.prepared(a)
+    assert a.offer == "qa_offer_lesson" and a.then == "lesson"
+    assert a.offer_data["eid"] == "waltz"
+    dance.then_lesson({"offer_data": a.offer_data})
+    assert dance.lessons == ["waltz"]
+    dance.then_lesson({"offer_data": {"eid": "tango"}})                 # not one of its topics: nothing
+    assert dance.lessons == ["waltz"]
+
 def test_the_catalogue_finds_a_teacher_id_set_through_a_constant(tmp_path):
     d = tmp_path / "ovos-skill-dance-teacher"
     os.makedirs(d / "locale" / "en-US")

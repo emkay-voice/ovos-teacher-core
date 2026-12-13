@@ -41,3 +41,29 @@ def test_leave_out(tmp_path):
 def test_all_of_it_by_default(tmp_path):
     names = _names(_page(tmp_path, {"type": "teacher-core"}))
     assert {"learners", "actions", "settings", "demo", "practice_count"} <= set(names)
+
+
+def test_a_page_with_another_prefix_is_refused_and_the_teacher_hears_its_own():
+    """#72: the page's messages must start with its "bus" (the control panel
+    refuses it otherwise), and a teacher with an older prefix hears the shared
+    blocks under it as well as under ovos.teacher.<id>."""
+    from ovos_teacher_core.controlpanel import foreign_messages
+    page = {"bus": "ovos.dance_teacher.", "blocks": [
+        {"query": "ovos.dance_teacher.learners"},
+        {"actions": [{"send": "ovos.teacher.dance.calm"}]}]}
+    assert foreign_messages(page) == ["ovos.teacher.dance.calm"]
+    assert foreign_messages({**page, "blocks": page["blocks"][:1]}) == []
+
+
+def test_a_teacher_hears_the_shared_blocks_under_its_pages_prefix(tmp_path):
+    import json
+    from examples.capitals import CapitalsTeacherSkill
+    from ovos_utils.fakebus import FakeBus
+    from conftest import EXAMPLE
+
+    s = CapitalsTeacherSkill(bus=FakeBus(), skill_id="capitals.prefix")
+    s.res_dir = str(tmp_path)
+    (tmp_path / "controlpanel.json").write_text(json.dumps({"bus": "ovos.capitals_teacher."}))
+    assert s._panel_prefixes() == [f"ovos.teacher.{s.teacher_id}.", "ovos.capitals_teacher."]
+    s.res_dir = EXAMPLE
+    assert s._panel_prefixes()[0] == f"ovos.teacher.{s.teacher_id}."
