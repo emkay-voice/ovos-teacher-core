@@ -23,6 +23,8 @@
  "teacher.staffroom_all": "Todos os perfis: todos os professores em PDF",
  "teacher.calm": "Modo calmo",
  "teacher.calm.hint": "Modo calmo ligado ou desligado para este perfil",
+ "teacher.faces": "Expressões do rosto",
+ "teacher.faces.hint": "Expressões do rosto ligadas ou desligadas para este perfil",
  "teachers.title": "Os professores",
  "teachers.intro": "Que professor responde a «ensina-me …» – e os professores que ainda não estão no dispositivo, que se podem descarregar quando um deles sabe o que perguntaste.",
  "teachers.settings": "Definições",

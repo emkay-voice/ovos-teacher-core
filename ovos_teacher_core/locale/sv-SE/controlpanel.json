@@ -23,6 +23,8 @@
  "teacher.staffroom_all": "Alla profiler: alla lärare som PDF",
  "teacher.calm": "Lugnt läge",
  "teacher.calm.hint": "Lugnt läge på eller av för den här profilen",
+ "teacher.faces": "Ansiktsuttryck",
+ "teacher.faces.hint": "Ansiktets uttryck på eller av för den här profilen",
  "teachers.title": "Lärarna",
  "teachers.intro": "Vilken lärare som svarar på \"lär mig …\" – och lärarna som inte finns på enheten än, som kan hämtas när en av dem vet det du frågade om.",
  "teachers.settings": "Inställningar",

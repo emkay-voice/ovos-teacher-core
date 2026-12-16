@@ -23,6 +23,8 @@
  "teacher.staffroom_all": "Profil guztiak: irakasle guztiak PDFan",
  "teacher.calm": "Modu lasaia",
  "teacher.calm.hint": "Modu lasaia piztu edo itzali profil honentzat",
+ "teacher.faces": "Aurpegiaren keinuak",
+ "teacher.faces.hint": "Aurpegiaren keinuak piztu edo itzali profil honentzat",
  "teachers.title": "Irakasleak",
  "teachers.intro": "Zein irakaslek erantzuten dion «irakatsi iezadazu …» galderari – eta oraindik gailuan ez dauden irakasleak, galdetu duzuna dakienean deskarga daitezkeenak.",
  "teachers.settings": "Ezarpenak",

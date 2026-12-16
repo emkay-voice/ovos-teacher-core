@@ -41,6 +41,10 @@
     {
      "label": "teacher.calm",
      "send": "ovos.teacher.capitals.calm"
+    },
+    {
+     "label": "teacher.faces",
+     "send": "ovos.teacher.capitals.faces"
     }
    ]
   },

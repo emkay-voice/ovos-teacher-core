@@ -23,6 +23,8 @@
  "teacher.staffroom_all": "Everyone: all teachers as PDF",
  "teacher.calm": "Calm mode",
  "teacher.calm.hint": "Calm mode on or off for this learner",
+ "teacher.faces": "Face expressions",
+ "teacher.faces.hint": "The face's expressions on or off for this learner",
  "teachers.title": "Teachers",
  "teachers.intro": "Which teacher answers \"teach me …\" – and the teachers that aren't on this device yet, which can be fetched when one of them knows what you asked.",
  "teachers.settings": "Settings",

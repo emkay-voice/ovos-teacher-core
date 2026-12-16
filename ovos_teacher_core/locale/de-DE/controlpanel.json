@@ -23,6 +23,8 @@
  "teacher.staffroom_all": "Alle Lernenden: alle Lehrer als PDF",
  "teacher.calm": "Ruhiger Modus",
  "teacher.calm.hint": "Ruhigen Modus für diese Person ein- oder ausschalten",
+ "teacher.faces": "Gesichtsausdrücke",
+ "teacher.faces.hint": "Die Gesichtsausdrücke für diese Person ein- oder ausschalten",
  "teachers.title": "Die Lehrer",
  "teachers.intro": "Welcher Lehrer auf \"bring mir … bei\" antwortet – und die Lehrer, die noch nicht auf dem Gerät sind und geholt werden können, wenn einer von ihnen weiß, was du gefragt hast.",
  "teachers.settings": "Einstellungen",

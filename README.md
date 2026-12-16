@@ -121,6 +121,13 @@ no reason, no diagnosis.
 **"I need a break"** works for every child, calm mode or not: the lesson
 waits quietly and goes on where it stopped. See [docs/calm.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/calm.md).
 
+**The face reacts** at a lesson's moments – `happy` at a right answer,
+`proud` at a run or a finished lesson, `pondering` along with a wrong one
+(never `sad`), `look-up` at a hint – one `ovos.face.expression` message that
+a GUI without faces simply ignores. Calm mode keeps it to `happy`, the safety
+layer shows none, and it can be turned off per learner. A teacher adds its
+own with `FACES` or `self.face("loving", 3)`. See [docs/faces.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/faces.md).
+
 ## Which teacher answers "teach me …"
 
 With many teachers on one device, teacher-core's **teacher pipeline** decides

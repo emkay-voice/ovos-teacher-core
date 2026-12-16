@@ -23,6 +23,8 @@
  "teacher.staffroom_all": "Tutti i profili: tutti gli insegnanti in PDF",
  "teacher.calm": "Modalità calma",
  "teacher.calm.hint": "Modalità calma sì o no per questo profilo",
+ "teacher.faces": "Espressioni del viso",
+ "teacher.faces.hint": "Espressioni del viso sì o no per questo profilo",
  "teachers.title": "Gli insegnanti",
  "teachers.intro": "Quale insegnante risponde a \"insegnami …\" – e gli insegnanti non ancora sul dispositivo, che si possono scaricare quando uno di loro sa ciò che hai chiesto.",
  "teachers.settings": "Impostazioni",

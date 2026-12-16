@@ -23,6 +23,8 @@
  "teacher.staffroom_all": "Tots els perfils: tots els mestres en PDF",
  "teacher.calm": "Mode tranquil",
  "teacher.calm.hint": "Mode tranquil sí o no per a aquest perfil",
+ "teacher.faces": "Expressions de la cara",
+ "teacher.faces.hint": "Les expressions de la cara sí o no per a aquest perfil",
  "teachers.title": "Els professors",
  "teachers.intro": "Quin professor respon a «ensenya'm …» – i els professors que encara no són al dispositiu, que es poden baixar quan un d'ells sap el que has preguntat.",
  "teachers.settings": "Configuració",

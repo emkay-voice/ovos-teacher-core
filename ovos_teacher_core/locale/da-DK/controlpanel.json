@@ -23,6 +23,8 @@
  "teacher.staffroom_all": "Alle profiler: alle lærere som PDF",
  "teacher.calm": "Rolig tilstand",
  "teacher.calm.hint": "Rolig tilstand til eller fra for denne profil",
+ "teacher.faces": "Ansigtsudtryk",
+ "teacher.faces.hint": "Ansigtets udtryk til eller fra for denne profil",
  "teachers.title": "Lærerne",
  "teachers.intro": "Hvilken lærer der svarer på \"lær mig …\" – og de lærere, der ikke er på enheden endnu, som kan hentes, når en af dem ved det, du spurgte om.",
  "teachers.settings": "Indstillinger",

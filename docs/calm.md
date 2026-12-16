@@ -24,6 +24,8 @@ the "Calm mode" button on the learner's row.
   on top of the patient listening.
 - **No surprise sounds.** teacher-core plays none, and a teacher with sounds
   of its own should leave them out when `session.calm` is on.
+- **The same face every time.** Only `happy` for a right answer and a
+  finished lesson, held shorter, and no surprised face (docs/faces.md).
 
 ## A break, for everyone
 

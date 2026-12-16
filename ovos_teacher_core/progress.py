@@ -31,6 +31,9 @@ from typing import List, Optional, Tuple
 
 from . import adaptive
 
+#: per-learner settings every teacher shares, set in any teacher's control panel
+SHARED_FLAGS = ("calm", "no_faces")
+
 
 def _key(name: str) -> str:
     return " ".join(name.strip().lower().split())
@@ -46,7 +49,7 @@ class Progress:
         self.path = path or default_path()
         self.owner = owner                # this teacher's id: only its part is written
         self._handed = set()              # (learner key, teacher) sections handed over (put_section)
-        self._calm_set = set()            # learners whose calm mode was changed here, not yet saved
+        self._flags_set = set()            # (learner, flag) changed here, not yet saved: calm, no_faces
         self.data = self._read() or {"current": None, "learners": {}}
 
     def _read(self) -> Optional[dict]:
@@ -70,11 +73,12 @@ class Progress:
             if ln is None:
                 mine[key] = theirs
                 continue
-            if self.owner is not None and key not in self._calm_set:
-                if theirs.get("calm"):                # set in another teacher's control panel
-                    ln["calm"] = True
-                else:
-                    ln.pop("calm", None)
+            for flag in SHARED_FLAGS:
+                if self.owner is not None and (key, flag) not in self._flags_set:
+                    if theirs.get(flag):              # set in another teacher's control panel
+                        ln[flag] = True
+                    else:
+                        ln.pop(flag, None)
             for part in ("teachers", "sections"):
                 for teacher, value in (theirs.get(part) or {}).items():
                     if self._mine(key, teacher, part):
@@ -94,7 +98,7 @@ class Progress:
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(self.data, f, ensure_ascii=False, indent=1)
         os.replace(tmp, self.path)
-        self._calm_set.clear()
+        self._flags_set.clear()
 
     # ---- learners ------------------------------------------------------
     def learner(self, name: Optional[str] = None) -> Optional[dict]:
@@ -122,13 +126,21 @@ class Progress:
 
     def set_calm(self, learner: dict, on: bool):
         """Calm mode for this learner: a plain setting – no label, no reason, no diagnosis."""
+        self._set_flag(learner, "calm", on)
+
+    def set_faces(self, learner: dict, on: bool):
+        """The face's expressions for this learner (faces.py) – on unless turned
+        off, for someone who finds them distracting. Kept as ``"no_faces": true``."""
+        self._set_flag(learner, "no_faces", not on)
+
+    def _set_flag(self, learner: dict, flag: str, on: bool):
         if on:
-            learner["calm"] = True
+            learner[flag] = True
         else:
-            learner.pop("calm", None)
+            learner.pop(flag, None)
         for key, ln in self.data["learners"].items():
             if ln is learner:
-                self._calm_set.add(key)
+                self._flags_set.add((key, flag))
 
     # ---- the staff room ------------------------------------------------
     def put_section(self, name: str, teacher: str, section: dict) -> dict:

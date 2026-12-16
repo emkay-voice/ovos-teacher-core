@@ -88,6 +88,29 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     #: {"plus": ["addition_facts", "column_addition"]}. The words are in the
     #: teacher's group_<name>.voc; which_<name>.dialog asks which is meant.
     topic_groups: dict = {}
+    #: the teacher's own expressions at a lesson's moments, over teacher-core's
+    #: (faces.MOMENTS): {"right": ("loving", 3)}; None turns a moment's face off
+    FACES: dict = {}
+
+    # ---- the face ------------------------------------------------------------
+    def face(self, name: str, seconds: Optional[float] = 3):
+        """Show an expression on the face for a moment – ``self.face("proud", 3)``.
+        Short, and only at a moment it fits: never for the whole lesson.
+        Nothing for a learner who has them off, and in calm mode only "happy"."""
+        from . import faces
+        try:
+            learner = self.progress.learner() if getattr(self, "progress", None) is not None else None
+        except Exception:  # noqa: BLE001 – no learners file yet
+            learner = None
+        if faces.off_for(learner):
+            return
+        self._send_face(faces.calm(faces.data(name, seconds)) if learner and learner.get("calm")
+                        else faces.data(name, seconds))
+
+    def _send_face(self, expr: Optional[dict]):
+        if expr:
+            from . import faces
+            self.bus.emit(Message(faces.MESSAGE, dict(expr)))
 
     # ---- what a teacher gives ----------------------------------------------
     def make_topics(self) -> List[Topic]:
@@ -206,6 +229,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             self.add_event(bus + "report", self.handle_panel_report)
             self.add_event(bus + "staffroom", self.handle_panel_staffroom)
             self.add_event(bus + "calm", self.handle_panel_calm)
+            self.add_event(bus + "faces", self.handle_panel_faces)
         # the teacher pipeline (pipeline.py): what this teacher teaches, and its requests
         self.add_event(f"ovos.teacher.{self.teacher_id}.request", self.handle_teacher_request)
         self.add_event("ovos.teacher.pipeline.ping", self.announce)
@@ -256,7 +280,8 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             progress=self.progress,
             practice_count=int(self.settings.get("practice_count", self.practice_count)),
             explain=self.settings.get("explain", "normal"),
-            screen=self.has_screen(), told=self._told, safety=self.safety(lang))
+            screen=self.has_screen(), told=self._told, safety=self.safety(lang),
+            faces=dict(self.FACES or {}))
 
     def _calm_now(self) -> bool:
         """Whether the device's current learner has calm mode – nobody is asked."""
@@ -574,6 +599,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
                 for k, (line, board) in enumerate(zip(lines, boards)):
                     if self._session is not session:  # stopped while talking
                         return
+                    expr = board.pop("face", None) if board else None
                     self.show_board(board)
                     last = k == len(lines) - 1
                     if asking and last:
@@ -582,6 +608,10 @@ class TeacherSkill(PatientListening, ConversationalSkill):
                                  answer_mode=turn.answer_mode)
                     else:
                         self.say(line)
+                    # the face for the moment comes after its line: while it
+                    # speaks the face looks ahead (the session already left it
+                    # out for calm mode, the safety layer and faces off)
+                    self._send_face(expr)
                 if turn.live and not turn.done and self._session is session:
                     turn = session.respond(self._live_step(turn.live))
                     continue
@@ -1510,6 +1540,16 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             self.progress.set_calm(ln, not ln.get("calm"))
             self.progress.save()
         self.bus.emit(message.response({"calm": bool(ln and ln.get("calm"))}))
+
+    def handle_panel_faces(self, message):
+        # the control panel's "Face expressions" on a learner's row: off for
+        # someone who finds them distracting, or on again
+        self.progress.reload()
+        ln = self.progress.learner((message.data or {}).get("name"))
+        if ln:
+            self.progress.set_faces(ln, bool(ln.get("no_faces")))
+            self.progress.save()
+        self.bus.emit(message.response({"faces": bool(ln) and not ln.get("no_faces")}))
 
     def handle_panel_staffroom(self, message):
         # the control panel's download: every teacher's section, one learner or all
