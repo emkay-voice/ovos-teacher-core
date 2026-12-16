@@ -28,7 +28,7 @@ import random
 from dataclasses import dataclass, field, replace
 from typing import Callable, Dict, List, Optional
 
-from . import adaptive
+from . import adaptive, faces
 from .board import Board
 from .speech import AnswerReader, _words, in_lang
 from .grades import ADULT
@@ -61,6 +61,7 @@ class Teacher:
     screen: bool = True           # False: no screen – levels that need one are left out
     told: dict = field(default_factory=dict)   # what has been said once already (shared by lessons)
     safety: "object" = None       # safety.Safety – made from the renderer's language if not given
+    faces: dict = field(default_factory=dict)  # the teacher's own expressions per moment (faces.py)
 
 
 class _Stop(Exception):
@@ -146,6 +147,30 @@ class Session:
         self._out.append(said)
         self._boards.append(self.board.snapshot(current=written))
 
+    def _face_learners(self) -> List[dict]:
+        """Whoever sees the face now: the learner, or the quiz's (the one whose turn it is)."""
+        one = getattr(self, "turn_learner", None) or getattr(self, "learner", None)
+        return [one] if one else list(getattr(self, "learners", None) or [])
+
+    def _mark(self, expr: Optional[dict]):
+        """Put an expression on the line just said – the skill sends it after the line."""
+        if not expr or not self._boards or self.safe_stopped or self._boards[-1] is None:
+            return
+        if any(faces.off_for(ln) for ln in self._face_learners()):
+            return
+        self._boards[-1]["face"] = expr
+
+    def moment(self, name: str):
+        """The face for one of a lesson's moments (faces.MOMENTS: right, nearly,
+        wrong, hint, break, quiz, done …), on the line just said."""
+        self._mark(faces.for_moment(name, self.t.faces, self.calm))
+
+    def face(self, name: str, seconds: Optional[float] = 3):
+        """A teacher's own expression on the line just said – "loving" at a good
+        dish. Kept short; calm mode lets only "happy" through."""
+        expr = faces.data(name, seconds)
+        self._mark(faces.calm(expr) if self.calm else expr)
+
     def _turn(self, expect):
         lines, self._out = self._out, []
         boards, self._boards = self._boards, []
@@ -170,6 +195,9 @@ class Session:
             # summary, no "bye", and nothing about it is kept anywhere.
             self.done = self.safe_stopped = self.stopped = True
             self.listening = False
+            for board in self._boards:      # no expression at all – calm and neutral
+                if board:
+                    board.pop("face", None)
             for said, board in self.safety.response(safe.kind, self.r, safe.danger, self.grownup()):
                 self._out.append(said)
                 self._boards.append(board)
@@ -266,6 +294,7 @@ class Session:
         """A break: the lesson waits quietly until the child is ready – then the
         question is asked again. A long, quiet break ends the lesson kindly."""
         self.say("break_start")
+        self.moment("break")
         quiet = 0
         while True:
             heard = yield
@@ -389,12 +418,14 @@ class Session:
             kind, value = yield from self.ask(line, p)
             if kind == "command" and value == "hint" and p.hints and not hinted:
                 self.say(p.hints[0].key, p.hints[0].data)
+                self.moment("hint")
                 line, hinted = self.r.pair("ask_again"), True
                 continue
             break
         if kind == "answer" and engine.check(p, value).right:
             self.board.step = len(p.steps)
             self.say("right", {"answer": p.answer})
+            self.moment("right")
         else:
             for i in range(last_ask + 1, len(p.steps)):
                 self.step(i, p.steps[i])
@@ -414,6 +445,7 @@ class Session:
             if step is None:
                 return False
             self.say(step.key, step.data)
+            self.moment("hint")
             return True
 
         while True:
@@ -441,17 +473,21 @@ class Session:
                 self.board.step = len(p.steps)
                 if hints or tries:
                     self.say("right_after_help", {"answer": p.answer})
+                    self.moment("right")
                     self._explain_right(engine, p)
                     return adaptive.RIGHT_WITH_HELP, mistake
                 self.say("right_streak" if streak >= 2 else "right",
                          {"answer": p.answer, "streak": streak + 1})
+                self.moment("streak" if streak >= 2 else "right")
                 self._explain_right(engine, p)
                 return adaptive.RIGHT, None
             tries += 1
             mistake = check.mistake or mistake
             if tries == 1:
                 data = {**p.data, "given": value, "answer": p.answer}
-                self.say("nearly" if check.verdict == Verdict.NEARLY else "not_quite")
+                nearly = check.verdict == Verdict.NEARLY
+                self.say("nearly" if nearly else "not_quite")
+                self.moment("nearly" if nearly else "wrong")
                 if check.mistake and self.r.has("mistake_" + check.mistake):
                     self.say("mistake_" + check.mistake, data)
                 else:
@@ -658,6 +694,8 @@ class Lesson(Session):
             return
         if self.total:
             self.say("summary", {"right": self.right, "total": self.total, "name": ln["name"]})
+            if not stopped:
+                self.moment("done")
         if self.levels_up:
             self.say("summary_level_up", {"name": ln["name"]})
         if pattern and self.r.has("pattern_" + pattern):
@@ -745,8 +783,10 @@ class Quiz(Session):
         names = [l["name"] for l in self.learners]
         self.say("quiz_intro", {"names": self.r.join(names),
                                 "rounds": self.rounds, "topic": self.r.line("topic_" + self.engine.id)})
+        self.moment("quiz")
         for _ in range(self.rounds):
             for learner in self.learners:
+                self.turn_learner = learner
                 self.say("quiz_turn", {"name": learner["name"]})
                 p = self.problem(self.engine, self._level(learner))
                 result, mistake = yield from self.solve(self.engine, p)
@@ -989,6 +1029,7 @@ class Talk(Session):
             kind, value = yield from self.ask(line, p)
             if kind == "command" and value == "hint" and p.hints and not hinted:
                 self.say(p.hints[0].key, p.hints[0].data)
+                self.moment("hint")
                 line, hinted = self.r.pair("ask_again"), True
                 continue
             break

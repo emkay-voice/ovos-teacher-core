@@ -12,6 +12,8 @@ they want to hurt themselves. The teacher then:
 - **stays calm and kind**: it was good that you told me, and it's not your fault.
 - **never asks questions and never investigates**. There is no "who did it?" and no "what happened?".
 - **never promises to keep it secret**.
+- **shows no expression**: the face stays calm and neutral, with no reaction
+  a child could read as judging (docs/faces.md).
 - points to **a grown-up the child feels safe with**: a teacher, a
   pedagogue, someone in the family, or mum or dad *if you feel safe with
   them*. It never assumes that the parents are the safe grown-ups.

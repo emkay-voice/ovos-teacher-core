@@ -18,7 +18,7 @@ A teacher takes only some of the shared blocks, actions and fields by name::
     {"type": "teacher-core", "leave_out": ["demo", "demo_pause", "practice_count", "explain"]}
 
 Blocks: ``learners``, ``actions``, ``settings``. Actions: ``report``,
-``staffroom``, ``calm``, ``report_all``, ``staffroom_all``, ``demo``,
+``staffroom``, ``calm``, ``faces``, ``report_all``, ``staffroom_all``, ``demo``,
 ``stop``. Fields: ``practice_count``, ``explain``, ``answer_seconds``,
 ``answer_questions``, ``show_board``, ``demo_pause``.
 """

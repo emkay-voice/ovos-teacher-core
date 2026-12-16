@@ -23,6 +23,8 @@
  "teacher.staffroom_all": "Alle profielen: alle leraren als pdf",
  "teacher.calm": "Rustige stand",
  "teacher.calm.hint": "Rustige stand aan of uit voor dit profiel",
+ "teacher.faces": "Gezichtsuitdrukkingen",
+ "teacher.faces.hint": "Gezichtsuitdrukkingen aan of uit voor dit profiel",
  "teachers.title": "De leraren",
  "teachers.intro": "Welke leraar antwoordt op \"leer me …\" – en de leraren die nog niet op het apparaat staan, die opgehaald kunnen worden als een van hen weet wat je vroeg.",
  "teachers.settings": "Instellingen",

@@ -32,6 +32,10 @@
     {
      "label": "teacher.calm",
      "send": "{bus}calm"
+    },
+    {
+     "label": "teacher.faces",
+     "send": "{bus}faces"
     }
    ]
   },
