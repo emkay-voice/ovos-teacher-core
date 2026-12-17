@@ -242,3 +242,16 @@ def test_check_choices_finds_a_choice_without_its_voc(tmp_path):
     os.makedirs(d)
     (d / "opt_nothing.voc").write_text("nothing\n")
     assert check_choices([Pepper()], str(tmp_path / "locale"), ["en-US"]) == ["en-US: opt_jumps_pepper.voc is missing"]
+
+
+def test_a_choice_named_outright_beats_the_nth_one(tmp_path):
+    """Portuguese "segunda-feira" (Monday) holds "segunda" (the second one):
+    the teacher's own reading of the answer wins when it is one of the choices."""
+    days = ["sunday", "monday", "tuesday"]
+    r = AnswerReader("pt-PT", lambda u, p, l: "monday" if "feira" in u else None, [str(tmp_path)])
+    p = Problem("weekday", {}, "monday", kind=CHOICE, choices=days)
+    assert r.read("segunda-feira", p) == ("answer", "monday")
+    assert r.read("a segunda", p) == ("answer", "monday")        # the second one: still monday here
+    p2 = Problem("weekday", {}, "tuesday", kind=CHOICE, choices=["tuesday", "sunday", "monday"])
+    assert r.read("segunda-feira", p2) == ("answer", "monday")
+    assert r.read("a segunda", p2) == ("answer", "sunday")       # no day named: the second one

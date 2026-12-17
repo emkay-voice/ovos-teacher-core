@@ -551,6 +551,11 @@ class AnswerReader:
             nth = [i for i, name in enumerate(("choice_first", "choice_second", "choice_third"))
                    if self.said(utterance, name, core=True)]
             if len(nth) == 1 and nth[0] < len(choices):
+                # a choice named outright wins: Portuguese "segunda-feira" (Monday)
+                # holds "segunda" (the second one)
+                named = self.parse_answer(utterance, problem, self.lang) if self.parse_answer else None
+                if named in choices:
+                    return "answer", named
                 return "answer", choices[nth[0]]         # "the second one"
         value = self.parse_answer(utterance, problem, self.lang) if self.parse_answer else utterance
         if value is not None and value != "":
