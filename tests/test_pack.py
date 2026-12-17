@@ -72,3 +72,19 @@ def test_a_written_form_may_use_fewer_fields_never_more(tmp_path):
     json.dump(table, open(p, "w"))
     assert check_locale(str(skill / "locale"), ["en-US", "da-DK"]) == \
         ["da-DK: write_step_pw uses a field step_pw doesn't have"]
+
+
+def test_a_written_form_may_write_what_the_data_has(tmp_path):
+    """The maths board writes {answer} as digits where the line says {item}:
+    a field the first language's written form has is fine in the others too.
+    (That the problem's data has it is check_dialogs'.)"""
+    skill = make(tmp_path)
+    pack_skill(str(skill))
+    for lang, spoken, written in (("en-US", "It is {item}.", "{answer}"),
+                                  ("da-DK", "Det er {item}.", "{answer}")):
+        p = skill / "locale" / lang / PACK
+        table = json.load(open(p))
+        table["answer_pw"] = [spoken]
+        table["write_answer_pw"] = [written]
+        json.dump(table, open(p, "w"))
+    assert check_locale(str(skill / "locale"), ["en-US", "da-DK"]) == []

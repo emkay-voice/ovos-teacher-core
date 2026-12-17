@@ -222,12 +222,15 @@ def _written(key: str) -> Optional[str]:
     return key[len("write_"):] if key.startswith("write_") else None
 
 
-def _written_fields_ok(folder: str, key: str, fields: set) -> bool:
-    """A written form may leave out fields of its spoken line, never add one."""
+def _written_fields_ok(folder: str, key: str, fields: set, base: set = frozenset()) -> bool:
+    """A written form may leave out fields of its spoken line, never add one –
+    unless the first language's written form has it too: the board may write
+    what the problem's data has and the line doesn't say ({answer} as digits
+    where the line says {item}). That the data has it is check_dialogs' job."""
     spoken = _written(key)
     if spoken is None:
         return False
-    return fields <= _key_fields(folder, spoken)
+    return fields <= (_key_fields(folder, spoken) | set(base))
 
 
 def check_locale(locale_root: str, langs: List[str]) -> List[str]:
@@ -242,9 +245,9 @@ def check_locale(locale_root: str, langs: List[str]) -> List[str]:
         return [f"{langs[0]}: no locale folder"]
     names = sorted(n for n in listdir(base) if not isdir(join(base, n)) and n != PACK)
     keys = sorted(pack(base))
-    for k in keys:
-        if _written(k) and not _written_fields_ok(base, k, _key_fields(base, k)):
-            out.append(f"{langs[0]}: {k} uses a field {_written(k)} doesn't have")
+    # the first language's written forms are the measure for the others (what
+    # they use beyond their spoken line, the data has: check_dialogs)
+    base_written = {k: _key_fields(base, k) for k in keys if _written(k)}
     for lang in langs[1:]:
         d = lang_dir(locale_root, lang)
         if not d:
@@ -255,7 +258,7 @@ def check_locale(locale_root: str, langs: List[str]) -> List[str]:
             if k not in theirs:
                 out.append(f"{lang}: {k} is missing in {PACK}")
             elif _written(k):
-                if not _written_fields_ok(d, k, _key_fields(d, k)):
+                if not _written_fields_ok(d, k, _key_fields(d, k), base_written.get(k, set())):
                     out.append(f"{lang}: {k} uses a field {_written(k)} doesn't have")
             elif _key_fields(base, k) != _key_fields(d, k):
                 out.append(f"{lang}: {k} has other fields than {langs[0]}")
@@ -263,7 +266,7 @@ def check_locale(locale_root: str, langs: List[str]) -> List[str]:
             other = join(d, n)
             try:
                 if n.endswith(".dialog") and _written(n[:-7]):
-                    if not _dialog_fields(other) <= _key_fields(d, _written(n[:-7])):
+                    if not _dialog_fields(other) <= (_key_fields(d, _written(n[:-7])) | _dialog_fields(join(base, n))):
                         out.append(f"{lang}: {n} uses a field {_written(n[:-7])} doesn't have")
                 elif n.endswith((".dialog", ".intent")) and _dialog_fields(join(base, n)) != _dialog_fields(other):
                     out.append(f"{lang}: {n} has other fields than {langs[0]}")
