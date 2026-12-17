@@ -148,7 +148,8 @@ def svg(board: dict, width: int = 960, height: int = 600) -> str:
     y = pad + title_size + 10
     title = board.get("title")
     if title:
-        tsize = title_size if len(title) <= 22 else max(40, int(title_size * 22 / len(title)))
+        # as big as fits the room it has (half the board when a drawing is beside it), never past it
+        tsize = max(28, min(title_size, int((width - 2 * pad - 20) / (0.62 * len(title)))))
         out.append(f'<text x="{width / 2}" y="{y}" {font} font-size="{tsize}" font-weight="bold" '
                    f'fill="{TEXT}" text-anchor="middle">{escape(title)}</text>')
         y += 30
