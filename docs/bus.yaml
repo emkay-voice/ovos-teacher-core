@@ -5,8 +5,7 @@ about: 'A teacher''s control-panel page sends under its own prefix, ovos.teacher
   learners, stop, demo, report, staffroom, calm and faces are heard here for every teacher.'
 emits:
   mycroft.mic.listen:
-    when: 'A live step (Session.live): open the microphone, let the next sentence through the pipeline, and wait
-      for one of the events'
+    when: 'a live step: opens the microphone and lets the next sentence through the pipeline'
   mycroft.skill.handler.complete:
     when: the handler's done-signal, so OVOS ends the utterance (ovos.utterance.handled)
     data: '{name}'
@@ -17,43 +16,44 @@ emits:
     data: '{is_classic_cq, skill_id}'
   ovos.face.expression:
     when: shows an expression on the face (OVOS-FACE-1)
+  ovos.local_only:
+    when: goes online for a moment, when the user says yes
+  ovos.local_only.status:
+    when: asks whether the device is local only – a teacher that needs the internet says so
   ovos.pip.install:
-    when: 'yes to "shall I fetch it?": install it the OVOS way (ovos.pip.install); the question is asked again when
-      the teacher has announced itself'
+    when: installs a teacher from the catalogue, the OVOS way
     data: '{packages}'
   ovos.teacher.announce:
-    when: tell the pipeline what this teacher teaches – or, switched off, that it is gone
+    when: tells the teacher pipeline what this teacher teaches
   ovos.teacher.expect_answer:
     when: 'what the next answer is expected as: in data of the speak and listen messages, in the message context
       (so the listener''s mycroft.mic.listen carries it), and as ovos.teacher.expect_answer for a screen that wants
       to open its keyboard'
     data: '{skill_id}'
   ovos.teacher.gone:
-    when: tell the pipeline what this teacher teaches – or, switched off, that it is gone
+    when: tells the teacher pipeline this teacher was switched off
     data: '{teacher_id}'
+  ovos.teacher.load:
+    when: has Emkay load a teacher the first time it is needed
   ovos.teacher.load.response:
     when: answers whether the teacher is loaded
     data: '{status, teacher_id}'
   ovos.teacher.pipeline.ping:
     when: asks every teacher to announce itself to the teacher pipeline
   ovos.teacher.{tid}.request:
-    when: the question as it was asked, to ask again when its teacher is here – or, after "shall the teacher explain
-      it deeper?", the teacher's explanation
+    when: hands the question to the teacher that knows it
     data: '{lang, mode, teacher_id, topic, utterance}'
   question:query.response:
     when: answers question:query
     data: '{answer, callback_data, conf, handles_speech, phrase, searching, skill_id}'
   recognizer_loop:utterance:
-    when: the question as it was asked, to ask again when its teacher is here – or, after "shall the teacher explain
-      it deeper?", the teacher's explanation
+    when: asks the question again once its teacher has arrived
     data: '{lang, utterances}'
   skillmanager.activate:
-    when: switch off the skills in REPLACES (OVOS' skillmanager.deactivate), so "what is 47 times 23?" reaches the
-      teacher, which answers and offers to show how
+    when: switches those skills back on
     data: '{skill}'
   skillmanager.deactivate:
-    when: switch off the skills in REPLACES (OVOS' skillmanager.deactivate), so "what is 47 times 23?" reaches the
-      teacher, which answers and offers to show how
+    when: switches off the skills the teacher does the job of (the calculator), so their questions reach the teacher
     data: '{skill}'
   speak:
     when: 'say text, which may mix languages: a line with <lang=en-US>dog</lang> marks (speech.in_lang), or a list
@@ -71,20 +71,25 @@ listens:
   ovos.common_query.ping:
     does: answers with ovos.common_query.pong
   ovos.intent.matched:
-    does: 'ovos.intent.matched: remember a common query answer by another skill'
+    does: remembers a common-query answer by another skill, to offer a teacher after it
+  ovos.local_only.response:
+    does: the answer to ovos.local_only, which it asked
+  ovos.local_only.status.response:
+    does: the answer to ovos.local_only.status, which it asked
   ovos.teacher.announce:
     does: a teacher announced itself, with its topics – the pipeline knows it now
   ovos.teacher.gone:
     does: a teacher was unloaded – the pipeline forgets it
   ovos.teacher.load:
-    does: 'ovos.teacher.load for this teacher: it''s loaded already'
+    does: answers that this teacher is loaded already
+  ovos.teacher.load.response:
+    does: the answer to ovos.teacher.load, which it asked
   ovos.teacher.pipeline.config:
-    does: the settings as the control panel saved them – in use at once
+    does: takes the pipeline's settings as the control panel saved them
   ovos.teacher.pipeline.ping:
-    does: tell the pipeline what this teacher teaches – or, switched off, that it is gone
+    does: announces this teacher again to the pipeline
   ovos.teacher.progress:
-    does: 'ovos.teacher.progress {"learner": "Sofie", "section": {...}} – a teacher that is no skill hands over
-      its section (docs/staffroom.md)'
+    does: a teacher that isn't a skill hands over a learner's progress
   ovos.teacher.{id}.calm:
     does: 'control panel: calm mode for a learner'
   ovos.teacher.{id}.demo:
@@ -100,7 +105,7 @@ listens:
   ovos.teacher.{id}.stop:
     does: 'control panel: stops the lesson'
   ovos.utterance.handled:
-    does: 'ovos.utterance.handled: the answer is done – offer a teacher if one fits'
+    does: the answer is done – offers a teacher if one fits
   question:action:
     does: does what was chosen after its common-query answer won
   question:query:
