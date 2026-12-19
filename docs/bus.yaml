@@ -42,6 +42,19 @@ emits:
     when: asks every teacher to announce itself to the teacher pipeline
   ovos.teacher.{tid}.request:
     when: hands the question to the teacher that knows it
+  ovos.teacher.{id}.request.done:
+    when: a lesson another skill asked for (with a learner, as Day Plan does) is over
+    data: '{source, mode, completed}'
+  ovos.teacher.{id}.learners.response:
+    when: answers the control panel with the learners and how far each has come
+  ovos.teacher.{id}.report.response:
+    when: answers the control panel with a learner's report
+  ovos.teacher.{id}.staffroom.response:
+    when: answers the control panel with the staff room's settings
+  ovos.teacher.{id}.calm.response:
+    when: answers the control panel when calm mode was changed for a learner
+  ovos.teacher.{id}.faces.response:
+    when: answers the control panel when faces were turned on or off for a learner
     data: '{lang, mode, teacher_id, topic, utterance}'
   question:query.response:
     when: answers question:query
@@ -96,6 +109,8 @@ listens:
     does: 'the same as ovos.teacher.{id}.learners, for a teacher with a prefix of its own'
   ovos.{teacher}.stop:
     does: 'the same as ovos.teacher.{id}.stop, for a teacher with a prefix of its own'
+  ovos.teacher.{id}.request:
+    does: 'the request for this teacher: a lesson, explain, review, quick, quiz, school, ask (two teachers fit) or unknown – from the teacher pipeline, or another skill (with learner, the lesson is that learner''s)'
   ovos.teacher.{id}.calm:
     does: 'control panel: calm mode for a learner'
   ovos.teacher.{id}.demo:
