@@ -90,6 +90,12 @@ listens:
     does: announces this teacher again to the pipeline
   ovos.teacher.progress:
     does: a teacher that isn't a skill hands over a learner's progress
+  ovos.{teacher}.calm:
+    does: 'the same as ovos.teacher.{id}.calm, for a teacher with a prefix of its own (ovos.dance_teacher., ovos.music_teacher.)'
+  ovos.{teacher}.learners:
+    does: 'the same as ovos.teacher.{id}.learners, for a teacher with a prefix of its own'
+  ovos.{teacher}.stop:
+    does: 'the same as ovos.teacher.{id}.stop, for a teacher with a prefix of its own'
   ovos.teacher.{id}.calm:
     does: 'control panel: calm mode for a learner'
   ovos.teacher.{id}.demo:
