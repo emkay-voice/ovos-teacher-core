@@ -241,8 +241,8 @@ child says something, the real pipeline handles it, and the lesson talks
 about what happened. In a session:
 
 ```python
-got = yield from self.live(self.r.pair("say_something"), until=["emkay.xray.turn"], timeout=30)
-# got: {"event": "emkay.xray.turn", "data": {...}, "utterance": "what time is it"} – None after the timeout
+got = yield from self.live(self.r.pair("say_something"), until=["ovos.xray.turn"], timeout=30)
+# got: {"event": "ovos.xray.turn", "data": {...}, "utterance": "what time is it"} – None after the timeout
 ```
 
 The microphone opens, `converse` lets that sentence through to the pipeline,
