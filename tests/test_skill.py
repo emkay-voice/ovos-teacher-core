@@ -383,7 +383,7 @@ def test_a_teacher_switches_off_the_skills_it_takes_over(skill, monkeypatch):
 
 def test_a_live_step_lets_the_next_sentence_through(skill, monkeypatch):
     # AI Teacher: "say something to me" – the real pipeline handles it, and the
-    # lesson goes on with what happened (emkay.xray.turn)
+    # lesson goes on with what happened (ovos.xray.turn)
     import threading
     from ovos_teacher_core.lesson import Session
     set_lang(skill, monkeypatch, "en-US")
@@ -391,7 +391,7 @@ def test_a_live_step_lets_the_next_sentence_through(skill, monkeypatch):
 
     class Show(Session):
         def _run(self):
-            got = yield from self.live("Say something to me.", until=["emkay.xray.turn"], timeout=5)
+            got = yield from self.live("Say something to me.", until=["ovos.xray.turn"], timeout=5)
             seen.append(got)
             self.say("lesson_paused")
 
@@ -400,12 +400,12 @@ def test_a_live_step_lets_the_next_sentence_through(skill, monkeypatch):
             time.sleep(0.01)
         passed = skill.converse(Message("x", {"utterances": ["what time is it"]}))
         seen.append(passed)
-        skill.bus.emit(Message("emkay.xray.turn", {"skill": "date-time", "intent": "what_time"}))
+        skill.bus.emit(Message("ovos.xray.turn", {"skill": "date-time", "intent": "what_time"}))
 
     threading.Thread(target=child, daemon=True).start()
     skill.run(Show(skill._teacher()))
     assert seen[0] is False                  # converse let it go to the pipeline
-    assert seen[1] == {"event": "emkay.xray.turn", "utterance": "what time is it",
+    assert seen[1] == {"event": "ovos.xray.turn", "utterance": "what time is it",
                        "data": {"skill": "date-time", "intent": "what_time"}}
     assert skill.said[0] == "Say something to me." and skill._passing is None
 

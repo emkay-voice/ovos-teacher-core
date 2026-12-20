@@ -283,7 +283,7 @@ class Session:
         "utterance": what was said}`` back – None if nothing came. So a lesson
         can show something live and talk about what really happened::
 
-            got = yield from self.live(self.r.pair("say_something"), until=["emkay.xray.turn"])
+            got = yield from self.live(self.r.pair("say_something"), until=["ovos.xray.turn"])
         """
         self._emit(line)
         self._live = {"until": list(until), "timeout": timeout}
