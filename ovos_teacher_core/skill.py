@@ -110,7 +110,17 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     def _send_face(self, expr: Optional[dict]):
         if expr:
             from . import faces
-            self.bus.emit(Message(faces.MESSAGE, dict(expr)))
+            self._answer(faces.MESSAGE, dict(expr))
+
+    def _answer(self, msg_type: str, data: dict):
+        """Send a message for the screen of the device that asked: an answer to
+        the message being handled, as ``say`` sends speech and ovos-bus-client's
+        GUIInterface sends GUI messages (2.11.30a1). On a HiveMind satellite the
+        house delivers only what names the device in ``destination`` (#81)."""
+        message = dig_for_message()
+        m = message.forward(msg_type, data) if message else Message(msg_type, data)
+        m.context["skill_id"] = self.skill_id
+        self.bus.emit(m)
 
     # ---- what a teacher gives ----------------------------------------------
     def make_topics(self) -> List[Topic]:
@@ -424,8 +434,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
                 message.context.pop(key, None)
             message.context.update(hint)
         if hint:
-            self.bus.emit(Message("ovos.teacher.expect_answer", {"skill_id": self.skill_id, **hint},
-                                  {"skill_id": self.skill_id}))
+            self._answer("ovos.teacher.expect_answer", {"skill_id": self.skill_id, **hint})
         return hint
 
     def ask(self, prompt, answer_lang: Optional[str] = None, answer_mode: str = "speech",
@@ -1341,7 +1350,9 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         if board is None:
             return
         self.show_board(board)
-        self._repeating = {"make": make_board, "left": max(1, int(for_at_most // every)), "name": name}
+        # the ticks come from the scheduler: they answer the conversation this started in
+        self._repeating = {"make": make_board, "left": max(1, int(for_at_most // every)), "name": name,
+                           "from": dig_for_message()}
         self.schedule_repeating_event(self._repeat_tick, None, every, name=name)
 
     def _repeat_tick(self, message=None):
@@ -1353,6 +1364,12 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         if board is None:
             self.stop_repeating()
             return
+        self._show_answering(rep.get("from"), board)
+
+    def _show_answering(self, message, board):
+        """Show a board as an answer to ``message``: GUIInterface and ``_answer``
+        find the message being handled on the stack (dig_for_message), and this
+        frame's ``message`` comes before the scheduler's own on a tick."""
         self.show_board(board)
 
     def stop_repeating(self) -> bool:
