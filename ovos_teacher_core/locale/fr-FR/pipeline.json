@@ -49,9 +49,11 @@
   "(je veux|je voudrais|je dois|il faut que je) (réviser|reviser|revoir) {topic}",
   "(révise|revise|revois|révisez) {topic} avec moi",
   "(rappelle moi|rappelez moi) comment (on fait|marche|fonctionne) {topic}",
-  "(rappelle moi|rappelez moi) {topic}",
   "(fais moi|faites moi) réviser {topic}",
   "(on revoit|revoyons) {topic}"
+ ],
+ "remind": [
+  "(rappelle moi|rappelez moi) {topic}"
  ],
  "school": [
   "[c'est] l'heure (de l'école|de l'ecole|de la classe|d'aller à l'école|d'aller a l'ecole)",

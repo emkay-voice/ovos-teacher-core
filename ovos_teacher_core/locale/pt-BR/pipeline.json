@@ -48,8 +48,10 @@
   "(vamos|bora|podemos|quero|preciso) (revisar|repassar|rever) {topic} [de novo|outra vez]",
   "(revisa|revise|repassa) {topic} comigo",
   "(me lembra|me lembre) (como funciona|como se faz|como faz) {topic}",
-  "(me lembra|me lembre) [de] {topic}",
   "[uma] (revisão|revisao) de {topic}"
+ ],
+ "remind": [
+  "(me lembra|me lembre) [de] {topic}"
  ],
  "school": [
   "[já|ja] [é|e] hora (da escola|de ir pra escola|de aula|da aula)",

@@ -64,6 +64,10 @@ The ways of asking are teacher-core's own, in every language:
 `ovos_teacher_core/locale/<lang>/pipeline.json`. As many phrasings as we could
 think of, written as templates – `(a|b)` is one of them, `[x]` is optional:
 
+`remind` holds the ways to ask for a review that are first of all something else: "remind me about …" is
+a reminder, and "repeat …" is the parrot's. They only reach a teacher when the topic is all there is –
+"remind me about fractions", but not "remind me about the bins at seven".
+
 | Kind | Examples |
 |---|---|
 | `lesson` | "teach me fractions", "can you teach me about fractions", "I want to learn fractions", "let's have a lesson on fractions" |

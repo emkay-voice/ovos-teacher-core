@@ -79,6 +79,7 @@ CORE_LOCALE = join(dirname(__file__), "locale")
 PHRASES = "pipeline.json"
 PIPELINE_ID = "ovos-teacher-pipeline"
 KINDS = ("school", "quiz", "review", "explain", "quick", "lesson")   # the order a tie between kinds is settled in
+REMIND = "remind"                                     # a review, but only of a topic said on its own (see Phrases)
 MAX_VARIANTS = 400                                    # per template, a guard against typos like ((((
 
 # the catalogue (catalog.py, docs/catalog.md): a teacher that knows it but isn't here
@@ -89,6 +90,7 @@ WAIT_REPLY = 1.0          # s: how long the device has to answer ovos.teacher.lo
 OFFER_TIME = 60           # s: how long "shall I fetch it?" waits for yes or no
 ASK_AGAIN_TIME = 5 * 60   # s: a question is asked again if its teacher is ready within this
 INSTALL_TIME = 4 * 60     # s: how long fetching a teacher may take
+MAX_ARTICLE = 5           # letters: "the ", "den " beside a topic said on its own
 MIN_SUGGEST_TOPIC = 4     # letters: a shorter topic phrase in a question offers no teacher
 SUGGEST_AGAIN = 24 * 3600 # s: a teacher is offered for a topic at most once in this
 
@@ -177,15 +179,21 @@ class Phrases:
         {"lesson": ["teach me {topic}", "can you teach me {topic}", …],
          "quick": [...], "quiz": [...], "review": [...], "explain": [...],
          "school": ["school time", "teach me something", …],
+         "remind": ["remind me about {topic}", "repeat {topic}"],
          "words": {"lesson": ["learn", …], "quick": ["practise", …], …},
          "polite": ["please", "emkay", …]}
+
+    ``remind`` are ways to ask for a review that are first of all something
+    else: "remind me about the bins at seven" is a reminder and "repeat after
+    me …" is the parrot's. They count only when the topic is all there is:
+    "remind me about fractions".
     """
 
     def __init__(self, table: dict):
         self.table = table
         self.patterns: List[Tuple[str, str, "re.Pattern"]] = []   # (kind, sentence, pattern)
         self.school: set = set()
-        for kind in KINDS:
+        for kind in (*KINDS, REMIND):
             for template in table.get(kind, []):
                 for sentence in expand(template):
                     if kind == "school" and "{" not in sentence:
@@ -404,6 +412,9 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
                catalog: bool = False) -> Optional[IntentHandlerMatch]:
         reg = self.registry
         teachers = reg.in_lang(lang)
+        whole = kind == REMIND
+        if whole:
+            kind = "review"
         if kind == "school":
             if not teachers:
                 return None
@@ -411,10 +422,12 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
             return self._match(lead, "school", utterance, lang, teachers=teachers,
                                names={t: reg.subject_name(t, lang) for t in teachers})
         tids, subject_only, score = reg.find_scored(topic, lang)
-        if catalog and self._clearly_learning(kind, utterance, lang):
+        if whole and not self._only_the_topic(topic, score):
+            tids = []
+        if catalog and self._clearly_learning(kind, topic, utterance, lang):
             # a teacher that isn't here knows it better (a longer phrase): offer that one
             missing = self.missing(topic, lang)
-            if missing and missing[1] > score:
+            if missing and missing[1] > score and not (whole and not self._only_the_topic(topic, missing[1])):
                 return self._missing_match(missing[0], kind, topic, utterance, lang)
         if not tids:
             return None
@@ -488,19 +501,27 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
             self._catalog[lang] = load(lang)
         return self._catalog[lang]
 
-    def _clearly_learning(self, kind: str, utterance: str, lang: str) -> bool:
+    @staticmethod
+    def _only_the_topic(topic: str, score: int) -> bool:
+        """The phrase that was found is all of the topic, but for an article."""
+        return bool(score) and len(normalize(topic)) - score <= MAX_ARTICLE
+
+    def _clearly_learning(self, kind: str, topic: str, utterance: str, lang: str) -> bool:
         """Only a sentence that is surely about learning brings in a teacher
         that isn't here – offering to fetch one is more than routing to one
         that is. "How does the heart work?" (explain) is left to Wikipedia,
         and the loose lesson phrases ("let's make food", "time for bed") need
-        a learning word ("learn", "teach", "lesson"); practice, a quiz and a
-        review are learning by their phrases ("test me on …")."""
+        a learning word ("learn", "teach", "lesson") beside the topic: in
+        "time to learn" it is the topic, and that is for a skill to say.
+        Practice, a quiz and a review are learning by their phrases ("test me
+        on …")."""
         if kind in ("quick", "quiz", "review"):
             return True
         if kind != "lesson":
             return False
         phrases = self.phrases(lang)
-        return bool(phrases and phrases.kind_word(utterance))
+        beside = f" {normalize(utterance)} ".replace(f" {normalize(topic)} ", " ", 1) if topic else utterance
+        return bool(phrases and phrases.kind_word(beside))
 
     def missing(self, text: str, lang: str) -> Optional[Tuple[str, int]]:
         """The catalogue's teacher that isn't here and knows ``text`` best,

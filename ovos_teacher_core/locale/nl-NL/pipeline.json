@@ -52,11 +52,13 @@
  ],
  "review": [
   "(laten we|kunnen we|zullen we) {topic} [nog een keer|nog eens|opnieuw] (herhalen|doornemen|opfrissen)",
-  "herhaal {topic} [met me]",
   "ik (wil|moet|zou graag) {topic} (herhalen|opfrissen|nog eens doornemen)",
-  "herinner me aan {topic}",
   "(help me herinneren|vertel me nog eens) hoe {topic} werkt",
   "herhaling (van|over) {topic}"
+ ],
+ "remind": [
+  "herhaal {topic} [met me]",
+  "herinner me aan {topic}"
  ],
  "school": [
   "[het is] schooltijd",

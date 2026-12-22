@@ -51,8 +51,10 @@
   "repassem {topic} [una altra vegada]",
   "(repassa|repeteix) {topic} amb mi",
   "(recorda'm|recordam) com (funciona|es fa) {topic}",
-  "(recorda'm|recordam) {topic}",
   "[un|fem un] (repàs|repas) de {topic}"
+ ],
+ "remind": [
+  "(recorda'm|recordam) {topic}"
  ],
  "school": [
   "[ja] [és|es] hora (d'anar a l'escola|de l'escola|de classe|d'escola)",

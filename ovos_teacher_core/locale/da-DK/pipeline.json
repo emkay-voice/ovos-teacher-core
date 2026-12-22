@@ -50,10 +50,13 @@
  ],
  "review": [
   "(lad os|kan vi|skal vi) (repetere|gentage|genopfriske|gå over) {topic} [igen]",
-  "(repeter|gentag|genopfrisk) {topic} [med mig]",
+  "(repeter|genopfrisk) {topic} [med mig]",
   "jeg (vil|vil gerne|vil godt|skal|har brug for at) (repetere|genopfriske|gentage) {topic}",
-  "mind mig om {topic}",
   "mind mig om hvordan man (laver|regner) {topic}"
+ ],
+ "remind": [
+  "gentag {topic} [med mig]",
+  "mind mig om {topic}"
  ],
  "school": [
   "[det er] skoletid",

@@ -60,12 +60,14 @@
  ],
  "review": [
   "(lass uns|lasst uns|können wir|wollen wir|sollen wir) {topic} [noch mal|nochmal|noch einmal] (wiederholen|auffrischen|durchgehen)",
-  "(wiederhol|wiederhole) [mit mir] {topic}",
   "ich (will|möchte|muss|sollte) {topic} [noch mal] (wiederholen|auffrischen)",
-  "(erinner|erinnere) mich an {topic}",
   "(erinner|erinnere) mich wie {topic} (geht|funktioniert)",
   "(frisch|frische) {topic} [mit mir] auf",
   "wiederholung (zu|von|in) {topic}"
+ ],
+ "remind": [
+  "(wiederhol|wiederhole) [mit mir] {topic}",
+  "(erinner|erinnere) mich an {topic}"
  ],
  "school": [
   "[es ist] schulzeit",

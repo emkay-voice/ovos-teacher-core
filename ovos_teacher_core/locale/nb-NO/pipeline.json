@@ -51,8 +51,10 @@
   "(la oss|kan vi|skal vi) (repetere|gå gjennom|friske opp) {topic} [igjen]",
   "(repeter|frisk opp) {topic} [med meg]",
   "jeg (vil|vil gjerne|må|trenger å) (repetere|friske opp) {topic}",
-  "minn meg på {topic}",
   "minn meg på hvordan man (gjør|regner) {topic}"
+ ],
+ "remind": [
+  "minn meg på {topic}"
  ],
  "school": [
   "[det er] skoletid",

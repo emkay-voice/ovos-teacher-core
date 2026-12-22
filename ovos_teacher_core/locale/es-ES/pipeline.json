@@ -52,8 +52,10 @@
   "(repasemos|repasamos) {topic} [otra vez]",
   "(repasa|repite|repase|repita) {topic} conmigo",
   "(recuérdame|recuerdame) (cómo|como) (funciona|se hace) {topic}",
-  "(recuérdame|recuerdame) {topic}",
   "[un|hagamos un] repaso de {topic}"
+ ],
+ "remind": [
+  "(recuérdame|recuerdame) {topic}"
  ],
  "school": [
   "[ya] [es] hora de (ir al colegio|ir al cole|la escuela|clase|cole|estudiar)",
