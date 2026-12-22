@@ -112,6 +112,9 @@
  "calm_two_left": [
   "Dous máis. Despois paramos."
  ],
+ "catalog_asked": [
+  "Pedín o profesor – {subject}. Alguén con sesión iniciada na páxina da casa ten que dicir que si."
+ ],
  "catalog_cant_go_online": [
   "Non puiden conectarme, así que agora non o podo descargar."
  ],
@@ -130,6 +133,9 @@
  ],
  "catalog_loading": [
   "Un momento – preparo o profesor: {subject}. A primeira vez tarda un pouco."
+ ],
+ "catalog_not_asked": [
+  "Non puiden pedir o profesor – {subject} – agora mesmo. Téntao máis tarde."
  ],
  "catalog_off": [
   "Para iso teño un profesor – {subject} – pero está desactivado. Actívase no panel de control."

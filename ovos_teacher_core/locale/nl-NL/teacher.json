@@ -112,6 +112,9 @@
  "calm_two_left": [
   "Nog twee. Dan stoppen we."
  ],
+ "catalog_asked": [
+  "Ik heb om de leraar gevraagd – {subject}. Iemand die is ingelogd op de pagina van het huis moet ja zeggen."
+ ],
  "catalog_cant_go_online": [
   "Ik kon niet online gaan, dus ik kan hem nu niet ophalen."
  ],
@@ -130,6 +133,9 @@
  ],
  "catalog_loading": [
   "Een momentje – ik haal de leraar erbij: {subject}. De eerste keer duurt het even."
+ ],
+ "catalog_not_asked": [
+  "Ik kon nu niet om de leraar – {subject} – vragen. Probeer het later nog eens."
  ],
  "catalog_off": [
   "Daar heb ik een leraar voor – {subject} – maar die staat uit. Die wordt aangezet in het bedieningspaneel."

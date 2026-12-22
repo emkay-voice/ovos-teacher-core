@@ -112,6 +112,9 @@
  "calm_two_left": [
   "Encore deux. Ensuite on arrête."
  ],
+ "catalog_asked": [
+  "J'ai demandé le professeur – {subject}. Quelqu'un de connecté sur la page de la maison doit dire oui."
+ ],
  "catalog_cant_go_online": [
   "Je n'ai pas pu me connecter, donc je ne peux pas le télécharger pour l'instant."
  ],
@@ -130,6 +133,9 @@
  ],
  "catalog_loading": [
   "Un instant – je prépare le professeur : {subject}. La première fois, ça prend un peu de temps."
+ ],
+ "catalog_not_asked": [
+  "Je n'ai pas pu demander le professeur – {subject} – pour l'instant. Réessaie plus tard."
  ],
  "catalog_off": [
   "J'ai un professeur pour ça – {subject} – mais il est désactivé. Il s'active dans le panneau de contrôle."

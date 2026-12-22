@@ -112,6 +112,9 @@
  "calm_two_left": [
   "Two more. Then we stop."
  ],
+ "catalog_asked": [
+  "I've asked for the teacher – {subject}. Someone signed in on the house page has to say yes."
+ ],
  "catalog_cant_go_online": [
   "I couldn't go online, so I can't fetch it right now."
  ],
@@ -131,6 +134,9 @@
  "catalog_loading": [
   "One moment – I'm getting the teacher ready: {subject}. The first time takes a little while.",
   "Just a moment, I'm fetching my teacher for that – {subject}. The first answer takes a bit longer."
+ ],
+ "catalog_not_asked": [
+  "I couldn't ask for the teacher – {subject} – right now. Try again later."
  ],
  "catalog_off": [
   "There is a teacher for that – {subject} – but it's turned off. It's turned on in the control panel."

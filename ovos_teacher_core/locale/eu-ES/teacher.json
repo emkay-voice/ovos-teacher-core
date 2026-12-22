@@ -112,6 +112,9 @@
  "calm_two_left": [
   "Bi gehiago. Gero gelditu egingo gara."
  ],
+ "catalog_asked": [
+  "Irakaslea eskatu dut – {subject}. Etxearen orrian saioa hasita duen norbaitek baietz esan behar du."
+ ],
  "catalog_cant_go_online": [
   "Ezin izan naiz konektatu, beraz orain ezin dut deskargatu."
  ],
@@ -130,6 +133,9 @@
  ],
  "catalog_loading": [
   "Une bat – irakaslea prestatzen ari naiz: {subject}. Lehen aldian denbora pixka bat behar du."
+ ],
+ "catalog_not_asked": [
+  "Ezin izan dut irakaslea – {subject} – eskatu orain. Saiatu geroago."
  ],
  "catalog_off": [
   "Horretarako irakasle bat daukat – {subject} – baina desaktibatuta dago. Kontrol-panelean aktibatzen da."

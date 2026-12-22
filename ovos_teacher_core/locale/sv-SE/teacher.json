@@ -112,6 +112,9 @@
  "calm_two_left": [
   "Två till. Sedan slutar vi."
  ],
+ "catalog_asked": [
+  "Jag har bett om läraren – {subject}. Någon som är inloggad på husets sida måste säga ja."
+ ],
  "catalog_cant_go_online": [
   "Jag kunde inte gå online, så jag kan inte hämta den just nu."
  ],
@@ -130,6 +133,9 @@
  ],
  "catalog_loading": [
   "Ett ögonblick – jag tar fram läraren: {subject}. Första gången tar det en liten stund."
+ ],
+ "catalog_not_asked": [
+  "Jag kunde inte be om läraren – {subject} – just nu. Försök igen senare."
  ],
  "catalog_off": [
   "Det har jag en lärare för – {subject} – men den är avstängd. Den slås på i kontrollpanelen."

@@ -23,6 +23,9 @@ emits:
   ovos.pip.install:
     when: installs a teacher from the catalogue, the OVOS way
     data: '{packages}'
+  ovos.skills.ask:
+    when: asks for a teacher where someone else says yes to new skills (skills.installer.ask)
+    data: '{package, name}'
   ovos.teacher.announce:
     when: tells the teacher pipeline what this teacher teaches
   ovos.teacher.expect_answer:
