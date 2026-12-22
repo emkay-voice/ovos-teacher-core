@@ -112,6 +112,9 @@
  "calm_two_left": [
   "To til. Så stopper vi."
  ],
+ "catalog_asked": [
+  "Jeg har spurt om læreren – {subject}. En som er logget inn på husets side, må si ja."
+ ],
  "catalog_cant_go_online": [
   "Jeg fikk ikke gått på nett, så jeg kan ikke hente den akkurat nå."
  ],
@@ -130,6 +133,9 @@
  ],
  "catalog_loading": [
   "Et øyeblikk – jeg finner fram læreren: {subject}. Første gang tar det litt tid."
+ ],
+ "catalog_not_asked": [
+  "Jeg kunne ikke spørre om læreren – {subject} – akkurat nå. Prøv igjen senere."
  ],
  "catalog_off": [
   "Det har jeg en lærer til – {subject} – men den er slått av. Den slås på i kontrollpanelet."

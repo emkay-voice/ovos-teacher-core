@@ -10,7 +10,7 @@ from ovos_teacher_core import catalog
 from ovos_teacher_core.pipeline import DECLINE, FETCH, MISSING, TeacherPipeline
 from ovos_teacher_core.speech import CORE_LOCALE, Renderer
 
-KEYS = ("catalog_guarded", "catalog_loading", "catalog_off", "catalog_offer", "catalog_offer_offline",
+KEYS = ("catalog_asked", "catalog_not_asked", "catalog_guarded", "catalog_loading", "catalog_off", "catalog_offer", "catalog_offer_offline",
         "catalog_declined", "catalog_cant_go_online", "catalog_fetching", "catalog_fetch_failed",
         "catalog_offline_again")
 
@@ -359,3 +359,24 @@ def test_the_page_saves_in_the_pipelines_own_place_and_is_used_at_once():
 def test_the_shared_blocks_for_a_teachers_page_are_still_there():
     from ovos_teacher_core.controlpanel import CORE, SHARED
     assert os.path.isfile(os.path.join(CORE, SHARED))
+
+
+def test_where_someone_else_says_yes_it_only_asks(monkeypatch):
+    """A house: a yes said aloud is anyone's, so the teacher is asked for, not fetched."""
+    import ovos_teacher_core.pipeline as pipeline
+    monkeypatch.setattr(pipeline, "Configuration", lambda: {"skills": {"installer": {"ask": True}}})
+    for status, line in (("waiting", "catalog_asked"), ("unfit", "catalog_not_asked"), (None, "catalog_not_asked")):
+        d = Device(pip="complete")
+        asked = []
+
+        def house(m):
+            asked.append(m.data)
+            if status:
+                d.bus.emit(m.response({"status": status}))
+        d.bus.on("ovos.skills.ask", house)
+        if not status:
+            d.p._ask = lambda *a, **k: None
+        tid = next(t for t, e in d.p.catalog("en-US").items() if not e.get("guarded"))
+        d.p.handle_fetch(Message("x", {"teacher_id": tid, "utterance": "teach me", "lang": "en-US"}))
+        assert d.keys()[-1] == line and not [s for s in d.sent if s[0] == "pip"]
+        assert not status or asked[0]["package"]

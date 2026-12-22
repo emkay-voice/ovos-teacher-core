@@ -112,6 +112,9 @@
  "calm_two_left": [
   "Noch zwei. Dann hören wir auf."
  ],
+ "catalog_asked": [
+  "Ich habe um den Lehrer gebeten – {subject}. Jemand, der auf der Seite des Hauses angemeldet ist, muss zustimmen."
+ ],
  "catalog_cant_go_online": [
   "Ich konnte nicht online gehen, deshalb kann ich ihn gerade nicht holen."
  ],
@@ -130,6 +133,9 @@
  ],
  "catalog_loading": [
   "Einen Moment – ich hole den Lehrer: {subject}. Beim ersten Mal dauert es etwas."
+ ],
+ "catalog_not_asked": [
+  "Ich konnte gerade nicht um den Lehrer – {subject} – bitten. Versuch es später noch einmal."
  ],
  "catalog_off": [
   "Dafür habe ich einen Lehrer – {subject} – aber er ist ausgeschaltet. Er wird in der Systemsteuerung eingeschaltet."

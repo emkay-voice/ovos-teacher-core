@@ -41,7 +41,10 @@ better by a teacher that hasn't announced itself, the pipeline handles it
 itself – loading it (the device answers ``ovos.teacher.load``), offering to
 fetch it (``ovos.pip.install``, going online for a moment if the device is
 local only), or, for a guarded teacher, saying where it is turned on – and
-asks the question again when that teacher announces itself.
+asks the question again when that teacher announces itself. Where someone else
+says yes to new skills (``skills.installer.ask`` in mycroft.conf, as in Emkay
+Home) nothing is fetched from here: it asks (``ovos.skills.ask``), and
+ovos-skill-store says how it went.
 """
 import itertools
 import json
@@ -66,6 +69,11 @@ try:
     from ovos_bus_client.message import Message
 except ImportError:                                   # pragma: no cover
     Message = None
+
+try:
+    from ovos_config.config import Configuration
+except ImportError:                                   # without OVOS
+    Configuration = dict                              # type: ignore
 
 CORE_LOCALE = join(dirname(__file__), "locale")
 PHRASES = "pipeline.json"
@@ -659,6 +667,11 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
         tid, entry, said = self._entry(data)
         online_for_now = False
         try:
+            if ((Configuration().get("skills") or {}).get("installer") or {}).get("ask"):
+                state = self._ask("ovos.skills.ask", {"package": entry.get("package") or tid,
+                                                      "name": said["subject"]}, message, timeout=10) or {}
+                return self._say(message, "catalog_asked" if state.get("status") == "waiting" else "catalog_not_asked",
+                                 said, lang)
             if data.get("local_only"):
                 state = self._ask("ovos.local_only", {"enabled": False}, message)
                 if not state or state.get("enabled"):
