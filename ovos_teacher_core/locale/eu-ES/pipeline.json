@@ -56,9 +56,11 @@
   "{topic} (berrikusi|errepasatu|errepikatu) (dezagun|nahi dut|behar dut|dezakegu) [berriro|berriz]",
   "(berrikusi|errepasatu|errepika) dezagun {topic}",
   "(berrikusi|errepasatu|errepikatu) {topic} nirekin",
-  "gogorarazi iezadazu {topic}",
   "gogorarazi iezadazu nola (egiten den|funtzionatzen duen) {topic}",
   "{topic} (errepasoa|berrikuspena)"
+ ],
+ "remind": [
+  "gogorarazi iezadazu {topic}"
  ],
  "school": [
   "eskola ordua [da]",

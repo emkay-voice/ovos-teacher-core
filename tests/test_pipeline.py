@@ -350,3 +350,27 @@ def test_a_loaded_teacher_answers_that_it_is_here(skill):
     skill.bus.emit(Message("ovos.teacher.load", {"teacher_id": "someone-else"}))
     # (the fixture initializes the skill twice, so it may answer twice)
     assert replies and all(r == {"status": "loaded", "teacher_id": skill.teacher_id} for r in replies)
+
+
+def test_a_reminder_is_not_a_review():
+    """ "Remind me about {topic}" is a review only of a topic said on its own: the
+    rest are reminders, and "repeat after me …" is the parrot's."""
+    p = TeacherPipeline(bus=FakeBus())
+    for lang, said in (("da-DK", "mind mig om at tage på arbejde hver hverdag klokken otte om morgenen"),
+                       ("da-DK", "mind mig om at ringe til mor hver hverdag klokken seks om aftenen"),
+                       ("sv-SE", "påminn mig om att köpa mjölk klockan fem"),
+                       ("pt-BR", "me lembre em vinte minutos de tirar o bolo do forno"),
+                       ("en-US", "repeat after me i am learning english")):
+        assert p.match_high([said], lang) is None, said
+    for lang, said in (("da-DK", "mind mig om brøker"), ("en-US", "remind me about fractions"), ("en-US", "repeat the times tables")):
+        found = p.match_high([said], lang)
+        assert found and found.match_data["mode"] == "review", said
+
+
+def test_time_to_learn_is_no_topic():
+    """The learning word has to be beside the topic: "time to learn" was the AI teacher's."""
+    p = TeacherPipeline(bus=FakeBus())
+    for lang, said in (("da-DK", "tid til at lære"), ("it-IT", "è ora di imparare"), ("es-ES", "hora de aprender"),
+                       ("gl-ES", "hora de aprender"), ("pt-PT", "hora de aprender"), ("pt-BR", "hora de aprender")):
+        assert p.match_high([said], lang) is None, said
+    assert p.match_high(["teach me about fractions"], "en-US") and p.match_high(["lær mig brøker"], "da-DK")

@@ -47,8 +47,11 @@
   "(voglio|vorrei|devo|dovrei|ho bisogno di) (ripassare|rivedere|ripetere) {topic}",
   "(ripassa|rivedi|ripeti) {topic} con me",
   "(ricordami|mi ricordi) come (funziona|si fa|si fanno) {topic}",
-  "(ricordami|rinfrescami la memoria su) {topic}",
+  "rinfrescami la memoria su {topic}",
   "(un|facciamo un) ripasso (di|su) {topic}"
+ ],
+ "remind": [
+  "ricordami {topic}"
  ],
  "school": [
   "[è|e] (ora|l'ora) di (scuola|andare a scuola|fare scuola|lezione)",

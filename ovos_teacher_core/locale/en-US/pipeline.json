@@ -46,10 +46,14 @@
  ],
  "review": [
   "(let's|can we|shall we) (revise|review|repeat|go over|brush up on) {topic} [again]",
-  "(revise|review|repeat) {topic} [with me]",
+  "(revise|review) {topic} [with me]",
   "i (want|would like|'d like|need) to (revise|review|brush up on|go over) {topic}",
-  "remind me (about|of|how to do) {topic}",
+  "remind me how to do {topic}",
   "brush up [on] {topic}"
+ ],
+ "remind": [
+  "repeat {topic} [with me]",
+  "remind me (about|of) {topic}"
  ],
  "school": [
   "[it's|it is] school time",

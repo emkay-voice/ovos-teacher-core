@@ -52,9 +52,11 @@
   "(låt oss|kan vi|ska vi) (repetera|gå igenom|fräscha upp) {topic} [igen]",
   "(repetera|fräscha upp) {topic} [med mig]",
   "jag (vill|behöver|måste) (repetera|fräscha upp) {topic}",
-  "påminn mig om {topic}",
   "påminn mig om hur man (gör|räknar) {topic}",
   "vi (repeterar|repetera|går igenom) {topic} [igen]"
+ ],
+ "remind": [
+  "påminn mig om {topic}"
  ],
  "school": [
   "[det är] skoldags",
