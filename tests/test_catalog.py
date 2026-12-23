@@ -10,6 +10,8 @@ from ovos_teacher_core import catalog
 from ovos_teacher_core.pipeline import DECLINE, FETCH, MISSING, TeacherPipeline
 from ovos_teacher_core.speech import CORE_LOCALE, Renderer
 
+from conftest import EMKAY_LANGS
+
 KEYS = ("catalog_asked", "catalog_not_asked", "catalog_guarded", "catalog_loading", "catalog_off", "catalog_offer", "catalog_offer_offline",
         "catalog_declined", "catalog_cant_go_online", "catalog_fetching", "catalog_fetch_failed",
         "catalog_offline_again")
@@ -57,14 +59,13 @@ def test_build_write_and_load(tmp_path):
 
 
 def test_the_released_catalogue_is_there_in_every_language():
-    langs = sorted(os.listdir(CORE_LOCALE))
-    for lang in langs:
+    for lang in EMKAY_LANGS:
         teachers = catalog.load(lang)
         assert "math" in teachers, lang
         assert teachers["body"]["guarded"] and not teachers["math"]["guarded"]
 
 
-@pytest.mark.parametrize("lang", sorted(os.listdir(CORE_LOCALE)))
+@pytest.mark.parametrize("lang", EMKAY_LANGS)
 def test_every_language_says_it(lang):
     r = Renderer(lang)
     for key in KEYS:
@@ -351,7 +352,7 @@ def test_the_page_saves_in_the_pipelines_own_place_and_is_used_at_once():
     # every label on it is there in every language
     labels = {"teachers.title", "teachers.intro", "teachers.settings"} | \
         {f[k] for f in form["fields"] for k in ("label", "hint")}
-    for lang in os.listdir(CORE_LOCALE):
+    for lang in EMKAY_LANGS:
         texts = json.load(open(os.path.join(CORE_LOCALE, lang, "controlpanel.json"), encoding="utf-8"))
         assert labels <= set(texts), lang
 

@@ -13,6 +13,8 @@ from ovos_teacher_core.board import svg
 from ovos_teacher_core.place import is_ovos_default, place_of
 from ovos_teacher_core.speech import FullDate, Renderer
 
+from conftest import EMKAY_LANGS
+
 COPENHAGEN = {"city": {"name": "København", "state": {"code": "84", "country": {"code": "DK"}}},
               "coordinate": {"latitude": 55.68, "longitude": 12.57},
               "timezone": {"code": "Europe/Copenhagen", "offset": 3600000}}
@@ -54,8 +56,7 @@ def test_the_offset_when_there_is_no_time_zone_database():
 
 
 def test_place_unknown_is_said_in_every_language():
-    from ovos_teacher_core.speech import CORE_LOCALE
-    for lang in os.listdir(CORE_LOCALE):
+    for lang in EMKAY_LANGS:
         assert Renderer(lang, []).has("place_unknown"), lang
 
 
@@ -185,8 +186,7 @@ def test_a_date_without_the_year_or_the_weekday(lang, value, said, written):
 
 
 def test_every_language_has_the_plain_date():
-    from ovos_teacher_core.speech import CORE_LOCALE
-    for lang in os.listdir(CORE_LOCALE):
+    for lang in EMKAY_LANGS:
         r = Renderer(lang, [])
         assert r.has("date_plain") and r.has("date_plain_year"), lang
         assert r.has("date_plain_said") == r.has("date_said"), lang
@@ -289,6 +289,6 @@ def test_shared_question_words(skill, monkeypatch, lang, utterance, kind):
 
 def test_every_language_has_the_question_words():
     from ovos_teacher_core.speech import CORE_LOCALE
-    for lang in os.listdir(CORE_LOCALE):
+    for lang in EMKAY_LANGS:
         for kind in ("what", "how", "how_much", "why", "tell"):
             assert os.path.isfile(os.path.join(CORE_LOCALE, lang, f"question_{kind}.voc")), (lang, kind)
