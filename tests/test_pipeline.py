@@ -11,9 +11,7 @@ from ovos_teacher_core import examples
 from ovos_teacher_core.pipeline import KINDS, Phrases, Registry, TeacherPipeline, expand
 from ovos_teacher_core.speech import CORE_LOCALE
 
-from conftest import EXAMPLE
-
-LANGS = sorted(os.listdir(CORE_LOCALE))
+from conftest import EMKAY_LANGS, EXAMPLE
 
 
 def test_templates_spell_out_every_sentence():
@@ -23,7 +21,7 @@ def test_templates_spell_out_every_sentence():
     assert expand("[det er] skoletid") == ["det er skoletid", "skoletid"]
 
 
-@pytest.mark.parametrize("lang", LANGS)
+@pytest.mark.parametrize("lang", EMKAY_LANGS)
 def test_every_language_has_the_ways_of_asking(lang):
     with open(join(CORE_LOCALE, lang, "pipeline.json"), encoding="utf-8") as f:
         table = json.load(f)
@@ -334,7 +332,7 @@ def test_only_the_topics_turned_on_are_announced(skill, monkeypatch):
     assert "capitals" not in skill.announcement()["langs"]["en-US"]["topics"]
 
 
-@pytest.mark.parametrize("lang", LANGS)
+@pytest.mark.parametrize("lang", EMKAY_LANGS)
 def test_the_store_examples_fit_every_teacher_not_only_maths(lang):
     """"Shall we do some sums in buildings?" – the examples say exercises, not sums (#42)."""
     with open(join(CORE_LOCALE, lang, "pipeline.json"), encoding="utf-8") as f:
