@@ -8,8 +8,7 @@ from ovos_teacher_core.board import svg
 from ovos_teacher_core.lesson import Session, Teacher
 from ovos_teacher_core.speech import CORE_LOCALE, Renderer
 
-EMKAY_LANGS = ["en-US", "da-DK", "ca-ES", "de-DE", "es-ES", "eu-ES", "fr-FR", "gl-ES", "it-IT", "nb-NO", "nl-NL",
-               "pt-BR", "pt-PT", "sv-SE"]
+from conftest import EMKAY_LANGS
 
 
 def test_letters_keep_accents_on_their_letter():
