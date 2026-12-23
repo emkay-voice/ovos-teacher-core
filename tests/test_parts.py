@@ -3,7 +3,7 @@ import random
 import time
 from os.path import join
 
-from conftest import EXAMPLE
+from conftest import EMKAY_LANGS, EXAMPLE
 from examples.capitals.engine import Capitals
 from ovos_teacher_core import adaptive, curriculum, grades
 from ovos_teacher_core.engine import Level
@@ -194,10 +194,6 @@ def test_example_engine_passes_the_checks():
     assert check_engine(e) == []
     assert check_dialogs([e], join(EXAMPLE, "locale"), ["en-US", "da-DK"]) == []
     assert check_locale(join(EXAMPLE, "locale"), ["en-US", "da-DK"]) == []
-
-
-EMKAY_LANGS = ["en-US", "da-DK", "ca-ES", "de-DE", "es-ES", "eu-ES", "fr-FR", "gl-ES", "it-IT", "nb-NO", "nl-NL",
-               "pt-BR", "pt-PT", "sv-SE"]
 
 
 def test_core_locale_is_whole():
