@@ -145,6 +145,35 @@ only – and the question is asked again when the teacher is ready. Teachers
 about the body, the brain and children's rights are never fetched by voice.
 See [docs/catalog.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/catalog.md).
 
+## Without the control panel
+
+The settings are in `~/.config/mycroft/mycroft.conf`, under `intents` → `ovos-teacher-pipeline`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `suggest` | `true` | When Wikipedia or another skill has answered a question a teacher knows more about, offer that teacher – at most once a day per topic |
+| `catalog` | `true` | When only a teacher that isn't installed knows what you asked, say so and offer to fetch it |
+| `wait_reply` | `1.0` | Seconds to wait for a teacher to answer |
+
+For example, only the teachers you have, and only when you ask for them:
+
+```json
+{
+  "intents": {
+    "ovos-teacher-pipeline": {
+      "suggest": false,
+      "catalog": false
+    }
+  }
+}
+```
+
+If `mycroft.conf` already has a `intents` part, put the plugin's part inside it. Restart OpenVoiceOS
+afterwards.
+
+Each teacher has its own settings – how many problems, how long to think, write on the screen – in its own file: see
+its README, like [the maths teacher's](https://github.com/emkay-voice/ovos-skill-math-teacher#without-the-control-panel).
+
 ## What is in it
 
 | Part | What |
