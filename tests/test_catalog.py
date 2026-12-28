@@ -251,6 +251,16 @@ def test_after_wikipedia_a_missing_teacher_is_offered_and_explains_when_fetched(
     assert explained and explained[0]["mode"] == "explain" and explained[0]["topic"] == "kunstig intelligens"
 
 
+def test_the_offer_comes_whichever_name_common_query_has_for_its_answer():
+    # newer ovos-core says "action.<skill>" where it said "question:action.<skill>"
+    d = Device()
+    _answered(d, "hvad er kunstig intelligens", intent="action.ovos-skill-wikipedia.openvoiceos")
+    assert d.keys() == ["catalog_suggest_fetch"]
+    d = Device()
+    _answered(d, "hvad er kunstig intelligens", intent="actions.intent")      # a skill's own intent
+    assert d.keys() == []
+
+
 def test_an_installed_teacher_not_loaded_yet_is_loaded_and_explains():
     d = Device(load="loading")
     explained = _explained(d)
