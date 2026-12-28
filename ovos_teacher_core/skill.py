@@ -45,6 +45,7 @@ from .engine import Engine, NUMBER, Topic
 from .grades import GRADE_IDS, grade_for_age, grade_from_school_year, in_band, school_year_in
 from .answer import Answer
 from .lesson import Concept, Demo, Homework, Lesson, Quiz, Teacher
+from .places import Places, key_of, kept_here, names_a_place
 from .progress import Progress
 from .safety import Safety, country_of
 from .speech import CORE_LOCALE, AnswerReader, Renderer, find_file, lang_dir, parts
@@ -91,6 +92,35 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     #: the teacher's own expressions at a lesson's moments, over teacher-core's
     #: (faces.MOMENTS): {"right": ("loving", 3)}; None turns a moment's face off
     FACES: dict = {}
+
+    # ---- one lesson at each Emkay (places.py) ----------------------------------
+    #
+    # In a house one teacher serves every device. These are the place's, not the
+    # skill's: the place of the message being handled.
+    _session = kept_here("session")            # the lesson running here
+    _last_session = kept_here("last_session")  # the last one run (school time asks if it was stopped)
+    _asking = kept_here("asking")              # (line, board, answer_lang, answer_mode) – the question now asked
+    _explained = kept_here("explained")        # (concept, level) – what "explain it simpler" is about
+    _level_pref = kept_here("level_pref")      # the explanation level asked for last, for this conversation
+    _board_shown = kept_here("board_shown")
+    _heard = kept_here("heard")
+    _passing = kept_here("passing")            # a list while a live step lets sentences through
+
+    def _pl(self) -> dict:
+        """ovos-patient-listening's state, the place's own: two children think at the same time."""
+        here = self._places.here
+        if here.patience is None:
+            with self._places._lock:
+                if here.patience is None:
+                    self.__dict__.pop("_patient_listening", None)
+                    here.patience = super()._pl()
+                    self.__dict__.pop("_patient_listening", None)
+        return here.patience
+
+    def calm_now(self) -> bool:
+        """Calm mode while waiting for an answer: the skill's own setting, else the learner's who is here."""
+        settings = getattr(self, "settings", None) or {}
+        return bool(settings.get("calm")) if "calm" in settings else self._calm_now()
 
     # ---- the face ------------------------------------------------------------
     def face(self, name: str, seconds: Optional[float] = 3):
@@ -196,14 +226,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     # ---- setup -------------------------------------------------------------
     def __init__(self, *args, **kwargs):
         # before OVOSSkill's own setup: OVOS may ask can_converse early
-        self._session = None
-        self._last_session = None          # the last session run (school time asks if it was stopped)
-        self._asking = None                # (line, board, answer_lang, answer_mode) – the question now asked
-        self._explained = None             # (concept, level) – what "explain it simpler" is about
-        self._level_pref = None            # the explanation level asked for last, for this conversation
-        self._board_shown = False
-        self._heard = queue.Queue()
-        self._passing = None           # a list while a live step lets sentences through
+        self._places = Places()
         self._told = {}                     # said once while the skill runs ("some of this needs a screen")
         super().__init__(*args, **kwargs)
 
@@ -217,6 +240,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         self.topics = {t.id: t for t in (self.make_topics() or [])}
         self.curriculum = curriculum.load(self.curriculum_dir, list(self.engines.values()))
         self.progress = self.make_progress(self.settings.get("learners_file") or None, self.teacher_id)
+        self.progress.here = self._places.name     # who is learning belongs to the Emkay (#79)
         piped = self.pipeline_on()
         for name in TEACHER_INTENTS:
             if piped and name in PIPELINE_INTENTS:
@@ -234,7 +258,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         # teacher's own prefix (ovos.dance_teacher.), heard here too (#72)
         for bus in self._panel_prefixes():
             self.add_event(bus + "learners", self.handle_panel_learners)
-            self.add_event(bus + "stop", lambda _: self.stop())
+            self.add_event(bus + "stop", lambda _: self.stop_everywhere())
             self.add_event(bus + "demo", self.handle_demo)
             self.add_event(bus + "report", self.handle_panel_report)
             self.add_event(bus + "staffroom", self.handle_panel_staffroom)
@@ -281,7 +305,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         roots = [join(self.res_dir, "locale")]
         renderer = Renderer(lang, roots, self.say_value, write_value=self.write_value)
         # calm mode outside a session too – an answer is built for whoever is
-        # learning on this device now (a session sets it from its own learner)
+        # learning here now (a session sets it from its own learner)
         renderer.calm = self._calm_now()
         return Teacher(
             id=self.teacher_id, engines=self.engines,
@@ -294,7 +318,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             faces=dict(self.FACES or {}))
 
     def _calm_now(self) -> bool:
-        """Whether the device's current learner has calm mode – nobody is asked."""
+        """Whether the learner who is here has calm mode – nobody is asked."""
         try:
             learner = self.progress.learner() if getattr(self, "progress", None) is not None else None
         except Exception:  # noqa: BLE001 – no learners file yet
@@ -456,6 +480,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
 
     # ---- learners ------------------------------------------------------------
     def _learner(self, ask: bool = True) -> Optional[dict]:
+        self.progress.reload()                 # "it's Emma now" may have been said to another teacher
         learner = self.progress.learner()
         if learner or not ask:
             return learner
@@ -594,7 +619,12 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     def run(self, session):
         """Speak a session's turns and listen, until it is done. While each
         line is said, the board shows it written. Answers come through
-        converse, so whatever is said during the lesson reaches it."""
+        converse, so whatever is said during the lesson reaches it. It belongs
+        to the Emkay it was asked for on: the others can have one of their own."""
+        with self._places.at(self._places.message()):
+            self._run(session)
+
+    def _run(self, session):
         self._session = self._last_session = session
         self._board_shown = False
         self._drain()
@@ -673,8 +703,9 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         seconds = None
         if getattr(self._session, "calm", False):        # calm mode: more time to think
             seconds = float(self._pl_setting("answer_seconds")) * 1.5
-        heard = self.wait_listening(lambda seconds: self._heard.get(timeout=seconds),
-                                    seconds=seconds, still=lambda: self._session is not None)
+        here = self._places.here
+        heard = self.wait_listening(lambda seconds: here.heard.get(timeout=seconds),
+                                    seconds=seconds, still=lambda: here.session is not None)
         return None if heard is NOTHING else heard
 
     def _drain(self):
@@ -682,11 +713,18 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             self._heard.get_nowait()
 
     def can_converse(self, message=None) -> bool:
-        return self._session is not None and bool((message.data.get("utterances") or [""])[0]
-                                                  if message is not None else False)
+        """Only while there is a lesson at the Emkay it was said to."""
+        return message is not None and self._places.of(message).session is not None and \
+            bool((message.data.get("utterances") or [""])[0])
 
     def converse(self, message=None) -> bool:
-        if self._session is None or message is None:
+        if message is None:
+            return False
+        with self._places.at(message):
+            return self._converse(message)
+
+    def _converse(self, message) -> bool:
+        if self._session is None:
             return False
         utterances = message.data.get("utterances") or []
         if not utterances:
@@ -764,13 +802,14 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         then is the pipeline's, and stops the lesson the usual way."""
         got = queue.Queue()
         handlers = []
+        here = key_of(self._places.message())
         for name in live.get("until") or ():
-            handler = (lambda n: lambda m: got.put((n, dict(m.data or {}))))(name)
+            handler = (lambda n: lambda m: got.put((n, dict(m.data or {}))) if self._from_here(m, here) else None)(name)
             self.bus.on(name, handler)
             handlers.append((name, handler))
         self._passing = []
         try:
-            self.bus.emit(Message("mycroft.mic.listen"))
+            self._answer("mycroft.mic.listen", {})
             event, data = got.get(timeout=float(live.get("timeout") or 30))
         except queue.Empty:
             return None
@@ -779,6 +818,11 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             for name, handler in handlers:
                 self.bus.remove(name, handler)
         return {"event": event, "data": data, "utterance": said[0] if said else None}
+
+    @staticmethod
+    def _from_here(message, here: str) -> bool:
+        """An event of this place – or one that doesn't say where it comes from."""
+        return not names_a_place(message) or key_of(message) in (here, "default")
 
     def handle_lesson(self, message):
         self._lesson(message, "lesson")
@@ -1288,8 +1332,9 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         eid = data.get("lesson_engine") or (data.get("offer_data") or {}).get("eid")
         if eid not in self.engines:
             if eid in self.topics and self._own("handle_lesson"):
-                self.handle_lesson(Message(f"ovos.teacher.{self.teacher_id}.lesson",
-                                           {"utterance": "", "topic": eid}))
+                asked, data = self._places.message(), {"utterance": "", "topic": eid}
+                lesson = f"ovos.teacher.{self.teacher_id}.lesson"
+                self.handle_lesson(asked.forward(lesson, data) if asked else Message(lesson, data))
             return
         learner = self._learner()
         if learner:
@@ -1659,11 +1704,34 @@ class TeacherSkill(PatientListening, ConversationalSkill):
                                                                    "pct": s["pct"] or 0})[1]})
         self.bus.emit(message.response({"items": rows}))
 
+    def can_stop(self, message=None) -> bool:
+        """Is there anything of ours to stop where it was said?"""
+        if message is None or not names_a_place(message):
+            return bool(self._places.busy() or getattr(self, "_repeating", None))
+        return self._places.of(message).session is not None or self._repeating_at(message)
+
     def stop(self):
+        """Stop the lesson at the Emkay "stop" was said to – all of them when
+        nobody says where (the control panel, the skill going away)."""
+        message = self._places.message()
+        if message is None or not names_a_place(message):
+            return self.stop_everywhere()
+        repeating = self._repeating_at(message) and self.stop_repeating()
+        return self._stop_place(self._places.of(message)) or repeating
+
+    def stop_everywhere(self) -> bool:
         repeating = self.stop_repeating()
-        session, self._session = self._session, None
-        if session is not None:
-            session.stop()
-            self._heard.put(None)          # wake the lesson that waits for an answer
-            return True
-        return repeating
+        return any([self._stop_place(p) for p in self._places.busy()]) or repeating
+
+    @staticmethod
+    def _stop_place(place) -> bool:
+        session, place.session = place.session, None
+        if session is None:
+            return False
+        session.stop()
+        place.heard.put(None)              # wake the lesson that waits for an answer
+        return True
+
+    def _repeating_at(self, message) -> bool:
+        rep = getattr(self, "_repeating", None)
+        return bool(rep) and key_of(rep.get("from")) == key_of(message)
