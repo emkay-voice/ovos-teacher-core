@@ -484,16 +484,17 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     # ---- learners ------------------------------------------------------------
     def _learner(self, ask: bool = True) -> Optional[dict]:
         self.progress.reload()                 # "it's Emma now" may have been said to another teacher
-        learner = self._who_the_house_says() or self.progress.learner()
+        name = self._who_the_house_says()
+        learner = self.progress.switch(name) if name else self.progress.learner()
         if learner or not ask:
             if ask and learner:
                 self._ask_about_asides(learner)
             return self._as_sure_as_we_are(learner)
-        r = self._teacher().renderer
-        name = self.get_response(r.line("ask_name"))
-        if not name:
-            return None
-        name = self._name_in(name)
+        if not name:                           # known in the house, new to the teachers: only the grade is missing
+            name = self.get_response(self._teacher().renderer.line("ask_name"))
+            if not name:
+                return None
+            name = self._name_in(name)
         learner = self.progress.switch(name)
         if learner:
             self._say("hello_again", {"name": learner["name"]})
@@ -512,9 +513,10 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         who = vouched(self._places.message())
         return who is None or who["level"] >= SURE
 
-    def _who_the_house_says(self) -> Optional[dict]:
+    def _who_the_house_says(self) -> Optional[str]:
+        """The name of whoever the house says is here, however sure it is."""
         who = vouched(self._places.message())
-        return self.progress.switch(who["name"]) if who and who["level"] and who["name"] else None
+        return who["name"] if who and who["level"] else None
 
     def _as_sure_as_we_are(self, learner: Optional[dict]) -> Optional[dict]:
         """The learner – or, when it is only what somebody said, a copy of her:

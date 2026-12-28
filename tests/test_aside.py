@@ -101,6 +101,21 @@ def test_her_name_said_to_the_teacher_is_no_more_than_said(skill):
     assert vouched(at("k", 5))["level"] == 0                     # sure of nobody is not sure
 
 
+def test_somebody_the_house_knows_and_the_teacher_doesnt(skill, monkeypatch):
+    """Noah is on the house's list: he is asked his grade – and isn't taken for Emma, who was here before."""
+    skill.handle_switch_learner(Message("x", {"name": "emma"}, at("kitchen").context))
+    asked = []
+    monkeypatch.setattr(skill, "get_response", lambda line=None, *a, **k: asked.append(line) or "grade 2")
+    skill.handle_lesson(at("kitchen", 3, "Noah", **TEACH))
+    assert len(asked) == 1 and "Noah" in asked[0]
+    noah = skill.progress.learner("noah")
+    assert noah["grade"] == "g2" and skill.progress.tried(noah, "capitals", "capitals") > 0
+    assert skill.progress.tried(skill.progress.learner("emma"), "capitals", "capitals") == 0
+    skill.said.clear()
+    skill.handle_progress(at("kitchen", 3, "Ida"))               # nobody the teacher knows, and nobody else's results
+    assert len(skill.said) == 1 and "Emma" not in skill.said[0] and "Noah" not in skill.said[0]
+
+
 def test_results_are_only_for_her(skill):
     skill.handle_lesson(at("tablet", 3, "Emma", **TEACH))
     skill.said.clear()
