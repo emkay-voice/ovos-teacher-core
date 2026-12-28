@@ -22,10 +22,16 @@ Several teachers share the file. A teacher's Progress has an ``owner`` (its
 id); saving keeps what the other teachers wrote since, and writes only the
 owner's part (and sections it was handed), so no teacher undoes another's.
 
+In a house with several devices each has its own learner now, by the device's
+name: ``"current_by_site": {"kitchen": "emma", "living room": "emil"}``
+(places.py). ``current`` is who it is on a device with its own brain. Where nobody
+has said who they are, the only learner there is – and with several, it asks.
+
 Nothing leaves the device. The format is plain so My Emkay can sync it later.
 """
 import json
 import os
+import threading
 import time
 from typing import List, Optional, Tuple
 
@@ -33,6 +39,11 @@ from . import adaptive
 
 #: per-learner settings every teacher shares, set in any teacher's control panel
 SHARED_FLAGS = ("calm", "no_faces")
+
+#: the teachers run in one process, and two lessons can end at the same time
+_SAVING = threading.RLock()
+#: who is learning at a device without a name, while its session lasts: {(file, place): learner key}
+_VISITING = {}
 
 
 def _key(name: str) -> str:
@@ -50,6 +61,8 @@ class Progress:
         self.owner = owner                # this teacher's id: only its part is written
         self._handed = set()              # (learner key, teacher) sections handed over (put_section)
         self._flags_set = set()            # (learner, flag) changed here, not yet saved: calm, no_faces
+        self._now_set = set()              # places whose learner was changed here, not yet saved
+        self.here = lambda: None           # the place being talked to (TeacherSkill sets it), None: this device
         self.data = self._read() or {"current": None, "learners": {}}
 
     def _read(self) -> Optional[dict]:
@@ -67,6 +80,7 @@ class Progress:
         disk = self._read()
         if not disk:
             return
+        self._reload_now(disk)
         mine = self.data["learners"]
         for key, theirs in disk.get("learners", {}).items():
             ln = mine.get(key)
@@ -85,24 +99,70 @@ class Progress:
                         continue
                     ln.setdefault(part, {})[teacher] = value
 
+    def _reload_now(self, disk: dict):
+        """Who is learning where: "it's Emma now" said to another teacher counts here too."""
+        if self.owner is None:
+            return
+        if None not in self._now_set and disk.get("current"):
+            self.data["current"] = disk["current"]
+        sites = {**(disk.get("current_by_site") or {})}
+        for place in self._now_set - {None}:
+            sites[place] = (self.data.get("current_by_site") or {}).get(place)
+        if sites:
+            self.data["current_by_site"] = sites
+
     def _mine(self, key: str, teacher: str, part: str) -> bool:
         if self.owner is None:
             return True                     # no owner: everything in memory is the truth (old way)
         return teacher == self.owner or (part == "sections" and (key, teacher) in self._handed)
 
     def save(self):
-        if self.owner is not None:
-            self.reload()
-        os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
-        tmp = self.path + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(self.data, f, ensure_ascii=False, indent=1)
-        os.replace(tmp, self.path)
-        self._flags_set.clear()
+        with _SAVING:
+            if self.owner is not None:
+                self.reload()
+            os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
+            tmp = self.path + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                f.write(self._dumps())
+            os.replace(tmp, self.path)
+            self._flags_set.clear()
+            self._now_set.clear()
+
+    def _dumps(self) -> str:
+        for _ in range(20):
+            try:
+                return json.dumps(self.data, ensure_ascii=False, indent=1)
+            except RuntimeError:            # a lesson in another room wrote in it meanwhile
+                time.sleep(0.01)
+        return json.dumps(self.data, ensure_ascii=False, indent=1)
 
     # ---- learners ------------------------------------------------------
+    def current(self) -> Optional[str]:
+        """The key of whoever is learning here – at this place in the house, else on the device."""
+        place = self.here()
+        if place:
+            key = _VISITING.get((self.path, place)) or (self.data.get("current_by_site") or {}).get(place)
+            if key in self.data["learners"]:
+                return key
+            if len(self.data["learners"]) > 1:
+                return None                  # one of several, and nobody has said who: ask
+        return self.data.get("current")
+
+    def _set_current(self, key: str):
+        place = self.here()
+        if not place:
+            self.data["current"] = key
+        elif place.startswith("session:"):       # a device without a name: not worth remembering
+            _VISITING[(self.path, place)] = key
+            while len(_VISITING) > 200:
+                _VISITING.pop(next(iter(_VISITING)))
+            return
+        else:
+            self.data.setdefault("current_by_site", {})[place] = key
+        self._now_set.add(place)
+
     def learner(self, name: Optional[str] = None) -> Optional[dict]:
-        name = name or self.data.get("current")
+        name = name or self.current()
         return self.data["learners"].get(_key(name)) if name else None
 
     def names(self) -> List[str]:
@@ -111,13 +171,13 @@ class Progress:
     def add(self, name: str, grade: str) -> dict:
         learner = {"name": " ".join(w.capitalize() for w in name.split()), "grade": grade, "teachers": {}}
         self.data["learners"][_key(name)] = learner
-        self.data["current"] = _key(name)
+        self._set_current(_key(name))
         return learner
 
     def switch(self, name: str) -> Optional[dict]:
-        """Make a known learner the current one ("it's Sofie now")."""
+        """Make a known learner the current one here ("it's Sofie now")."""
         if _key(name) in self.data["learners"]:
-            self.data["current"] = _key(name)
+            self._set_current(_key(name))
             return self.learner()
         return None
 

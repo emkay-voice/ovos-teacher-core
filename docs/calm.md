@@ -49,7 +49,7 @@ A teacher can add calm versions of its own lines as
 `Renderer.calm` and `Session.calm` say whether calm mode is on.
 
 Answers outside a lesson (docs/answers.md) are calm too: the renderer from
-`self._teacher()` is calm when the device's current learner has calm mode,
+`self._teacher()` is calm when the learner who is here has calm mode,
 without asking who it is.
 
 A teacher that draws its own boards (`draw_board`) can draw `board["plan"]`

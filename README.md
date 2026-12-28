@@ -200,6 +200,7 @@ its README, like [the maths teacher's](https://github.com/emkay-voice/ovos-skill
 | [skill.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/skill.py) | `TeacherSkill`, the OpenVoiceOS skill a teacher builds on |
 | [controlpanel.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/controlpanel.py) | The shared control-panel page (learners, stop, settings), put together with the teacher's own |
 | [testing.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/testing.py) | Test helpers: engines over many seeds, dialogs in every language, curriculum maps |
+| [places.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/places.py) | One lesson at each Emkay in a house: what belongs to the place and not to the teacher |
 | [data.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/data.py) | Finding data packages that have their own licence |
 
 ## Make a teacher
@@ -221,6 +222,13 @@ The format is plain, so My Emkay can sync it between a family's devices later.
 Each teacher also leaves its part of the overview there – the staff room – and
 a teacher that is no skill (Code Teacher in Emkay Blocks) can hand its part
 over on the bus ([docs/staffroom.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/staffroom.md)).
+
+**In a house with an Emkay in every room** one teacher serves them all. Each
+Emkay has its own lesson, its own board and its own learner: *"it's Emma now"* in
+the kitchen is for the kitchen, an answer goes to the lesson where it was said,
+and "stop" stops the lesson there. The learners are the house's, so Emma is the
+same Emma in every room. Where nobody has said who they are, and there are
+several, the teacher asks. On a device with its own brain nothing is different.
 
 **Questions asked of the assistant** – "what is a denominator?", "what is 47
 times 23?" – are answered by the teacher through OVOS' common query, beside
