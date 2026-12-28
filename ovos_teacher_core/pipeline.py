@@ -724,7 +724,9 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
         if not self.suggest:
             return
         data = message.data or {}
-        if not str(data.get("intent_name", "")).startswith("question:action"):
+        # "question:action.<skill>"; ovos-core with the spec's names says "action.<skill>"
+        name = str(data.get("intent_name", ""))
+        if not name.startswith(("question:action", "action.")):
             return
         if data.get("skill_id") in {t.get("skill_id") for t in self.registry.teachers.values()}:
             return            # a teacher answered itself, and offers practice itself

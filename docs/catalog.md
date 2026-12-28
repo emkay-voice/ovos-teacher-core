@@ -89,7 +89,8 @@ A device where nothing answers `ovos.teacher.load` or `ovos.local_only.status`
 
 When common query answers a question with another skill – Wikipedia, Wikidata
 – and the question is on a teacher's topic, the pipeline offers that teacher
-when the answer is done (`ovos.intent.matched` with `question:action…`, then
+when the answer is done (`ovos.intent.matched` with `question:action…` –
+`action…` in newer ovos-core – then
 `ovos.utterance.handled`):
 
 - **Here**: *"Would you like the teacher – AI – to explain it more deeply and
