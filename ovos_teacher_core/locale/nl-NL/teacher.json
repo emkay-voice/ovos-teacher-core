@@ -3,6 +3,27 @@
   "Het antwoord is {answer}.",
   "Het is dus {answer}."
  ],
+ "aside_kept": [
+  "Ik leg deze les apart tot ik weet dat jij het was, {name}."
+ ],
+ "aside_no": [
+  "Oké. Dan gooi ik hem weg."
+ ],
+ "aside_was_it_you": [
+  "Er is een les van {where}: {right} van de {total} goed. Was jij dat?"
+ ],
+ "aside_was_it_you_somewhere": [
+  "Er is een les van een andere plek: {right} van de {total} goed. Was jij dat?"
+ ],
+ "aside_was_it_you_topic": [
+  "Er is een les van {where}. Was jij dat?"
+ ],
+ "aside_was_it_you_topic_somewhere": [
+  "Er is een les van een andere plek. Was jij dat?"
+ ],
+ "aside_yes": [
+  "Goed. Dan telt hij mee."
+ ],
  "ask_again": [
   "Wat is je antwoord?",
   "Wat krijg je eruit?"
@@ -445,6 +466,9 @@
  ],
  "progress_none": [
   "We hebben nog niet samen geoefend, {name}."
+ ],
+ "progress_only_for": [
+  "Dat vertel ik alleen aan {name}, als ik weet dat het {name} is."
  ],
  "progress_topic": [
   "{Topic}: niveau {level} van {levels}."

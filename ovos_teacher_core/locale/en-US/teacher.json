@@ -3,6 +3,27 @@
   "The answer is {answer}.",
   "So it's {answer}."
  ],
+ "aside_kept": [
+  "I'll keep this lesson aside until I know it was you, {name}."
+ ],
+ "aside_no": [
+  "Okay. Then I throw it away."
+ ],
+ "aside_was_it_you": [
+  "There is a lesson from {where}: {right} of {total} right. Was that you?"
+ ],
+ "aside_was_it_you_somewhere": [
+  "There is a lesson from another place: {right} of {total} right. Was that you?"
+ ],
+ "aside_was_it_you_topic": [
+  "There is a lesson from {where}. Was that you?"
+ ],
+ "aside_was_it_you_topic_somewhere": [
+  "There is a lesson from another place. Was that you?"
+ ],
+ "aside_yes": [
+  "Good. Then it counts."
+ ],
  "ask_again": [
   "So what's your answer?",
   "What do you get?"
@@ -447,6 +468,9 @@
  ],
  "progress_none": [
   "We haven't practised together yet, {name}."
+ ],
+ "progress_only_for": [
+  "I only tell {name} that, when I know it is {name}."
  ],
  "progress_topic": [
   "{Topic}: level {level} of {levels}."

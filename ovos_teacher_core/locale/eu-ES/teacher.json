@@ -3,6 +3,27 @@
   "Erantzuna {answer} da.",
   "Beraz, {answer} da."
  ],
+ "aside_kept": [
+  "Ikasgai hau alde batera utziko dut, zu izan zinela jakin arte, {name}."
+ ],
+ "aside_no": [
+  "Ados. Orduan ezabatuko dut."
+ ],
+ "aside_was_it_you": [
+  "Ikasgai bat dago hemen egina: {where}. {total} galderatik {right} ondo. Zu izan zinen?"
+ ],
+ "aside_was_it_you_somewhere": [
+  "Beste leku batean egindako ikasgai bat dago: {total} galderatik {right} ondo. Zu izan zinen?"
+ ],
+ "aside_was_it_you_topic": [
+  "Ikasgai bat dago hemen egina: {where}. Zu izan zinen?"
+ ],
+ "aside_was_it_you_topic_somewhere": [
+  "Beste leku batean egindako ikasgai bat dago. Zu izan zinen?"
+ ],
+ "aside_yes": [
+  "Ondo. Orduan balio du."
+ ],
  "ask_again": [
   "Beraz, zein da zure erantzuna?",
   "Zer ateratzen zaizu?"
@@ -445,6 +466,9 @@
  ],
  "progress_none": [
   "Oraindik ez dugu elkarrekin landu, {name}."
+ ],
+ "progress_only_for": [
+  "Hori {name} dela dakidanean bakarrik esaten dut. Izena: {name}."
  ],
  "progress_topic": [
   "{Topic}: {level}. maila, guztira {levels}."

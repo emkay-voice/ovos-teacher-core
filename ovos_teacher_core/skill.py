@@ -45,7 +45,7 @@ from .engine import Engine, NUMBER, Topic
 from .grades import GRADE_IDS, grade_for_age, grade_from_school_year, in_band, school_year_in
 from .answer import Answer
 from .lesson import Concept, Demo, Homework, Lesson, Quiz, Teacher
-from .places import Places, key_of, kept_here, names_a_place
+from .places import SURE, Places, key_of, kept_here, names_a_place, vouched
 from .progress import Progress
 from .safety import Safety, country_of
 from .speech import CORE_LOCALE, AnswerReader, Renderer, find_file, lang_dir, parts
@@ -264,6 +264,9 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             self.add_event(bus + "staffroom", self.handle_panel_staffroom)
             self.add_event(bus + "calm", self.handle_panel_calm)
             self.add_event(bus + "faces", self.handle_panel_faces)
+            self.add_event(bus + "aside.list", self.handle_asides)
+            self.add_event(bus + "aside.settle", self.handle_aside_settle)
+            self.add_event(bus + "undo", self.handle_undo)
         # the teacher pipeline (pipeline.py): what this teacher teaches, and its requests
         self.add_event(f"ovos.teacher.{self.teacher_id}.request", self.handle_teacher_request)
         self.add_event("ovos.teacher.pipeline.ping", self.announce)
@@ -481,25 +484,100 @@ class TeacherSkill(PatientListening, ConversationalSkill):
     # ---- learners ------------------------------------------------------------
     def _learner(self, ask: bool = True) -> Optional[dict]:
         self.progress.reload()                 # "it's Emma now" may have been said to another teacher
-        learner = self.progress.learner()
+        name = self._who_the_house_says()
+        learner = self.progress.switch(name) if name else self.progress.learner()
         if learner or not ask:
-            return learner
-        r = self._teacher().renderer
-        name = self.get_response(r.line("ask_name"))
-        if not name:
-            return None
-        name = self._name_in(name)
+            if ask and learner:
+                self._ask_about_asides(learner)
+            return self._as_sure_as_we_are(learner)
+        if not name:                           # known in the house, new to the teachers: only the grade is missing
+            name = self.get_response(self._teacher().renderer.line("ask_name"))
+            if not name:
+                return None
+            name = self._name_in(name)
         learner = self.progress.switch(name)
         if learner:
             self._say("hello_again", {"name": learner["name"]})
-            return learner
+            return self._as_sure_as_we_are(learner)
         grade = self._ask_grade(name)
         if not grade:
             return None
         learner = self.progress.add(name, grade)
         self.progress.save()
         self._say("welcome_learner", {"name": learner["name"]})
-        return learner
+        return self._as_sure_as_we_are(learner)
+
+    # ---- is it really Emma? (aside.py) -----------------------------------------
+    def sure_who(self) -> bool:
+        """Do we know who is here? Yes, unless the house says that it doesn't."""
+        who = vouched(self._places.message())
+        return who is None or who["level"] >= SURE
+
+    def _who_the_house_says(self) -> Optional[str]:
+        """The name of whoever the house says is here, however sure it is."""
+        who = vouched(self._places.message())
+        return who["name"] if who and who["level"] else None
+
+    def _as_sure_as_we_are(self, learner: Optional[dict]) -> Optional[dict]:
+        """The learner – or, when it is only what somebody said, a copy of her:
+        the lesson is at her level, and is kept aside instead of written."""
+        if learner is None or self.sure_who():
+            return learner
+        return self.progress.set_aside(learner, self.teacher_id)
+
+    def _ask_about_asides(self, learner: dict):
+        """We know it is Emma: was the lesson in the kitchen yesterday hers?
+        The newest one, and only once in a conversation."""
+        who = vouched(self._places.message())
+        if who is None or who["level"] < SURE:
+            return
+        asked = self._places.here.asked
+        waiting = [a for a in self.progress.asides(learner, self.teacher_id) if a["id"] not in asked]
+        if not waiting:
+            return
+        lesson = waiting[0]
+        asked.update(a["id"] for a in waiting)
+        key = ("aside_was_it_you" if lesson["total"] else "aside_was_it_you_topic") + ("" if lesson["where"] else "_somewhere")
+        said = self.ask_yesno(self._teacher().renderer.line(key, lesson))
+        if said == "yes":
+            self.settle_aside(lesson["id"], True)
+            self._say("aside_yes")
+        elif said == "no":
+            self.settle_aside(lesson["id"], False)
+            self._say("aside_no")
+
+    def settle_aside(self, lesson_id: str, hers: bool) -> bool:
+        """A lesson kept aside: it was hers, and counts – or it wasn't, and is gone."""
+        if lesson_id not in [a["id"] for a in self.progress.asides(teacher=self.teacher_id)]:
+            return False
+        if hers:
+            learner = self.progress.accept(lesson_id)
+            if learner is not None:
+                self.publish_sections([learner])
+        else:
+            self.progress.drop(lesson_id)
+        self.progress.save()
+        return True
+
+    def handle_asides(self, message):
+        """``…aside.list``: this teacher's lessons kept aside, for the house's page."""
+        self.progress.reload()
+        self.bus.emit(message.response({"items": self.progress.asides(teacher=self.teacher_id)}))
+
+    def handle_aside_settle(self, message):
+        """``…aside.settle`` {"id", "counts"}: a parent or teacher says whose it was."""
+        self.progress.reload()
+        data = message.data or {}
+        self.bus.emit(message.response({"done": self.settle_aside(data.get("id"), bool(data.get("counts")))}))
+
+    def handle_undo(self, message):
+        """``…undo`` {"name"}: this teacher's last lesson with a learner, out again."""
+        self.progress.reload()
+        learner = self.progress.learner((message.data or {}).get("name") or " ")
+        done = bool(learner) and self.progress.undo(learner, self.teacher_id)
+        if done:
+            self.publish_sections([learner])
+        self.bus.emit(message.response({"done": done}))
 
     def _name_in(self, said: str) -> str:
         """"Jeg hedder Sofie" -> "Sofie": the last word, as names are said last."""
@@ -626,6 +704,10 @@ class TeacherSkill(PatientListening, ConversationalSkill):
 
     def _run(self, session):
         self._session = self._last_session = session
+        learners = getattr(session, "learners", None) or [getattr(session, "learner", None)]
+        learners = [ln for ln in learners if self.progress.key_of(ln)]
+        for ln in learners:
+            self.progress.before_lesson(ln, self.teacher_id)
         self._board_shown = False
         self._drain()
         self.listen_on()
@@ -680,9 +762,11 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             if self._session is session:
                 self._session = None
             self.listen_as_before()
+            aside = [self.progress.after_lesson(ln, self.teacher_id) for ln in learners]
             learner = self.progress.learner()
-            if learner:
-                self.publish_sections([learner])
+            self.publish_sections([learner] if learner else [])
+            if any(aside):
+                self._say("aside_kept", {"name": learners[0]["name"]})
             if self.gui is not None and self._board_shown:
                 self.gui.release()
             self._board_shown = False
@@ -896,7 +980,7 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         eid = self.topic_in(message.data.get("topic") or utt) or self.choose(learners[0])[0]
         if eid not in self.engines:
             return                              # a quiz needs an engine
-        self.run(Quiz(self._teacher(), learners, eid))
+        self.run(Quiz(self._teacher(), [self._as_sure_as_we_are(ln) for ln in learners], eid))
 
     def handle_homework(self, message):
         # the whole sentence first ("er 91 et primtal" needs its words), then the problem part
@@ -1635,6 +1719,9 @@ class TeacherSkill(PatientListening, ConversationalSkill):
             self._say("progress_nobody")
             return
         r = self._teacher().renderer
+        if not self.sure_who():                # her results are hers
+            self._say("progress_only_for", {"name": learner["name"]})
+            return
         s = self._summary(learner)
         if not s["topics"]:
             self._say("progress_none", {"name": learner["name"]})

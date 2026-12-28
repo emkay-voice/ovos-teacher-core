@@ -2,7 +2,7 @@
 # (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
 
 about: 'A teacher''s control-panel page sends under its own prefix, ovos.teacher.<id>. (or an older teacher''s own):
-  learners, stop, demo, report, staffroom, calm and faces are heard here for every teacher.'
+  learners, stop, demo, report, staffroom, calm, faces, aside.list, aside.settle and undo are heard here for every teacher.'
 emits:
   mycroft.mic.listen:
     when: 'a live step: opens the microphone and lets the next sentence through the pipeline'
@@ -58,6 +58,15 @@ emits:
     when: answers the control panel when calm mode was changed for a learner
   ovos.teacher.{id}.faces.response:
     when: answers the control panel when faces were turned on or off for a learner
+  ovos.teacher.{id}.aside.list.response:
+    when: answers with this teacher's lessons kept aside, until we know whose they were (docs/who.md)
+    data: '{items}'
+  ovos.teacher.{id}.aside.settle.response:
+    when: answers whether a lesson kept aside was settled
+    data: '{done}'
+  ovos.teacher.{id}.undo.response:
+    when: answers whether a learner's last lesson was taken out again
+    data: '{done}'
     data: '{lang, mode, teacher_id, topic, utterance}'
   question:query.response:
     when: answers question:query
@@ -120,6 +129,14 @@ listens:
     does: 'control panel: a short demonstration'
   ovos.teacher.{id}.faces:
     does: 'control panel: the faces a learner can choose'
+  ovos.teacher.{id}.aside.list:
+    does: 'the house''s page: the lessons kept aside, until we know whose they were (docs/who.md)'
+  ovos.teacher.{id}.aside.settle:
+    does: 'the house''s page: a lesson kept aside counts, or is thrown away'
+    data: '{id, counts}'
+  ovos.teacher.{id}.undo:
+    does: 'the house''s page: takes a learner''s last lesson with this teacher out again'
+    data: '{name}'
   ovos.teacher.{id}.learners:
     does: 'control panel: the learners and how far each has come'
   ovos.teacher.{id}.report:

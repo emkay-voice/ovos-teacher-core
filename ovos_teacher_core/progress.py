@@ -36,6 +36,7 @@ import time
 from typing import List, Optional, Tuple
 
 from . import adaptive
+from .aside import Asides
 
 #: per-learner settings every teacher shares, set in any teacher's control panel
 SHARED_FLAGS = ("calm", "no_faces")
@@ -55,12 +56,13 @@ def default_path() -> str:
     return os.path.join(base, "ovos-teacher-core", "learners.json")
 
 
-class Progress:
+class Progress(Asides):
     def __init__(self, path: Optional[str] = None, owner: Optional[str] = None):
         self.path = path or default_path()
         self.owner = owner                # this teacher's id: only its part is written
         self._handed = set()              # (learner key, teacher) sections handed over (put_section)
         self._flags_set = set()            # (learner, flag) changed here, not yet saved: calm, no_faces
+        self._asides_init()
         self._now_set = set()              # places whose learner was changed here, not yet saved
         self.here = lambda: None           # the place being talked to (TeacherSkill sets it), None: this device
         self.data = self._read() or {"current": None, "learners": {}}
@@ -81,6 +83,7 @@ class Progress:
         if not disk:
             return
         self._reload_now(disk)
+        self._reload_asides(disk)
         mine = self.data["learners"]
         for key, theirs in disk.get("learners", {}).items():
             ln = mine.get(key)
@@ -93,7 +96,7 @@ class Progress:
                         ln[flag] = True
                     else:
                         ln.pop(flag, None)
-            for part in ("teachers", "sections"):
+            for part in ("teachers", "sections", "undo"):
                 for teacher, value in (theirs.get(part) or {}).items():
                     if self._mine(key, teacher, part):
                         continue
@@ -127,6 +130,7 @@ class Progress:
             os.replace(tmp, self.path)
             self._flags_set.clear()
             self._now_set.clear()
+            self._asides_saved()
 
     def _dumps(self) -> str:
         for _ in range(20):
@@ -137,6 +141,17 @@ class Progress:
         return json.dumps(self.data, ensure_ascii=False, indent=1)
 
     # ---- learners ------------------------------------------------------
+    def key_of(self, learner: Optional[dict]) -> Optional[str]:
+        entry = self._copies.get(id(learner))
+        if entry:
+            return entry["learner"]
+        return next((k for k, ln in self.data["learners"].items() if ln is learner), None)
+
+    def where(self) -> str:
+        """The Emkay's name, for a person to read ("" when it has none)."""
+        place = self.here() or ""
+        return "" if place.startswith("session:") else place
+
     def current(self) -> Optional[str]:
         """The key of whoever is learning here – at this place in the house, else on the device."""
         place = self.here()
@@ -221,6 +236,7 @@ class Progress:
         return t.setdefault(engine, {"level": None, "levels": {}, "mistakes": {}, "mistakes_talked": {}})
 
     def record(self, learner, teacher, engine, level, result: str, mistake: Optional[str] = None):
+        self._note(learner, "record", engine, level, result, mistake)
         st = self.state(learner, teacher, engine)
         lv = st["levels"].setdefault(level, {"tried": 0, "right": 0})
         lv["tried"] += 1
@@ -228,30 +244,34 @@ class Progress:
             lv["right"] += 1
         if mistake:
             st["mistakes"][mistake] = st["mistakes"].get(mistake, 0) + 1
-        st["last_seen"] = int(time.time())
+        st["last_seen"] = self._now()
 
     def covered(self, learner, teacher, engine):
         """A lesson on this engine went all the way through."""
-        self.state(learner, teacher, engine)["covered_at"] = int(time.time())
+        self._note(learner, "covered", engine)
+        self.state(learner, teacher, engine)["covered_at"] = self._now()
 
     def talked_about(self, learner, teacher, engine, mistake: str):
+        self._note(learner, "talked_about", engine, mistake)
         st = self.state(learner, teacher, engine)
         st["mistakes_talked"][mistake] = st["mistakes"].get(mistake, 0)
 
     def set_level(self, learner, teacher, engine, level: str, mastered: Optional[str] = None):
+        self._note(learner, "set_level", engine, level, mastered)
         st = self.state(learner, teacher, engine)
         st["level"] = level
         if mastered:
             lv = st["levels"].setdefault(mastered, {"tried": 0, "right": 0})
-            lv["mastered_at"] = int(time.time())
+            lv["mastered_at"] = self._now()
             lv["reviews"] = 0
             lv.pop("reviewed_at", None)
 
     def reviewed(self, learner, teacher, engine, level: str, passed: bool):
+        self._note(learner, "reviewed", engine, level, passed)
         lv = self.state(learner, teacher, engine)["levels"].setdefault(level, {"tried": 0, "right": 0})
         if passed:
             lv["reviews"] = lv.get("reviews", 0) + 1
-            lv["reviewed_at"] = int(time.time())
+            lv["reviewed_at"] = self._now()
         else:  # not mastered after all: practise it again
             lv.pop("mastered_at", None)
             self.state(learner, teacher, engine)["level"] = level
@@ -292,8 +312,12 @@ class TopicsProgress(Progress):
         key = (id(learner), teacher, engine)
         return self._mem.setdefault(key, {"level": None, "levels": {}, "mistakes": {}, "mistakes_talked": {}})
 
+    def _keeps(self, what: str) -> bool:
+        return what == "covered"       # never an answer, not in a lesson kept aside either
+
     def covered(self, learner, teacher, engine):
-        learner.setdefault("teachers", {}).setdefault(teacher, {})[engine] = {"covered_at": int(time.time())}
+        self._note(learner, "covered", engine)
+        learner.setdefault("teachers", {}).setdefault(teacher, {})[engine] = {"covered_at": self._now()}
 
     def due(self, learner, teacher, now: Optional[float] = None) -> List[Tuple[str, str]]:
         return []                      # nothing mastered is kept, so nothing is due

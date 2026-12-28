@@ -46,6 +46,26 @@ def name_of(message) -> Optional[str]:
     return site if site and site != "unknown" else f"session:{key}"
 
 
+#: how sure whoever sent the message has to be of who it is, before a lesson counts:
+#: OVOS-USER-ID-1's levels (0 nobody, 2 said a name, 3 and up recognised or confirmed)
+SURE = 3
+
+
+def vouched(message) -> Optional[dict]:
+    """What the house says about who is at this Emkay: {"id", "name", "level"}, or
+    None when nobody says anything – then who you say you are is taken as it is, as
+    on a device with its own brain. The house writes it in the message's context
+    (``user_id``, ``user_name``, ``auth_level``) on every message it lets in."""
+    ctx = getattr(message, "context", None) or {}
+    if "auth_level" not in ctx:
+        return None
+    try:
+        level = int(ctx.get("auth_level") or 0)
+    except (TypeError, ValueError):
+        level = 0
+    return {"id": ctx.get("user_id"), "name": ctx.get("user_name"), "level": level if ctx.get("user_id") else 0}
+
+
 class Place:
     """What one conversation with the teacher has going."""
 
@@ -58,6 +78,7 @@ class Place:
         self.board_shown = False
         self.heard = queue.Queue()
         self.passing = None              # a list while a live step lets sentences through
+        self.asked = set()               # lessons kept aside that were asked about here
         self.patience = None             # ovos-patient-listening's state
 
 
