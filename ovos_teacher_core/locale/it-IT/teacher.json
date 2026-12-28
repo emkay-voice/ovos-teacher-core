@@ -3,6 +3,27 @@
   "La risposta è {answer}.",
   "Quindi è {answer}."
  ],
+ "aside_kept": [
+  "Metto da parte questa lezione finché non so che eri tu, {name}."
+ ],
+ "aside_no": [
+  "Va bene. Allora la butto via."
+ ],
+ "aside_was_it_you": [
+  "C'è una lezione da {where}: {right} su {total} giuste. Eri tu?"
+ ],
+ "aside_was_it_you_somewhere": [
+  "C'è una lezione da un altro posto: {right} su {total} giuste. Eri tu?"
+ ],
+ "aside_was_it_you_topic": [
+  "C'è una lezione da {where}. Eri tu?"
+ ],
+ "aside_was_it_you_topic_somewhere": [
+  "C'è una lezione da un altro posto. Eri tu?"
+ ],
+ "aside_yes": [
+  "Bene. Allora vale."
+ ],
  "ask_again": [
   "Allora, qual è la tua risposta?",
   "Che cosa ti viene?"
@@ -445,6 +466,9 @@
  ],
  "progress_none": [
   "Non ci siamo ancora esercitati insieme, {name}."
+ ],
+ "progress_only_for": [
+  "Lo dico solo a {name}, quando so che è {name}."
  ],
  "progress_topic": [
   "{Topic}: livello {level} di {levels}."

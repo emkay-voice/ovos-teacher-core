@@ -3,6 +3,27 @@
   "La réponse est {answer}.",
   "C'est donc {answer}."
  ],
+ "aside_kept": [
+  "Je mets cette leçon de côté jusqu'à ce que je sache que c'était toi, {name}."
+ ],
+ "aside_no": [
+  "D'accord. Alors je la jette."
+ ],
+ "aside_was_it_you": [
+  "Il y a une leçon de {where} : {right} bonnes réponses sur {total}. C'était toi ?"
+ ],
+ "aside_was_it_you_somewhere": [
+  "Il y a une leçon d'un autre endroit : {right} bonnes réponses sur {total}. C'était toi ?"
+ ],
+ "aside_was_it_you_topic": [
+  "Il y a une leçon de {where}. C'était toi ?"
+ ],
+ "aside_was_it_you_topic_somewhere": [
+  "Il y a une leçon d'un autre endroit. C'était toi ?"
+ ],
+ "aside_yes": [
+  "Bien. Alors elle compte."
+ ],
  "ask_again": [
   "Alors, quelle est ta réponse ?",
   "Qu'est-ce que tu trouves ?"
@@ -445,6 +466,9 @@
  ],
  "progress_none": [
   "Nous ne nous sommes pas encore entraînés ensemble, {name}."
+ ],
+ "progress_only_for": [
+  "Je ne le dis qu'à {name}, quand je sais que c'est {name}."
  ],
  "progress_topic": [
   "{Topic} : niveau {level} sur {levels}."

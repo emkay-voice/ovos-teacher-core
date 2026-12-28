@@ -3,6 +3,27 @@
   "Svaret är {answer}.",
   "Så det är {answer}."
  ],
+ "aside_kept": [
+  "Jag lägger lektionen åt sidan tills jag vet att det var du, {name}."
+ ],
+ "aside_no": [
+  "Okej. Då slänger jag den."
+ ],
+ "aside_was_it_you": [
+  "Det finns en lektion från {where}: {right} av {total} rätt. Var det du?"
+ ],
+ "aside_was_it_you_somewhere": [
+  "Det finns en lektion från en annan plats: {right} av {total} rätt. Var det du?"
+ ],
+ "aside_was_it_you_topic": [
+  "Det finns en lektion från {where}. Var det du?"
+ ],
+ "aside_was_it_you_topic_somewhere": [
+  "Det finns en lektion från en annan plats. Var det du?"
+ ],
+ "aside_yes": [
+  "Bra. Då räknas den."
+ ],
  "ask_again": [
   "Vad är ditt svar?",
   "Vad får du?"
@@ -445,6 +466,9 @@
  ],
  "progress_none": [
   "Vi har inte övat tillsammans än, {name}."
+ ],
+ "progress_only_for": [
+  "Det berättar jag bara för {name}, när jag vet att det är {name}."
  ],
  "progress_topic": [
   "{Topic}: nivå {level} av {levels}."

@@ -3,6 +3,27 @@
   "A resposta é {answer}.",
   "Então é {answer}."
  ],
+ "aside_kept": [
+  "Guardo esta lição à parte até saber que foi você, {name}."
+ ],
+ "aside_no": [
+  "Tudo bem. Então eu descarto."
+ ],
+ "aside_was_it_you": [
+  "Há uma lição de {where}: {right} de {total} certas. Foi você?"
+ ],
+ "aside_was_it_you_somewhere": [
+  "Há uma lição de outro lugar: {right} de {total} certas. Foi você?"
+ ],
+ "aside_was_it_you_topic": [
+  "Há uma lição de {where}. Foi você?"
+ ],
+ "aside_was_it_you_topic_somewhere": [
+  "Há uma lição de outro lugar. Foi você?"
+ ],
+ "aside_yes": [
+  "Muito bem. Então conta."
+ ],
  "ask_again": [
   "Então, qual é a sua resposta?",
   "Quanto dá?"
@@ -445,6 +466,9 @@
  ],
  "progress_none": [
   "Ainda não praticamos juntos, {name}."
+ ],
+ "progress_only_for": [
+  "Isso eu só digo a {name}, quando sei que é {name}."
  ],
  "progress_topic": [
   "{Topic}: nível {level} de {levels}."

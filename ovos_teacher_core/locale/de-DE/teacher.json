@@ -3,6 +3,27 @@
   "Die Antwort ist {answer}.",
   "Es ist also {answer}."
  ],
+ "aside_kept": [
+  "Ich lege diese Lektion beiseite, bis ich weiß, dass du es warst, {name}."
+ ],
+ "aside_no": [
+  "Okay. Dann werfe ich sie weg."
+ ],
+ "aside_was_it_you": [
+  "Es gibt eine Lektion von {where}: {right} von {total} richtig. Warst du das?"
+ ],
+ "aside_was_it_you_somewhere": [
+  "Es gibt eine Lektion von einem anderen Ort: {right} von {total} richtig. Warst du das?"
+ ],
+ "aside_was_it_you_topic": [
+  "Es gibt eine Lektion von {where}. Warst du das?"
+ ],
+ "aside_was_it_you_topic_somewhere": [
+  "Es gibt eine Lektion von einem anderen Ort. Warst du das?"
+ ],
+ "aside_yes": [
+  "Gut. Dann zählt sie."
+ ],
  "ask_again": [
   "Was ist also deine Antwort?",
   "Was bekommst du heraus?"
@@ -445,6 +466,9 @@
  ],
  "progress_none": [
   "Wir haben noch nicht zusammen geübt, {name}."
+ ],
+ "progress_only_for": [
+  "Das sage ich nur {name}, wenn ich weiß, dass es {name} ist."
  ],
  "progress_topic": [
   "{Topic}: Stufe {level} von {levels}."

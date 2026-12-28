@@ -3,6 +3,27 @@
   "A resposta é {answer}.",
   "Así que é {answer}."
  ],
+ "aside_kept": [
+  "Gardo esta lección á parte ata saber que fuches ti, {name}."
+ ],
+ "aside_no": [
+  "Vale. Entón bórroa."
+ ],
+ "aside_was_it_you": [
+  "Hai unha lección de {where}: {right} de {total} ben. Fuches ti?"
+ ],
+ "aside_was_it_you_somewhere": [
+  "Hai unha lección doutro sitio: {right} de {total} ben. Fuches ti?"
+ ],
+ "aside_was_it_you_topic": [
+  "Hai unha lección de {where}. Fuches ti?"
+ ],
+ "aside_was_it_you_topic_somewhere": [
+  "Hai unha lección doutro sitio. Fuches ti?"
+ ],
+ "aside_yes": [
+  "Ben. Entón conta."
+ ],
  "ask_again": [
   "Entón, cal é a túa resposta?",
   "Que che sae?"
@@ -445,6 +466,9 @@
  ],
  "progress_none": [
   "Aínda non practicamos xuntos, {name}."
+ ],
+ "progress_only_for": [
+  "Iso só llo digo a {name}, cando sei que é {name}."
  ],
  "progress_topic": [
   "{Topic}: nivel {level} de {levels}."

@@ -3,6 +3,27 @@
   "La resposta és {answer}.",
   "Així que és {answer}."
  ],
+ "aside_kept": [
+  "Deso aquesta lliçó a part fins que sàpiga que vas ser tu, {name}."
+ ],
+ "aside_no": [
+  "D'acord. Llavors l'esborro."
+ ],
+ "aside_was_it_you": [
+  "Hi ha una lliçó de {where}: {right} de {total} bé. Vas ser tu?"
+ ],
+ "aside_was_it_you_somewhere": [
+  "Hi ha una lliçó d'un altre lloc: {right} de {total} bé. Vas ser tu?"
+ ],
+ "aside_was_it_you_topic": [
+  "Hi ha una lliçó de {where}. Vas ser tu?"
+ ],
+ "aside_was_it_you_topic_somewhere": [
+  "Hi ha una lliçó d'un altre lloc. Vas ser tu?"
+ ],
+ "aside_yes": [
+  "Bé. Llavors compta."
+ ],
  "ask_again": [
   "Doncs, quina és la teva resposta?",
   "Què et surt?"
@@ -445,6 +466,9 @@
  ],
  "progress_none": [
   "Encara no hem practicat junts, {name}."
+ ],
+ "progress_only_for": [
+  "Això només ho dic a {name}, quan sé que és {name}."
  ],
  "progress_topic": [
   "{Topic}: nivell {level} de {levels}."

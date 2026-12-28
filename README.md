@@ -201,6 +201,7 @@ its README, like [the maths teacher's](https://github.com/emkay-voice/ovos-skill
 | [controlpanel.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/controlpanel.py) | The shared control-panel page (learners, stop, settings), put together with the teacher's own |
 | [testing.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/testing.py) | Test helpers: engines over many seeds, dialogs in every language, curriculum maps |
 | [places.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/places.py) | One lesson at each Emkay in a house: what belongs to the place and not to the teacher |
+| [aside.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/aside.py) | Lessons kept aside until we know whose they were, and the last one out again ([docs/who.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/who.md)) |
 | [data.py](https://github.com/emkay-voice/ovos-teacher-core/blob/main/ovos_teacher_core/data.py) | Finding data packages that have their own licence |
 
 ## Make a teacher
@@ -229,6 +230,10 @@ the kitchen is for the kitchen, an answer goes to the lesson where it was said,
 and "stop" stops the lesson there. The learners are the house's, so Emma is the
 same Emma in every room. Where nobody has said who they are, and there are
 several, the teacher asks. On a device with its own brain nothing is different.
+
+**Is it really Emma?** When the house says it isn't sure, a lesson is given at
+Emma's level and kept aside: it changes nothing of hers until she says it was her
+([docs/who.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/who.md)).
 
 **Questions asked of the assistant** – "what is a denominator?", "what is 47
 times 23?" – are answered by the teacher through OVOS' common query, beside
