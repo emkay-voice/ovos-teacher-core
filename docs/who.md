@@ -57,8 +57,14 @@ Each teacher answers for its own part:
 | `ovos.teacher.<id>.aside.settle` | `id`, `counts` | `done` |
 | `ovos.teacher.<id>.undo` | `name` | `done` – the last lesson that counted is out again. Only the last, and once |
 
+One message is for all the teachers at once: `ovos.teacher.learner.forget` {`name`} takes away
+**everything they keep about a learner, for good** – the levels, the lessons kept aside, the
+staff room's part. The answer is `done`. Nothing asks "are you sure?" here: that is the page's.
+A learner is known by the name, so two with the same name are one learner.
+
 ## For a teacher
 
 Nothing, when the learner comes from `self._learner()` and what is learned is
 written with `self.progress`. What a teacher keeps in files of its own – a list of
-words, a dance – it writes itself: ask `self.sure_who()` first.
+words, a dance – it writes itself: ask `self.sure_who()` first,
+and take it away in `forget_learner(name)`.

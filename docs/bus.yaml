@@ -64,6 +64,9 @@ emits:
   ovos.teacher.{id}.aside.settle.response:
     when: answers whether a lesson kept aside was settled
     data: '{done}'
+  ovos.teacher.learner.forget.response:
+    when: what the teachers kept about a learner is gone – from the teacher pipeline, and from each teacher
+    data: '{done}'
   ovos.teacher.{id}.undo.response:
     when: answers whether a learner's last lesson was taken out again
     data: '{done}'
@@ -134,6 +137,9 @@ listens:
   ovos.teacher.{id}.aside.settle:
     does: 'the house''s page: a lesson kept aside counts, or is thrown away'
     data: '{id, counts}'
+  ovos.teacher.learner.forget:
+    does: 'the house''s page: takes away everything the teachers keep about a learner, for good (docs/who.md)'
+    data: '{name}'
   ovos.teacher.{id}.undo:
     does: 'the house''s page: takes a learner''s last lesson with this teacher out again'
     data: '{name}'

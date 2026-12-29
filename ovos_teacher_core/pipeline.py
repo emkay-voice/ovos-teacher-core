@@ -358,6 +358,7 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
         if self.bus is not None and hasattr(self.bus, "on"):
             self.bus.on("ovos.teacher.announce", self.handle_announce)
             self.bus.on("ovos.teacher.gone", self.handle_gone)
+            self.bus.on("ovos.teacher.learner.forget", self.handle_forget)
             self.bus.on("mycroft.ready", self.ping)
             self.bus.on(MISSING, self.handle_missing)
             self.bus.on(FETCH, self.handle_fetch)
@@ -391,6 +392,14 @@ class TeacherPipeline(ConfidenceMatcherPipeline):
             # "shall the teacher explain it deeper?" – the teacher's explanation
             if now - t <= ASK_AGAIN_TIME and Message is not None:
                 self.bus.emit(Message(asked.msg_type, dict(asked.data), dict(asked.context or {})))
+
+    def handle_forget(self, message):
+        """Everything the teachers keep about somebody, away – also when no teacher is loaded now."""
+        from .progress import Progress
+        name = (message.data or {}).get("name")
+        if isinstance(name, str) and name.strip():
+            Progress().forget(name)
+            self.bus.emit(message.response({"done": True}))
 
     def handle_gone(self, message):
         self.registry.forget(message.data.get("teacher_id", ""))
