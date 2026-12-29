@@ -276,6 +276,8 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         # the staff room: every teacher's section of a learner, and teachers that
         # are no skill (Code Teacher in Emkay Blocks) hand theirs over here
         self.add_event("ovos.teacher.progress", self.handle_progress_handed)
+        # somebody is taken off the house's list, with what the teachers keep about them (docs/who.md)
+        self.add_event("ovos.teacher.learner.forget", self.handle_forget)
         # questions asked of the whole assistant – "what is a denominator?",
         # "what is 47 times 23?": the teacher answers in OVOS' common query,
         # beside Wikipedia and the calculator, and wins on its own topics
@@ -569,6 +571,18 @@ class TeacherSkill(PatientListening, ConversationalSkill):
         self.progress.reload()
         data = message.data or {}
         self.bus.emit(message.response({"done": self.settle_aside(data.get("id"), bool(data.get("counts")))}))
+
+    def handle_forget(self, message):
+        """``ovos.teacher.learner.forget`` {"name"}: everything about a learner, away for good."""
+        name = (message.data or {}).get("name")
+        if not isinstance(name, str) or not name.strip():
+            return
+        self.progress.forget(name)
+        self.forget_learner(name)
+        self.bus.emit(message.response({"done": True}))
+
+    def forget_learner(self, name: str):
+        """For a teacher that keeps something about a learner in a file of its own: away with it here."""
 
     def handle_undo(self, message):
         """``…undo`` {"name"}: this teacher's last lesson with a learner, out again."""

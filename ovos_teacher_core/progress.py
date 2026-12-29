@@ -45,6 +45,9 @@ SHARED_FLAGS = ("calm", "no_faces")
 _SAVING = threading.RLock()
 #: who is learning at a device without a name, while its session lasts: {(file, place): learner key}
 _VISITING = {}
+#: the learners taken away while the teachers run: {file: [key, …]}. Each teacher has the file in its memory and
+#: would write them back, so each lets go of those it hasn't seen yet before it reads or writes
+_FORGOTTEN = {}
 
 
 def _key(name: str) -> str:
@@ -65,7 +68,9 @@ class Progress(Asides):
         self._asides_init()
         self._now_set = set()              # places whose learner was changed here, not yet saved
         self.here = lambda: None           # the place being talked to (TeacherSkill sets it), None: this device
-        self.data = self._read() or {"current": None, "learners": {}}
+        with _SAVING:
+            self.data = self._read() or {"current": None, "learners": {}}
+            self._forgot = len(_FORGOTTEN.get(self.path, ()))     # of those, how many are gone from here
 
     def _read(self) -> Optional[dict]:
         if not os.path.isfile(self.path):
@@ -79,6 +84,7 @@ class Progress(Asides):
 
     def reload(self):
         """Take in what the other teachers wrote – the learner dicts in use stay the same."""
+        self._let_go()
         disk = self._read()
         if not disk:
             return
@@ -121,16 +127,20 @@ class Progress(Asides):
 
     def save(self):
         with _SAVING:
+            self._let_go()
             if self.owner is not None:
                 self.reload()
-            os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
-            tmp = self.path + ".tmp"
-            with open(tmp, "w", encoding="utf-8") as f:
-                f.write(self._dumps())
-            os.replace(tmp, self.path)
+            self._write(self._dumps())
             self._flags_set.clear()
             self._now_set.clear()
             self._asides_saved()
+
+    def _write(self, text: str):
+        os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
+        tmp = self.path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(text)
+        os.replace(tmp, self.path)
 
     def _dumps(self) -> str:
         for _ in range(20):
@@ -183,7 +193,54 @@ class Progress(Asides):
     def names(self) -> List[str]:
         return [l["name"] for l in self.data["learners"].values()]
 
+    def forget(self, name: str) -> bool:
+        """Everything the teachers keep about a learner, away for good: every teacher's part, the lessons kept
+        aside, and who is learning where. A lesson going on right now is not written either."""
+        key = _key(name)
+        with _SAVING:
+            disk = self._read()
+            found = disk is not None and (key in disk["learners"] or
+                                          any(e.get("learner") == key for e in (disk.get("aside") or {}).values()))
+            _FORGOTTEN.setdefault(self.path, []).append(key)
+            found = self._let_go() or found
+            if found:
+                self._drop(disk := disk or {"learners": {}}, key)
+                self._write(json.dumps(disk, ensure_ascii=False, indent=1))
+        return found
+
+    @staticmethod
+    def _drop(data: dict, key: str) -> bool:
+        there = data["learners"].pop(key, None) is not None
+        asides = data.get("aside") or {}
+        for i in [i for i, e in asides.items() if e.get("learner") == key]:
+            del asides[i]
+        if not asides:
+            data.pop("aside", None)
+        if data.get("current") == key:
+            data["current"] = None
+        sites = data.get("current_by_site") or {}
+        for place in [p for p, k in sites.items() if k == key]:
+            del sites[place]
+        return there
+
+    def _let_go(self) -> bool:
+        """Those forgotten since last, by any teacher, out of this one's memory too."""
+        there = False
+        with _SAVING:
+            gone = _FORGOTTEN.get(self.path, [])
+            for key in gone[self._forgot:]:
+                there = self._drop(self.data, key) or there
+                for i in [i for i, e in self._copies.items() if e["learner"] == key]:
+                    del self._copies[i]
+                self._handed = {h for h in self._handed if h[0] != key}
+                self._flags_set = {f for f in self._flags_set if f[0] != key}
+                for where in [w for w, k in _VISITING.items() if w[0] == self.path and k == key]:
+                    _VISITING.pop(where, None)
+            self._forgot = len(gone)
+        return there
+
     def add(self, name: str, grade: str) -> dict:
+        self._let_go()                       # the same name again is somebody new
         learner = {"name": " ".join(w.capitalize() for w in name.split()), "grade": grade, "teachers": {}}
         self.data["learners"][_key(name)] = learner
         self._set_current(_key(name))
@@ -221,6 +278,7 @@ class Progress(Asides):
     def put_section(self, name: str, teacher: str, section: dict) -> dict:
         """What ``teacher`` has to say about learner ``name`` (docs/staffroom.md).
         A learner not known yet is added – the same child in every teacher."""
+        self._let_go()
         learner = self.learner(name)
         if learner is None:
             learner = {"name": " ".join(w.capitalize() for w in name.split()),
