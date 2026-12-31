@@ -70,6 +70,9 @@ emits:
   ovos.teacher.{id}.undo.response:
     when: answers whether a learner's last lesson was taken out again
     data: '{done}'
+  ovos.teacher.{id}.lesson:
+    when: 'yes to "shall we practise it?" after an answer, in a topic of the teacher''s own: the lesson, handed straight to its handle_lesson – not sent on the bus'
+    data: '{utterance, topic}'
     data: '{lang, mode, teacher_id, topic, utterance}'
   question:query.response:
     when: answers question:query
@@ -124,6 +127,20 @@ listens:
     does: 'the same as ovos.teacher.{id}.learners, for a teacher with a prefix of its own'
   ovos.{teacher}.stop:
     does: 'the same as ovos.teacher.{id}.stop, for a teacher with a prefix of its own'
+  ovos.{teacher}.demo:
+    does: 'the same as ovos.teacher.{id}.demo, for a teacher with a prefix of its own'
+  ovos.{teacher}.faces:
+    does: 'the same as ovos.teacher.{id}.faces, for a teacher with a prefix of its own'
+  ovos.{teacher}.report:
+    does: 'the same as ovos.teacher.{id}.report, for a teacher with a prefix of its own'
+  ovos.{teacher}.staffroom:
+    does: 'the same as ovos.teacher.{id}.staffroom, for a teacher with a prefix of its own'
+  ovos.{teacher}.aside.list:
+    does: 'the same as ovos.teacher.{id}.aside.list, for a teacher with a prefix of its own'
+  ovos.{teacher}.aside.settle:
+    does: 'the same as ovos.teacher.{id}.aside.settle, for a teacher with a prefix of its own'
+  ovos.{teacher}.undo:
+    does: 'the same as ovos.teacher.{id}.undo, for a teacher with a prefix of its own'
   ovos.teacher.{id}.request:
     does: 'the request for this teacher: a lesson, explain, review, quick, quiz, school, ask (two teachers fit) or unknown – from the teacher pipeline, or another skill (with learner, the lesson is that learner''s)'
   ovos.teacher.{id}.calm:
